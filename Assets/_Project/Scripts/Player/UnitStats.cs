@@ -50,7 +50,7 @@ namespace BoomBa.Player
         public bool HasRadar;                                 // Cánh cụt skill = reveal traps & max range
         public bool IsInvisible;                              // Tinh Linh (Pet9) = stealth + max speed
         public bool CanSeeInvisible { get; private set; }     // ORIG_02: Thấu kính (item 43)
-        public float SpeedMultiplier = 1f;                    // Trâu Chọi (Pet7) / Caltrops = slow
+        public float SpeedMultiplier { get; private set; } = 1f; // Trâu Chọi (Pet7) / Caltrops = slow
         public bool CanPushBomb;                              // Item_9_PushBomb (P10)
         public bool CanThrowBomb;                             // Item_5_Gloves (P10)
         public bool IsSuperman;                               // Item_13_Superman (P10)
@@ -95,6 +95,8 @@ namespace BoomBa.Player
         private float _revealTimer;
         private float _slowTimer;
         private float _speedBoostTimer;
+        private float _slowFactor = 1f;
+        private float _boostFactor = 1f;
         private float _supermanTimer;
         private int _savedBombsBeforeBuff = -1;
         private float _savedSpeedBeforeInvis = -1f;
@@ -368,7 +370,8 @@ namespace BoomBa.Player
             _frozenTimer = 0f;
             IsFrozen = false;
             _slowTimer = 0f;
-            SpeedMultiplier = 1f;
+            _slowFactor = 1f;
+            RecalculateSpeedMultiplier();
             if (IsAlive && _hitFlashTimer <= 0f) SetTint(Color.white);
             FloatingText.Spawn(transform.position, "GIẢI HIỆU ỨNG!", new Color(0.35f, 1f, 0.45f, 1f));
             OnStatsChanged?.Invoke(this);
@@ -376,8 +379,9 @@ namespace BoomBa.Player
 
         public void ApplySlow(float multiplier, float duration)
         {
-            SpeedMultiplier = Mathf.Clamp(multiplier, 0.3f, 1f);
+            _slowFactor = Mathf.Clamp(multiplier, 0.3f, 1f);
             _slowTimer = Mathf.Max(_slowTimer, duration);
+            RecalculateSpeedMultiplier();
             FloatingText.Spawn(transform.position, "LÀM CHẬM!", new Color(0.6f, 0.7f, 1f, 1f));
         }
 
@@ -415,9 +419,15 @@ namespace BoomBa.Player
 
         public void ApplySpeedBoost(float mult, float duration)
         {
-            SpeedMultiplier = Mathf.Max(SpeedMultiplier, mult);
+            _boostFactor = Mathf.Max(_boostFactor, mult);
             _speedBoostTimer = Mathf.Max(_speedBoostTimer, duration);
+            RecalculateSpeedMultiplier();
             OnStatsChanged?.Invoke(this);
+        }
+
+        private void RecalculateSpeedMultiplier()
+        {
+            SpeedMultiplier = _slowFactor * _boostFactor;
         }
 
         public void ScaleMaxHp(float mult)
@@ -556,7 +566,11 @@ namespace BoomBa.Player
             if (_slowTimer > 0f)
             {
                 _slowTimer -= dt;
-                if (_slowTimer <= 0f && _speedBoostTimer <= 0f) SpeedMultiplier = 1f;
+                if (_slowTimer <= 0f)
+                {
+                    _slowFactor = 1f;
+                    RecalculateSpeedMultiplier();
+                }
             }
 
             if (_speedBoostTimer > 0f)
@@ -564,7 +578,8 @@ namespace BoomBa.Player
                 _speedBoostTimer -= dt;
                 if (_speedBoostTimer <= 0f)
                 {
-                    if (_slowTimer <= 0f) SpeedMultiplier = 1f;
+                    _boostFactor = 1f;
+                    RecalculateSpeedMultiplier();
                     OnStatsChanged?.Invoke(this);
                 }
             }

@@ -3,6 +3,9 @@ using System.IO;
 using BoomBa.Core;
 using BoomBa.Data;
 using BoomBa.Monster;
+using BoomBa.Player;
+using BoomBa.UI;
+using BoomBa.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -166,6 +169,31 @@ namespace BoomBa.Editor.Tests
                 else PlayerPrefs.DeleteKey(key);
                 PlayerPrefs.Save();
             }
+        }
+
+        [Test]
+        public void UnitStats_SlowAndSpeedBoost_DoNotClobberEachOther()
+        {
+            var gameObject = new GameObject("UnitStatsRegressionTest");
+            try
+            {
+                var stats = gameObject.AddComponent<UnitStats>();
+                stats.ApplySlow(0.5f, 2f);
+                stats.ApplySpeedBoost(1.5f, 1f);
+
+                Assert.AreEqual(0.75f, stats.SpeedMultiplier, 0.0001f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(gameObject);
+            }
+        }
+
+        [Test]
+        public void CampaignPanel_GetStageEnergyCost_MatchesMapTxt()
+        {
+            Assert.AreEqual(1, CampaignPanelController.GetStageEnergyCost(1));
+            Assert.AreEqual(5, CampaignPanelController.GetStageEnergyCost(1001));
         }
 
         private static int CountDbFiles(string root)

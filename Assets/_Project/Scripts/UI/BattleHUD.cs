@@ -753,7 +753,13 @@ namespace BoomBa.UI
         public void GoToNextCampaignStage(int nextStageId)
         {
             AudioManager.Instance?.PlayButtonClick();
-            PlayerEconomy.TrySpendStamina(5);
+            int energyCost = CampaignPanelController.GetStageEnergyCost(nextStageId);
+            if (!PlayerEconomy.TrySpendStamina(energyCost))
+            {
+                if (endGameSubtitleText != null)
+                    endGameSubtitleText.text = "Không đủ Thể lực để sang ải tiếp theo!";
+                return;
+            }
             GameSessionConfig.SelectedCampaignStageId = nextStageId;
             GameSessionConfig.SelectedMapId = nextStageId;
             GameSessionConfig.SelectedActivityType = 0;
