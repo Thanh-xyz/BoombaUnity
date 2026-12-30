@@ -86,6 +86,7 @@ namespace BoomBa.UI
 
         public bool CraftTier(int fromTier)
         {
+            if (fromTier < 1 || fromTier > 2) return false;
             int have = GetMatQty(fromTier);
             if (have < 3)
             {

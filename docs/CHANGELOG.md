@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Loop 10 Verified (`BUG-021..024` Pet 4/6/7/10 Skills chuẩn APK `pet.txt`)
+## [2026-12-30] — Loop 11 Verified (`BUG-025..027` LuckyBox, Craft, BattleConsumables + Hero 4/5 APK PASS)
+- **3/3 Worker Loop 11 hoàn tất báo cáo:**
+  - `T-1101` (Worker 13 — `LOOP11_W13_ITEMS_TERRAIN.md`): xác nhận 11 battle item `18, 38..47` khớp `item_consume.txt`, phát hiện `BUG-027` ở `BattleConsumableController.cs`.
+  - `T-1102` (Worker 14 — `LOOP11_W14_HERO457_AUDIT.md`): xác nhận Hero 4 (`BearTrap` 30% ATK / cap 30% HP) & Hero 5 (`ExecuteJumpSkill` tối đa 4 ô) **PASS** chuẩn APK `character.txt`.
+  - `T-1103` (Worker 15 — `LOOP11_W15_LOBBY_POPUPS_QA.md`): phát hiện `BUG-025` (`LuckyBoxPanelController`) & `BUG-026` (`CraftPanelController`).
+- **Fixed `BUG-025..027`:** Chặn `count` khác `1`/`10` trong `LuckyBoxPanelController`, chặn `fromTier` ngoài `1..2` trong `CraftPanelController`, thêm `IsValidBattleItemId` và chặn tiêu hao Giày nhảy/lướt khi `_playerController == null` trong `BattleConsumableController`.
+
+## [2026-12-30] — Loop 10 Verified (`29241f0`)
 - **Báo cáo Worker 13 (`T-1001` — `LOOP10_W13_HERO_PET_SKILLS.md`):** Đối chiếu toàn bộ 7 Hero (`character.txt`) & 11 Pet (`pet.txt`), phát hiện 4 lỗi P1 ở `PetSkillController.cs`.
 - **Fixed `BUG-021..024` (`PetSkillController.cs`):**
   - Pet 4 (Gấu Tồ `Bomb hóa lá`): phạm vi đúng 2 ô, hấp thụ **20% sát thương thực tế** của từng bom bị hóa giải thành máu.

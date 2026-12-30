@@ -70,6 +70,7 @@ namespace BoomBa.UI
 
         public bool OpenGoldBox(int count)
         {
+            if (count != 1 && count != 10) return false;
             bool isFree = (count == 1 && GetRemainingSeconds(KeyFreeGoldTime, FreeGoldCooldownHours) <= 0);
             int cost = isFree ? 0 : (count == 10 ? 90000 : 10000);
             if (!isFree && !PlayerEconomy.TrySpendGold(cost))
@@ -97,6 +98,7 @@ namespace BoomBa.UI
 
         public bool OpenGemBox(int count)
         {
+            if (count != 1 && count != 10) return false;
             bool isFree = (count == 1 && GetRemainingSeconds(KeyFreeGemTime, FreeGemCooldownHours) <= 0);
             int cost = isFree ? 0 : (count == 10 ? 450 : 50);
             if (!isFree && !PlayerEconomy.TrySpendGem(cost))

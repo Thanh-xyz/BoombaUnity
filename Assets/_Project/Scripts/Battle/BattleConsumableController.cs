@@ -88,6 +88,11 @@ namespace BoomBa.Battle
             return false;
         }
 
+        public static bool IsValidBattleItemId(int itemId)
+        {
+            return itemId == 18 || (itemId >= 38 && itemId <= 47);
+        }
+
         public BattleConsumableEffect GetEffectForItem(int itemId)
         {
             return itemId switch
@@ -151,14 +156,10 @@ namespace BoomBa.Battle
             if (_playerController == null) _playerController = GetComponent<PlayerController>();
             if (_stats == null || slotIdx < 0 || slotIdx >= SlotCount) return false;
 
-            if (GameManager.Instance != null)
-            {
-                if (GameManager.Instance.IsCountdownActive) return false;
-                if (GameManager.Instance.State != MatchState.Playing) return false;
-            }
+            if (!GameManager.CanRunGameplay) return false;
 
             int itemId = _itemIds[slotIdx];
-            if (itemId <= 0 || _charges[slotIdx] <= 0 || _cooldowns[slotIdx] > 0f) return false;
+            if (!IsValidBattleItemId(itemId) || _charges[slotIdx] <= 0 || _cooldowns[slotIdx] > 0f) return false;
 
             var effect = GetEffectForItem(itemId);
             if (effect == BattleConsumableEffect.SelfRescueNeedle)
@@ -190,12 +191,12 @@ namespace BoomBa.Battle
                         FloatingText.Spawn(transform.position, "LÁ CHẮN 3s!", Color.cyan);
                         break;
                     case BattleConsumableEffect.JumpBoots:
-                        if (_playerController != null && !_playerController.ExecuteJumpSkill())
+                        if (_playerController == null || !_playerController.ExecuteJumpSkill())
                             return false;
                         FloatingText.Spawn(transform.position, "GIÀY NHẢY!", Color.yellow);
                         break;
                     case BattleConsumableEffect.DashBoots:
-                        if (_playerController != null && !_playerController.ExecuteDashSkill(3, 0.3f))
+                        if (_playerController == null || !_playerController.ExecuteDashSkill(3, 0.3f))
                             return false;
                         FloatingText.Spawn(transform.position, "GIÀY LƯỚT!", Color.yellow);
                         break;
