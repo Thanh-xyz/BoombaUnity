@@ -144,11 +144,10 @@ namespace BoomBa.Monster
                         : Mathf.RoundToInt((isBoss ? (20 + island * 6) : (12 + island * 4)) * superMult);
 
                     Vector2Int cell = PopRandomCell(validCells);
-                    if (isBoss)
-                        SpawnBossInternal(mId, stage.name, cell, scaledHp, scaledAtk);
-                    else
-                        SpawnNormalInternal(mId, cell, scaledHp, scaledAtk);
-                    spawned++;
+                    bool ok = isBoss
+                        ? SpawnBossInternal(mId, stage.name, cell, scaledHp, scaledAtk) != null
+                        : SpawnNormalInternal(mId, cell, scaledHp, scaledAtk) != null;
+                    if (ok) spawned++;
                 }
             }
             else
@@ -156,8 +155,8 @@ namespace BoomBa.Monster
                 if (isBossStage)
                 {
                     int bossId = Mathf.Clamp(3 + island * 3, 1, monsterSkeletons.Length);
-                    SpawnBossInternal(bossId, $"Boss Ải {stageId}", PopRandomCell(validCells), Mathf.RoundToInt((240 + island * 220) * superMult), 22);
-                    spawned = 1;
+                    if (SpawnBossInternal(bossId, $"Boss Ải {stageId}", PopRandomCell(validCells), Mathf.RoundToInt((240 + island * 220) * superMult), 22) != null)
+                        spawned = 1;
                 }
                 else
                 {
@@ -186,13 +185,13 @@ namespace BoomBa.Monster
             for (int i = 0; i < count && validCells.Count > 0; i++)
             {
                 int mId = Mathf.Clamp(1 + (i % 10), 1, monsterSkeletons.Length);
-                SpawnNormalInternal(mId, PopRandomCell(validCells), 60 + level * 35, 10 + level * 3);
-                spawned++;
+                if (SpawnNormalInternal(mId, PopRandomCell(validCells), 60 + level * 35, 10 + level * 3) != null)
+                    spawned++;
             }
             if (validCells.Count > 0)
             {
-                SpawnBossInternal(Mathf.Clamp(3, 1, monsterSkeletons.Length), $"Thủ Lĩnh Đi Săn Lv.{level}", PopRandomCell(validCells), 220 + level * 120, 18 + level * 4);
-                spawned++;
+                if (SpawnBossInternal(Mathf.Clamp(3, 1, monsterSkeletons.Length), $"Thủ Lĩnh Đi Săn Lv.{level}", PopRandomCell(validCells), 220 + level * 120, 18 + level * 4) != null)
+                    spawned++;
             }
             FloatingText.Spawn(Vector3.zero, $"ĐI SĂN VÀNG CẤP {level}!", Color.yellow);
             return spawned;
@@ -208,13 +207,13 @@ namespace BoomBa.Monster
             for (int i = 0; i < count && validCells.Count > 0; i++)
             {
                 int mId = Mathf.Clamp(4 + (i % 10), 1, monsterSkeletons.Length);
-                SpawnNormalInternal(mId, PopRandomCell(validCells), 70 + level * 40, 12 + level * 3);
-                spawned++;
+                if (SpawnNormalInternal(mId, PopRandomCell(validCells), 70 + level * 40, 12 + level * 3) != null)
+                    spawned++;
             }
             if (validCells.Count > 0)
             {
-                SpawnBossInternal(Mathf.Clamp(6, 1, monsterSkeletons.Length), $"Thủ Lĩnh Tinh Thạch Lv.{level}", PopRandomCell(validCells), 240 + level * 130, 20 + level * 4);
-                spawned++;
+                if (SpawnBossInternal(Mathf.Clamp(6, 1, monsterSkeletons.Length), $"Thủ Lĩnh Tinh Thạch Lv.{level}", PopRandomCell(validCells), 240 + level * 130, 20 + level * 4) != null)
+                    spawned++;
             }
             FloatingText.Spawn(Vector3.zero, $"ĐẢO TINH THẠCH CẤP {level} (ĐỘC)!", new Color(0.49f, 0.92f, 0.24f, 1f));
             return spawned;
@@ -240,8 +239,8 @@ namespace BoomBa.Monster
             for (int i = 0; i < count && validCells.Count > 0; i++)
             {
                 int mId = (i % monsterSkeletons.Length) + 1;
-                SpawnNormalInternal(mId, PopRandomCell(validCells), 35, 18);
-                spawned++;
+                if (SpawnNormalInternal(mId, PopRandomCell(validCells), 35, 18) != null)
+                    spawned++;
             }
 
             if (spawned > 0)

@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Loop 11 Verified (`BUG-025..027` LuckyBox, Craft, BattleConsumables + Hero 4/5 APK PASS)
+## [2026-12-30] — Loop 12 Verified (`BUG-028..031` Campaign Sweep, MonsterSpawner, PetFood)
+- **3/3 Worker Loop 12 hoàn tất báo cáo:**
+  - `T-1201` (Worker 13 — `LOOP12_W13_BOSS_MONSTER.md`): phát hiện `BUG-030` ở `MonsterSpawner.cs`.
+  - `T-1202` (Worker 14 — `LOOP12_W14_CAMPAIGN_ACTIVITIES.md`): phát hiện `BUG-028` & `BUG-029` ở `CampaignPanelController.QuickSweep`.
+  - `T-1203` (Worker 15 — `LOOP12_W15_UPGRADE_MISSION_QA.md`): xác nhận `Upgrade`, `Mission`, `DailyReward` sạch; phát hiện `BUG-031` ở `PetFoodPanelController.cs`.
+- **Fixed `BUG-028..031`:** Chặn Càn quét ải chưa mở khóa và enforce giới hạn lượt ngày `times_atk` + tăng lượt khi sweep (`CampaignPanelController`); chỉ tăng `spawned` khi spawn khác `null` (`MonsterSpawner`); khóa `_pendingPetId` khi xếp trái cây cho Pet ăn (`PetFoodPanelController`).
+
+## [2026-12-30] — Loop 11 Verified (`880a7d8`)
 - **3/3 Worker Loop 11 hoàn tất báo cáo:**
   - `T-1101` (Worker 13 — `LOOP11_W13_ITEMS_TERRAIN.md`): xác nhận 11 battle item `18, 38..47` khớp `item_consume.txt`, phát hiện `BUG-027` ở `BattleConsumableController.cs`.
   - `T-1102` (Worker 14 — `LOOP11_W14_HERO457_AUDIT.md`): xác nhận Hero 4 (`BearTrap` 30% ATK / cap 30% HP) & Hero 5 (`ExecuteJumpSkill` tối đa 4 ô) **PASS** chuẩn APK `character.txt`.

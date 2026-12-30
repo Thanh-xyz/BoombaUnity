@@ -163,14 +163,50 @@ namespace BoomBa.UI
             return stageId >= 1001 ? 3 : -1;
         }
 
+        public static bool TryPayStageEntry(int stageId, out string failure)
+        {
+            int maxAttempts = GetStageMaxAttempts(stageId);
+            if (maxAttempts > 0 && GetStageAttemptsToday(stageId) >= maxAttempts)
+            {
+                failure = "Ải đã hết lượt đánh hôm nay!";
+                return false;
+            }
+            if (!PlayerEconomy.TrySpendStamina(GetStageEnergyCost(stageId)))
+            {
+                failure = "Không đủ Thể lực để vào ải!";
+                return false;
+            }
+            IncrementStageAttemptsToday(stageId);
+            failure = null;
+            return true;
+        }
+
         public bool QuickSweep(int times)
         {
             _lobby?.PlayClick();
+            if (times <= 0) return false;
+            if (!IsStageUnlocked(_selectedStageId))
+            {
+                if (gateFeedbackText != null)
+                    gateFeedbackText.text = $"Ải {_selectedStageId} chưa mở khóa!";
+                return false;
+            }
             if (GameSessionConfig.GetStageStars(_selectedStageId) < 3)
             {
                 if (gateFeedbackText != null)
                     gateFeedbackText.text = $"Cần đạt 3 sao Ải {_selectedStageId} mới được Càn quét!";
                 return false;
+            }
+            int maxAtt = GetStageMaxAttempts(_selectedStageId);
+            if (maxAtt > 0)
+            {
+                int remAtt = Mathf.Max(0, maxAtt - GetStageAttemptsToday(_selectedStageId));
+                if (remAtt < times)
+                {
+                    if (gateFeedbackText != null)
+                        gateFeedbackText.text = $"Ải {_selectedStageId} chỉ còn {remAtt}/{maxAtt} lượt hôm nay!";
+                    return false;
+                }
             }
             int staminaNeed = times * GetStageEnergyCost(_selectedStageId);
             if (PlayerEconomy.SweepTickets < times)
@@ -188,6 +224,7 @@ namespace BoomBa.UI
 
             PlayerEconomy.TrySpendSweepTickets(times);
             PlayerEconomy.TrySpendStamina(staminaNeed);
+            for (int t = 0; t < times; t++) IncrementStageAttemptsToday(_selectedStageId);
             var stData = MonsterSpawner.GetStageData(_selectedStageId);
             int perGold = (stData != null && stData.gold > 0) ? stData.gold : 1200;
             int perExp = (stData != null && stData.exp > 0) ? stData.exp : 60;
@@ -297,21 +334,12 @@ namespace BoomBa.UI
                     gateFeedbackText.text = $"Ải {stageId} chưa mở khóa! Hãy hoàn thành ải trước đó.";
                 return;
             }
-            int maxAttempts = GetStageMaxAttempts(stageId);
-            if (maxAttempts > 0 && GetStageAttemptsToday(stageId) >= maxAttempts)
+            if (!TryPayStageEntry(stageId, out string failure))
             {
                 if (gateFeedbackText != null)
-                    gateFeedbackText.text = $"Ải {stageId} đã hết {maxAttempts}/{maxAttempts} lượt đánh hôm nay!";
+                    gateFeedbackText.text = failure;
                 return;
             }
-            int energyCost = GetStageEnergyCost(stageId);
-            if (!PlayerEconomy.TrySpendStamina(energyCost))
-            {
-                if (gateFeedbackText != null)
-                    gateFeedbackText.text = $"Không đủ Thể lực (cần {energyCost}, hiện có {PlayerEconomy.Stamina})!";
-                return;
-            }
-            IncrementStageAttemptsToday(stageId);
             GameSessionConfig.SelectedActivityType = 0;
             GameSessionConfig.SelectedCampaignStageId = stageId;
             GameSessionConfig.SelectedMode = 1;

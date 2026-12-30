@@ -1,10 +1,14 @@
 # Bug Tracker — Boom Bá Online (Offline)
 
-Cập nhật lần cuối: 2026-12-30 (Loop 11 Completed — **24/24 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
+Cập nhật lần cuối: 2026-12-30 (Loop 12 Completed — **28/28 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
 
 | ID | Mức độ | Mô tả | File / Thành phần | Worker | Trạng thái |
 |---|---|---|---|---|---|
-| `BUG-027` | `P2` | `BattleConsumableController` fallback ID lạ sang Bình cứu hỏa & vẫn trừ lượt Giày nhảy/lướt khi thiếu `PlayerController` | `BattleConsumableController.cs` | 13 (`T-1101`) | `FIXED` |
+| `BUG-031` | `P2` | `PetFoodPanelController` không khóa `_pendingPetId`, đổi Pet trước khi xác nhận sẽ cộng EXP nhầm Pet | `PetFoodPanelController.cs` | 15 (`T-1203`) | `FIXED` |
+| `BUG-030` | `P2` | `MonsterSpawner` tăng `spawned` kể cả khi `SpawnNormalInternal`/`SpawnBossInternal` trả `null` | `MonsterSpawner.cs` | 13 (`T-1201`) | `FIXED` |
+| `BUG-029` | `P1` | `CampaignPanelController.QuickSweep` bỏ qua giới hạn lượt ngày `times_atk` và không tăng lượt đã dùng | `CampaignPanelController.cs` | 14 (`T-1202`) | `FIXED` |
+| `BUG-028` | `P1` | `CampaignPanelController.QuickSweep` không kiểm tra `IsStageUnlocked(_selectedStageId)` | `CampaignPanelController.cs` | 14 (`T-1202`) | `FIXED` |
+| `BUG-027` | `P2` | `BattleConsumableController` fallback ID lạ sang Bình cứu hỏa & vẫn trừ lượt Giày nhảy/lướt khi thiếu `PlayerController` | `BattleConsumableController.cs` | 13 (`T-1101`) | `VERIFIED` |
 | `BUG-026` | `P1` | `CraftPanelController.CraftTier` không kiểm tra `fromTier` trong dải `1..2`, cho tạo bậc ngoài hệ thống | `CraftPanelController.cs` | 15 (`T-1103`) | `FIXED` |
 | `BUG-025` | `P1` | `LuckyBoxPanelController.OpenGoldBox`/`OpenGemBox` tính sai giá hoặc trừ tiền không thưởng khi `count` khác `1`/`10` | `LuckyBoxPanelController.cs` | 15 (`T-1103`) | `FIXED` |
 | `BUG-024` | `P1` | Pet 10 (Heo Hớn `Rải bomb`) chỉ đặt cố định 5 bom thay vì `5 + số bom hiện có` theo `pet.txt` | `PetSkillController.cs` | 13 (`T-1001`) | `VERIFIED` |

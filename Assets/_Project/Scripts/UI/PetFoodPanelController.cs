@@ -154,19 +154,27 @@ namespace BoomBa.UI
                     : "Chọn trái cây hợp khẩu vị (pet.food) để cho Pet ăn!";
         }
 
+        private int _pendingPetId;
+
         public bool QueueFeedFruitAtSlot(int slotIdx)
         {
             if (slotIdx < 0 || slotIdx >= _whitelisted.Count) return false;
+            int petId = GameSessionConfig.SelectedPetId;
+            if (_pendingExp > 0 && _pendingPetId != petId)
+            {
+                _pendingUsed.Clear();
+                _pendingExp = 0;
+            }
             var f = _whitelisted[slotIdx];
             _pendingUsed.TryGetValue(f.id, out int used);
             if (GetFruitQty(f.id) - used <= 0) return false;
 
-            int petId = GameSessionConfig.SelectedPetId;
             int curLv = PlayerEconomy.GetPetLevel(petId);
             int curExp = PlayerPrefs.GetInt(KeyPetExpPrefix + petId, 0);
             SimulateLevelAfterFeed(curLv, curExp, _pendingExp, out int simLv, out _);
             if (simLv >= MaxPetLevel) return false;
 
+            _pendingPetId = petId;
             _pendingUsed[f.id] = used + 1;
             _pendingExp += f.exp;
             _lobby?.PlayClick();
@@ -178,6 +186,11 @@ namespace BoomBa.UI
         {
             if (_pendingExp <= 0) return false;
             int petId = GameSessionConfig.SelectedPetId;
+            if (_pendingPetId != 0 && _pendingPetId != petId)
+            {
+                CancelFeed();
+                return false;
+            }
             int curLv = PlayerEconomy.GetPetLevel(petId);
             int curExp = PlayerPrefs.GetInt(KeyPetExpPrefix + petId, 0);
 
