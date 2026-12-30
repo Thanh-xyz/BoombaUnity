@@ -1,0 +1,20 @@
+
+danhhieu2.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dau/dau
+  rotate: false
+  xy: 2, 2
+  size: 144, 92
+  orig: 144, 92
+  offset: 0, 0
+  index: -1
+dau/text
+  rotate: false
+  xy: 148, 44
+  size: 128, 50
+  orig: 128, 50
+  offset: 0, 0
+  index: -1

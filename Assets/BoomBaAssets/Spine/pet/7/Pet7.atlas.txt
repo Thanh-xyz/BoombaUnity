@@ -1,0 +1,69 @@
+
+Pet7.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Unicorn/bodyfont
+  rotate: false
+  xy: 128, 24
+  size: 52, 38
+  orig: 52, 38
+  offset: 0, 0
+  index: -1
+Unicorn/bodyside
+  rotate: false
+  xy: 230, 18
+  size: 45, 44
+  orig: 45, 44
+  offset: 0, 0
+  index: -1
+Unicorn/eneg
+  rotate: false
+  xy: 277, 32
+  size: 32, 30
+  orig: 32, 30
+  offset: 0, 0
+  index: -1
+Unicorn/eneg copy
+  rotate: false
+  xy: 311, 32
+  size: 32, 30
+  orig: 32, 30
+  offset: 0, 0
+  index: -1
+Unicorn/head1
+  rotate: false
+  xy: 2, 2
+  size: 57, 60
+  orig: 57, 60
+  offset: 0, 0
+  index: -1
+Unicorn/head2
+  rotate: true
+  xy: 61, 25
+  size: 37, 65
+  orig: 37, 65
+  offset: 0, 0
+  index: -1
+Unicorn/leg2
+  rotate: true
+  xy: 61, 7
+  size: 16, 24
+  orig: 16, 24
+  offset: 0, 0
+  index: -1
+Unicorn/legside
+  rotate: true
+  xy: 61, 7
+  size: 16, 24
+  orig: 16, 24
+  offset: 0, 0
+  index: -1
+Unicorn/shadow
+  rotate: false
+  xy: 182, 24
+  size: 46, 38
+  orig: 46, 38
+  offset: 0, 0
+  index: -1

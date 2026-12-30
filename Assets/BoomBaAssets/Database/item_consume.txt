@@ -1,0 +1,554 @@
+﻿[
+  {
+    "id": 1,
+    "name": " X2 Exp ",
+    "note": "Tăng kinh nghiệm cho tướng 10 trận",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 2,
+    "name": "Super X2 Exp ",
+    "note": "Tăng kinh nghiệm cho tướng 100 trận",
+    "pricetype": 0,
+    "price": 95,
+    "use": 0
+  },
+  {
+    "id": 3,
+    "name": "Rương vàng",
+    "note": "Mở ngẫu nhiên vật phẩm",
+    "pricetype": 2,
+    "price": 10,
+    "use": -1
+  },
+  {
+    "id": 4,
+    "name": "Chìa khóa vàng",
+    "note": "Dùng để mở khóa rương vàng",
+    "pricetype": 2,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 5,
+    "name": "Đá may mắn",
+    "note": "Tăng 30% tỉ lệ thành công khi nâng cấp đồ ",
+    "pricetype": 0,
+    "price": 0,
+    "use": 0
+  },
+  {
+    "id": 6,
+    "name": "Thẻ trợ giúp",
+    "note": "Dùng để mời bạn trợ giúp ",
+    "pricetype": 0,
+    "price": 5,
+    "use": 0
+  },
+  {
+    "id": 7,
+    "name": "Trứng ",
+    "note": "Mở ngẫu nhiên ra Pet",
+    "pricetype": 0,
+    "price": 259,
+    "use": 1
+  },
+  {
+    "id": 8,
+    "name": "Thuốc thể lực",
+    "note": "Tăng 20 thể lực cho người chơi",
+    "pricetype": 0,
+    "price": 20,
+    "use": -1
+  },
+  {
+    "id": 9,
+    "name": "Rương khoáng sản Lv1",
+    "note": "Mở ra khoáng sản rank 1-5",
+    "pricetype": 0,
+    "price": 17,
+    "use": -1
+  },
+  {
+    "id": 10,
+    "name": "Rương khoáng sản Lv2",
+    "note": "Mở ra khoáng sản rank 1-5",
+    "pricetype": 0,
+    "price": 50,
+    "use": -1
+  },
+  {
+    "id": 11,
+    "name": "Rương khoáng sản Lv3",
+    "note": "Mở ra khoáng sản rank 1-5",
+    "pricetype": 0,
+    "price": 100,
+    "use": -1
+  },
+  {
+    "id": 12,
+    "name": "Rương trang phục Lv1",
+    "note": "Mở ra 1 mảnh ghép trang phục rank 1-5",
+    "pricetype": 0,
+    "price": 17,
+    "use": -1
+  },
+  {
+    "id": 13,
+    "name": "Rương trang phục Lv2",
+    "note": "Mở ra 1 mảnh ghép trang phục rank 1-5",
+    "pricetype": 0,
+    "price": 21,
+    "use": -1
+  },
+  {
+    "id": 14,
+    "name": "Rương trang phục Lv3",
+    "note": "Mở ra 1 mảnh ghép trang phục rank 1-5",
+    "pricetype": 0,
+    "price": 30,
+    "use": -1
+  },
+  {
+    "id": 15,
+    "name": "Bomb nguyên tử",
+    "note": "Dùng để càn quét quái ải",
+    "pricetype": 2,
+    "price": 1,
+    "use": 0
+  },
+  {
+    "id": 16,
+    "name": "Loa ",
+    "note": "Dùng để chat thế giới",
+    "pricetype": 2,
+    "price": 1,
+    "use": 0
+  },
+  {
+    "id": 17,
+    "name": "Thẻ đổi tên",
+    "note": "Dùng để đổi tên nhân vật",
+    "pricetype": 2,
+    "price": 300,
+    "use": 1
+  },
+  {
+    "id": 18,
+    "name": "Bình cứu hỏa",
+    "note": "Hồi sinh khi đang bị cháy xém",
+    "pricetype": 2,
+    "price": 1,
+    "use": 0
+  },
+  {
+    "id": 19,
+    "name": "Thẻ chuyển cấp Bom",
+    "note": "Dùng để chuyển cấp Bom",
+    "pricetype": 2,
+    "price": 1000,
+    "use": 1
+  },
+  {
+    "id": 20,
+    "name": "Thẻ chuyển cấp Phụ kiện",
+    "note": "Dùng để chuyển cấp Phụ kiện",
+    "pricetype": 0,
+    "price": 200,
+    "use": 1
+  },
+  {
+    "id": 21,
+    "name": "Tinh thể bom",
+    "note": "Nhận ngẫu nhiên bom",
+    "pricetype": 2,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 22,
+    "name": "Tinh thể thức ăn",
+    "note": "Nhận ngẫu nhiên thức ăn thú",
+    "pricetype": 2,
+    "price": 50,
+    "use": 1
+  },
+  {
+    "id": 23,
+    "name": "Tinh thể phụ kiện",
+    "note": "Nhận ngẫu nhiên phụ kiện",
+    "pricetype": 2,
+    "price": 300,
+    "use": 1
+  },
+  {
+    "id": 24,
+    "name": "Tinh thể đá",
+    "note": "Nhận ngẫu nhiên đá nâng đĩa bay",
+    "pricetype": 2,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 25,
+    "name": "Hộp thời trang",
+    "note": "Nhận theo lựa chọn trang phục",
+    "pricetype": 2,
+    "price": 4000,
+    "use": 1
+  },
+  {
+    "id": 26,
+    "name": "Hộp Bomb",
+    "note": "Nhận theo lựa chọn bomb",
+    "pricetype": 2,
+    "price": 6000,
+    "use": 1
+  },
+  {
+    "id": 27,
+    "name": "Hộp Qùa bí ẩn",
+    "note": "Nhận theo lựa chọn rất nhiều quà bí ẩn",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 28,
+    "name": "Đá omega",
+    "note": "Viên đá huyền bí dùng để nâng cấp thú cưng",
+    "pricetype": 2,
+    "price": 60,
+    "use": 0
+  },
+  {
+    "id": 31,
+    "name": "iphone",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 32,
+    "name": "ipad",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 33,
+    "name": "Macbook",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 34,
+    "name": "Gấu bông",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 35,
+    "name": "Nước hoa",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 36,
+    "name": "Hoa",
+    "note": "tăng độ thân mật",
+    "pricetype": 0,
+    "price": 60,
+    "use": 1
+  },
+  {
+    "id": 37,
+    "name": "Hộp quà kết hôn",
+    "note": "Phần thưởng kết hôn",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 38,
+    "name": "Bẫy tiên cá",
+    "note": "Kĩ năng tiên cá đi vào thì ngẫu nhiên đặt bomb hoặc đi ngược",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 39,
+    "name": "Lá chắn",
+    "note": "Kĩ năng trẩu tre bất tử bản thân trong 3s",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 40,
+    "name": "Giày nhảy",
+    "note": "Kĩ năng tí lùn nhảy qua vật cản tối đa 4 ô",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 41,
+    "name": "Giày lướt",
+    "note": "Kĩ năng sóc lướt về phía trước",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 42,
+    "name": "Đóng băng",
+    "note": "Kĩ năng ngựa đóng băng đối thủ trong 2s",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 43,
+    "name": "Thấu kính",
+    "note": "Kĩ năng rùa bản thân có thể nhìn thấy tàng hình trong 10s",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 44,
+    "name": "Ăn bomb",
+    "note": "Kĩ năng gấu trúc biến bomb xung quanh thành lá trúc phạm vi 2 ô",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 45,
+    "name": "Rada",
+    "note": "Kĩ năng cánh cụt bản thân có thể nhìn thấy đồ dài của bomb trong 30s",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 46,
+    "name": "Tàng hình",
+    "note": "Kĩ năng tinh linh bản thân tàng hình trong 8s",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 47,
+    "name": "Thuốc giải",
+    "note": "Xóa bỏ hiệu ứng tự động đặt bomb hoặc đi ngược",
+    "pricetype": 0,
+    "price": 100,
+    "use": 1
+  },
+  {
+    "id": 100,
+    "name": "Bông tuyết",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 101,
+    "name": "Hoa hồng",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 102,
+    "name": "Lì xì",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 103,
+    "name": "Quả thông",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 104,
+    "name": "Chúc",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 105,
+    "name": "Mừng",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 106,
+    "name": "Năm",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 107,
+    "name": "Mới",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 108,
+    "name": "Kẹo mút",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 109,
+    "name": "Pháo hoa",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 0
+  },
+  {
+    "id": 110,
+    "name": "Bột mỳ",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 111,
+    "name": "Trứng gà",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 112,
+    "name": "Hạt sen",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 113,
+    "name": "Đường",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 114,
+    "name": "Đậu xanh",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 115,
+    "name": "Mứt",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 116,
+    "name": "Giấy thường",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 10,
+    "use": 0
+  },
+  {
+    "id": 117,
+    "name": "Giấy thượng hạng",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 20,
+    "use": 0
+  },
+  {
+    "id": 118,
+    "name": "Bánh thập cẩm",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  },
+  {
+    "id": 119,
+    "name": "Bánh Dẻo",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  },
+  {
+    "id": 120,
+    "name": "Bánh Đậu xanh",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  },
+  {
+    "id": 121,
+    "name": "Bánh Pía",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  },
+  {
+    "id": 122,
+    "name": "Hộp bánh thường",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  },
+  {
+    "id": 123,
+    "name": "Hộp bánh thượng hạng",
+    "note": "Vật phẩm sự kiện",
+    "pricetype": 0,
+    "price": 2,
+    "use": 1
+  }
+]

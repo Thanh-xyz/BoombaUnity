@@ -1,0 +1,62 @@
+
+Boom22.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 2, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+d1
+  rotate: true
+  xy: 59, 6
+  size: 22, 27
+  orig: 22, 27
+  offset: 0, 0
+  index: -1
+d2
+  rotate: true
+  xy: 134, 64
+  size: 21, 34
+  orig: 21, 34
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 2, 59
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+flare2
+  rotate: false
+  xy: 68, 59
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 59, 30
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+x1
+  rotate: false
+  xy: 171, 104
+  size: 36, 19
+  orig: 36, 19
+  offset: 0, 0
+  index: -1
+x2
+  rotate: false
+  xy: 134, 87
+  size: 35, 36
+  orig: 35, 36
+  offset: 0, 0
+  index: -1

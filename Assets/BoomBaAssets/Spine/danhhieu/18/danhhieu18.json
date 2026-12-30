@@ -1,0 +1,84 @@
+{
+"skeleton": { "hash": "dW5Zdbkxnrjq7cyIt/bX8ZtI5PA", "spine":"3.4.02", "width": 232, "height": 232, "images": "../assets/" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "DanhHieu/blast-eff", "parent": "root", "x": -4.35, "y": 28.77 },
+	{ "name": "text", "parent": "root", "y": -18.02 }
+],
+"slots": [
+	{ "name": "DanhHieu-blast-eff", "bone": "DanhHieu/blast-eff", "attachment": "DanhHieu/blast-eff", "blend": "additive" },
+	{ "name": "DanhHieu-blast-text", "bone": "text", "attachment": "DanhHieu/blast-text" }
+],
+"skins": {
+	"default": {
+		"DanhHieu-blast-eff": {
+			"DanhHieu/blast-eff": { "x": -3.65, "y": -0.69, "width": 232, "height": 232 }
+		},
+		"DanhHieu-blast-text": {
+			"DanhHieu/blast-text": { "y": 18.02, "width": 184, "height": 69 }
+		}
+	}
+},
+"animations": {
+	"animation": {
+		"slots": {
+			"DanhHieu-blast-eff": {
+				"color": [
+					{ "time": 0, "color": "ffffffff" },
+					{ "time": 0.0667, "color": "ffffff00" },
+					{ "time": 0.1333, "color": "ffffffff" },
+					{ "time": 0.2, "color": "ffffff00" },
+					{ "time": 0.2667, "color": "ffffffff" },
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.4667, "color": "ffffff00" },
+					{ "time": 0.5333, "color": "ffffffff" },
+					{ "time": 0.6, "color": "ffffff00" },
+					{ "time": 0.6667, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"DanhHieu/blast-eff": {
+				"scale": [
+					{ "time": 0, "x": 1, "y": 1 },
+					{ "time": 0.0667, "x": 1.1, "y": 1.1, "curve": "stepped" },
+					{ "time": 0.1333, "x": 1, "y": 1 },
+					{ "time": 0.2, "x": 1.1, "y": 1.1, "curve": "stepped" },
+					{ "time": 0.2667, "x": 1, "y": 1 },
+					{ "time": 0.3333, "x": 1.1, "y": 1.1, "curve": "stepped" },
+					{ "time": 0.4, "x": 1, "y": 1 },
+					{ "time": 0.4667, "x": 1.1, "y": 1.1, "curve": "stepped" },
+					{ "time": 0.5333, "x": 1, "y": 1 },
+					{ "time": 0.6, "x": 1.1, "y": 1.1, "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"x": 1,
+						"y": 1,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 1,
+						"x": 1.069,
+						"y": 1.069,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 1.3333,
+						"x": 1,
+						"y": 1,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 1.6667,
+						"x": 1.069,
+						"y": 1.069,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 2, "x": 1, "y": 1 }
+				]
+			}
+		}
+	}
+}
+}

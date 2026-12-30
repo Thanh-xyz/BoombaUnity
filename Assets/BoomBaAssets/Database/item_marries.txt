@@ -1,0 +1,6 @@
+﻿[{"id":31,"name":"Iphone","value":50,"rank":3},
+{"id":32,"name":"Ipad","value":100,"rank":4},
+{"id":33,"name":"Macbook","value":500,"rank":5},
+{"id":34,"name":"Gấu bông","value":5,"rank":1},
+{"id":35,"name":"Nước hoa","value":10,"rank":2},
+{"id":36,"name":"Hoa","value":1,"rank":1}]

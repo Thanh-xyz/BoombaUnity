@@ -1,0 +1,48 @@
+
+Boom6.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 2, 32
+  size: 68, 72
+  orig: 68, 72
+  offset: 0, 0
+  index: -1
+fr02
+  rotate: false
+  xy: 72, 32
+  size: 68, 72
+  orig: 68, 72
+  offset: 0, 0
+  index: -1
+fr03
+  rotate: false
+  xy: 142, 32
+  size: 68, 72
+  orig: 68, 72
+  offset: 0, 0
+  index: -1
+fr04
+  rotate: false
+  xy: 212, 32
+  size: 68, 72
+  orig: 68, 72
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 53, 28
+  orig: 53, 28
+  offset: 0, 0
+  index: -1
+sta
+  rotate: false
+  xy: 282, 70
+  size: 29, 34
+  orig: 29, 34
+  offset: 0, 0
+  index: -1

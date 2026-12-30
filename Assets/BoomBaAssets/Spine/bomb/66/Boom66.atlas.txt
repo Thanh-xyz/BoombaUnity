@@ -1,0 +1,62 @@
+
+Boom66.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cloud1
+  rotate: false
+  xy: 193, 211
+  size: 53, 38
+  orig: 53, 38
+  offset: 0, 0
+  index: -1
+cloud2
+  rotate: false
+  xy: 75, 172
+  size: 39, 32
+  orig: 39, 32
+  offset: 0, 0
+  index: -1
+cloud3
+  rotate: false
+  xy: 75, 206
+  size: 56, 43
+  orig: 56, 43
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 2, 102
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+lantern00
+  rotate: false
+  xy: 2, 42
+  size: 41, 58
+  orig: 41, 58
+  offset: 0, 0
+  index: -1
+lantern01
+  rotate: true
+  xy: 133, 208
+  size: 41, 58
+  orig: 41, 58
+  offset: 0, 0
+  index: -1
+moon
+  rotate: false
+  xy: 2, 168
+  size: 71, 81
+  orig: 71, 81
+  offset: 0, 0
+  index: -1
+rabbit
+  rotate: false
+  xy: 2, 2
+  size: 29, 38
+  orig: 29, 38
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 9fb65dd5f93ce828e9a923daf276bdf1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -403483187536841956
+    second: tinh_thach_atlat_0
+  - first:
+      213: -2906676905142814531
+    second: tinh_thach_atlat_1
+  - first:
+      213: 3155952942501907322
+    second: tinh_thach_atlat_2
+  - first:
+      213: 3167063877712513176
+    second: tinh_thach_atlat_3
+  - first:
+      213: -3354558908904679562
+    second: tinh_thach_atlat_4
+  - first:
+      213: -2071857472195461151
+    second: tinh_thach_atlat_5
+  - first:
+      213: -2423551699868873620
+    second: tinh_thach_atlat_6
+  - first:
+      213: 8342754076390530957
+    second: tinh_thach_atlat_7
+  - first:
+      213: 7252148103144987234
+    second: tinh_thach_atlat_8
+  - first:
+      213: -4234070711029793621
+    second: tinh_thach_atlat_9
+  - first:
+      213: -442413362019138224
+    second: tinh_thach_atlat_10
+  - first:
+      213: -7896781725400957010
+    second: tinh_thach_atlat_11
+  - first:
+      213: 4631760061285239119
+    second: tinh_thach_atlat_12
+  - first:
+      213: 7084398340816396533
+    second: tinh_thach_atlat_13
+  - first:
+      213: -107141832761512304
+    second: tinh_thach_atlat_14
+  - first:
+      213: -5458421803574851316
+    second: tinh_thach_atlat_15
+  - first:
+      213: 139703297146581761
+    second: tinh_thach_atlat_16
+  - first:
+      213: -6996268923809646860
+    second: tinh_thach_atlat_17
+  - first:
+      213: 4327757323455595256
+    second: tinh_thach_atlat_18
+  - first:
+      213: 3973690336629328770
+    second: tinh_thach_atlat_19
+  - first:
+      213: -2587173178417358313
+    second: tinh_thach_atlat_20
+  - first:
+      213: 5346068833082524841
+    second: tinh_thach_atlat_21
+  - first:
+      213: 6459850126175588153
+    second: tinh_thach_atlat_22
+  - first:
+      213: -1668226880717352217
+    second: tinh_thach_atlat_23
+  - first:
+      213: -570083732235064904
+    second: tinh_thach_atlat_24
+  - first:
+      213: 83541439471798882
+    second: tinh_thach_atlat_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tinh_thach_atlat_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13360ebd2a866af0800000000000000
+      internalID: -403483187536841956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8712841c869a7d0800000000000000
+      internalID: -2906676905142814531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7bcca1fa723ccb20800000000000000
+      internalID: 3155952942501907322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_3
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898860421dba3fb20800000000000000
+      internalID: 3167063877712513176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_4
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 72
+        width: 72
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6775d9012763271d0800000000000000
+      internalID: -3354558908904679562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_5
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 72
+        width: 72
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1effc803b984f33e0800000000000000
+      internalID: -2071857472195461151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_6
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 72
+        width: 73
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c858ac190dd5ed0800000000000000
+      internalID: -2423551699868873620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_7
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 72
+        width: 72
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f13b371aa67c370800000000000000
+      internalID: 8342754076390530957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_8
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 72
+        width: 63
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ada7ab64ec4a460800000000000000
+      internalID: 7252148103144987234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_9
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 72
+        width: 63
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacfe231f1f8d35c0800000000000000
+      internalID: -4234070711029793621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_10
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 72
+        width: 63
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05586f8246b3cd9f0800000000000000
+      internalID: -442413362019138224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_11
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 72
+        width: 63
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaffda41cdef86290800000000000000
+      internalID: -7896781725400957010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f498fb15c31574040800000000000000
+      internalID: 4631760061285239119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_13
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f06ab791c6d05260800000000000000
+      internalID: 7084398340816396533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_14
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e6aad121b538ef0800000000000000
+      internalID: -107141832761512304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_15
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c098ca32a4acf34b0800000000000000
+      internalID: -5458421803574851316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_16
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1037f58986350f100800000000000000
+      internalID: 139703297146581761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_17
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 1
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6b83b4b7248ee90800000000000000
+      internalID: -6996268923809646860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_18
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f28aa23b584f0c30800000000000000
+      internalID: 4327757323455595256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_19
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b8132ce42652730800000000000000
+      internalID: 3973690336629328770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_20
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ad300a3b3881cd0800000000000000
+      internalID: -2587173178417358313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_21
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4cbac674d013a40800000000000000
+      internalID: 5346068833082524841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_22
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f45f8c67ff5a950800000000000000
+      internalID: 6459850126175588153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_23
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2951a9d7449d8e0800000000000000
+      internalID: -1668226880717352217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_24
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 1
+        width: 55
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b966efadd7a618f0800000000000000
+      internalID: -570083732235064904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tinh_thach_atlat_25
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 1
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26acdbf1f7cc82100800000000000000
+      internalID: 83541439471798882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tinh_thach_atlat_0: -403483187536841956
+      tinh_thach_atlat_1: -2906676905142814531
+      tinh_thach_atlat_10: -442413362019138224
+      tinh_thach_atlat_11: -7896781725400957010
+      tinh_thach_atlat_12: 4631760061285239119
+      tinh_thach_atlat_13: 7084398340816396533
+      tinh_thach_atlat_14: -107141832761512304
+      tinh_thach_atlat_15: -5458421803574851316
+      tinh_thach_atlat_16: 139703297146581761
+      tinh_thach_atlat_17: -6996268923809646860
+      tinh_thach_atlat_18: 4327757323455595256
+      tinh_thach_atlat_19: 3973690336629328770
+      tinh_thach_atlat_2: 3155952942501907322
+      tinh_thach_atlat_20: -2587173178417358313
+      tinh_thach_atlat_21: 5346068833082524841
+      tinh_thach_atlat_22: 6459850126175588153
+      tinh_thach_atlat_23: -1668226880717352217
+      tinh_thach_atlat_24: -570083732235064904
+      tinh_thach_atlat_25: 83541439471798882
+      tinh_thach_atlat_3: 3167063877712513176
+      tinh_thach_atlat_4: -3354558908904679562
+      tinh_thach_atlat_5: -2071857472195461151
+      tinh_thach_atlat_6: -2423551699868873620
+      tinh_thach_atlat_7: 8342754076390530957
+      tinh_thach_atlat_8: 7252148103144987234
+      tinh_thach_atlat_9: -4234070711029793621
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

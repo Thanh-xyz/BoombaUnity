@@ -1,0 +1,34 @@
+
+danhhieu7.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+vuapk/bgr
+  rotate: false
+  xy: 2, 2
+  size: 180, 60
+  orig: 180, 60
+  offset: 0, 0
+  index: -1
+vuapk/crown
+  rotate: false
+  xy: 438, 35
+  size: 31, 27
+  orig: 31, 27
+  offset: 0, 0
+  index: -1
+vuapk/text
+  rotate: false
+  xy: 184, 27
+  size: 148, 35
+  orig: 148, 35
+  offset: 0, 0
+  index: -1
+vuapk/toe
+  rotate: true
+  xy: 334, 28
+  size: 34, 102
+  orig: 34, 102
+  offset: 0, 0
+  index: -1

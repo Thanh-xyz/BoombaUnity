@@ -1,0 +1,27 @@
+
+danhhieu10.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+badao/badao
+  rotate: false
+  xy: 313, 6
+  size: 133, 43
+  orig: 133, 43
+  offset: 0, 0
+  index: -1
+badao/fl
+  rotate: false
+  xy: 2, 2
+  size: 166, 47
+  orig: 166, 47
+  offset: 0, 0
+  index: -1
+badao/fvv
+  rotate: false
+  xy: 170, 2
+  size: 141, 47
+  orig: 141, 47
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,90 @@
+
+Pet6.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Unicorn/bodyfont
+  rotate: false
+  xy: 153, 48
+  size: 46, 36
+  orig: 46, 36
+  offset: 0, 0
+  index: -1
+Unicorn/bodyside
+  rotate: false
+  xy: 2, 36
+  size: 45, 48
+  orig: 45, 48
+  offset: 0, 0
+  index: -1
+Unicorn/head1
+  rotate: true
+  xy: 49, 43
+  size: 41, 52
+  orig: 41, 52
+  offset: 0, 0
+  index: -1
+Unicorn/head2
+  rotate: true
+  xy: 103, 39
+  size: 45, 48
+  orig: 45, 48
+  offset: 0, 0
+  index: -1
+Unicorn/leg2
+  rotate: false
+  xy: 279, 59
+  size: 18, 25
+  orig: 18, 25
+  offset: 0, 0
+  index: -1
+Unicorn/legside
+  rotate: true
+  xy: 299, 67
+  size: 17, 26
+  orig: 17, 26
+  offset: 0, 0
+  index: -1
+Unicorn/rainbow1
+  rotate: false
+  xy: 2, 86
+  size: 165, 156
+  orig: 165, 156
+  offset: 0, 0
+  index: -1
+Unicorn/rainbow2
+  rotate: false
+  xy: 169, 86
+  size: 165, 156
+  orig: 165, 156
+  offset: 0, 0
+  index: -1
+Unicorn/rainbow3
+  rotate: false
+  xy: 336, 86
+  size: 165, 156
+  orig: 165, 156
+  offset: 0, 0
+  index: -1
+Unicorn/tail
+  rotate: false
+  xy: 2, 2
+  size: 36, 32
+  orig: 36, 32
+  offset: 0, 0
+  index: -1
+Unicorn/tail2
+  rotate: true
+  xy: 244, 57
+  size: 27, 33
+  orig: 27, 33
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 201, 57
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,502 @@
+using System;
+using System.Collections;
+using BoomBa.Monster;
+using BoomBa.Player;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace BoomBa.Core
+{
+    public enum MatchState
+    {
+        Playing,
+        Win,
+        Lose,
+        Draw
+    }
+
+    public class GameManager : MonoBehaviour
+    {
+        public static GameManager Instance { get; private set; }
+
+        [Header("Match Settings")]
+        public float matchDurationSeconds = 180f;
+        public float endMatchDelay = 0.8f;
+        public bool enableIntroCountdown = true;
+
+        [Header("References")]
+        public UnitStats playerStats;
+        public UnitStats botStats;
+        public GameObject botPrefab;
+
+        public MatchState State { get; private set; } = MatchState.Playing;
+        public float TimeRemaining { get; private set; }
+        public float TotalDuration { get; private set; }
+        public int StarCount { get; private set; }
+        public int LastRewardGold { get; private set; }
+        public int LastRewardExp { get; private set; }
+        public int LastRewardGem { get; private set; }
+        public int LastTrophyDelta { get; private set; }
+
+        public bool IsCountdownActive { get; private set; }
+        public float CountdownRemaining { get; private set; }
+        public bool IsSuddenDeathActive { get; private set; }
+        public int SuddenDeathBlocksDropped { get; private set; }
+
+        public event Action<MatchState> OnMatchEnded;
+        public event Action<string> OnCountdownTick;
+        public event Action OnSuddenDeathStarted;
+
+        private bool _endingPending;
+        private Coroutine _countdownCo;
+        private float _suddenDeathDropTimer;
+        private float _toxicTickTimer;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            TotalDuration = (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedCampaignStageId == 200)
+                ? 60f
+                : matchDurationSeconds;
+            TimeRemaining = TotalDuration;
+        }
+
+        private void Start()
+        {
+            if (playerStats != null)
+                playerStats.OnDied += HandleUnitDied;
+
+            // LOGIC_01 / DUNGEON_01: Disable enemy PvP bot in pure PvE Campaign / Boss / WorldBoss / Activities
+            bool isPurePve = GameSessionConfig.UseSessionInBattle &&
+                             (GameSessionConfig.SelectedCampaignStageId > 0 || GameSessionConfig.SelectedMode == 1 || GameSessionConfig.SelectedActivityType > 0);
+            if (isPurePve && botStats != null)
+            {
+                botStats.OnDied -= HandleUnitDied;
+                botStats.gameObject.SetActive(false);
+            }
+            else if (botStats != null)
+            {
+                botStats.OnDied += HandleUnitDied;
+                if (GameSessionConfig.UseSessionInBattle)
+                {
+                    if (GameSessionConfig.MatchedOpponentHeroId >= 1 && GameSessionConfig.MatchedOpponentHeroId <= 7)
+                    {
+                        botStats.heroDbId = GameSessionConfig.MatchedOpponentHeroId;
+                        botStats.InitFromData();
+                    }
+                    if (GameSessionConfig.SelectedWarClanGateId > 0 && GameSessionConfig.IsWarClanSuperMode)
+                    {
+                        botStats.ScaleMaxHp(1.35f);
+                    }
+                }
+            }
+
+            // P09: 2v2 Team Mode (SelectedMode == 2), P12: Zombie Survival (SelectedMode == 3)
+            if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedMode == 2 && botPrefab != null)
+            {
+                Spawn2v2Bots();
+            }
+            else if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedMode == 3 && botPrefab != null)
+            {
+                SpawnZombieMode();
+            }
+
+            if (enableIntroCountdown)
+            {
+                StartIntroCountdown();
+            }
+        }
+
+        public void StartIntroCountdown()
+        {
+            if (_countdownCo != null) StopCoroutine(_countdownCo);
+            _countdownCo = StartCoroutine(IntroCountdownRoutine());
+        }
+
+        private IEnumerator IntroCountdownRoutine()
+        {
+            IsCountdownActive = true;
+            CountdownRemaining = 2.2f;
+            string[] steps = { "3", "2", "1", "CHIẾN!" };
+            float[] durs = { 0.6f, 0.6f, 0.6f, 0.4f };
+
+            for (int i = 0; i < steps.Length; i++)
+            {
+                OnCountdownTick?.Invoke(steps[i]);
+                float t = durs[i];
+                while (t > 0f)
+                {
+                    if (!IsCountdownActive) yield break;
+                    t -= Time.deltaTime;
+                    CountdownRemaining = Mathf.Max(0f, CountdownRemaining - Time.deltaTime);
+                    yield return null;
+                }
+            }
+
+            IsCountdownActive = false;
+            CountdownRemaining = 0f;
+            _countdownCo = null;
+            OnCountdownTick?.Invoke("");
+        }
+
+        public void SkipIntroCountdown()
+        {
+            if (_countdownCo != null)
+            {
+                StopCoroutine(_countdownCo);
+                _countdownCo = null;
+            }
+            IsCountdownActive = false;
+            CountdownRemaining = 0f;
+            OnCountdownTick?.Invoke("");
+        }
+
+        public void TriggerSuddenDeathNow()
+        {
+            if (!IsSuddenDeathActive)
+            {
+                IsSuddenDeathActive = true;
+                _suddenDeathDropTimer = 0.45f;
+                OnSuddenDeathStarted?.Invoke();
+            }
+            if (BoomBa.Grid.GridManager.Instance != null && BoomBa.Grid.GridManager.Instance.DropNextSuddenDeathBlock())
+                SuddenDeathBlocksDropped++;
+        }
+
+        private void SpawnZombieMode()
+        {
+            if (playerStats != null) playerStats.teamId = 0;
+            // Existing bot becomes Patient Zero Zombie!
+            if (botStats != null)
+            {
+                botStats.InfectAsZombie();
+                var bc = botStats.GetComponent<BoomBa.AI.BotController>();
+                if (bc != null) bc.spawnSlotIndex = 2;
+                if (BoomBa.Grid.GridManager.Instance != null)
+                    botStats.transform.position = BoomBa.Grid.GridManager.Instance.GridToWorld(BoomBa.Grid.GridManager.Instance.GetSpawnCell(2));
+            }
+            // Spawn 2 Survivor Ally Bots
+            SpawnExtraBot("Survivor_Bot_1", teamId: 0, spawnSlot: 1);
+            SpawnExtraBot("Survivor_Bot_2", teamId: 0, spawnSlot: 3);
+        }
+
+        private void Spawn2v2Bots()
+        {
+            if (botStats != null)
+            {
+                botStats.teamId = 1;
+                var bc = botStats.GetComponent<BoomBa.AI.BotController>();
+                if (bc != null) bc.spawnSlotIndex = 2;
+                if (BoomBa.Grid.GridManager.Instance != null)
+                    botStats.transform.position = BoomBa.Grid.GridManager.Instance.GridToWorld(BoomBa.Grid.GridManager.Instance.GetSpawnCell(2));
+            }
+
+            SpawnExtraBot("Ally_Bot", teamId: 0, spawnSlot: 1);
+            SpawnExtraBot("Enemy_Bot_2", teamId: 1, spawnSlot: 3);
+        }
+
+        private void SpawnExtraBot(string objName, int teamId, int spawnSlot)
+        {
+            Vector3 pos = BoomBa.Grid.GridManager.Instance != null
+                ? BoomBa.Grid.GridManager.Instance.GridToWorld(BoomBa.Grid.GridManager.Instance.GetSpawnCell(spawnSlot))
+                : Vector3.zero;
+            var go = Instantiate(botPrefab, pos, Quaternion.identity);
+            go.name = objName;
+            var st = go.GetComponent<UnitStats>();
+            if (st != null)
+            {
+                st.isPlayer = false;
+                st.teamId = teamId;
+                st.enableRescueState = (teamId == 0 || GameSessionConfig.SelectedMode == 2);
+                st.OnDied += HandleUnitDied;
+            }
+            var bc = go.GetComponent<BoomBa.AI.BotController>();
+            if (bc != null) bc.spawnSlotIndex = spawnSlot;
+        }
+
+        private void OnDestroy()
+        {
+            for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+            {
+                if (UnitStats.AllUnits[i] != null)
+                    UnitStats.AllUnits[i].OnDied -= HandleUnitDied;
+            }
+        }
+
+        private void Update()
+        {
+            if (State != MatchState.Playing || _endingPending) return;
+            if (IsCountdownActive) return;
+
+            // DUNGEON_01: Periodic Toxic damage in Material Action (SelectedActivityType == 2)
+            if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedActivityType == 2 && playerStats != null && playerStats.IsAlive)
+            {
+                _toxicTickTimer += Time.deltaTime;
+                if (_toxicTickTimer >= 4.0f)
+                {
+                    _toxicTickTimer = 0f;
+                    int toxicDmg = 2 + Mathf.Clamp(GameSessionConfig.SelectedActivityLevel, 1, 5);
+                    playerStats.TakeDamage(toxicDmg);
+                    BoomBa.UI.FloatingText.Spawn(playerStats.transform.position + Vector3.up * 0.6f, "ĐỘC!", new Color(0.49f, 0.92f, 0.24f, 1f));
+                }
+            }
+
+            // P12 Zombie infection check on contact (<= 0.85f)
+            if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedMode == 3)
+            {
+                for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                {
+                    var z = UnitStats.AllUnits[i];
+                    if (z == null || !z.IsAlive || !z.isZombie) continue;
+                    for (int j = 0; j < UnitStats.AllUnits.Count; j++)
+                    {
+                        var s = UnitStats.AllUnits[j];
+                        if (s == null || !s.IsAlive || s.isZombie) continue;
+                        if (Vector2.Distance(z.transform.position, s.transform.position) <= 0.85f)
+                        {
+                            s.InfectAsZombie();
+                            HandleUnitDied(s);
+                        }
+                    }
+                }
+            }
+
+            TimeRemaining -= Time.deltaTime;
+
+            // BATTLE_01: Sudden Death in final 30s of PvP
+            int curCampStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            int curMode = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedMode : 0;
+            if (curCampStage == 0 && curMode != 1)
+            {
+                if (!IsSuddenDeathActive && TimeRemaining <= 30f && TimeRemaining > 0f)
+                {
+                    TriggerSuddenDeathNow();
+                }
+                else if (IsSuddenDeathActive)
+                {
+                    _suddenDeathDropTimer -= Time.deltaTime;
+                    if (_suddenDeathDropTimer <= 0f)
+                    {
+                        _suddenDeathDropTimer = 0.45f;
+                        if (BoomBa.Grid.GridManager.Instance != null && BoomBa.Grid.GridManager.Instance.DropNextSuddenDeathBlock())
+                            SuddenDeathBlocksDropped++;
+                    }
+                }
+            }
+
+            if (TimeRemaining <= 0f)
+            {
+                TimeRemaining = 0f;
+                int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+                int mode = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedMode : 0;
+
+                if (campStage == 200)
+                {
+                    // World Boss 60s ends in Win (records damage & awards rewards)
+                    ScheduleEndMatch(MatchState.Win);
+                }
+                else if ((campStage > 0 && campStage != 200) || mode == 1)
+                {
+                    // PvE Campaign / Boss timeout without clearing = Lose
+                    ScheduleEndMatch(MatchState.Lose);
+                }
+                else if (mode == 3)
+                {
+                    // Zombie survival: Win if any non-zombie team 0 survivor is still alive
+                    bool anySurvivor = false;
+                    for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                    {
+                        var u = UnitStats.AllUnits[i];
+                        if (u != null && u.teamId == 0 && !u.isZombie && u.IsAlive) { anySurvivor = true; break; }
+                    }
+                    ScheduleEndMatch(anySurvivor ? MatchState.Win : MatchState.Lose);
+                }
+                else
+                {
+                    // PvP (1v1 / 2v2): compare total remaining HP of teamId 0 vs teamId 1
+                    int team0Hp = 0, team1Hp = 0;
+                    for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                    {
+                        var u = UnitStats.AllUnits[i];
+                        if (u == null || !u.IsAlive) continue;
+                        if (u.teamId == 0) team0Hp += u.CurrentHp;
+                        else team1Hp += u.CurrentHp;
+                    }
+                    if (team0Hp == team1Hp) ScheduleEndMatch(MatchState.Draw);
+                    else ScheduleEndMatch(team0Hp > team1Hp ? MatchState.Win : MatchState.Lose);
+                }
+            }
+        }
+
+        private void HandleUnitDied(UnitStats unit)
+        {
+            if (State != MatchState.Playing || _endingPending) return;
+
+            bool anyTeam0Alive = false;
+            bool anyTeam1Alive = false;
+            for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+            {
+                var u = UnitStats.AllUnits[i];
+                if (u == null || (!u.IsAlive && !u.IsBurning)) continue;
+                if (u.teamId == 0) anyTeam0Alive = true;
+                else anyTeam1Alive = true;
+            }
+
+            if (!anyTeam0Alive)
+                ScheduleEndMatch(MatchState.Lose);
+            else if (!anyTeam1Alive && MonsterController.AllMonsters.Count == 0)
+                ScheduleEndMatch(MatchState.Win);
+        }
+
+        public void NotifyMonsterDied()
+        {
+            if (State != MatchState.Playing || _endingPending) return;
+            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            bool botDead = (botStats == null || !botStats.IsAlive);
+            if (MonsterController.AllMonsters.Count == 0 && (campStage > 0 || botDead))
+            {
+                ScheduleEndMatch(MatchState.Win);
+            }
+        }
+
+        public static int ComputeStars(MatchState result, float timeRemaining, float totalDuration = 180f)
+        {
+            if (result != MatchState.Win) return 0;
+            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            if (campStage == 200) return 3;
+            float ratio = timeRemaining / Mathf.Max(1f, totalDuration);
+            if (ratio >= 0.60f) return 3;
+            if (ratio >= 0.30f) return 2;
+            return 1;
+        }
+
+        public void ForceEndMatch(MatchState result, bool immediate = false)
+        {
+            if (immediate)
+                FinalizeEndMatch(result);
+            else
+                ScheduleEndMatch(result);
+        }
+
+        private void ScheduleEndMatch(MatchState result)
+        {
+            if (State != MatchState.Playing || _endingPending) return;
+            _endingPending = true;
+            StartCoroutine(EndMatchDelayedRoutine(result));
+        }
+
+        private IEnumerator EndMatchDelayedRoutine(MatchState result)
+        {
+            yield return new WaitForSeconds(endMatchDelay);
+            FinalizeEndMatch(result);
+        }
+
+        private void FinalizeEndMatch(MatchState result)
+        {
+            if (State != MatchState.Playing) return;
+            State = result;
+            StarCount = ComputeStars(result, TimeRemaining, TotalDuration);
+            LastRewardGem = 0;
+            LastTrophyDelta = 0;
+
+            // P07/P08/P16/DUNGEON_01: Award Gold & EXP (WorldBoss, 140 Campaign stages, Hunting, Material)
+            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            int actType = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedActivityType : 0;
+            int actLv = Mathf.Clamp(GameSessionConfig.SelectedActivityLevel, 1, 5);
+
+            if (campStage == 200)
+            {
+                WorldBossManager.RecordBattleDamage(WorldBossManager.CurrentSessionDamage, out int wbGold, out _);
+                LastRewardGold = wbGold;
+                LastRewardExp = 120;
+            }
+            else if (actType == 1)
+            {
+                int[] huntGold = { 80000, 120000, 180000, 260000, 400000 };
+                LastRewardGold = (result == MatchState.Win) ? huntGold[actLv - 1] : 0;
+                LastRewardExp = (result == MatchState.Win) ? (80 + actLv * 25) : 20;
+                GameSessionConfig.SelectedActivityType = 0;
+            }
+            else if (actType == 2)
+            {
+                LastRewardGold = (result == MatchState.Win) ? (actLv * 15000) : 0;
+                LastRewardExp = (result == MatchState.Win) ? (80 + actLv * 25) : 20;
+                if (result == MatchState.Win)
+                {
+                    int tier = Mathf.Clamp((actLv + 1) / 2, 1, 3);
+                    string matKey = $"BoomBa_MatQty_{tier}";
+                    PlayerPrefs.SetInt(matKey, PlayerPrefs.GetInt(matKey, 0) + 3);
+                    PlayerPrefs.Save();
+                }
+                GameSessionConfig.SelectedActivityType = 0;
+            }
+            else if ((campStage >= 1 && campStage <= 70) || (campStage >= 1001 && campStage <= 1070))
+            {
+                var stData = MonsterSpawner.GetStageData(campStage);
+                float superRewardMult = (GameSessionConfig.IsSuperBossMode || campStage >= 1001) ? 1.5f : 1f;
+                int baseGold = (result == MatchState.Win) ? (stData != null && stData.gold > 0 ? stData.gold : 1000) : 200;
+                int baseExp = (result == MatchState.Win) ? (stData != null && stData.exp > 0 ? stData.exp : 100) : 30;
+                LastRewardGold = Mathf.RoundToInt(baseGold * superRewardMult);
+                LastRewardExp = Mathf.RoundToInt(baseExp * superRewardMult);
+                if (result == MatchState.Win)
+                    GameSessionConfig.SetStageStars(campStage, StarCount);
+            }
+            else
+            {
+                LastRewardGold = (result == MatchState.Win) ? 1000 : 200;
+                LastRewardExp = (result == MatchState.Win) ? 100 : 30;
+            }
+            if (campStage != 200)
+                PlayerEconomy.AddGold(LastRewardGold);
+            PlayerEconomy.AddUserExp(LastRewardExp);
+            MissionManager.ReportEvent(MissionEventType.PlayMatch, 1);
+            if (result == MatchState.Win) MissionManager.ReportEvent(MissionEventType.WinMatch, 1);
+            if ((GameSessionConfig.SelectedMode == 0 || GameSessionConfig.SelectedMode == 2 || GameSessionConfig.SelectedMode == 3)
+                && !GameSessionConfig.IsPracticeMode && campStage == 0)
+                LastTrophyDelta = RankSystem.RecordPvpResult(result == MatchState.Win);
+
+            if (GameSessionConfig.IsArenaMatch)
+            {
+                ArenaTournamentManager.RecordArenaMatchResult(result == MatchState.Win);
+                GameSessionConfig.IsArenaMatch = false;
+            }
+
+            if (GameSessionConfig.SelectedWarClanGateId > 0)
+            {
+                ClanManager.RecordWarClanBattle(GameSessionConfig.SelectedWarClanGateId, result == MatchState.Win);
+                GameSessionConfig.SelectedWarClanGateId = 0;
+            }
+
+            if (BoomBa.Grid.GridManager.Instance != null)
+                GameSessionConfig.SetMapBestStars(BoomBa.Grid.GridManager.Instance.mapId, StarCount);
+
+            if (result == MatchState.Win)
+            {
+                if (campStage > 0) AudioManager.Instance?.PlayClearStage();
+                else AudioManager.Instance?.PlayWin();
+            }
+            else
+                AudioManager.Instance?.PlayLose();
+
+            OnMatchEnded?.Invoke(result);
+        }
+
+        public void RestartMatch()
+        {
+            if (GameSessionConfig.UseSessionInBattle
+                && GameSessionConfig.SelectedCampaignStageId <= 0
+                && GameSessionConfig.SelectedActivityType == 0
+                && GameSessionConfig.SelectedWarClanGateId <= 0)
+            {
+                GameSessionConfig.SelectedMapId = BoomBa.UI.SearchArenaOverlay.PickRandomPvpMapId(GameSessionConfig.SelectedMapId);
+            }
+            Time.timeScale = 1f;
+            BoomBa.UI.SceneLoadingOverlay.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+}

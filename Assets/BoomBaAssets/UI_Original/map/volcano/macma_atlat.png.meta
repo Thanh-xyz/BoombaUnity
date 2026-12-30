@@ -1,0 +1,1079 @@
+fileFormatVersion: 2
+guid: 52958687aa10348489e5b0ebe1792056
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1638067270555078793
+    second: macma_atlat_0
+  - first:
+      213: 7667580928250802087
+    second: macma_atlat_1
+  - first:
+      213: -4614729288468355077
+    second: macma_atlat_2
+  - first:
+      213: -3429334205248092998
+    second: macma_atlat_3
+  - first:
+      213: 5498826780901959354
+    second: macma_atlat_4
+  - first:
+      213: 6007696826229282812
+    second: macma_atlat_5
+  - first:
+      213: 6636451262694339337
+    second: macma_atlat_6
+  - first:
+      213: 6091785302073344719
+    second: macma_atlat_7
+  - first:
+      213: -78160064065495751
+    second: macma_atlat_8
+  - first:
+      213: -6972668136111357198
+    second: macma_atlat_9
+  - first:
+      213: 7078163533657582657
+    second: macma_atlat_10
+  - first:
+      213: -5758126756806486596
+    second: macma_atlat_11
+  - first:
+      213: 3927472018885378527
+    second: macma_atlat_12
+  - first:
+      213: -3673191385860247104
+    second: macma_atlat_13
+  - first:
+      213: 7618105548844115407
+    second: macma_atlat_14
+  - first:
+      213: 3277529627492700184
+    second: macma_atlat_15
+  - first:
+      213: -826054257970644268
+    second: macma_atlat_16
+  - first:
+      213: -6836581238450683150
+    second: macma_atlat_17
+  - first:
+      213: 3784084723441914476
+    second: macma_atlat_18
+  - first:
+      213: -7168811492353332765
+    second: macma_atlat_19
+  - first:
+      213: -1962351057790633469
+    second: macma_atlat_20
+  - first:
+      213: 8481590481375924392
+    second: macma_atlat_21
+  - first:
+      213: -3207157573943629631
+    second: macma_atlat_22
+  - first:
+      213: -2815188789066035550
+    second: macma_atlat_23
+  - first:
+      213: -3863383977756424480
+    second: macma_atlat_24
+  - first:
+      213: -6153732223057505890
+    second: macma_atlat_25
+  - first:
+      213: 7368777818158225080
+    second: macma_atlat_26
+  - first:
+      213: -5473411302396340720
+    second: macma_atlat_27
+  - first:
+      213: -4926489727553429373
+    second: macma_atlat_28
+  - first:
+      213: -370199241962709649
+    second: macma_atlat_29
+  - first:
+      213: -5546852446691715340
+    second: macma_atlat_30
+  - first:
+      213: -4347067542964677351
+    second: macma_atlat_31
+  - first:
+      213: -6171595468220249919
+    second: macma_atlat_32
+  - first:
+      213: -8677479526552554568
+    second: macma_atlat_33
+  - first:
+      213: -8477616137742187812
+    second: macma_atlat_34
+  - first:
+      213: -2407080524435789284
+    second: macma_atlat_35
+  - first:
+      213: 2340406307596580005
+    second: macma_atlat_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: macma_atlat_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 133
+        width: 167
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fee5c0f7a6449e0800000000000000
+      internalID: -1638067270555078793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 129
+        width: 57
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afe2faca38b86a60800000000000000
+      internalID: 7667580928250802087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_2
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 173
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7a04a792035ffb0800000000000000
+      internalID: -4614729288468355077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_3
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 116
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab44710b5be8860d0800000000000000
+      internalID: -3429334205248092998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_4
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 173
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6e01db2d1cf4c40800000000000000
+      internalID: 5498826780901959354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_5
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 116
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf753adee60af5350800000000000000
+      internalID: 6007696826229282812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_6
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 173
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903b6121349691c50800000000000000
+      internalID: 6636451262694339337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_7
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 116
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc20702e47e5a8450800000000000000
+      internalID: 6091785302073344719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d11c9f5d15aeef0800000000000000
+      internalID: -78160064065495751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_9
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2c562e54b1c3f90800000000000000
+      internalID: -6972668136111357198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_10
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ca8cd6b30ba3260800000000000000
+      internalID: 7078163533657582657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_11
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 59
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb590e8f8360710b0800000000000000
+      internalID: -5758126756806486596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_12
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 59
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd103f61efe218630800000000000000
+      internalID: 3927472018885378527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_13
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 59
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c176cd55e3360dc0800000000000000
+      internalID: -3673191385860247104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_14
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 59
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5294c52a2f8b960800000000000000
+      internalID: 7618105548844115407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_15
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 75
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8105583c4df1c7d20800000000000000
+      internalID: 3277529627492700184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_16
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 75
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4daf57c67044984f0800000000000000
+      internalID: -826054257970644268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_17
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 75
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f20c0cd5959f11a0800000000000000
+      internalID: -6836581238450683150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_18
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 75
+        width: 67
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62dcbcc105c38430800000000000000
+      internalID: 3784084723441914476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_19
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 74
+        width: 60
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9aa800ee3438c90800000000000000
+      internalID: -7168811492353332765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_20
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 76
+        width: 54
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30af6c32c1454c4e0800000000000000
+      internalID: -1962351057790633469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a01fbcfa99a4b570800000000000000
+      internalID: 8481590481375924392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_22
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8e262cd23ed73d0800000000000000
+      internalID: -3207157573943629631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_23
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae8e0c36b07ee8d0800000000000000
+      internalID: -2815188789066035550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_24
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e684e6cdb0826ac0800000000000000
+      internalID: -3863383977756424480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_25
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9158c1a52d899aa0800000000000000
+      internalID: -6153732223057505890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_26
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 2
+        width: 58
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b659185268234660800000000000000
+      internalID: 7368777818158225080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_27
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016de0b7b698a04b0800000000000000
+      internalID: -5473411302396340720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_28
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3802197c1b791abb0800000000000000
+      internalID: -4926489727553429373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_29
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d91b630c9ccdaf0800000000000000
+      internalID: -370199241962709649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_30
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 2
+        width: 63
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f61f65961f9503b0800000000000000
+      internalID: -5546852446691715340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_31
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 2
+        width: 63
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915d5f6f91d1ca3c0800000000000000
+      internalID: -4347067542964677351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_32
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 2
+        width: 63
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c84253ce961a5aa0800000000000000
+      internalID: -6171595468220249919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_33
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 2
+        width: 55
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b33c1a8856639780800000000000000
+      internalID: -8677479526552554568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_34
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd202cff905795a80800000000000000
+      internalID: -8477616137742187812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_35
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 1
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a6e3b2405589ed0800000000000000
+      internalID: -2407080524435789284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macma_atlat_36
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4b062032bca7020800000000000000
+      internalID: 2340406307596580005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      macma_atlat_0: -1638067270555078793
+      macma_atlat_1: 7667580928250802087
+      macma_atlat_10: 7078163533657582657
+      macma_atlat_11: -5758126756806486596
+      macma_atlat_12: 3927472018885378527
+      macma_atlat_13: -3673191385860247104
+      macma_atlat_14: 7618105548844115407
+      macma_atlat_15: 3277529627492700184
+      macma_atlat_16: -826054257970644268
+      macma_atlat_17: -6836581238450683150
+      macma_atlat_18: 3784084723441914476
+      macma_atlat_19: -7168811492353332765
+      macma_atlat_2: -4614729288468355077
+      macma_atlat_20: -1962351057790633469
+      macma_atlat_21: 8481590481375924392
+      macma_atlat_22: -3207157573943629631
+      macma_atlat_23: -2815188789066035550
+      macma_atlat_24: -3863383977756424480
+      macma_atlat_25: -6153732223057505890
+      macma_atlat_26: 7368777818158225080
+      macma_atlat_27: -5473411302396340720
+      macma_atlat_28: -4926489727553429373
+      macma_atlat_29: -370199241962709649
+      macma_atlat_3: -3429334205248092998
+      macma_atlat_30: -5546852446691715340
+      macma_atlat_31: -4347067542964677351
+      macma_atlat_32: -6171595468220249919
+      macma_atlat_33: -8677479526552554568
+      macma_atlat_34: -8477616137742187812
+      macma_atlat_35: -2407080524435789284
+      macma_atlat_36: 2340406307596580005
+      macma_atlat_4: 5498826780901959354
+      macma_atlat_5: 6007696826229282812
+      macma_atlat_6: 6636451262694339337
+      macma_atlat_7: 6091785302073344719
+      macma_atlat_8: -78160064065495751
+      macma_atlat_9: -6972668136111357198
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

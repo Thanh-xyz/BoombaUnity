@@ -1,0 +1,356 @@
+
+Player114.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1
+  rotate: false
+  xy: 327, 15
+  size: 25, 27
+  orig: 25, 27
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 100, 2
+  size: 21, 23
+  orig: 21, 23
+  offset: 0, 0
+  index: -1
+body3
+  rotate: false
+  xy: 600, 283
+  size: 31, 31
+  orig: 31, 31
+  offset: 0, 0
+  index: -1
+flag
+  rotate: false
+  xy: 1007, 458
+  size: 6, 52
+  orig: 6, 52
+  offset: 0, 0
+  index: -1
+flag0
+  rotate: true
+  xy: 983, 416
+  size: 94, 22
+  orig: 94, 22
+  offset: 0, 0
+  index: -1
+flag1
+  rotate: true
+  xy: 296, 133
+  size: 88, 66
+  orig: 88, 66
+  offset: 0, 0
+  index: -1
+flag2
+  rotate: false
+  xy: 374, 249
+  size: 88, 65
+  orig: 88, 65
+  offset: 0, 0
+  index: -1
+flag3
+  rotate: true
+  xy: 296, 44
+  size: 87, 66
+  orig: 87, 66
+  offset: 0, 0
+  index: -1
+flag4
+  rotate: false
+  xy: 464, 248
+  size: 85, 66
+  orig: 85, 66
+  offset: 0, 0
+  index: -1
+flag99
+  rotate: false
+  xy: 374, 231
+  size: 54, 16
+  orig: 54, 16
+  offset: 0, 0
+  index: -1
+hand
+  rotate: false
+  xy: 600, 253
+  size: 19, 28
+  orig: 19, 28
+  offset: 0, 0
+  index: -1
+hand2
+  rotate: false
+  xy: 653, 288
+  size: 18, 26
+  orig: 18, 26
+  offset: 0, 0
+  index: -1
+hand3
+  rotate: false
+  xy: 633, 285
+  size: 18, 29
+  orig: 18, 29
+  offset: 0, 0
+  index: -1
+head1a
+  rotate: false
+  xy: 101, 321
+  size: 96, 91
+  orig: 96, 91
+  offset: 0, 0
+  index: -1
+head1b
+  rotate: false
+  xy: 199, 321
+  size: 96, 91
+  orig: 96, 91
+  offset: 0, 0
+  index: -1
+head2a
+  rotate: true
+  xy: 873, 336
+  size: 76, 91
+  orig: 76, 91
+  offset: 0, 0
+  index: -1
+head2b
+  rotate: false
+  xy: 296, 223
+  size: 76, 91
+  orig: 76, 91
+  offset: 0, 0
+  index: -1
+head3
+  rotate: false
+  xy: 2, 397
+  size: 97, 113
+  orig: 97, 113
+  offset: 0, 0
+  index: -1
+images/fire_002_01
+  rotate: false
+  xy: 2, 299
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_02
+  rotate: false
+  xy: 101, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_03
+  rotate: false
+  xy: 2, 201
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_04
+  rotate: false
+  xy: 199, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_05
+  rotate: false
+  xy: 2, 103
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_06
+  rotate: false
+  xy: 297, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_07
+  rotate: false
+  xy: 2, 5
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_08
+  rotate: false
+  xy: 395, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_09
+  rotate: false
+  xy: 493, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_10
+  rotate: false
+  xy: 591, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_11
+  rotate: false
+  xy: 689, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_12
+  rotate: false
+  xy: 787, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_13
+  rotate: false
+  xy: 885, 414
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_14
+  rotate: false
+  xy: 100, 223
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_15
+  rotate: false
+  xy: 100, 125
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_16
+  rotate: false
+  xy: 100, 27
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_17
+  rotate: false
+  xy: 198, 223
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_18
+  rotate: false
+  xy: 198, 125
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_19
+  rotate: false
+  xy: 198, 27
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_20
+  rotate: false
+  xy: 297, 316
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_21
+  rotate: false
+  xy: 395, 316
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_22
+  rotate: false
+  xy: 493, 316
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_23
+  rotate: false
+  xy: 591, 316
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+images/fire_002_24
+  rotate: false
+  xy: 689, 316
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+leg1
+  rotate: false
+  xy: 123, 2
+  size: 14, 23
+  orig: 14, 23
+  offset: 0, 0
+  index: -1
+leg2
+  rotate: false
+  xy: 139, 2
+  size: 12, 23
+  orig: 12, 23
+  offset: 0, 0
+  index: -1
+leg3
+  rotate: false
+  xy: 966, 390
+  size: 12, 22
+  orig: 12, 22
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 296, 2
+  size: 40, 29
+  orig: 40, 29
+  offset: 0, 0
+  index: -1
+tocdai
+  rotate: false
+  xy: 787, 327
+  size: 84, 85
+  orig: 84, 85
+  offset: 0, 0
+  index: -1
+tocdai2
+  rotate: false
+  xy: 551, 250
+  size: 47, 64
+  orig: 47, 64
+  offset: 0, 0
+  index: -1
+vay1
+  rotate: false
+  xy: 180, 6
+  size: 25, 19
+  orig: 25, 19
+  offset: 0, 0
+  index: -1
+vay2
+  rotate: false
+  xy: 153, 4
+  size: 25, 21
+  orig: 25, 21
+  offset: 0, 0
+  index: -1

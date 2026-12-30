@@ -1,0 +1,27 @@
+
+danhhieu5.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+thosan/ten1
+  rotate: false
+  xy: 150, 13
+  size: 87, 35
+  orig: 87, 35
+  offset: 0, 0
+  index: -1
+thosan/ten2
+  rotate: false
+  xy: 2, 2
+  size: 146, 46
+  orig: 146, 46
+  offset: 0, 0
+  index: -1
+thosan/tha
+  rotate: false
+  xy: 2, 50
+  size: 230, 69
+  orig: 230, 69
+  offset: 0, 0
+  index: -1

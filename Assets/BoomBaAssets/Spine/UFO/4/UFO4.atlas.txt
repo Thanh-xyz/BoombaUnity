@@ -1,0 +1,34 @@
+
+UFO4.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dai_sen1
+  rotate: false
+  xy: 2, 87
+  size: 240, 134
+  orig: 240, 134
+  offset: 0, 0
+  index: -1
+dai_sen2
+  rotate: false
+  xy: 244, 87
+  size: 240, 134
+  orig: 240, 134
+  offset: 0, 0
+  index: -1
+light1
+  rotate: false
+  xy: 2, 32
+  size: 54, 53
+  orig: 54, 53
+  offset: 0, 0
+  index: -1
+light2
+  rotate: false
+  xy: 2, 2
+  size: 28, 28
+  orig: 28, 28
+  offset: 0, 0
+  index: -1

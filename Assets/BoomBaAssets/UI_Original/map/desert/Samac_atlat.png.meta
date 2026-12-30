@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: d6cad65c7b0b59108a33b0e6e7165148
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7390439040814059901
+    second: Samac_atlat_0
+  - first:
+      213: 4355591140438938595
+    second: Samac_atlat_1
+  - first:
+      213: -2586681654411875159
+    second: Samac_atlat_2
+  - first:
+      213: -1257017806332282605
+    second: Samac_atlat_3
+  - first:
+      213: -5598853130639179615
+    second: Samac_atlat_4
+  - first:
+      213: 2780920861977455237
+    second: Samac_atlat_5
+  - first:
+      213: -5927801549656447937
+    second: Samac_atlat_6
+  - first:
+      213: -1769157055567021684
+    second: Samac_atlat_7
+  - first:
+      213: 7812244892381935094
+    second: Samac_atlat_8
+  - first:
+      213: -72778556205902986
+    second: Samac_atlat_9
+  - first:
+      213: 1728532070892122134
+    second: Samac_atlat_10
+  - first:
+      213: 8873829612260966611
+    second: Samac_atlat_11
+  - first:
+      213: 6265722863143848410
+    second: Samac_atlat_12
+  - first:
+      213: 5211666176908926880
+    second: Samac_atlat_13
+  - first:
+      213: 4409135255028443455
+    second: Samac_atlat_14
+  - first:
+      213: -3904561287357728183
+    second: Samac_atlat_15
+  - first:
+      213: 9206057597714579468
+    second: Samac_atlat_16
+  - first:
+      213: 1243184603044656696
+    second: Samac_atlat_17
+  - first:
+      213: -2506862132518662667
+    second: Samac_atlat_18
+  - first:
+      213: 6230799910612818309
+    second: Samac_atlat_19
+  - first:
+      213: -4996536781621799852
+    second: Samac_atlat_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Samac_atlat_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 87
+        width: 174
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e691e39d2ef6990800000000000000
+      internalID: -7390439040814059901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 86
+        width: 112
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e393b8b01b227c30800000000000000
+      internalID: 4355591140438938595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 87
+        width: 172
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aca2c97db24a1cd0800000000000000
+      internalID: -2586681654411875159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_3
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 87
+        width: 111
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319393117fc2e8ee0800000000000000
+      internalID: -1257017806332282605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_4
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 90
+        width: 167
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a00baeddb0ec42b0800000000000000
+      internalID: -5598853130639179615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58aa3ae3ac0d79620800000000000000
+      internalID: 2780920861977455237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_6
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34a7bdb5e73cbda0800000000000000
+      internalID: -5927801549656447937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_7
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 2
+        width: 57
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c893d070801b277e0800000000000000
+      internalID: -1769157055567021684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_8
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 3
+        width: 57
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5f8cca65baa6c60800000000000000
+      internalID: 7812244892381935094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_9
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 3
+        width: 57
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673d41ae9407dfef0800000000000000
+      internalID: -72778556205902986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_10
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 2
+        width: 67
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6103564a2cafcf710800000000000000
+      internalID: 1728532070892122134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_11
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 2
+        width: 66
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0482c440d262b70800000000000000
+      internalID: 8873829612260966611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_12
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 3
+        width: 57
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad98bbe2fb154f650800000000000000
+      internalID: 6265722863143848410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_13
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 3
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af139a76ce835840800000000000000
+      internalID: 5211666176908926880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_14
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 4
+        width: 57
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f392f926725603d30800000000000000
+      internalID: 4409135255028443455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_15
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94afc47423630d9c0800000000000000
+      internalID: -3904561287357728183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_16
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 4
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00409dfb9c72cf70800000000000000
+      internalID: 9206057597714579468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_17
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 4
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83636be4fcda04110800000000000000
+      internalID: 1243184603044656696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_18
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 2
+        width: 59
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fdc8522c26d53dd0800000000000000
+      internalID: -2506862132518662667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_19
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 2
+        width: 59
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589dc9aa18f387650800000000000000
+      internalID: 6230799910612818309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Samac_atlat_20
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 4
+        width: 57
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4545248154cb8aab0800000000000000
+      internalID: -4996536781621799852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Samac_atlat_0: -7390439040814059901
+      Samac_atlat_1: 4355591140438938595
+      Samac_atlat_10: 1728532070892122134
+      Samac_atlat_11: 8873829612260966611
+      Samac_atlat_12: 6265722863143848410
+      Samac_atlat_13: 5211666176908926880
+      Samac_atlat_14: 4409135255028443455
+      Samac_atlat_15: -3904561287357728183
+      Samac_atlat_16: 9206057597714579468
+      Samac_atlat_17: 1243184603044656696
+      Samac_atlat_18: -2506862132518662667
+      Samac_atlat_19: 6230799910612818309
+      Samac_atlat_2: -2586681654411875159
+      Samac_atlat_20: -4996536781621799852
+      Samac_atlat_3: -1257017806332282605
+      Samac_atlat_4: -5598853130639179615
+      Samac_atlat_5: 2780920861977455237
+      Samac_atlat_6: -5927801549656447937
+      Samac_atlat_7: -1769157055567021684
+      Samac_atlat_8: 7812244892381935094
+      Samac_atlat_9: -72778556205902986
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1079 @@
+fileFormatVersion: 2
+guid: c6cda9e94ba4c0347a1b17b56d359090
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3451985746115117713
+    second: danhhieu14_0
+  - first:
+      213: 2037207091382693895
+    second: danhhieu14_1
+  - first:
+      213: 9095177822654520219
+    second: danhhieu14_2
+  - first:
+      213: 6335700682913327300
+    second: danhhieu14_3
+  - first:
+      213: 9133288341419836665
+    second: danhhieu14_4
+  - first:
+      213: -8601501917159955219
+    second: danhhieu14_5
+  - first:
+      213: 4490816755183384951
+    second: danhhieu14_6
+  - first:
+      213: 1965559879518131970
+    second: danhhieu14_7
+  - first:
+      213: -6297508932618486600
+    second: danhhieu14_8
+  - first:
+      213: 9108515135800576822
+    second: danhhieu14_9
+  - first:
+      213: 8249806136058324638
+    second: danhhieu14_10
+  - first:
+      213: 2058403782018075051
+    second: danhhieu14_11
+  - first:
+      213: 759752830948507970
+    second: danhhieu14_12
+  - first:
+      213: -1183838012103670235
+    second: danhhieu14_13
+  - first:
+      213: 559228535560424355
+    second: danhhieu14_14
+  - first:
+      213: 1194401066951679875
+    second: danhhieu14_15
+  - first:
+      213: 6639476520510519905
+    second: danhhieu14_16
+  - first:
+      213: 8196153007738766784
+    second: danhhieu14_17
+  - first:
+      213: 6670839827933528710
+    second: danhhieu14_18
+  - first:
+      213: -8278690521204592625
+    second: danhhieu14_19
+  - first:
+      213: 6030366919562945649
+    second: danhhieu14_20
+  - first:
+      213: 392223179046156960
+    second: danhhieu14_21
+  - first:
+      213: -6352089038173665972
+    second: danhhieu14_22
+  - first:
+      213: -610371982943298438
+    second: danhhieu14_23
+  - first:
+      213: 4261733087260579209
+    second: danhhieu14_24
+  - first:
+      213: -8576564599081399147
+    second: danhhieu14_25
+  - first:
+      213: -3929601793853178306
+    second: danhhieu14_26
+  - first:
+      213: 6512616858016644462
+    second: danhhieu14_27
+  - first:
+      213: -4683522767586608170
+    second: danhhieu14_28
+  - first:
+      213: 4765708476397533898
+    second: danhhieu14_29
+  - first:
+      213: -2535694252595369631
+    second: danhhieu14_30
+  - first:
+      213: 6507993201619795079
+    second: danhhieu14_31
+  - first:
+      213: -6570853438084315683
+    second: danhhieu14_32
+  - first:
+      213: -4950634496130328307
+    second: danhhieu14_33
+  - first:
+      213: -5101168356723377088
+    second: danhhieu14_34
+  - first:
+      213: -1774930313324976494
+    second: danhhieu14_35
+  - first:
+      213: 5749615398924050656
+    second: danhhieu14_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: danhhieu14_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19247e62fbae7ef20800000000000000
+      internalID: 3451985746115117713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 227
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700b5c75e0d954c10800000000000000
+      internalID: 2037207091382693895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_2
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 111
+        width: 183
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b55589a00983e70800000000000000
+      internalID: 9095177822654520219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 195
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8af30043eece750800000000000000
+      internalID: 6335700682913327300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_4
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 217
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4cb853b55ffbe70800000000000000
+      internalID: 9133288341419836665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 203
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4e6dc349351a880800000000000000
+      internalID: -8601501917159955219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_6
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 203
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779f314ab06925e30800000000000000
+      internalID: 4490816755183384951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_7
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 199
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2071073eb42174b10800000000000000
+      internalID: 1965559879518131970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_8
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 196
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bcfc6dcdf0ca98a0800000000000000
+      internalID: -6297508932618486600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_9
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 199
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b89acc142f76e70800000000000000
+      internalID: 9108515135800576822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_10
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 177
+        width: 156
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96289da8f23d7270800000000000000
+      internalID: 8249806136058324638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_11
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 183
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba90287755be09c10800000000000000
+      internalID: 2058403782018075051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_12
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24188c5ac2f2b8a00800000000000000
+      internalID: 759752830948507970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_13
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 163
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526c4f8a999229fe0800000000000000
+      internalID: -1183838012103670235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_14
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 185
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab4752e367c2c700800000000000000
+      internalID: 559228535560424355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_15
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 176
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f9003317d539010800000000000000
+      internalID: 1194401066951679875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_16
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 183
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a739bc7b8242c50800000000000000
+      internalID: 6639476520510519905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_17
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5c4074cb59eb170800000000000000
+      internalID: 8196153007738766784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_18
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 180
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6828189da75939c50800000000000000
+      internalID: 6670839827933528710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_19
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 170
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00f43655de2c1d80800000000000000
+      internalID: -8278690521204592625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_20
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 171
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174e0d953ca20b350800000000000000
+      internalID: 6030366919562945649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_21
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 163
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa78bb37e4717500800000000000000
+      internalID: 392223179046156960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_22
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 157
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c458102bca8d8d7a0800000000000000
+      internalID: -6352089038173665972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_23
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 170
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c50d75ae58787f0800000000000000
+      internalID: -610371982943298438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_24
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 168
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98512b9c9a7b42b30800000000000000
+      internalID: 4261733087260579209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_25
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 129
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c009e00fbe9f880800000000000000
+      internalID: -8576564599081399147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_26
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 133
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3eb4a80dff3779c0800000000000000
+      internalID: -3929601793853178306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_27
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 148
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d7d4ce686716a50800000000000000
+      internalID: 6512616858016644462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_28
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 157
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbbb847bd8c00fb0800000000000000
+      internalID: -4683522767586608170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_29
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 155
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca3eb60c92332240800000000000000
+      internalID: 4765708476397533898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_30
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 157
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169ad0f03876fccd0800000000000000
+      internalID: -2535694252595369631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_31
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 159
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c74370659015a50800000000000000
+      internalID: 6507993201619795079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_32
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 148
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd584d7ac93afc4a0800000000000000
+      internalID: -6570853438084315683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_33
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 131
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d095b55c720db4bb0800000000000000
+      internalID: -4950634496130328307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_34
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 113
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c3a0e18620539b0800000000000000
+      internalID: -5101168356723377088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_35
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 111
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2962135b84e2e57e0800000000000000
+      internalID: -1774930313324976494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danhhieu14_36
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 115
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0ebf71ebcbacf40800000000000000
+      internalID: 5749615398924050656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      danhhieu14_0: 3451985746115117713
+      danhhieu14_1: 2037207091382693895
+      danhhieu14_10: 8249806136058324638
+      danhhieu14_11: 2058403782018075051
+      danhhieu14_12: 759752830948507970
+      danhhieu14_13: -1183838012103670235
+      danhhieu14_14: 559228535560424355
+      danhhieu14_15: 1194401066951679875
+      danhhieu14_16: 6639476520510519905
+      danhhieu14_17: 8196153007738766784
+      danhhieu14_18: 6670839827933528710
+      danhhieu14_19: -8278690521204592625
+      danhhieu14_2: 9095177822654520219
+      danhhieu14_20: 6030366919562945649
+      danhhieu14_21: 392223179046156960
+      danhhieu14_22: -6352089038173665972
+      danhhieu14_23: -610371982943298438
+      danhhieu14_24: 4261733087260579209
+      danhhieu14_25: -8576564599081399147
+      danhhieu14_26: -3929601793853178306
+      danhhieu14_27: 6512616858016644462
+      danhhieu14_28: -4683522767586608170
+      danhhieu14_29: 4765708476397533898
+      danhhieu14_3: 6335700682913327300
+      danhhieu14_30: -2535694252595369631
+      danhhieu14_31: 6507993201619795079
+      danhhieu14_32: -6570853438084315683
+      danhhieu14_33: -4950634496130328307
+      danhhieu14_34: -5101168356723377088
+      danhhieu14_35: -1774930313324976494
+      danhhieu14_36: 5749615398924050656
+      danhhieu14_4: 9133288341419836665
+      danhhieu14_5: -8601501917159955219
+      danhhieu14_6: 4490816755183384951
+      danhhieu14_7: 1965559879518131970
+      danhhieu14_8: -6297508932618486600
+      danhhieu14_9: 9108515135800576822
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

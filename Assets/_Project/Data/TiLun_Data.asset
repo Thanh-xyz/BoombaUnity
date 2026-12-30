@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a43ecaf019a116b91c71f0d43f987a, type: 3}
+  m_Name: TiLun_Data
+  m_EditorClassIdentifier: 
+  id: ti_lun
+  characterName: "T\xED L\xF9n"
+  baseHp: 55
+  hpPerLv: 45
+  baseAtk: 65
+  atkPerLv: 55
+  skillName: "B\u1EADt nh\u1EA3y"
+  skillDesc: "Nh\u1EA3y qua v\u1EADt c\u1EA3n t\u1ED1i \u0111a 4 \xF4."
+  cooldownSec: 15
+  moveSpeed: 4.5
+  startBombCount: 1
+  startBombRange: 2
+  characterSprite: {fileID: 21300000, guid: 1bdf017087e8d3db1a4a1c5679ed5fd7, type: 3}
+  portraitSprite: {fileID: 21300000, guid: 8f26f8d12d664d5c882df66185180cea, type: 3}
+  skillIcon: {fileID: 21300000, guid: a82498e9a3c2f7383bc15095c63fc55b, type: 3}

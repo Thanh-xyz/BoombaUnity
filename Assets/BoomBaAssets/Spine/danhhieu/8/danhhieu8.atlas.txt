@@ -1,0 +1,34 @@
+
+danhhieu8.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+thanhpk/t1
+  rotate: false
+  xy: 2, 2
+  size: 221, 78
+  orig: 221, 78
+  offset: 0, 0
+  index: -1
+thanhpk/t2
+  rotate: false
+  xy: 225, 2
+  size: 221, 78
+  orig: 221, 78
+  offset: 0, 0
+  index: -1
+thanhpk/t3
+  rotate: false
+  xy: 448, 2
+  size: 221, 78
+  orig: 221, 78
+  offset: 0, 0
+  index: -1
+thanhpk/t4
+  rotate: false
+  xy: 671, 2
+  size: 221, 78
+  orig: 221, 78
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,1339 @@
+fileFormatVersion: 2
+guid: 6f7ca165c685e4d2ba7bc5d14268038e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2414644860924109361
+    second: bomb_upgrade_0
+  - first:
+      213: -3275471453600517837
+    second: bomb_upgrade_1
+  - first:
+      213: -6733026003912221305
+    second: bomb_upgrade_2
+  - first:
+      213: -7394446287726244112
+    second: bomb_upgrade_3
+  - first:
+      213: -8221409236796256070
+    second: bomb_upgrade_4
+  - first:
+      213: -639830451649650889
+    second: bomb_upgrade_5
+  - first:
+      213: -4222457222178535158
+    second: bomb_upgrade_6
+  - first:
+      213: 5133021900784857340
+    second: bomb_upgrade_7
+  - first:
+      213: 9117568735488575546
+    second: bomb_upgrade_8
+  - first:
+      213: 5188752026872432949
+    second: bomb_upgrade_9
+  - first:
+      213: -7771440862666754263
+    second: bomb_upgrade_10
+  - first:
+      213: 2531912504275704764
+    second: bomb_upgrade_11
+  - first:
+      213: -1311047387913245532
+    second: bomb_upgrade_12
+  - first:
+      213: -3175245607225149048
+    second: bomb_upgrade_13
+  - first:
+      213: -4014020451372650411
+    second: bomb_upgrade_14
+  - first:
+      213: 7330554893971377400
+    second: bomb_upgrade_15
+  - first:
+      213: -4865603215995153403
+    second: bomb_upgrade_16
+  - first:
+      213: -2166224951072841572
+    second: bomb_upgrade_17
+  - first:
+      213: -7586527477733721225
+    second: bomb_upgrade_18
+  - first:
+      213: 6180553155172454632
+    second: bomb_upgrade_19
+  - first:
+      213: -1820836658828149223
+    second: bomb_upgrade_20
+  - first:
+      213: 2120395364732361127
+    second: bomb_upgrade_21
+  - first:
+      213: 6838242397129127900
+    second: bomb_upgrade_22
+  - first:
+      213: -8148954498645428122
+    second: bomb_upgrade_23
+  - first:
+      213: 3065869945601371316
+    second: bomb_upgrade_24
+  - first:
+      213: -4002490094030969960
+    second: bomb_upgrade_25
+  - first:
+      213: 1474124723838420021
+    second: bomb_upgrade_26
+  - first:
+      213: 7766957297698287063
+    second: bomb_upgrade_27
+  - first:
+      213: 5505882960038882237
+    second: bomb_upgrade_28
+  - first:
+      213: 5390288584515211040
+    second: bomb_upgrade_29
+  - first:
+      213: 8978737610520498042
+    second: bomb_upgrade_30
+  - first:
+      213: -1229973538207791307
+    second: bomb_upgrade_31
+  - first:
+      213: -3690397056188769930
+    second: bomb_upgrade_32
+  - first:
+      213: 7897367661135907141
+    second: bomb_upgrade_33
+  - first:
+      213: -9179719436556558157
+    second: bomb_upgrade_34
+  - first:
+      213: -5005301852158242421
+    second: bomb_upgrade_35
+  - first:
+      213: -7979655313387155030
+    second: bomb_upgrade_36
+  - first:
+      213: -1996740589986681119
+    second: bomb_upgrade_37
+  - first:
+      213: -8028133726973598114
+    second: bomb_upgrade_38
+  - first:
+      213: -2417258862679134194
+    second: bomb_upgrade_39
+  - first:
+      213: -8014593008615450512
+    second: bomb_upgrade_40
+  - first:
+      213: -4542494791448726716
+    second: bomb_upgrade_41
+  - first:
+      213: -1909550889691346348
+    second: bomb_upgrade_42
+  - first:
+      213: 6021288855197671886
+    second: bomb_upgrade_43
+  - first:
+      213: 4992570268782057854
+    second: bomb_upgrade_44
+  - first:
+      213: 3030917653917661301
+    second: bomb_upgrade_45
+  - first:
+      213: 6465675520379163352
+    second: bomb_upgrade_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bomb_upgrade_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 889
+        width: 131
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd55e5da457d7ed0800000000000000
+      internalID: -2414644860924109361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 767
+        width: 110
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331753031103b82d0800000000000000
+      internalID: -3275471453600517837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 582
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d1855c58c7f82a0800000000000000
+      internalID: -6733026003912221305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_3
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 582
+        width: 129
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe0f5d5746a16990800000000000000
+      internalID: -7394446287726244112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 415
+        width: 162
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0d4a7abdfa7ed80800000000000000
+      internalID: -8221409236796256070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 414
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fd1fc189dde17f0800000000000000
+      internalID: -639830451649650889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_6
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 414
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0904c82781d665c0800000000000000
+      internalID: -4222457222178535158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_7
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 379
+        width: 128
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0f49c09382c3740800000000000000
+      internalID: 5133021900784857340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_8
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 418
+        width: 66
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38010e357c188e70800000000000000
+      internalID: 9117568735488575546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_9
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 358
+        width: 129
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539c15d2a76220840800000000000000
+      internalID: 5188752026872432949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_10
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 394
+        width: 79
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927fac3d5bb462490800000000000000
+      internalID: -7771440862666754263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 249
+        width: 158
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb19bb0209232320800000000000000
+      internalID: 2531912504275704764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_12
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 246
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac2abfc8593ecde0800000000000000
+      internalID: -1311047387913245532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_13
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 371
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889b9b281f24fe3d0800000000000000
+      internalID: -3175245607225149048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_14
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 247
+        width: 130
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550b7caaaa55b48c0800000000000000
+      internalID: -4014020451372650411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_15
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 316
+        width: 62
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc4aad46dc5bb560800000000000000
+      internalID: 7330554893971377400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_16
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 337
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5045c9477a7e97cb0800000000000000
+      internalID: -4865603215995153403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_17
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 339
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9027b752e500f1e0800000000000000
+      internalID: -2166224951072841572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_18
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 331
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77bf0f2447d37b690800000000000000
+      internalID: -7586527477733721225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_19
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 310
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e05971495cb5c550800000000000000
+      internalID: 6180553155172454632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_20
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 311
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ef98cb4b61bb6e0800000000000000
+      internalID: -1820836658828149223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_21
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 290
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9d14299582d6d10800000000000000
+      internalID: 2120395364732361127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_22
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 299
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7b5e8ca3156ee50800000000000000
+      internalID: 6838242397129127900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_23
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 278
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668fa69fe0919ee80800000000000000
+      internalID: -8148954498645428122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_24
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 281
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bcad1bc8782c8a20800000000000000
+      internalID: 3065869945601371316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_25
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 264
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893a340377c4478c0800000000000000
+      internalID: -4002490094030969960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_26
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 213
+        width: 55
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534820740a4257410800000000000000
+      internalID: 1474124723838420021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_27
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 232
+        width: 85
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd2fead286c9cb60800000000000000
+      internalID: 7766957297698287063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_28
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 257
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb6ef77163d86c40800000000000000
+      internalID: 5505882960038882237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_29
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 265
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f4fdc98e62eca40800000000000000
+      internalID: 5390288584515211040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_30
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 213
+        width: 87
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f838e0942ea9c70800000000000000
+      internalID: 8978737610520498042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_31
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 89
+        width: 125
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5378efb65914eeee0800000000000000
+      internalID: -1229973538207791307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_32
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 213
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67998b11e6319ccc0800000000000000
+      internalID: -3690397056188769930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_33
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 79
+        width: 160
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549c9a6bb06199d60800000000000000
+      internalID: 7897367661135907141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_34
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 78
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b02c460fc51b9080800000000000000
+      internalID: -9179719436556558157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_35
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 207
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81d0841c78998ab0800000000000000
+      internalID: -5005301852158242421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 166
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1108f35c1924190800000000000000
+      internalID: -7979655313387155030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_37
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 146
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee6d3933072a44e0800000000000000
+      internalID: -1996740589986681119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_38
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 160
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56e76209e6569090800000000000000
+      internalID: -8028133726973598114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_39
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 79
+        width: 130
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0078df1fdb247ed0800000000000000
+      internalID: -2417258862679134194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_40
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 80
+        width: 129
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078952e2f1276c090800000000000000
+      internalID: -8014593008615450512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_41
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 130
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443f2a9ed01d5f0c0800000000000000
+      internalID: -4542494791448726716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_42
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 146
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a8a634599ef75e0800000000000000
+      internalID: -1909550889691346348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_43
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 143
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec16318cf4aef8350800000000000000
+      internalID: 6021288855197671886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_44
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 111
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e795eea253c294540800000000000000
+      internalID: 4992570268782057854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_45
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 79
+        width: 82
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578f8393c8bff0a20800000000000000
+      internalID: 3030917653917661301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomb_upgrade_46
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 92
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2932111a1bab950800000000000000
+      internalID: 6465675520379163352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bomb_upgrade_0: -2414644860924109361
+      bomb_upgrade_1: -3275471453600517837
+      bomb_upgrade_10: -7771440862666754263
+      bomb_upgrade_11: 2531912504275704764
+      bomb_upgrade_12: -1311047387913245532
+      bomb_upgrade_13: -3175245607225149048
+      bomb_upgrade_14: -4014020451372650411
+      bomb_upgrade_15: 7330554893971377400
+      bomb_upgrade_16: -4865603215995153403
+      bomb_upgrade_17: -2166224951072841572
+      bomb_upgrade_18: -7586527477733721225
+      bomb_upgrade_19: 6180553155172454632
+      bomb_upgrade_2: -6733026003912221305
+      bomb_upgrade_20: -1820836658828149223
+      bomb_upgrade_21: 2120395364732361127
+      bomb_upgrade_22: 6838242397129127900
+      bomb_upgrade_23: -8148954498645428122
+      bomb_upgrade_24: 3065869945601371316
+      bomb_upgrade_25: -4002490094030969960
+      bomb_upgrade_26: 1474124723838420021
+      bomb_upgrade_27: 7766957297698287063
+      bomb_upgrade_28: 5505882960038882237
+      bomb_upgrade_29: 5390288584515211040
+      bomb_upgrade_3: -7394446287726244112
+      bomb_upgrade_30: 8978737610520498042
+      bomb_upgrade_31: -1229973538207791307
+      bomb_upgrade_32: -3690397056188769930
+      bomb_upgrade_33: 7897367661135907141
+      bomb_upgrade_34: -9179719436556558157
+      bomb_upgrade_35: -5005301852158242421
+      bomb_upgrade_36: -7979655313387155030
+      bomb_upgrade_37: -1996740589986681119
+      bomb_upgrade_38: -8028133726973598114
+      bomb_upgrade_39: -2417258862679134194
+      bomb_upgrade_4: -8221409236796256070
+      bomb_upgrade_40: -8014593008615450512
+      bomb_upgrade_41: -4542494791448726716
+      bomb_upgrade_42: -1909550889691346348
+      bomb_upgrade_43: 6021288855197671886
+      bomb_upgrade_44: 4992570268782057854
+      bomb_upgrade_45: 3030917653917661301
+      bomb_upgrade_46: 6465675520379163352
+      bomb_upgrade_5: -639830451649650889
+      bomb_upgrade_6: -4222457222178535158
+      bomb_upgrade_7: 5133021900784857340
+      bomb_upgrade_8: 9117568735488575546
+      bomb_upgrade_9: 5188752026872432949
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: a4853e539aa92be40b0fd5b0c2c0226e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1927997124056254476
+    second: san_vang_atlat_0
+  - first:
+      213: 3351543874998570200
+    second: san_vang_atlat_1
+  - first:
+      213: 2504461376436641388
+    second: san_vang_atlat_2
+  - first:
+      213: -519487910085544987
+    second: san_vang_atlat_3
+  - first:
+      213: -4716980701006762418
+    second: san_vang_atlat_4
+  - first:
+      213: 7539128283040474595
+    second: san_vang_atlat_5
+  - first:
+      213: -2876653607820320131
+    second: san_vang_atlat_6
+  - first:
+      213: -7011047709771618785
+    second: san_vang_atlat_7
+  - first:
+      213: -603635990255102475
+    second: san_vang_atlat_8
+  - first:
+      213: 7900793802137084976
+    second: san_vang_atlat_9
+  - first:
+      213: -7424655662523802287
+    second: san_vang_atlat_10
+  - first:
+      213: 8752367926236677568
+    second: san_vang_atlat_11
+  - first:
+      213: -7376247057763215548
+    second: san_vang_atlat_12
+  - first:
+      213: 2988212205871413697
+    second: san_vang_atlat_13
+  - first:
+      213: 4632688713634518012
+    second: san_vang_atlat_14
+  - first:
+      213: -1449155736944414372
+    second: san_vang_atlat_15
+  - first:
+      213: 7247878717267183319
+    second: san_vang_atlat_16
+  - first:
+      213: 8420809147036108467
+    second: san_vang_atlat_17
+  - first:
+      213: -2093090800467367865
+    second: san_vang_atlat_18
+  - first:
+      213: -7155600787521362339
+    second: san_vang_atlat_19
+  - first:
+      213: 7419682186853841579
+    second: san_vang_atlat_20
+  - first:
+      213: -9032992911741862849
+    second: san_vang_atlat_21
+  - first:
+      213: -7512093944477019329
+    second: san_vang_atlat_22
+  - first:
+      213: -2906725664345200888
+    second: san_vang_atlat_23
+  - first:
+      213: 8285645503617511316
+    second: san_vang_atlat_24
+  - first:
+      213: 4525647567821805711
+    second: san_vang_atlat_25
+  - first:
+      213: -507975290874800117
+    second: san_vang_atlat_26
+  - first:
+      213: -793506318013697866
+    second: san_vang_atlat_27
+  - first:
+      213: 2455465547133344934
+    second: san_vang_atlat_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: san_vang_atlat_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 140
+        width: 121
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08095b5b2f91ca10800000000000000
+      internalID: 1927997124056254476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_1
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 175
+        width: 112
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc0d66a563138e20800000000000000
+      internalID: 3351543874998570200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 258
+        width: 105
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e11384a52a1c220800000000000000
+      internalID: 2504461376436641388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_3
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 261
+        width: 57
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e3bd368f786ac8f0800000000000000
+      internalID: -519487910085544987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_4
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 261
+        width: 57
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e6e184b0be98eb0800000000000000
+      internalID: -4716980701006762418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_5
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 254
+        width: 65
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e56ababa3d50a860800000000000000
+      internalID: 7539128283040474595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 172
+        width: 55
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72260ce8c21418d0800000000000000
+      internalID: -2876653607820320131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_7
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 171
+        width: 59
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f162fbb0141c3be90800000000000000
+      internalID: -7011047709771618785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_8
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 175
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f5143bd3447f97f0800000000000000
+      internalID: -603635990255102475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_9
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 175
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0342df35a1245ad60800000000000000
+      internalID: 7900793802137084976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_10
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 172
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d1daf230356f890800000000000000
+      internalID: -7424655662523802287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 62
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c50cd2c148a67970800000000000000
+      internalID: 8752367926236677568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_12
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 62
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447d08ac16e42a990800000000000000
+      internalID: -7376247057763215548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_13
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 71
+        width: 57
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9b3744b23487920800000000000000
+      internalID: 2988212205871413697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_14
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 71
+        width: 57
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3952b07dd9a4040800000000000000
+      internalID: 4632688713634518012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_15
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 82
+        width: 59
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c517533098093ebe0800000000000000
+      internalID: -1449155736944414372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_16
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 82
+        width: 57
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d603ddda43a59460800000000000000
+      internalID: 7247878717267183319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_17
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 82
+        width: 57
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6827acd49bcd470800000000000000
+      internalID: 8420809147036108467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_18
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 81
+        width: 58
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7482183b109d3f2e0800000000000000
+      internalID: -2093090800467367865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_19
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 81
+        width: 61
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56a849eef232bc90800000000000000
+      internalID: -7155600787521362339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa77b543a108f660800000000000000
+      internalID: 7419682186853841579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_21
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c310d3ecc54a280800000000000000
+      internalID: -9032992911741862849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_22
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f339518bb5eafb790800000000000000
+      internalID: -7512093944477019329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_23
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8076135a86c39a7d0800000000000000
+      internalID: -2906725664345200888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_24
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 2
+        width: 57
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f2fe1bfa68cf270800000000000000
+      internalID: 8285645503617511316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_25
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 60
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8811aa2c745ece30800000000000000
+      internalID: 4525647567821805711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_26
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 0
+        width: 57
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b085bb01a2f43f8f0800000000000000
+      internalID: -507975290874800117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_27
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 0
+        width: 57
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0f3cb3536ecf4f0800000000000000
+      internalID: -793506318013697866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: san_vang_atlat_28
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 0
+        width: 59
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6acd71fc7e0931220800000000000000
+      internalID: 2455465547133344934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      san_vang_atlat_0: 1927997124056254476
+      san_vang_atlat_1: 3351543874998570200
+      san_vang_atlat_10: -7424655662523802287
+      san_vang_atlat_11: 8752367926236677568
+      san_vang_atlat_12: -7376247057763215548
+      san_vang_atlat_13: 2988212205871413697
+      san_vang_atlat_14: 4632688713634518012
+      san_vang_atlat_15: -1449155736944414372
+      san_vang_atlat_16: 7247878717267183319
+      san_vang_atlat_17: 8420809147036108467
+      san_vang_atlat_18: -2093090800467367865
+      san_vang_atlat_19: -7155600787521362339
+      san_vang_atlat_2: 2504461376436641388
+      san_vang_atlat_20: 7419682186853841579
+      san_vang_atlat_21: -9032992911741862849
+      san_vang_atlat_22: -7512093944477019329
+      san_vang_atlat_23: -2906725664345200888
+      san_vang_atlat_24: 8285645503617511316
+      san_vang_atlat_25: 4525647567821805711
+      san_vang_atlat_26: -507975290874800117
+      san_vang_atlat_27: -793506318013697866
+      san_vang_atlat_28: 2455465547133344934
+      san_vang_atlat_3: -519487910085544987
+      san_vang_atlat_4: -4716980701006762418
+      san_vang_atlat_5: 7539128283040474595
+      san_vang_atlat_6: -2876653607820320131
+      san_vang_atlat_7: -7011047709771618785
+      san_vang_atlat_8: -603635990255102475
+      san_vang_atlat_9: 7900793802137084976
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

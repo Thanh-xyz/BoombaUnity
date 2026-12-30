@@ -1,0 +1,34 @@
+
+danhhieu3.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+quanherong/hoa
+  rotate: false
+  xy: 173, 30
+  size: 55, 48
+  orig: 55, 48
+  offset: 0, 0
+  index: -1
+quanherong/hoa2
+  rotate: false
+  xy: 230, 30
+  size: 55, 48
+  orig: 55, 48
+  offset: 0, 0
+  index: -1
+quanherong/hoa3
+  rotate: false
+  xy: 287, 30
+  size: 55, 48
+  orig: 55, 48
+  offset: 0, 0
+  index: -1
+quanherong/texyt
+  rotate: false
+  xy: 2, 2
+  size: 169, 76
+  orig: 169, 76
+  offset: 0, 0
+  index: -1

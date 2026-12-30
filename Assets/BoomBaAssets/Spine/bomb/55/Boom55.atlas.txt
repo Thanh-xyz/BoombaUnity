@@ -1,0 +1,55 @@
+
+Boom55.png
+size: 256,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+17
+  rotate: false
+  xy: 2, 2
+  size: 54, 54
+  orig: 54, 54
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: false
+  xy: 58, 2
+  size: 54, 54
+  orig: 54, 54
+  offset: 0, 0
+  index: -1
+khoi
+  rotate: true
+  xy: 170, 2
+  size: 10, 64
+  orig: 10, 64
+  offset: 0, 0
+  index: -1
+ruoi
+  rotate: false
+  xy: 211, 21
+  size: 6, 6
+  orig: 6, 6
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 211, 29
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+shit
+  rotate: false
+  xy: 170, 14
+  size: 39, 42
+  orig: 39, 42
+  offset: 0, 0
+  index: -1
+xx
+  rotate: false
+  xy: 114, 2
+  size: 54, 54
+  orig: 54, 54
+  offset: 0, 0
+  index: -1

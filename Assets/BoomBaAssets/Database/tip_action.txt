@@ -1,0 +1,29 @@
+﻿{
+  "tip_action": [
+    {
+      "id": 1,
+      "name": "Đi Săn",
+      "desc": "Tiêu diệt tất cả các quái vật trong màn chơi để nhận thưởng.\nTiêu diệt càng nhiều thì phần thưởng càng lớn\n\nHướng dẫn:\n+ Sử dụng bomb khắc hệ quái trong bản đồ để tiêu diệt \n+ Sử dụng nhân vật có thể đặt nhiều bomb và khả năng càn quét nhanh nhất có thể"
+    },
+    {
+      "id": 3,
+      "name": "Tinh Thạch",
+      "desc": "Bản đồ tinh thạch có rất nhiều đá quý.\nTrong bản đồ có khí độc bạn hãy cẩn thận khi thám hiểm nhé.\n\nHướng dẫn:\n+ Dùng rùa ú nụ để tìm kiếm tinh thạch\n+ Trang bị máu thật nhiều để có thể tồn tại trong bản đồ lâu hơn.\n+ Sử dụng nhân vật hồi máu."
+    },
+    {
+      "id": 2,
+      "name": "Boss Thế Giới",
+      "desc": "Quái vật đang chiếm lấy trái đất, chúng ta hãy đoàn kết để tiêu diệt nó.\n\nHướng dẫn:\n+ Trang bị sát thương thật cao để tấn công quái vật"
+    },
+    {
+      "id": 5,
+      "name": "Clan Đại Chiến",
+      "desc": "Tham gia bang hội và cùng nhau tăng danh tiếng cho bang"
+    },
+    {
+      "id": 105,
+      "name": "Bá vương",
+      "desc": "Dành chiến thắng để trở thành bá vương"
+    }
+  ]
+}

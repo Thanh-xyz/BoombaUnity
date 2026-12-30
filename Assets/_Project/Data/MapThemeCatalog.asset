@@ -1,0 +1,954 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4cddaa604ef523558851dcb84cb4337, type: 3}
+  m_Name: MapThemeCatalog
+  m_EditorClassIdentifier: 
+  themes:
+  - themeName: grass
+    cameraBgColor: {r: 0.75686276, g: 0.6784314, b: 0.4509804, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 9acf5ca705d6fe35698c8a01a11e8b81, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: 0167dcd44171065669b8ed3368c01bce, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 6fa9aeac80ce75faf82401867b6a1ac0, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: -1948529587, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 10
+      sprite: {fileID: 409570106, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 11
+      sprite: {fileID: 1549640975, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 12
+      sprite: {fileID: 364269271, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 13
+      sprite: {fileID: 1378474272, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 14
+      sprite: {fileID: -1300027152, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 15
+      sprite: {fileID: -1465631543, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 16
+      sprite: {fileID: -315357531, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 17
+      sprite: {fileID: -905264583, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 18
+      sprite: {fileID: 2071282500, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 19
+      sprite: {fileID: 754020848, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -372190932, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 20
+      sprite: {fileID: -190321665, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 21
+      sprite: {fileID: -1169019779, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 22
+      sprite: {fileID: 1565203391, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 23
+      sprite: {fileID: -1647705508, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 24
+      sprite: {fileID: 391320020, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 25
+      sprite: {fileID: 860754399, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 26
+      sprite: {fileID: -1604028334, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 27
+      sprite: {fileID: -1028848541, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 28
+      sprite: {fileID: 443756741, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: -2107634002, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: -962096322, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 5
+      sprite: {fileID: 461889919, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 6
+      sprite: {fileID: -1328358972, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 7
+      sprite: {fileID: -313536210, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 8
+      sprite: {fileID: -620995025, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Background
+      imgId: 9
+      sprite: {fileID: -1553328041, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: -631626014, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 10
+      sprite: {fileID: -670624676, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 11
+      sprite: {fileID: -396298863, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 12
+      sprite: {fileID: 1800416769, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 229717848, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: -602441419, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: -1213677895, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: 2090084501, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -1089744467, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: 2033662277, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: 1350168869, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: 1620085302, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -1129702527, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: 135559637, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 11
+      sprite: {fileID: -489528465, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 12
+      sprite: {fileID: 65109939, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -1793950470, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: -1817912247, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 1079623983, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: -1334013939, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: 1183441029, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: 1923115214, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: -170218573, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: 1604166567, guid: ff0b2029b1935228aa31fc86ad49a596, type: 3}
+  - themeName: ice
+    cameraBgColor: {r: 0.8784314, g: 0.9137255, b: 0.92941177, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 9eb6dc4cafbbf437c9a8544f4316f23c, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: b98c21c688e3c826fab474ab2dbb9d20, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 20df578faf4ee0bf784d29b7c47fa54b, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: 469958262, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 10
+      sprite: {fileID: 96449504, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 11
+      sprite: {fileID: 145822230, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 12
+      sprite: {fileID: -1454869727, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 13
+      sprite: {fileID: -281130147, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 14
+      sprite: {fileID: 1101530354, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 15
+      sprite: {fileID: 299653714, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -1877352898, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: 492198894, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: -1003155356, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 5
+      sprite: {fileID: -1310376346, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 6
+      sprite: {fileID: -710716530, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 7
+      sprite: {fileID: 908188378, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 8
+      sprite: {fileID: 1923640198, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Background
+      imgId: 9
+      sprite: {fileID: 1487291936, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: -873567346, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 10
+      sprite: {fileID: 1925645503, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 226573596, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: -90344933, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: -2013622099, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: -583103604, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -789459699, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: 801342479, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: -784639760, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: 804637450, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: 1215624051, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -439580647, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: -1676706492, guid: 8219093e490953f69954ce28fd22f61e, type: 3}
+  - themeName: desert
+    cameraBgColor: {r: 0.75686276, g: 0.6784314, b: 0.4509804, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 8fdbf0142ea98c3b3b1352b8c1ed5a9e, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: dae5975da61d19222a2dd9083d9af074, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 9ab1c98515b8a24f4bd5e4a9f5e3530a, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: 566513181, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: 813261198, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 443876363, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: -898739950, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: -2023979648, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: 1839637615, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: -1740572611, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -1926007612, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: -642904803, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: -324411979, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: 2100960765, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -352344142, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 2054672701, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 557076000, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 214426226, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: -1232954424, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: 827080691, guid: 3a83cc818e84c18b2a3055051780b995, type: 3}
+  - themeName: candy
+    cameraBgColor: {r: 0.93333334, g: 0.90588236, b: 0.5803922, a: 1}
+    bgrSprite: {fileID: 21300000, guid: a70fbe9d008408514a0e03d2a580ba6d, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: 5da55405598d29743832b0de0ef0c636, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: aa265891f774208c78073ac7cf363bf7, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: 1367060566, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -999220134, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 654705341, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 2029184733, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: -1854455578, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: 528949414, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: -1846756259, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -2079265207, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: 723256526, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: 496687731, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: 1102293479, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -1244700497, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -2083284436, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 1389040789, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: -688551896, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 2111213089, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: -1202089781, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: -1278987380, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: 1488855744, guid: 29ec11d40f142f7918c32b0f8ad0af41, type: 3}
+  - themeName: volcano
+    cameraBgColor: {r: 0.9529412, g: 0.39215687, b: 0, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 465db743e9f0a6395b8077a8a7eadad6, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: e5687978dcf72444095e2467c9b4c967, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 766920d4d1439ea15ba30eb7e3e54bfe, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: -870529943, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 10
+      sprite: {fileID: -1707112414, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 11
+      sprite: {fileID: 2001965315, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 12
+      sprite: {fileID: -1827963712, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 13
+      sprite: {fileID: 86454884, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 14
+      sprite: {fileID: 1408116894, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 15
+      sprite: {fileID: 1327814574, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 16
+      sprite: {fileID: 988791316, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 17
+      sprite: {fileID: 1308114354, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 18
+      sprite: {fileID: 1400436232, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -1113477680, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: -2007705015, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: 1392415929, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 5
+      sprite: {fileID: -786685637, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 6
+      sprite: {fileID: 993853323, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 7
+      sprite: {fileID: -1078839584, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 8
+      sprite: {fileID: -1423234018, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Background
+      imgId: 9
+      sprite: {fileID: 1494196897, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 444503953, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 798615235, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 1789512593, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: -1568306767, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: 1747643410, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: 1700353520, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -1956826860, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: -1496455628, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 11
+      sprite: {fileID: 617000347, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 12
+      sprite: {fileID: 992362871, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 13
+      sprite: {fileID: -805265310, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: 938588924, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 1366377349, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 1422774495, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 1996904262, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: -192173502, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: -1532457726, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: -621087138, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: -1797909791, guid: 10c5c56bb0fd645e4826f0f953a9702d, type: 3}
+  - themeName: boat
+    cameraBgColor: {r: 0.3882353, g: 0.2784314, b: 0.14509805, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 18e405eb39a74372cb7bb2cd63801742, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: f7e6968130f6d0c99afb81d14043481b, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: ddeadc2e0f0bf451784a67dc93d82cd5, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: 1950377097, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: 2052228533, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: -673575153, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: 1691282227, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 5
+      sprite: {fileID: -1253990650, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 6
+      sprite: {fileID: -895325501, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 7
+      sprite: {fileID: -39687137, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 8
+      sprite: {fileID: -1651745009, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Background
+      imgId: 9
+      sprite: {fileID: -1667419234, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: -391360348, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 10
+      sprite: {fileID: -54466368, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 11
+      sprite: {fileID: -327782576, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 12
+      sprite: {fileID: -1289048383, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 13
+      sprite: {fileID: -1379116086, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 421200578, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 1442767698, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: 2059892286, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: 103468813, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -154617025, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: 1177751614, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: 379644118, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: -1723755064, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -1479797339, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -1172623126, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 1467375839, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 1268887777, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: -1327416027, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: 274033624, guid: a1b76f2d489965ab5904c72c6e6be9b8, type: 3}
+  - themeName: sea
+    cameraBgColor: {r: 0.35686275, g: 0.7921569, b: 0.99607843, a: 1}
+    bgrSprite: {fileID: 21300000, guid: fbcd1cc8f5eef51ce84fb595c1ce8177, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: 462eeb5fa97cdabc5a1a0dd4fccd81df, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: acca7bff1b5338a5d8c609294342559a, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: 1675462313, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -823721044, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 467230481, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: -1017358528, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 604991245, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: 153074756, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: -1294742553, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: 848405299, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: -481600738, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: 1756442595, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: 1254976097, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: -2116902902, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 11
+      sprite: {fileID: -1696635956, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 12
+      sprite: {fileID: 1929142942, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 13
+      sprite: {fileID: -1072188836, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 14
+      sprite: {fileID: 1048973428, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 15
+      sprite: {fileID: 1543676013, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 16
+      sprite: {fileID: 1559411764, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 17
+      sprite: {fileID: -1534613058, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: -448448250, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 491805768, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 876177088, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 1708847962, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: 666578963, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: 935596878, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: 1476157387, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: -1828966500, guid: 82c16cbec529ba8a0837a49b9d49e39b, type: 3}
+  - themeName: angcovat
+    cameraBgColor: {r: 0.3764706, g: 0.45882353, b: 0.35686275, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 7db8c62111803a8d88c8ee78dbc57224, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: d15536430003044fc8e6f3702e8158f7, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 2b160615eab9554a6aec6e850df83ff0, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: -1276389207, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: -719586340, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: 488131873, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: -1103070306, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: -2082912631, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: -43159637, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 883535994, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: 1781919423, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: 358179999, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: -1082501777, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 11
+      sprite: {fileID: -402247508, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 12
+      sprite: {fileID: -1815113084, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 13
+      sprite: {fileID: 1528889399, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 14
+      sprite: {fileID: 326093868, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 15
+      sprite: {fileID: 1933683832, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 16
+      sprite: {fileID: -1275343602, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 17
+      sprite: {fileID: -1696011241, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 18
+      sprite: {fileID: -1103032152, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: 1417598464, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: -343760386, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: 1974949797, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 1556330124, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: 483183560, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: 902350698, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: 148043444, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: 909831479, guid: d621ccd519a7c4550a915bb394c9ba8a, type: 3}
+  - themeName: gold1
+    cameraBgColor: {r: 0.2, g: 0.30588236, b: 0.34901962, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 8dd5236c6042782e0b707d7be1e9253c, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: 137cad798d666ac4bb203434366c6b41, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: b88641557545bfa29abd0f17a2e87d3d, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: -241282134, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: 1151548615, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: -52870918, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: -2030453886, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 2145906197, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 10
+      sprite: {fileID: 299835707, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 11
+      sprite: {fileID: 1982284723, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 12
+      sprite: {fileID: -196146544, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 13
+      sprite: {fileID: -1458966662, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 14
+      sprite: {fileID: 1295151098, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 15
+      sprite: {fileID: -737987784, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 834030843, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 464578023, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: -331279937, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: 837344153, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -1174292863, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: -663084841, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: -1571819809, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: -1543560791, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -22565012, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: 1706352318, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: 932211205, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 1182236987, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: -1035191736, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 632484402, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: -74739775, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: -401790227, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: 543885750, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: -1884919547, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+  - themeName: gold
+    cameraBgColor: {r: 0.2, g: 0.30588236, b: 0.34901962, a: 1}
+    bgrSprite: {fileID: 21300000, guid: 1bf704c14f3ee118096edc4c93177699, type: 3}
+    bgrLeftSprite: {fileID: 21300000, guid: 35825c68c3a72b0fc9df6eb50e1aaa9f, type: 3}
+    bgrRightSprite: {fileID: 21300000, guid: 6398286504a728531bf60e95c8069e5f, type: 3}
+    tiles:
+    - kind: Background
+      imgId: 1
+      sprite: {fileID: -241282134, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 2
+      sprite: {fileID: 1151548615, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 3
+      sprite: {fileID: -52870918, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Background
+      imgId: 4
+      sprite: {fileID: -2030453886, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 1
+      sprite: {fileID: 2145906197, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 10
+      sprite: {fileID: 299835707, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 11
+      sprite: {fileID: 1982284723, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 12
+      sprite: {fileID: -196146544, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 13
+      sprite: {fileID: -1458966662, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 14
+      sprite: {fileID: 1295151098, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 15
+      sprite: {fileID: -737987784, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 2
+      sprite: {fileID: 834030843, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 3
+      sprite: {fileID: 464578023, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 4
+      sprite: {fileID: -331279937, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 5
+      sprite: {fileID: 837344153, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 6
+      sprite: {fileID: -1174292863, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 7
+      sprite: {fileID: -663084841, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 8
+      sprite: {fileID: -1571819809, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Stone
+      imgId: 9
+      sprite: {fileID: -1543560791, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 1
+      sprite: {fileID: -22565012, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 10
+      sprite: {fileID: 1706352318, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 2
+      sprite: {fileID: 932211205, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 3
+      sprite: {fileID: 1182236987, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 4
+      sprite: {fileID: -1035191736, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 5
+      sprite: {fileID: 632484402, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 6
+      sprite: {fileID: -74739775, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 7
+      sprite: {fileID: -401790227, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 8
+      sprite: {fileID: 543885750, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+    - kind: Wood
+      imgId: 9
+      sprite: {fileID: -1884919547, guid: be4f1752ef548d5dfb1e2022bcd9bcd4, type: 3}
+  conveyorSprite: {fileID: -758699020, guid: 9ab9c043a4aca0a629e23e6e5a853cff, type: 3}
+  pitSprite: {fileID: 21300000, guid: 6ce94b78f1c5c0eceb6febcf9a923416, type: 3}
+  caltropsSprite: {fileID: 21300000, guid: 45e52251c0349e3039ba8d7f060a3608, type: 3}

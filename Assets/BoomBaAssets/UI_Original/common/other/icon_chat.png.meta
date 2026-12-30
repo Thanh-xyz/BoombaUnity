@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 579cbd68a30706da19503d009d71cc30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1563428671851188622
+    second: icon_chat_0
+  - first:
+      213: 8779362678075641468
+    second: icon_chat_1
+  - first:
+      213: -2520561002833855744
+    second: icon_chat_2
+  - first:
+      213: 8092240341235995970
+    second: icon_chat_3
+  - first:
+      213: -7130437364635935536
+    second: icon_chat_4
+  - first:
+      213: 3820045572326856143
+    second: icon_chat_5
+  - first:
+      213: -7438846239587459036
+    second: icon_chat_6
+  - first:
+      213: -4385723089962777763
+    second: icon_chat_7
+  - first:
+      213: 3151753835123909165
+    second: icon_chat_8
+  - first:
+      213: -7292741158420522935
+    second: icon_chat_9
+  - first:
+      213: -9001706286776297030
+    second: icon_chat_10
+  - first:
+      213: 4342462772109033983
+    second: icon_chat_11
+  - first:
+      213: -2856799771253430478
+    second: icon_chat_12
+  - first:
+      213: 2115031105460880990
+    second: icon_chat_13
+  - first:
+      213: -6849207607291884842
+    second: icon_chat_14
+  - first:
+      213: 1032682022175190064
+    second: icon_chat_15
+  - first:
+      213: 8696497348826246171
+    second: icon_chat_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icon_chat_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 132
+        width: 56
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e26a608e59d4ae0800000000000000
+      internalID: -1563428671851188622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 66
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e450537df86d970800000000000000
+      internalID: 8779362678075641468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 65
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00bb2675f1b250dd0800000000000000
+      internalID: -2520561002833855744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_3
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 66
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245157047b96d4070800000000000000
+      internalID: 8092240341235995970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_4
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 66
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dcd3bbdef89b0d90800000000000000
+      internalID: -7130437364635935536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 65
+        width: 57
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc598546537830530800000000000000
+      internalID: 3820045572326856143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_6
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 65
+        width: 57
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420a3aef1c8e3c890800000000000000
+      internalID: -7438846239587459036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_7
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 66
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d534a831618c223c0800000000000000
+      internalID: -4385723089962777763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_8
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 66
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2229021a674dbb20800000000000000
+      internalID: 3151753835123909165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94859751e8afaca90800000000000000
+      internalID: -7292741158420522935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_10
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 3
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab95c4443d3831380800000000000000
+      internalID: -9001706286776297030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_11
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 3
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1cae542e6834c30800000000000000
+      internalID: 4342462772109033983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_12
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 3
+        width: 57
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237a5087ebb9a58d0800000000000000
+      internalID: -2856799771253430478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_13
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 3
+        width: 58
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56c5e1a5991a5d10800000000000000
+      internalID: 2115031105460880990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_14
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 3
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dac67648f9b2f0a0800000000000000
+      internalID: -6849207607291884842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_15
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 3
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c2fa9e3d2d45e00800000000000000
+      internalID: 1032682022175190064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_chat_16
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 3
+        width: 57
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c2ae2434a20b870800000000000000
+      internalID: 8696497348826246171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      icon_chat_0: -1563428671851188622
+      icon_chat_1: 8779362678075641468
+      icon_chat_10: -9001706286776297030
+      icon_chat_11: 4342462772109033983
+      icon_chat_12: -2856799771253430478
+      icon_chat_13: 2115031105460880990
+      icon_chat_14: -6849207607291884842
+      icon_chat_15: 1032682022175190064
+      icon_chat_16: 8696497348826246171
+      icon_chat_2: -2520561002833855744
+      icon_chat_3: 8092240341235995970
+      icon_chat_4: -7130437364635935536
+      icon_chat_5: 3820045572326856143
+      icon_chat_6: -7438846239587459036
+      icon_chat_7: -4385723089962777763
+      icon_chat_8: 3151753835123909165
+      icon_chat_9: -7292741158420522935
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

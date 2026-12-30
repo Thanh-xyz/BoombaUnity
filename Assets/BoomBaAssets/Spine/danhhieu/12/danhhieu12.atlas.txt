@@ -1,0 +1,27 @@
+
+danhhieu12.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+codieukien/coin
+  rotate: false
+  xy: 2, 2
+  size: 34, 34
+  orig: 34, 34
+  offset: 0, 0
+  index: -1
+codieukien/f
+  rotate: false
+  xy: 2, 38
+  size: 260, 82
+  orig: 260, 82
+  offset: 0, 0
+  index: -1
+codieukien/text
+  rotate: false
+  xy: 264, 60
+  size: 262, 60
+  orig: 262, 60
+  offset: 0, 0
+  index: -1

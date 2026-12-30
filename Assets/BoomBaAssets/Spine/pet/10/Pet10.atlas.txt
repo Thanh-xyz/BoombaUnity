@@ -1,0 +1,76 @@
+
+Pet10.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Unicorn/bodyfont
+  rotate: false
+  xy: 143, 25
+  size: 47, 37
+  orig: 47, 37
+  offset: 0, 0
+  index: -1
+Unicorn/bodyside
+  rotate: false
+  xy: 2, 12
+  size: 46, 50
+  orig: 46, 50
+  offset: 0, 0
+  index: -1
+Unicorn/head1
+  rotate: false
+  xy: 94, 24
+  size: 47, 38
+  orig: 47, 38
+  offset: 0, 0
+  index: -1
+Unicorn/head2
+  rotate: false
+  xy: 50, 18
+  size: 42, 44
+  orig: 42, 44
+  offset: 0, 0
+  index: -1
+Unicorn/heart
+  rotate: false
+  xy: 192, 25
+  size: 47, 37
+  orig: 47, 37
+  offset: 0, 0
+  index: -1
+Unicorn/leg2
+  rotate: true
+  xy: 173, 5
+  size: 18, 26
+  orig: 18, 26
+  offset: 0, 0
+  index: -1
+Unicorn/legside
+  rotate: false
+  xy: 310, 36
+  size: 18, 26
+  orig: 18, 26
+  offset: 0, 0
+  index: -1
+Unicorn/shadow
+  rotate: false
+  xy: 241, 24
+  size: 46, 38
+  orig: 46, 38
+  offset: 0, 0
+  index: -1
+Unicorn/tail
+  rotate: false
+  xy: 143, 2
+  size: 28, 21
+  orig: 28, 21
+  offset: 0, 0
+  index: -1
+Unicorn/tail2
+  rotate: false
+  xy: 289, 32
+  size: 19, 30
+  orig: 19, 30
+  offset: 0, 0
+  index: -1

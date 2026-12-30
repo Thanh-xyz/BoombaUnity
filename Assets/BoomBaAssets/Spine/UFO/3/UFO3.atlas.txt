@@ -1,0 +1,27 @@
+
+UFO3.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Than1
+  rotate: false
+  xy: 2, 38
+  size: 245, 143
+  orig: 245, 143
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 2, 20
+  size: 54, 16
+  orig: 54, 16
+  offset: 0, 0
+  index: -1
+eye2
+  rotate: false
+  xy: 2, 2
+  size: 54, 16
+  orig: 54, 16
+  offset: 0, 0
+  index: -1

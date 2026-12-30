@@ -1,0 +1,167 @@
+
+Player72.png
+size: 1024,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Aochoang_back
+  rotate: false
+  xy: 572, 36
+  size: 26, 26
+  orig: 26, 26
+  offset: 0, 0
+  index: -1
+Aochoang_front
+  rotate: false
+  xy: 543, 36
+  size: 27, 26
+  orig: 27, 26
+  offset: 0, 0
+  index: -1
+Aochoang_side
+  rotate: false
+  xy: 600, 37
+  size: 16, 25
+  orig: 16, 25
+  offset: 0, 0
+  index: -1
+Arm
+  rotate: true
+  xy: 411, 2
+  size: 13, 19
+  orig: 13, 19
+  offset: 0, 0
+  index: -1
+Clothes/shirt_back
+  rotate: false
+  xy: 618, 43
+  size: 21, 19
+  orig: 21, 19
+  offset: 0, 0
+  index: -1
+Clothes/shirt_font
+  rotate: false
+  xy: 618, 43
+  size: 21, 19
+  orig: 21, 19
+  offset: 0, 0
+  index: -1
+Clothes/shirt_side
+  rotate: false
+  xy: 641, 44
+  size: 22, 18
+  orig: 22, 18
+  offset: 0, 0
+  index: -1
+Hand
+  rotate: false
+  xy: 93, 2
+  size: 10, 10
+  orig: 10, 10
+  offset: 0, 0
+  index: -1
+Hat_back
+  rotate: false
+  xy: 157, 16
+  size: 76, 46
+  orig: 76, 46
+  offset: 0, 0
+  index: -1
+Hat_front
+  rotate: false
+  xy: 79, 14
+  size: 76, 48
+  orig: 76, 48
+  offset: 0, 0
+  index: -1
+Hat_side
+  rotate: false
+  xy: 2, 3
+  size: 75, 59
+  orig: 75, 59
+  offset: 0, 0
+  index: -1
+Head01
+  rotate: false
+  xy: 295, 7
+  size: 57, 55
+  orig: 57, 55
+  offset: 0, 0
+  index: -1
+Head02
+  rotate: false
+  xy: 354, 12
+  size: 55, 50
+  orig: 55, 50
+  offset: 0, 0
+  index: -1
+Head03
+  rotate: false
+  xy: 235, 10
+  size: 58, 52
+  orig: 58, 52
+  offset: 0, 0
+  index: -1
+Leg01
+  rotate: false
+  xy: 665, 47
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+Leg02
+  rotate: true
+  xy: 432, 2
+  size: 13, 15
+  orig: 13, 15
+  offset: 0, 0
+  index: -1
+eye_close
+  rotate: false
+  xy: 467, 47
+  size: 36, 15
+  orig: 36, 15
+  offset: 0, 0
+  index: -1
+eye_close2
+  rotate: false
+  xy: 454, 29
+  size: 11, 15
+  orig: 11, 15
+  offset: 0, 0
+  index: -1
+eye_open
+  rotate: false
+  xy: 505, 47
+  size: 36, 15
+  orig: 36, 15
+  offset: 0, 0
+  index: -1
+eye_open2
+  rotate: false
+  xy: 467, 30
+  size: 11, 15
+  orig: 11, 15
+  offset: 0, 0
+  index: -1
+flag99
+  rotate: false
+  xy: 411, 46
+  size: 54, 16
+  orig: 54, 16
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 411, 17
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+vai
+  rotate: false
+  xy: 79, 2
+  size: 12, 10
+  orig: 12, 10
+  offset: 0, 0
+  index: -1

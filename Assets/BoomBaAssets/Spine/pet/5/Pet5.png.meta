@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 746419ffed7756025b2a5a3393d64379
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2937301883630556794
+    second: Pet5_0
+  - first:
+      213: -4734005572822994031
+    second: Pet5_1
+  - first:
+      213: 8276359392801551745
+    second: Pet5_2
+  - first:
+      213: 5519834003887538730
+    second: Pet5_3
+  - first:
+      213: -3170121473493587946
+    second: Pet5_4
+  - first:
+      213: -2720495622885762684
+    second: Pet5_5
+  - first:
+      213: 7638300919081418010
+    second: Pet5_6
+  - first:
+      213: -9107814179192128285
+    second: Pet5_7
+  - first:
+      213: -101391105287129396
+    second: Pet5_8
+  - first:
+      213: -7625343485391909288
+    second: Pet5_9
+  - first:
+      213: -8430648369296255382
+    second: Pet5_10
+  - first:
+      213: 5091844101839511826
+    second: Pet5_11
+  - first:
+      213: -6703570636287902646
+    second: Pet5_12
+  - first:
+      213: -4018277648834619045
+    second: Pet5_13
+  - first:
+      213: 8048066060365038208
+    second: Pet5_14
+  - first:
+      213: -2655942794831662280
+    second: Pet5_15
+  - first:
+      213: 7760238505461393434
+    second: Pet5_16
+  - first:
+      213: 5074017749584551003
+    second: Pet5_17
+  - first:
+      213: -1304414351890108940
+    second: Pet5_18
+  - first:
+      213: 275154965324083270
+    second: Pet5_19
+  - first:
+      213: -6710066454571892520
+    second: Pet5_20
+  - first:
+      213: -6528750873052944723
+    second: Pet5_21
+  - first:
+      213: 7513822720091802265
+    second: Pet5_22
+  - first:
+      213: -6294674739574766913
+    second: Pet5_23
+  - first:
+      213: 4784922895071541548
+    second: Pet5_24
+  - first:
+      213: 4108095759771572492
+    second: Pet5_25
+  - first:
+      213: 7527126416326042318
+    second: Pet5_26
+  - first:
+      213: -8255811090594188914
+    second: Pet5_27
+  - first:
+      213: -4616631297266706076
+    second: Pet5_28
+  - first:
+      213: -3140618454262452249
+    second: Pet5_29
+  - first:
+      213: 5700978676236126892
+    second: Pet5_30
+  - first:
+      213: -4351291974482186328
+    second: Pet5_31
+  - first:
+      213: -8411052896493250029
+    second: Pet5_32
+  - first:
+      213: 7407901384424249147
+    second: Pet5_33
+  - first:
+      213: -4223164645690241971
+    second: Pet5_34
+  - first:
+      213: -8953070092793762466
+    second: Pet5_35
+  - first:
+      213: -8817990398556761766
+    second: Pet5_36
+  - first:
+      213: -8799430926004722009
+    second: Pet5_37
+  - first:
+      213: 7393765163726745446
+    second: Pet5_38
+  - first:
+      213: 4802281879768766472
+    second: Pet5_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pet5_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 243
+        width: 55
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6896d14df7b9c37d0800000000000000
+      internalID: -2937301883630556794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 190
+        width: 46
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1937a2b630f6d4eb0800000000000000
+      internalID: -4734005572822994031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 239
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185776984098bd270800000000000000
+      internalID: 8276359392801551745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_3
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 239
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22c6dcf7c36a9c40800000000000000
+      internalID: 5519834003887538730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_4
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 239
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618a39dd0577104d0800000000000000
+      internalID: -3170121473493587946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_5
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 228
+        width: 38
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48993e015abde3ad0800000000000000
+      internalID: -2720495622885762684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_6
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 228
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d33696732b00a60800000000000000
+      internalID: 7638300919081418010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 228
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ecbcf0624b8a9180800000000000000
+      internalID: -9107814179192128285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 225
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6f9f1b359c79ef0800000000000000
+      internalID: -101391105287129396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_9
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 221
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e40e630865d2690800000000000000
+      internalID: -7625343485391909288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_10
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 131
+        width: 97
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66ded1c9f1500b80800000000000000
+      internalID: -8430648369296255382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 190
+        width: 48
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211efcd9b3dd9a640800000000000000
+      internalID: 5091844101839511826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_12
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 190
+        width: 59
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4cf159f50228f2a0800000000000000
+      internalID: -6703570636287902646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_13
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 190
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b591254a4c53c38c0800000000000000
+      internalID: -4018277648834619045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 190
+        width: 33
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0828fe0017970bf60800000000000000
+      internalID: 8048066060365038208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_15
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 190
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833fc429912342bd0800000000000000
+      internalID: -2655942794831662280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_16
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 188
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18a5522ec7e1bb60800000000000000
+      internalID: 7760238505461393434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_17
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 178
+        width: 20
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c930c82488a6640800000000000000
+      internalID: 5074017749584551003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_18
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 166
+        width: 34
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd2babde0ac5ede0800000000000000
+      internalID: -1304414351890108940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_19
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 160
+        width: 58
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640b35eabfb81d300800000000000000
+      internalID: 275154965324083270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_20
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 113
+        width: 92
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d04afb6c1e01e2a0800000000000000
+      internalID: -6710066454571892520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_21
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 113
+        width: 97
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da668a8fba73565a0800000000000000
+      internalID: -6528750873052944723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_22
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 157
+        width: 198
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ac45834f5764860800000000000000
+      internalID: 7513822720091802265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_23
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 144
+        width: 50
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2850bcca2d4a8a0800000000000000
+      internalID: -6294674739574766913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_24
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 144
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c297f5e7506776240800000000000000
+      internalID: 4784922895071541548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_25
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 15
+        width: 124
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c091970f353e20930800000000000000
+      internalID: 4108095759771572492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_26
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 10
+        width: 123
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2a2906899b57860800000000000000
+      internalID: 7527126416326042318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_27
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 5
+        width: 94
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e813764ed877d6d80800000000000000
+      internalID: -8255811090594188914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_28
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 81
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469977b8b4e6eefb0800000000000000
+      internalID: -4616631297266706076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_29
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef66a2d7284a64d0800000000000000
+      internalID: -3140618454262452249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_30
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1
+        width: 97
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa8125a6e1fd1f40800000000000000
+      internalID: 5700978676236126892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_31
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1
+        width: 97
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af2bfad00b1d93c0800000000000000
+      internalID: -4351291974482186328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_32
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 9
+        width: 77
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31adf7d44ffe54b80800000000000000
+      internalID: -8411052896493250029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_33
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 64
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b375bb57f072ec660800000000000000
+      internalID: 7407901384424249147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_34
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1
+        width: 100
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c05a9412e4465c0800000000000000
+      internalID: -4223164645690241971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_35
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5daadd9f2e40c380800000000000000
+      internalID: -8953070092793762466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_36
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 31
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a511835c37430a580800000000000000
+      internalID: -8817990398556761766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_37
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 31
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6e6e5b13422e580800000000000000
+      internalID: -8799430926004722009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_38
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 6
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f27981e3eeb9660800000000000000
+      internalID: 7393765163726745446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet5_39
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 5
+        width: 52
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80899e21de125a240800000000000000
+      internalID: 4802281879768766472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pet5_0: -2937301883630556794
+      Pet5_1: -4734005572822994031
+      Pet5_10: -8430648369296255382
+      Pet5_11: 5091844101839511826
+      Pet5_12: -6703570636287902646
+      Pet5_13: -4018277648834619045
+      Pet5_14: 8048066060365038208
+      Pet5_15: -2655942794831662280
+      Pet5_16: 7760238505461393434
+      Pet5_17: 5074017749584551003
+      Pet5_18: -1304414351890108940
+      Pet5_19: 275154965324083270
+      Pet5_2: 8276359392801551745
+      Pet5_20: -6710066454571892520
+      Pet5_21: -6528750873052944723
+      Pet5_22: 7513822720091802265
+      Pet5_23: -6294674739574766913
+      Pet5_24: 4784922895071541548
+      Pet5_25: 4108095759771572492
+      Pet5_26: 7527126416326042318
+      Pet5_27: -8255811090594188914
+      Pet5_28: -4616631297266706076
+      Pet5_29: -3140618454262452249
+      Pet5_3: 5519834003887538730
+      Pet5_30: 5700978676236126892
+      Pet5_31: -4351291974482186328
+      Pet5_32: -8411052896493250029
+      Pet5_33: 7407901384424249147
+      Pet5_34: -4223164645690241971
+      Pet5_35: -8953070092793762466
+      Pet5_36: -8817990398556761766
+      Pet5_37: -8799430926004722009
+      Pet5_38: 7393765163726745446
+      Pet5_39: 4802281879768766472
+      Pet5_4: -3170121473493587946
+      Pet5_5: -2720495622885762684
+      Pet5_6: 7638300919081418010
+      Pet5_7: -9107814179192128285
+      Pet5_8: -101391105287129396
+      Pet5_9: -7625343485391909288
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

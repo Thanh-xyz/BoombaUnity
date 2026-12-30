@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a43ecaf019a116b91c71f0d43f987a, type: 3}
+  m_Name: Hero_9
+  m_EditorClassIdentifier: 
+  id: hero_skin_9
+  heroId: 9
+  characterName: "S\xFAn Ng\u01A1 Skin 9"
+  baseHp: 70
+  hpPerLv: 55
+  baseAtk: 60
+  atkPerLv: 45
+  boomMin: 1
+  boomMax: 8
+  lengthMin: 1
+  lengthMax: 7
+  speedMin: 4
+  speedMax: 9
+  skillId: 1
+  skillName: "H\u1ED3i m\xE1u"
+  skillDesc: 
+  cooldownSec: 60
+  skillDuration: 4
+  skillValue: 50
+  moveSpeed: 4.4
+  startBombCount: 1
+  startBombRange: 2
+  characterSprite: {fileID: 0}
+  portraitSprite: {fileID: 21300000, guid: 1856835ca3870673a89f8e5ad02c430e, type: 3}
+  skillIcon: {fileID: 21300000, guid: 26823fe81eaf84e108f50551d8f9f181, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: c9c33f3ec571344f9ad518612eafb024, type: 2}

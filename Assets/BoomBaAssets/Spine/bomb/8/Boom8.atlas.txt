@@ -1,0 +1,27 @@
+
+Boom8.png
+size: 128,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 2, 2
+  size: 54, 54
+  orig: 54, 54
+  offset: 0, 0
+  index: -1
+fa
+  rotate: false
+  xy: 2, 58
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 68, 95
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

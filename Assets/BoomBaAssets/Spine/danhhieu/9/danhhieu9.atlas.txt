@@ -1,0 +1,34 @@
+
+danhhieu9.png
+size: 1024,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+nongdan/bgr
+  rotate: false
+  xy: 2, 2
+  size: 160, 57
+  orig: 160, 57
+  offset: 0, 0
+  index: -1
+nongdan/nd1
+  rotate: false
+  xy: 164, 11
+  size: 169, 48
+  orig: 169, 48
+  offset: 0, 0
+  index: -1
+nongdan/nd2
+  rotate: false
+  xy: 335, 11
+  size: 169, 48
+  orig: 169, 48
+  offset: 0, 0
+  index: -1
+nongdan/nd3
+  rotate: false
+  xy: 506, 11
+  size: 169, 48
+  orig: 169, 48
+  offset: 0, 0
+  index: -1

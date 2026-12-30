@@ -1,0 +1,48 @@
+
+Boom12.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+25
+  rotate: false
+  xy: 2, 38
+  size: 60, 70
+  orig: 60, 70
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 64, 38
+  size: 60, 70
+  orig: 60, 70
+  offset: 0, 0
+  index: -1
+bell
+  rotate: false
+  xy: 2, 2
+  size: 37, 34
+  orig: 37, 34
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: false
+  xy: 192, 45
+  size: 54, 63
+  orig: 54, 63
+  offset: 0, 0
+  index: -1
+fa
+  rotate: false
+  xy: 126, 44
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 41, 9
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

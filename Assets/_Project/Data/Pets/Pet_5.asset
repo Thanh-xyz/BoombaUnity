@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3ad805a1d80bcfbae2077deccb8c57, type: 3}
+  m_Name: Pet_5
+  m_EditorClassIdentifier: 
+  id: 5
+  petName: "Kh\u1EC9 Kh\u1EDD"
+  hp: 60
+  sHp: 17
+  atk: 40
+  sAtk: 13
+  isBike: 0
+  isFly: 0
+  skillName1: "Chu\u1ED1i nh\u01B0 \xFD"
+  skillDesc1: "S\u1EED d\u1EE5ng g\u1EADy nh\u01B0 \xFD \u0111\u1EADp xu\u1ED1ng
+    \u0111\u1EA5t theo h\u01B0\u1EDBng tr\u01B0\u1EDBc m\u1EB7t. S\xE1t th\u01B0\u01A1ng
+    40%. T\u1ED1i \u0111a 40% m\xE1u c\u1EE7a m\u1EE5c ti\xEAu. \u0110\u1ED9 r\u1ED9ng
+    3 \xF4. Th\u1EDDi gian h\u1ED3i 40s"
+  skillCooldown: 40
+  skillDuration: 0
+  lv15Bonuses: "T\u1ED1c \u0111\u1ED9 kh\u1EDFi \u0111\u1EA7u +1, Bom kh\u1EDFi \u0111\u1EA7u
+    +1"
+  lv30Bonuses: "M\xE1u +20%"
+  icon: {fileID: 21300000, guid: 20110fcf974c74b3a87be56c34e5b4b9, type: 3}
+  skillIcon: {fileID: 21300000, guid: a5c4d22935ebd75afbb065dca3812089, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: 2bcfef45ce866e8f2b13e6e448d5b549, type: 2}

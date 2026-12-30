@@ -1,0 +1,104 @@
+
+Boom56.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 464, 181
+  size: 66, 70
+  orig: 66, 70
+  offset: 0, 0
+  index: -1
+boom01
+  rotate: false
+  xy: 532, 181
+  size: 66, 70
+  orig: 66, 70
+  offset: 0, 0
+  index: -1
+fire1_01
+  rotate: false
+  xy: 68, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_04
+  rotate: true
+  xy: 2, 57
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_08
+  rotate: false
+  xy: 134, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_12
+  rotate: false
+  xy: 200, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_16
+  rotate: true
+  xy: 132, 57
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_20
+  rotate: false
+  xy: 266, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_24
+  rotate: false
+  xy: 332, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_26
+  rotate: true
+  xy: 262, 57
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_28
+  rotate: false
+  xy: 398, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+fire1_32
+  rotate: false
+  xy: 2, 123
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
+light
+  rotate: false
+  xy: 2, 2
+  size: 60, 53
+  orig: 60, 53
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 60, 53
+  orig: 60, 53
+  offset: 0, 0
+  index: -1

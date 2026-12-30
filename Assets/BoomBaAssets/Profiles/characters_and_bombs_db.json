@@ -1,0 +1,120 @@
+{
+  "characters": [
+    {
+      "id": "ti_lun",
+      "name": "Tí Lùn",
+      "base_hp": 55,
+      "hp_per_lv": 45,
+      "base_atk": 65,
+      "atk_per_lv": 55,
+      "skill_name": "Bật nhảy",
+      "skill_desc": "Nhảy qua vật cản tối đa 4 ô.",
+      "cooldown_sec": 15
+    },
+    {
+      "id": "tien_ca",
+      "name": "Tiên cá",
+      "base_hp": 55,
+      "hp_per_lv": 45,
+      "base_atk": 65,
+      "atk_per_lv": 65,
+      "skill_name": "Thôi miên",
+      "skill_desc": "Tạo 1 vùng ảnh hưởng trong 5s gây sát thương 15%, làm đối thủ bị rối loạn.",
+      "cooldown_sec": 60
+    },
+    {
+      "id": "moc_xoan",
+      "name": "Mốc Xoăn",
+      "base_hp": 60,
+      "hp_per_lv": 50,
+      "base_atk": 60,
+      "atk_per_lv": 50,
+      "skill_name": "Cuồng bạo",
+      "skill_desc": "Tăng 20% damage cho cả đội trong 30s.",
+      "cooldown_sec": 60
+    },
+    {
+      "id": "trau_tre",
+      "name": "Trẩu Tre",
+      "base_hp": 45,
+      "hp_per_lv": 30,
+      "base_atk": 75,
+      "atk_per_lv": 70,
+      "skill_name": "Lá chắn",
+      "skill_desc": "Giảm 90% sát thương nhận vào trong 5s cho cả đội.",
+      "cooldown_sec": 60
+    },
+    {
+      "id": "phe_do",
+      "name": "Phệ Dô",
+      "base_hp": 80,
+      "hp_per_lv": 70,
+      "base_atk": 40,
+      "atk_per_lv": 30,
+      "skill_name": "Bẫy gấu",
+      "skill_desc": "Đặt 1 bẫy gấu 30% sát thương.",
+      "cooldown_sec": 10
+    },
+    {
+      "id": "sun_ngo",
+      "name": "Sún Ngơ",
+      "base_hp": 65,
+      "hp_per_lv": 55,
+      "base_atk": 55,
+      "atk_per_lv": 45,
+      "skill_name": "Hồi máu",
+      "skill_desc": "Hồi 50% máu tối đa của bản thân cho cả đội.",
+      "cooldown_sec": 60
+    }
+  ],
+  "bombs": [
+    {
+      "id": "ngua_van",
+      "name": "Ngựa vằn",
+      "element": "Lửa",
+      "base_atk": 100
+    },
+    {
+      "id": "kim_tuyen",
+      "name": "Kim tuyến",
+      "element": "Cây",
+      "base_atk": 100
+    },
+    {
+      "id": "capuchino",
+      "name": "Capuchino",
+      "element": "Đất",
+      "base_atk": 100
+    },
+    {
+      "id": "bong_da",
+      "name": "Bóng đá",
+      "element": "Sét",
+      "base_atk": 100
+    },
+    {
+      "id": "buom_buom",
+      "name": "Bươm bướm",
+      "element": "Nước",
+      "base_atk": 100
+    },
+    {
+      "id": "bi_ngo",
+      "name": "Bí ngô",
+      "element": "Lửa",
+      "base_atk": 100
+    },
+    {
+      "id": "doc_duoc",
+      "name": "Độc dược",
+      "element": "Đất",
+      "base_atk": 100
+    },
+    {
+      "id": "dua_lam",
+      "name": "Dưa lam",
+      "element": "Nước",
+      "base_atk": 100
+    }
+  ]
+}

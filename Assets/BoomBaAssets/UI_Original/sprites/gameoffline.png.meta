@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 8b3a0dd78a94942bb816cfce2f84443c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9046989216219276515
+    second: gameoffline_0
+  - first:
+      213: 184714891858006925
+    second: gameoffline_1
+  - first:
+      213: 505351789491444734
+    second: gameoffline_2
+  - first:
+      213: 4022646505228149528
+    second: gameoffline_3
+  - first:
+      213: 9023804673330826441
+    second: gameoffline_4
+  - first:
+      213: -7808774126390108094
+    second: gameoffline_5
+  - first:
+      213: -4122102228372357231
+    second: gameoffline_6
+  - first:
+      213: -6885496368980488065
+    second: gameoffline_7
+  - first:
+      213: 3358089670504134882
+    second: gameoffline_8
+  - first:
+      213: -435302024125089530
+    second: gameoffline_9
+  - first:
+      213: -1737276428205204488
+    second: gameoffline_10
+  - first:
+      213: 6493096778790489120
+    second: gameoffline_11
+  - first:
+      213: 883615971224420986
+    second: gameoffline_12
+  - first:
+      213: -281255684692455794
+    second: gameoffline_13
+  - first:
+      213: -8577679650581420857
+    second: gameoffline_14
+  - first:
+      213: -2987142522320738995
+    second: gameoffline_15
+  - first:
+      213: -8338569323753678332
+    second: gameoffline_16
+  - first:
+      213: -5000377876602919568
+    second: gameoffline_17
+  - first:
+      213: 5221857353070244344
+    second: gameoffline_18
+  - first:
+      213: -1884464265915841951
+    second: gameoffline_19
+  - first:
+      213: 886891981152936200
+    second: gameoffline_20
+  - first:
+      213: -4409475863394653587
+    second: gameoffline_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gameoffline_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 910
+        width: 77
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bd578ad33a27280800000000000000
+      internalID: -9046989216219276515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 904
+        width: 102
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d83dbe9273d309200800000000000000
+      internalID: 184714891858006925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_2
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 922
+        width: 98
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbde3b66ce530700800000000000000
+      internalID: 505351789491444734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_3
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 922
+        width: 51
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81327110faf43d730800000000000000
+      internalID: 4022646505228149528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_4
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 898
+        width: 270
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ccc46c4a8efa3d70800000000000000
+      internalID: 9023804673330826441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_5
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 746
+        width: 148
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240a1410e49a1a390800000000000000
+      internalID: -7808774126390108094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_6
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 806
+        width: 269
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ff406fcd95bc6c0800000000000000
+      internalID: -4122102228372357231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_7
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 806
+        width: 270
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f701da8888dc170a0800000000000000
+      internalID: -6885496368980488065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 612
+        width: 98
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8be4e63c45a9e20800000000000000
+      internalID: 3358089670504134882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_9
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 728
+        width: 45
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609f30a8d1f75f9f0800000000000000
+      internalID: -435302024125089530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_10
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 692
+        width: 169
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb5b240b44f3e7e0800000000000000
+      internalID: -1737276428205204488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 486
+        width: 103
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c4a005e1d1c1a50800000000000000
+      internalID: 6493096778790489120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_12
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 583
+        width: 206
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7281b25b0c334c00800000000000000
+      internalID: 883615971224420986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_13
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 583
+        width: 201
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ec8d6e177c81cf0800000000000000
+      internalID: -281255684692455794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_14
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 575
+        width: 27
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c46ff5edc5f5f880800000000000000
+      internalID: -8577679650581420857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_15
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 489
+        width: 185
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45ab97d3b98b86d0800000000000000
+      internalID: -2987142522320738995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_16
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 391
+        width: 146
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a51b23163774c80800000000000000
+      internalID: -8338569323753678332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_17
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 435
+        width: 106
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0756c5a70d61b9ab0800000000000000
+      internalID: -5000377876602919568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 377
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f173859893c77840800000000000000
+      internalID: 5221857353070244344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_19
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 414
+        width: 158
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1624b260cb909d5e0800000000000000
+      internalID: -1884464265915841951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 263
+        width: 103
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80163c2de8fde4c00800000000000000
+      internalID: 886891981152936200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gameoffline_21
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 263
+        width: 102
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ae3bc80156ec2c0800000000000000
+      internalID: -4409475863394653587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gameoffline_0: -9046989216219276515
+      gameoffline_1: 184714891858006925
+      gameoffline_10: -1737276428205204488
+      gameoffline_11: 6493096778790489120
+      gameoffline_12: 883615971224420986
+      gameoffline_13: -281255684692455794
+      gameoffline_14: -8577679650581420857
+      gameoffline_15: -2987142522320738995
+      gameoffline_16: -8338569323753678332
+      gameoffline_17: -5000377876602919568
+      gameoffline_18: 5221857353070244344
+      gameoffline_19: -1884464265915841951
+      gameoffline_2: 505351789491444734
+      gameoffline_20: 886891981152936200
+      gameoffline_21: -4409475863394653587
+      gameoffline_3: 4022646505228149528
+      gameoffline_4: 9023804673330826441
+      gameoffline_5: -7808774126390108094
+      gameoffline_6: -4122102228372357231
+      gameoffline_7: -6885496368980488065
+      gameoffline_8: 3358089670504134882
+      gameoffline_9: -435302024125089530
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

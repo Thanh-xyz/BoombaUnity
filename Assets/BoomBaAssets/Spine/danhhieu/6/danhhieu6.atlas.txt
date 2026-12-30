@@ -1,0 +1,41 @@
+
+danhhieu6.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+satthu/1
+  rotate: false
+  xy: 2, 38
+  size: 223, 62
+  orig: 223, 62
+  offset: 0, 0
+  index: -1
+satthu/2
+  rotate: false
+  xy: 227, 38
+  size: 223, 62
+  orig: 223, 62
+  offset: 0, 0
+  index: -1
+satthu/4
+  rotate: false
+  xy: 452, 38
+  size: 223, 62
+  orig: 223, 62
+  offset: 0, 0
+  index: -1
+satthu/5
+  rotate: false
+  xy: 677, 38
+  size: 223, 62
+  orig: 223, 62
+  offset: 0, 0
+  index: -1
+vuapk/toe
+  rotate: true
+  xy: 2, 2
+  size: 34, 102
+  orig: 34, 102
+  offset: 0, 0
+  index: -1

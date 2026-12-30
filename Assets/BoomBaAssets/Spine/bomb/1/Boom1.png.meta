@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: c9e0ac902eae420c89f140b6d59d2a58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 119452194470743822
+    second: Boom1_0
+  - first:
+      213: 1999911234229674060
+    second: Boom1_1
+  - first:
+      213: 3721362782707289523
+    second: Boom1_2
+  - first:
+      213: -6612757928727675165
+    second: Boom1_3
+  - first:
+      213: -4442405014715106228
+    second: Boom1_4
+  - first:
+      213: -7167763846084212463
+    second: Boom1_5
+  - first:
+      213: 5027490354005847680
+    second: Boom1_6
+  - first:
+      213: 5094979199606396378
+    second: Boom1_7
+  - first:
+      213: -845804504554626186
+    second: Boom1_8
+  - first:
+      213: 1379274876412919282
+    second: Boom1_9
+  - first:
+      213: 7350208548822532109
+    second: Boom1_10
+  - first:
+      213: 5229281379062285906
+    second: Boom1_11
+  - first:
+      213: -7603002385822952290
+    second: Boom1_12
+  - first:
+      213: -6996048157508653490
+    second: Boom1_13
+  - first:
+      213: -6829413168765894125
+    second: Boom1_14
+  - first:
+      213: -5307480996933409162
+    second: Boom1_15
+  - first:
+      213: 181161355363266609
+    second: Boom1_16
+  - first:
+      213: 2483269624875945708
+    second: Boom1_17
+  - first:
+      213: -7275808695507990664
+    second: Boom1_18
+  - first:
+      213: 1088570634615403875
+    second: Boom1_19
+  - first:
+      213: -6423075841430717385
+    second: Boom1_20
+  - first:
+      213: 1348584307739897526
+    second: Boom1_21
+  - first:
+      213: 4278540218660909781
+    second: Boom1_22
+  - first:
+      213: 6567021509740724155
+    second: Boom1_23
+  - first:
+      213: -4487783375914870863
+    second: Boom1_24
+  - first:
+      213: 2752551437705622925
+    second: Boom1_25
+  - first:
+      213: -5932071925512974762
+    second: Boom1_26
+  - first:
+      213: 3247242730525625010
+    second: Boom1_27
+  - first:
+      213: -5313790476432004221
+    second: Boom1_28
+  - first:
+      213: 4163740470958806006
+    second: Boom1_29
+  - first:
+      213: -4547234297329166703
+    second: Boom1_30
+  - first:
+      213: -7217731241744462679
+    second: Boom1_31
+  - first:
+      213: -3080996067672960157
+    second: Boom1_32
+  - first:
+      213: -649167156786509576
+    second: Boom1_33
+  - first:
+      213: 4832807345405625468
+    second: Boom1_34
+  - first:
+      213: -9180125772447371257
+    second: Boom1_35
+  - first:
+      213: -6565932773261902485
+    second: Boom1_36
+  - first:
+      213: 8247655972637952433
+    second: Boom1_37
+  - first:
+      213: -2866310828528482513
+    second: Boom1_38
+  - first:
+      213: -3113255429977909818
+    second: Boom1_39
+  - first:
+      213: -5991066284870242689
+    second: Boom1_40
+  - first:
+      213: 8475140507811882928
+    second: Boom1_41
+  - first:
+      213: -7086917792997665167
+    second: Boom1_42
+  - first:
+      213: 304178106392555664
+    second: Boom1_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boom1_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 226
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fc113532168a100800000000000000
+      internalID: 119452194470743822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 213
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40a29aebac11cb10800000000000000
+      internalID: 1999911234229674060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_2
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 214
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd80a7fbbfe4a330800000000000000
+      internalID: 3721362782707289523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_3
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 209
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eef98023b3ca34a0800000000000000
+      internalID: -6612757928727675165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 214
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cfd7d0d286952c0800000000000000
+      internalID: -4442405014715106228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_5
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 206
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119434822ccf68c90800000000000000
+      internalID: -7167763846084212463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_6
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 159
+        width: 65
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ea83617db35c540800000000000000
+      internalID: 5027490354005847680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_7
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 159
+        width: 60
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad51b82769005b640800000000000000
+      internalID: 5094979199606396378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 207
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673a89cc8491344f0800000000000000
+      internalID: -845804504554626186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_9
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 203
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd7630413b242310800000000000000
+      internalID: 1379274876412919282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_10
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 193
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d004b996bbf210660800000000000000
+      internalID: 7350208548822532109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_11
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 199
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256829555b3229840800000000000000
+      internalID: 5229281379062285906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_12
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 183
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e94539ecc95bc7690800000000000000
+      internalID: -7603002385822952290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_13
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 185
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4eab24744b09ee90800000000000000
+      internalID: -6996048157508653490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_14
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 170
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312855328ec0931a0800000000000000
+      internalID: -6829413168765894125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_15
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 176
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676e5ad472a0856b0800000000000000
+      internalID: -5307480996933409162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 155
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130b479fa4d938200800000000000000
+      internalID: 181161355363266609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_17
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 161
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee8f302198567220800000000000000
+      internalID: 2483269624875945708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_18
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 154
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8774c825a82270b90800000000000000
+      internalID: -7275808695507990664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_19
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 150
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3653c2589316b1f00800000000000000
+      internalID: 1088570634615403875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_20
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 138
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73cf02a9d86acd6a0800000000000000
+      internalID: -6423075841430717385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_21
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 147
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bea084684227b210800000000000000
+      internalID: 1348584307739897526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_22
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 143
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2718209ad606b30800000000000000
+      internalID: 4278540218660909781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_23
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 145
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbff170054fb22b50800000000000000
+      internalID: 6567021509740724155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_24
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 143
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7d0b10cc038b1c0800000000000000
+      internalID: -4487783375914870863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_25
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 90
+        width: 69
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d853f6ee2f6033620800000000000000
+      internalID: 2752551437705622925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_26
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 136
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e4bb1630c0dada0800000000000000
+      internalID: -5932071925512974762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_27
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 133
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba037c0f06801d20800000000000000
+      internalID: 3247242730525625010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_28
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 87
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38baa6127bf9146b0800000000000000
+      internalID: -5313790476432004221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 133
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3da6cd5e398c930800000000000000
+      internalID: 4163740470958806006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_30
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 64
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196d835bf7af4e0c0800000000000000
+      internalID: -4547234297329166703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_31
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 74
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac05934da775db90800000000000000
+      internalID: -7217731241744462679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_32
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 59
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3635af7766a1e35d0800000000000000
+      internalID: -3080996067672960157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_33
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 57
+        width: 34
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8c3eb09e1bdf6f0800000000000000
+      internalID: -649167156786509576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 9
+        width: 48
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c740dc2eca4911340800000000000000
+      internalID: 4832807345405625468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_35
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 66
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700bdd39f34a99080800000000000000
+      internalID: -9180125772447371257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_36
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1
+        width: 78
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6df0a63eee11e4a0800000000000000
+      internalID: -6565932773261902485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_37
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 1
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9c6beb86f857270800000000000000
+      internalID: 8247655972637952433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_38
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 57
+        width: 55
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2744b1ec71d838d0800000000000000
+      internalID: -2866310828528482513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_39
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 10
+        width: 48
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c55c116eae7bc4d0800000000000000
+      internalID: -3113255429977909818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_40
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 55
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e6d78b4f47bdca0800000000000000
+      internalID: -5991066284870242689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_41
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1
+        width: 55
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7a6ad736fbd9570800000000000000
+      internalID: 8475140507811882928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_42
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1769afbb0d536ad90800000000000000
+      internalID: -7086917792997665167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom1_43
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 1
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090bafb4068a83400800000000000000
+      internalID: 304178106392555664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boom1_0: 119452194470743822
+      Boom1_1: 1999911234229674060
+      Boom1_10: 7350208548822532109
+      Boom1_11: 5229281379062285906
+      Boom1_12: -7603002385822952290
+      Boom1_13: -6996048157508653490
+      Boom1_14: -6829413168765894125
+      Boom1_15: -5307480996933409162
+      Boom1_16: 181161355363266609
+      Boom1_17: 2483269624875945708
+      Boom1_18: -7275808695507990664
+      Boom1_19: 1088570634615403875
+      Boom1_2: 3721362782707289523
+      Boom1_20: -6423075841430717385
+      Boom1_21: 1348584307739897526
+      Boom1_22: 4278540218660909781
+      Boom1_23: 6567021509740724155
+      Boom1_24: -4487783375914870863
+      Boom1_25: 2752551437705622925
+      Boom1_26: -5932071925512974762
+      Boom1_27: 3247242730525625010
+      Boom1_28: -5313790476432004221
+      Boom1_29: 4163740470958806006
+      Boom1_3: -6612757928727675165
+      Boom1_30: -4547234297329166703
+      Boom1_31: -7217731241744462679
+      Boom1_32: -3080996067672960157
+      Boom1_33: -649167156786509576
+      Boom1_34: 4832807345405625468
+      Boom1_35: -9180125772447371257
+      Boom1_36: -6565932773261902485
+      Boom1_37: 8247655972637952433
+      Boom1_38: -2866310828528482513
+      Boom1_39: -3113255429977909818
+      Boom1_4: -4442405014715106228
+      Boom1_40: -5991066284870242689
+      Boom1_41: 8475140507811882928
+      Boom1_42: -7086917792997665167
+      Boom1_43: 304178106392555664
+      Boom1_5: -7167763846084212463
+      Boom1_6: 5027490354005847680
+      Boom1_7: 5094979199606396378
+      Boom1_8: -845804504554626186
+      Boom1_9: 1379274876412919282
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

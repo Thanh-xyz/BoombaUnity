@@ -1,0 +1,873 @@
+fileFormatVersion: 2
+guid: a1b76f2d489965ab5904c72c6e6be9b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7036692851130325551
+    second: thuyen_chien_atlat_0
+  - first:
+      213: -2937407005065178588
+    second: thuyen_chien_atlat_1
+  - first:
+      213: -4551131287561738555
+    second: thuyen_chien_atlat_2
+  - first:
+      213: -2845203963052040358
+    second: thuyen_chien_atlat_3
+  - first:
+      213: -4349390216484286150
+    second: thuyen_chien_atlat_4
+  - first:
+      213: 4098826219645532697
+    second: thuyen_chien_atlat_5
+  - first:
+      213: -2487060570175778122
+    second: thuyen_chien_atlat_6
+  - first:
+      213: -6542317336887803138
+    second: thuyen_chien_atlat_7
+  - first:
+      213: -2870283489896467318
+    second: thuyen_chien_atlat_8
+  - first:
+      213: -2323932973200225703
+    second: thuyen_chien_atlat_9
+  - first:
+      213: 3905957896397066827
+    second: thuyen_chien_atlat_10
+  - first:
+      213: 7739233148692840741
+    second: thuyen_chien_atlat_11
+  - first:
+      213: -7957221418470268752
+    second: thuyen_chien_atlat_12
+  - first:
+      213: -1490804641437546095
+    second: thuyen_chien_atlat_13
+  - first:
+      213: -7524686726381123863
+    second: thuyen_chien_atlat_14
+  - first:
+      213: 2005888600542585810
+    second: thuyen_chien_atlat_15
+  - first:
+      213: -3641739430989745988
+    second: thuyen_chien_atlat_16
+  - first:
+      213: -8306681092046350628
+    second: thuyen_chien_atlat_17
+  - first:
+      213: -1400346567707146421
+    second: thuyen_chien_atlat_18
+  - first:
+      213: -7166785359418070720
+    second: thuyen_chien_atlat_19
+  - first:
+      213: -8519601572259618043
+    second: thuyen_chien_atlat_20
+  - first:
+      213: 6666755173998229303
+    second: thuyen_chien_atlat_21
+  - first:
+      213: -8408297988389117866
+    second: thuyen_chien_atlat_22
+  - first:
+      213: -5678683806201852772
+    second: thuyen_chien_atlat_23
+  - first:
+      213: -4423067859685883378
+    second: thuyen_chien_atlat_24
+  - first:
+      213: 7268031876870513486
+    second: thuyen_chien_atlat_25
+  - first:
+      213: 9188227830242969507
+    second: thuyen_chien_atlat_26
+  - first:
+      213: -6941872138773508621
+    second: thuyen_chien_atlat_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 55
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Background_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e865b065c38b7ee03b24746047ed076f
+      internalID: 1950377097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21953cafe2836d9cdbbaab5f08849458
+      internalID: 2052228533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa92a56029cdcd17aa6e0d3e882cc2f
+      internalID: -673575153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_4
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2948c38fb41f30fd81082ebe16c33d2
+      internalID: 1691282227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a3737ceb7811e4e38d4f3a1ceb7f89a
+      internalID: -1253990650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 833c61ed14a38d23c8a3b62d67b69e00
+      internalID: -895325501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_7
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0576e886232577b9a86a1401f6dc8bb5
+      internalID: -39687137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_8
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa597104d59b0d16b943abc761d54f1e
+      internalID: -1651745009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Background_9
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 3
+        width: 55
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6612bd10de5c49fe85b9f45a2e46a71
+      internalID: -1667419234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 61
+        width: 55
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3716216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb0a2a99bc7b01039ae1c89f30333db
+      internalID: -391360348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_10
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 3
+        width: 55
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0.35714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9cc877c0d983d2a8b7e3aba7618ae9
+      internalID: -54466368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_11
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 3
+        width: 55
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0.35714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61f8a7f8803b34661a47aef206caf21f
+      internalID: -327782576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 152
+        width: 110
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.18707483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6f867aa9d2b6d1debf91edaeca61212
+      internalID: -1289048383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_13
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 157
+        width: 176
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1388889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c823f3c21b61b5f99cbaafe1bb6f0d
+      internalID: -1379116086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 61
+        width: 56
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3716216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da43c0b71357d7590b1be313242d5745
+      internalID: 421200578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 61
+        width: 56
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3716216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d26ce492d0c6035ad8f14f626b20e0
+      internalID: 1442767698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_4
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 61
+        width: 55
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3716216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1dd2d17843978128b449f9276471523
+      internalID: 2059892286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 60
+        width: 55
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e156c85d431bc88c992f1bb24094af29
+      internalID: 103468813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 60
+        width: 56
+        height: 85
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32352942}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0da68e4286a704983a277cd26fca53d6
+      internalID: -154617025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_7
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 60
+        width: 56
+        height: 87
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31609195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65fcea056d55f082b175b69e0d27265
+      internalID: 1177751614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_8
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 60
+        width: 55
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 505cd0b3479a9311086783c245168134
+      internalID: 379644118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stone_9
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 60
+        width: 56
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1a8661f68d6cac18b35a520ece735a
+      internalID: -1723755064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_1
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 2
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7c206ffcc7bfa02a53c860fb986cc1
+      internalID: -1479797339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_2
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 2
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5, y: 0.41044775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0217a1cf86776dd2590769a490385326
+      internalID: -1172623126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_3
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 3
+        width: 55
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39855072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1d698d40fe3a73d29ee19a224d0274e
+      internalID: 1467375839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_4
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 3
+        width: 55
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39855072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d6592e3524a10ecb7c855480ac4313
+      internalID: 1268887777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_5
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 3
+        width: 55
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39855072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47622887debf8ba41a2bc59c8c54fae5
+      internalID: -1327416027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wood_6
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 3
+        width: 55
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39855072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe977773f7b8d9ab7b9ee7695ff7bd2b
+      internalID: 274033624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bd19dcd1af352a6e08e5998a7c6a8d24
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Background_1: 1950377097
+      Background_2: 2052228533
+      Background_3: -673575153
+      Background_4: 1691282227
+      Background_5: -1253990650
+      Background_6: -895325501
+      Background_7: -39687137
+      Background_8: -1651745009
+      Background_9: -1667419234
+      Stone_1: -391360348
+      Stone_10: -54466368
+      Stone_11: -327782576
+      Stone_12: -1289048383
+      Stone_13: -1379116086
+      Stone_2: 421200578
+      Stone_3: 1442767698
+      Stone_4: 2059892286
+      Stone_5: 103468813
+      Stone_6: -154617025
+      Stone_7: 1177751614
+      Stone_8: 379644118
+      Stone_9: -1723755064
+      Wood_1: -1479797339
+      Wood_2: -1172623126
+      Wood_3: 1467375839
+      Wood_4: 1268887777
+      Wood_5: -1327416027
+      Wood_6: 274033624
+      thuyen_chien_atlat_0: -7036692851130325551
+      thuyen_chien_atlat_1: -2937407005065178588
+      thuyen_chien_atlat_10: 3905957896397066827
+      thuyen_chien_atlat_11: 7739233148692840741
+      thuyen_chien_atlat_12: -7957221418470268752
+      thuyen_chien_atlat_13: -1490804641437546095
+      thuyen_chien_atlat_14: -7524686726381123863
+      thuyen_chien_atlat_15: 2005888600542585810
+      thuyen_chien_atlat_16: -3641739430989745988
+      thuyen_chien_atlat_17: -8306681092046350628
+      thuyen_chien_atlat_18: -1400346567707146421
+      thuyen_chien_atlat_19: -7166785359418070720
+      thuyen_chien_atlat_2: -4551131287561738555
+      thuyen_chien_atlat_20: -8519601572259618043
+      thuyen_chien_atlat_21: 6666755173998229303
+      thuyen_chien_atlat_22: -8408297988389117866
+      thuyen_chien_atlat_23: -5678683806201852772
+      thuyen_chien_atlat_24: -4423067859685883378
+      thuyen_chien_atlat_25: 7268031876870513486
+      thuyen_chien_atlat_26: 9188227830242969507
+      thuyen_chien_atlat_27: -6941872138773508621
+      thuyen_chien_atlat_3: -2845203963052040358
+      thuyen_chien_atlat_4: -4349390216484286150
+      thuyen_chien_atlat_5: 4098826219645532697
+      thuyen_chien_atlat_6: -2487060570175778122
+      thuyen_chien_atlat_7: -6542317336887803138
+      thuyen_chien_atlat_8: -2870283489896467318
+      thuyen_chien_atlat_9: -2323932973200225703
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

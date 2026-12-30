@@ -1,0 +1,76 @@
+
+Pet100.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bear/bodyfont
+  rotate: false
+  xy: 154, 70
+  size: 65, 47
+  orig: 65, 47
+  offset: 0, 0
+  index: -1
+bear/bodyside
+  rotate: false
+  xy: 154, 17
+  size: 47, 51
+  orig: 47, 51
+  offset: 0, 0
+  index: -1
+bear/bong
+  rotate: true
+  xy: 314, 78
+  size: 39, 41
+  orig: 39, 41
+  offset: 0, 0
+  index: -1
+bear/head1
+  rotate: false
+  xy: 399, 81
+  size: 40, 36
+  orig: 40, 36
+  offset: 0, 0
+  index: -1
+bear/head2
+  rotate: false
+  xy: 269, 80
+  size: 43, 37
+  orig: 43, 37
+  offset: 0, 0
+  index: -1
+bear/leg2
+  rotate: false
+  xy: 471, 86
+  size: 18, 31
+  orig: 18, 31
+  offset: 0, 0
+  index: -1
+bear/leg3
+  rotate: false
+  xy: 357, 78
+  size: 40, 39
+  orig: 40, 39
+  offset: 0, 0
+  index: -1
+bear/legside
+  rotate: false
+  xy: 441, 83
+  size: 28, 34
+  orig: 28, 34
+  offset: 0, 0
+  index: -1
+bear/shad
+  rotate: false
+  xy: 221, 79
+  size: 46, 38
+  orig: 46, 38
+  offset: 0, 0
+  index: -1
+bear/smoke1a
+  rotate: true
+  xy: 2, 2
+  size: 115, 150
+  orig: 115, 150
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,55 @@
+
+Boom14.png
+size: 128,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 2, 2
+  size: 57, 57
+  orig: 57, 57
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 61, 17
+  size: 27, 27
+  orig: 27, 27
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 2, 61
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+glass
+  rotate: false
+  xy: 68, 75
+  size: 51, 50
+  orig: 51, 50
+  offset: 0, 0
+  index: -1
+hightlight
+  rotate: false
+  xy: 61, 2
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+poc
+  rotate: true
+  xy: 90, 16
+  size: 28, 22
+  orig: 28, 22
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 68, 46
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

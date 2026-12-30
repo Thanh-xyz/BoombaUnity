@@ -1,0 +1,149 @@
+using BoomBa.Core;
+using Spine.Unity;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace BoomBa.UI
+{
+    public class LoginSceneController : MonoBehaviour
+    {
+        [Header("Audio")]
+        public AudioClip bgmClip;
+        public AudioClip clickClip;
+        private AudioSource _bgmSource;
+        private AudioSource _sfxSource;
+
+        [Header("Main Login")]
+        public Button playNowButton;
+        public Text welcomeStatusText;
+
+        [Header("PopupSelectCharacter (First-Time)")]
+        public GameObject selectCharPopup;
+        public Button girlSunNgoButton;     // id = 1 (Sún Ngơ)
+        public Button boyMocXoanButton;     // id = 3 (Mốc Xoăn)
+        public Image girlSelectionBorder;
+        public Image boySelectionBorder;
+        public InputField nameInputField;
+        public Text errorText;
+        public Button confirmCharButton;
+        public Button closePopupButton;
+        public SkeletonGraphic previewHeroSpine;
+        public SkeletonDataAsset girlSkeletonAsset;
+        public SkeletonDataAsset boySkeletonAsset;
+
+        private int _chosenStarterHeroId = 1;
+
+        private void Awake()
+        {
+            Time.timeScale = 1f;
+            _bgmSource = gameObject.AddComponent<AudioSource>();
+            _bgmSource.loop = true;
+            _bgmSource.volume = 0.35f;
+            _sfxSource = gameObject.AddComponent<AudioSource>();
+            _sfxSource.volume = 0.85f;
+        }
+
+        private void Start()
+        {
+            if (bgmClip != null)
+            {
+                _bgmSource.clip = bgmClip;
+                _bgmSource.Play();
+            }
+
+            if (playNowButton != null)
+                playNowButton.onClick.AddListener(OnPlayNowClicked);
+            if (girlSunNgoButton != null)
+                girlSunNgoButton.onClick.AddListener(() => SelectStarter(1));
+            if (boyMocXoanButton != null)
+                boyMocXoanButton.onClick.AddListener(() => SelectStarter(3));
+            if (confirmCharButton != null)
+                confirmCharButton.onClick.AddListener(OnConfirmCharacter);
+            if (closePopupButton != null)
+                closePopupButton.onClick.AddListener(() => { PlayClick(); if (selectCharPopup != null) selectCharPopup.SetActive(false); });
+
+            if (selectCharPopup != null)
+                selectCharPopup.SetActive(false);
+            if (errorText != null)
+                errorText.text = "";
+
+            if (welcomeStatusText != null)
+            {
+                string saved = GameSessionConfig.PlayerName;
+                welcomeStatusText.text = string.IsNullOrEmpty(saved)
+                    ? "Chào mừng tới BoomBa! Nhấn 'CHƠI NGAY' để tạo nhân vật."
+                    : $"Xin chào, {saved}! Nhấn 'CHƠI NGAY' để vào Sảnh.";
+            }
+
+            SelectStarter(1);
+        }
+
+        private void PlayClick()
+        {
+            if (clickClip != null && _sfxSource != null)
+                _sfxSource.PlayOneShot(clickClip);
+        }
+
+        public void OnPlayNowClicked()
+        {
+            PlayClick();
+            if (string.IsNullOrWhiteSpace(GameSessionConfig.PlayerName))
+            {
+                if (selectCharPopup != null)
+                {
+                    selectCharPopup.SetActive(true);
+                    if (errorText != null) errorText.text = "";
+                }
+                else
+                {
+                    GameSessionConfig.PlayerName = "Boomer";
+                    SceneLoadingOverlay.LoadScene(GameSessionConfig.LobbySceneName);
+                }
+            }
+            else
+            {
+                SceneLoadingOverlay.LoadScene(GameSessionConfig.LobbySceneName);
+            }
+        }
+
+        public void SelectStarter(int heroId)
+        {
+            PlayClick();
+            _chosenStarterHeroId = heroId;
+            if (girlSelectionBorder != null)
+                girlSelectionBorder.color = (heroId == 1) ? Color.yellow : new Color(1f, 1f, 1f, 0.35f);
+            if (boySelectionBorder != null)
+                boySelectionBorder.color = (heroId == 3) ? Color.yellow : new Color(1f, 1f, 1f, 0.35f);
+            if (previewHeroSpine != null)
+            {
+                var skel = (heroId == 3 && boySkeletonAsset != null) ? boySkeletonAsset : girlSkeletonAsset;
+                if (skel != null)
+                {
+                    previewHeroSpine.skeletonDataAsset = skel;
+                    if (skel.atlasAssets != null && skel.atlasAssets.Length > 0 && skel.atlasAssets[0] != null &&
+                        skel.atlasAssets[0].materials != null && skel.atlasAssets[0].materials.Length > 0)
+                        previewHeroSpine.material = skel.atlasAssets[0].materials[0];
+                    previewHeroSpine.startingAnimation = "Idle_Down";
+                    previewHeroSpine.startingLoop = true;
+                    previewHeroSpine.Initialize(true);
+                }
+            }
+        }
+
+        public void OnConfirmCharacter()
+        {
+            PlayClick();
+            string entered = nameInputField != null ? nameInputField.text.Trim() : "";
+            if (string.IsNullOrEmpty(entered))
+            {
+                if (errorText != null) errorText.text = "Vui lòng nhập tên nhân vật!";
+                return;
+            }
+
+            GameSessionConfig.PlayerName = entered;
+            GameSessionConfig.SelectedHeroId = _chosenStarterHeroId;
+            SceneLoadingOverlay.LoadScene(GameSessionConfig.LobbySceneName);
+        }
+    }
+}

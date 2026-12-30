@@ -1,0 +1,34 @@
+
+UFO2.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+light1
+  rotate: false
+  xy: 220, 2
+  size: 98, 47
+  orig: 98, 47
+  offset: 0, 0
+  index: -1
+light2
+  rotate: false
+  xy: 220, 51
+  size: 199, 54
+  orig: 199, 54
+  offset: 0, 0
+  index: -1
+light3
+  rotate: true
+  xy: 421, 39
+  size: 66, 83
+  orig: 66, 83
+  offset: 0, 0
+  index: -1
+ufo1
+  rotate: false
+  xy: 2, 18
+  size: 216, 87
+  orig: 216, 87
+  offset: 0, 0
+  index: -1

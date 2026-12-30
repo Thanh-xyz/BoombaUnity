@@ -1,0 +1,55 @@
+
+Boom31.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+10
+  rotate: false
+  xy: 230, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 2, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: false
+  xy: 2, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+7
+  rotate: false
+  xy: 59, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+8
+  rotate: false
+  xy: 116, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+9
+  rotate: false
+  xy: 173, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 287, 30
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

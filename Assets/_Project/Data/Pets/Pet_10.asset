@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3ad805a1d80bcfbae2077deccb8c57, type: 3}
+  m_Name: Pet_10
+  m_EditorClassIdentifier: 
+  id: 10
+  petName: "Heo H\u01A1\u0301n"
+  hp: 55
+  sHp: 16
+  atk: 45
+  sAtk: 14
+  isBike: 1
+  isFly: 0
+  skillName1: "R\u1EA3i bomb"
+  skillDesc1: "N\xE9m 5 qu\u1EA3 bomb + s\u1ED1 bomb \u0111ang c\xF3 v\u1EC1 ph\xEDa
+    tr\u01B0\u1EDBc. Th\u1EDDi gian h\u1ED3i 45s"
+  skillCooldown: 35
+  skillDuration: 8
+  lv15Bonuses: "Bomb kh\u1EDFi \u0111\u1EA7u +1, Bomb t\u1ED1i \u0111a +1"
+  lv30Bonuses: "M\xE1u + 15%, s\xE1t th\u01B0\u01A1ng + 5%"
+  icon: {fileID: 21300000, guid: f14ff5a2e81bf875a86d4303a200811c, type: 3}
+  skillIcon: {fileID: 21300000, guid: 85b2e07a681534dab891c84d220e502b, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: b2f3f7646a3e8946a8adcf46b904d8d7, type: 2}

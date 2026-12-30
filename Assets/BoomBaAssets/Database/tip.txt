@@ -1,0 +1,8 @@
+﻿[{"id":1,"desc":"Tinh luyện bom để tăng sức công phá"},
+{"id":2,"desc":"Mỗi thú cưng đều có kĩ năng đặc biệt"},
+{"id":3,"desc":"Thú cưng ở cấp độ 15 và 30 sẽ có thêm 1 kĩ năng"},
+{"id":4,"desc":"Rùa ú nu có thể nhìn thấy tàng hình"},
+{"id":5,"desc":"Hợp thành trang bị hay thú cưng khi đủ mảnh ghép"},
+{"id":6,"desc":"Thứ hạng càng cao thì phần thưởng càng lớn"},
+{"id":7,"desc":"Mỗi khi lên cấp sẽ tăng 15 điểm máu và 15 điểm tấn công"},
+{"id":8,"desc":"Cửa hàng thanh lý là nơi hệ thống mua lại đồ của bạn"}]

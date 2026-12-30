@@ -1,0 +1,41 @@
+
+Boom48.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 332, 60
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+toe1
+  rotate: false
+  xy: 2, 31
+  size: 108, 84
+  orig: 108, 84
+  offset: 0, 0
+  index: -1
+toe2
+  rotate: false
+  xy: 112, 31
+  size: 108, 84
+  orig: 108, 84
+  offset: 0, 0
+  index: -1
+toe3
+  rotate: false
+  xy: 222, 31
+  size: 108, 84
+  orig: 108, 84
+  offset: 0, 0
+  index: -1

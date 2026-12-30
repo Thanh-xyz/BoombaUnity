@@ -1,0 +1,20 @@
+
+danhhieu4.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+tayto/dam
+  rotate: false
+  xy: 2, 44
+  size: 206, 74
+  orig: 206, 74
+  offset: 0, 0
+  index: -1
+tayto/tayt
+  rotate: false
+  xy: 2, 2
+  size: 155, 40
+  orig: 155, 40
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a43ecaf019a116b91c71f0d43f987a, type: 3}
+  m_Name: Hero_4
+  m_EditorClassIdentifier: 
+  id: hero_4
+  heroId: 4
+  characterName: "Ph\u1EC7 D\xF4"
+  baseHp: 80
+  hpPerLv: 70
+  baseAtk: 40
+  atkPerLv: 30
+  boomMin: 2
+  boomMax: 10
+  lengthMin: 1
+  lengthMax: 9
+  speedMin: 4
+  speedMax: 7
+  skillId: 4
+  skillName: "B\u1EABy g\u1EA5u"
+  skillDesc: 
+  cooldownSec: 10
+  skillDuration: 4
+  skillValue: 50
+  moveSpeed: 4.3999996
+  startBombCount: 2
+  startBombRange: 1
+  characterSprite: {fileID: 0}
+  portraitSprite: {fileID: 21300000, guid: 6e2bc74e9d27cefb8bc0baf72d66109d, type: 3}
+  skillIcon: {fileID: 21300000, guid: 572fdc0e537d984e9a53da30b82a0641, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: affe7d0b74f12604697337e7745c43ea, type: 2}

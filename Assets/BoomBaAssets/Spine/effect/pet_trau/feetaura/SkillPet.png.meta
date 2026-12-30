@@ -1,0 +1,1235 @@
+fileFormatVersion: 2
+guid: 8e9c24b1209595fadbbc74d2185b9303
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4172275796387664789
+    second: SkillPet_0
+  - first:
+      213: -6927771948373455445
+    second: SkillPet_1
+  - first:
+      213: 3028942569871406480
+    second: SkillPet_2
+  - first:
+      213: -8139788541530010560
+    second: SkillPet_3
+  - first:
+      213: 8827847118309798445
+    second: SkillPet_4
+  - first:
+      213: -2855479370963589171
+    second: SkillPet_5
+  - first:
+      213: 6434838031710379203
+    second: SkillPet_6
+  - first:
+      213: -5903238138347474453
+    second: SkillPet_7
+  - first:
+      213: 3788166660210704908
+    second: SkillPet_8
+  - first:
+      213: -4535098302681507012
+    second: SkillPet_9
+  - first:
+      213: 6283928628457209708
+    second: SkillPet_10
+  - first:
+      213: 8118522394234361994
+    second: SkillPet_11
+  - first:
+      213: 3669819306867583607
+    second: SkillPet_12
+  - first:
+      213: -2258278165532286030
+    second: SkillPet_13
+  - first:
+      213: 5076477333061954708
+    second: SkillPet_14
+  - first:
+      213: -2747691503285622650
+    second: SkillPet_15
+  - first:
+      213: -1610824746917111185
+    second: SkillPet_16
+  - first:
+      213: 5747016765974907305
+    second: SkillPet_17
+  - first:
+      213: 8135684026200775060
+    second: SkillPet_18
+  - first:
+      213: 4311239121927496667
+    second: SkillPet_19
+  - first:
+      213: 8767564538521453166
+    second: SkillPet_20
+  - first:
+      213: -1801223919170304009
+    second: SkillPet_21
+  - first:
+      213: 1840681421736639908
+    second: SkillPet_22
+  - first:
+      213: -2254683888064056088
+    second: SkillPet_23
+  - first:
+      213: -1444114318313998033
+    second: SkillPet_24
+  - first:
+      213: -8325804438979703202
+    second: SkillPet_25
+  - first:
+      213: -5679088607954078507
+    second: SkillPet_26
+  - first:
+      213: -6111636903623605899
+    second: SkillPet_27
+  - first:
+      213: -694222267129246031
+    second: SkillPet_28
+  - first:
+      213: -5870508621030576683
+    second: SkillPet_29
+  - first:
+      213: -949391865772713385
+    second: SkillPet_30
+  - first:
+      213: 2520956983963620069
+    second: SkillPet_31
+  - first:
+      213: -3328968456064539293
+    second: SkillPet_32
+  - first:
+      213: 4625859558236303111
+    second: SkillPet_33
+  - first:
+      213: -6050674637787594893
+    second: SkillPet_34
+  - first:
+      213: 8245005410558876407
+    second: SkillPet_35
+  - first:
+      213: 7928891721951991102
+    second: SkillPet_36
+  - first:
+      213: 4745085847243103713
+    second: SkillPet_37
+  - first:
+      213: -3979364905001159092
+    second: SkillPet_38
+  - first:
+      213: -7953420241558912617
+    second: SkillPet_39
+  - first:
+      213: 1708066433967614005
+    second: SkillPet_40
+  - first:
+      213: -7392980283955001674
+    second: SkillPet_41
+  - first:
+      213: 8859779493599818983
+    second: SkillPet_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SkillPet_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 344
+        width: 162
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c6a53d4491916c0800000000000000
+      internalID: -4172275796387664789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_1
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 343
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: badc84c2e1c9bdf90800000000000000
+      internalID: -6927771948373455445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_2
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 472
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0957e322837f80a20800000000000000
+      internalID: 3028942569871406480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_3
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 391
+        width: 103
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c0f4ba279a90f80800000000000000
+      internalID: -8139788541530010560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_4
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 392
+        width: 97
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22bf42ae20d28a70800000000000000
+      internalID: 8827847118309798445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_5
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 431
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7624e14ac4f58d0800000000000000
+      internalID: -2855479370963589171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_6
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 411
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc554bb8132d4950800000000000000
+      internalID: 6434838031710379203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_7
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 425
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1b24b903c731ea0800000000000000
+      internalID: -5903238138347474453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_8
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 411
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0246d3c185429430800000000000000
+      internalID: 3788166660210704908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_9
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 408
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b11372f181011c0800000000000000
+      internalID: -4535098302681507012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_10
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 376
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f791d3bcff43750800000000000000
+      internalID: 6283928628457209708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_11
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 285
+        width: 98
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8894619a19caa070800000000000000
+      internalID: 8118522394234361994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_12
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 285
+        width: 98
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a66bf4731dde230800000000000000
+      internalID: 3669819306867583607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_13
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 357
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b36d6b29fbf8a0e0800000000000000
+      internalID: -2258278165532286030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 178
+        width: 158
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49cea73fc35437640800000000000000
+      internalID: 5076477333061954708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_15
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 175
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6882d4ab22d3ed9d0800000000000000
+      internalID: -2747691503285622650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_16
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 175
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ad89c5d6335a9e0800000000000000
+      internalID: -1610824746917111185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_17
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 176
+        width: 95
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a90626bc4181cf40800000000000000
+      internalID: 5747016765974907305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_18
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 175
+        width: 101
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49954826481c7e070800000000000000
+      internalID: 8135684026200775060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_19
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 225
+        width: 93
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd36144b32994db30800000000000000
+      internalID: 4311239121927496667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_20
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 18
+        width: 125
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6202e7ce75aca970800000000000000
+      internalID: 8767564538521453166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_21
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 142
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7cae88364c007e0800000000000000
+      internalID: -1801223919170304009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_22
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 9
+        width: 160
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4adf54f200a6b8910800000000000000
+      internalID: 1840681421736639908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_23
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 7
+        width: 164
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4352b13f0c5b0e0800000000000000
+      internalID: -2254683888064056088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_24
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 132
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29b6d1cda975fbe0800000000000000
+      internalID: -1444114318313998033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_25
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 117
+        width: 97
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e8e3989fcc47c80800000000000000
+      internalID: -8325804438979703202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_26
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 117
+        width: 91
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4fdea0003df21b0800000000000000
+      internalID: -5679088607954078507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_27
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 98
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571c853fd9a1f2ba0800000000000000
+      internalID: -6111636903623605899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_28
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 100
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be4894b680ad56f0800000000000000
+      internalID: -694222267129246031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_29
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 92
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddaa903383c78ea0800000000000000
+      internalID: -5870508621030576683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_30
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 9
+        width: 95
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ad8ffc02513d2f0800000000000000
+      internalID: -949391865772713385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_31
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 8
+        width: 102
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e21133350d3cf220800000000000000
+      internalID: 2520956983963620069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_32
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 7
+        width: 100
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365eacba3d02dc1d0800000000000000
+      internalID: -3328968456064539293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_33
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 59
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f258562ca523040800000000000000
+      internalID: 4625859558236303111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_34
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 71
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f743b897fa70ca0800000000000000
+      internalID: -6050674637787594893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_35
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 72
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa198bacb42c6270800000000000000
+      internalID: 8245005410558876407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_36
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 51
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35db751305190e60800000000000000
+      internalID: 7928891721951991102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_37
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 60
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed98a1007ee9d140800000000000000
+      internalID: 4745085847243103713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_38
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 39
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46ffb5d3b476c8c0800000000000000
+      internalID: -3979364905001159092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_39
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 42
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791ca78ed66cf9190800000000000000
+      internalID: -7953420241558912617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_40
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 25
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53868693f5544b710800000000000000
+      internalID: 1708066433967614005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_41
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 18
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b64567f99bd66990800000000000000
+      internalID: -7392980283955001674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillPet_42
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 26
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4be40228244fa70800000000000000
+      internalID: 8859779493599818983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SkillPet_0: -4172275796387664789
+      SkillPet_1: -6927771948373455445
+      SkillPet_10: 6283928628457209708
+      SkillPet_11: 8118522394234361994
+      SkillPet_12: 3669819306867583607
+      SkillPet_13: -2258278165532286030
+      SkillPet_14: 5076477333061954708
+      SkillPet_15: -2747691503285622650
+      SkillPet_16: -1610824746917111185
+      SkillPet_17: 5747016765974907305
+      SkillPet_18: 8135684026200775060
+      SkillPet_19: 4311239121927496667
+      SkillPet_2: 3028942569871406480
+      SkillPet_20: 8767564538521453166
+      SkillPet_21: -1801223919170304009
+      SkillPet_22: 1840681421736639908
+      SkillPet_23: -2254683888064056088
+      SkillPet_24: -1444114318313998033
+      SkillPet_25: -8325804438979703202
+      SkillPet_26: -5679088607954078507
+      SkillPet_27: -6111636903623605899
+      SkillPet_28: -694222267129246031
+      SkillPet_29: -5870508621030576683
+      SkillPet_3: -8139788541530010560
+      SkillPet_30: -949391865772713385
+      SkillPet_31: 2520956983963620069
+      SkillPet_32: -3328968456064539293
+      SkillPet_33: 4625859558236303111
+      SkillPet_34: -6050674637787594893
+      SkillPet_35: 8245005410558876407
+      SkillPet_36: 7928891721951991102
+      SkillPet_37: 4745085847243103713
+      SkillPet_38: -3979364905001159092
+      SkillPet_39: -7953420241558912617
+      SkillPet_4: 8827847118309798445
+      SkillPet_40: 1708066433967614005
+      SkillPet_41: -7392980283955001674
+      SkillPet_42: 8859779493599818983
+      SkillPet_5: -2855479370963589171
+      SkillPet_6: 6434838031710379203
+      SkillPet_7: -5903238138347474453
+      SkillPet_8: 3788166660210704908
+      SkillPet_9: -4535098302681507012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

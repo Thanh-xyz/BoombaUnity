@@ -1,0 +1,167 @@
+
+Player95.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: false
+  xy: 284, 47
+  size: 11, 11
+  orig: 11, 11
+  offset: 0, 0
+  index: -1
+body1
+  rotate: false
+  xy: 899, 88
+  size: 38, 38
+  orig: 38, 38
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 858, 88
+  size: 39, 38
+  orig: 39, 38
+  offset: 0, 0
+  index: -1
+flag
+  rotate: false
+  xy: 276, 7
+  size: 6, 52
+  orig: 6, 52
+  offset: 0, 0
+  index: -1
+flag0
+  rotate: false
+  xy: 2, 22
+  size: 94, 22
+  orig: 94, 22
+  offset: 0, 0
+  index: -1
+flag1
+  rotate: false
+  xy: 104, 60
+  size: 88, 66
+  orig: 88, 66
+  offset: 0, 0
+  index: -1
+flag2
+  rotate: false
+  xy: 194, 61
+  size: 88, 65
+  orig: 88, 65
+  offset: 0, 0
+  index: -1
+flag3
+  rotate: false
+  xy: 284, 60
+  size: 87, 66
+  orig: 87, 66
+  offset: 0, 0
+  index: -1
+flag4
+  rotate: false
+  xy: 373, 60
+  size: 85, 66
+  orig: 85, 66
+  offset: 0, 0
+  index: -1
+flag99
+  rotate: false
+  xy: 2, 4
+  size: 54, 16
+  orig: 54, 16
+  offset: 0, 0
+  index: -1
+hand
+  rotate: true
+  xy: 104, 46
+  size: 12, 23
+  orig: 12, 23
+  offset: 0, 0
+  index: -1
+head1a
+  rotate: false
+  xy: 540, 53
+  size: 78, 73
+  orig: 78, 73
+  offset: 0, 0
+  index: -1
+head1b
+  rotate: false
+  xy: 620, 53
+  size: 78, 73
+  orig: 78, 73
+  offset: 0, 0
+  index: -1
+head2a
+  rotate: false
+  xy: 700, 52
+  size: 77, 74
+  orig: 77, 74
+  offset: 0, 0
+  index: -1
+head2b
+  rotate: false
+  xy: 779, 52
+  size: 77, 74
+  orig: 77, 74
+  offset: 0, 0
+  index: -1
+head3
+  rotate: false
+  xy: 460, 52
+  size: 78, 74
+  orig: 78, 74
+  offset: 0, 0
+  index: -1
+hoa
+  rotate: false
+  xy: 939, 98
+  size: 30, 28
+  orig: 30, 28
+  offset: 0, 0
+  index: -1
+khan1---Copy
+  rotate: false
+  xy: 2, 46
+  size: 100, 80
+  orig: 100, 80
+  offset: 0, 0
+  index: -1
+khan2
+  rotate: true
+  xy: 194, 2
+  size: 57, 80
+  orig: 57, 80
+  offset: 0, 0
+  index: -1
+leg1
+  rotate: true
+  xy: 58, 6
+  size: 14, 23
+  orig: 14, 23
+  offset: 0, 0
+  index: -1
+leg2
+  rotate: true
+  xy: 98, 32
+  size: 12, 23
+  orig: 12, 23
+  offset: 0, 0
+  index: -1
+leg3
+  rotate: false
+  xy: 900, 64
+  size: 12, 22
+  orig: 12, 22
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 858, 57
+  size: 40, 29
+  orig: 40, 29
+  offset: 0, 0
+  index: -1

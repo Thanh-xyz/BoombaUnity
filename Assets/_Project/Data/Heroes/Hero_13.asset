@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a43ecaf019a116b91c71f0d43f987a, type: 3}
+  m_Name: Hero_13
+  m_EditorClassIdentifier: 
+  id: hero_skin_13
+  heroId: 13
+  characterName: "Tr\u1EA9u Tre Skin 13"
+  baseHp: 50
+  hpPerLv: 30
+  baseAtk: 80
+  atkPerLv: 70
+  boomMin: 1
+  boomMax: 8
+  lengthMin: 1
+  lengthMax: 7
+  speedMin: 4
+  speedMax: 9
+  skillId: 2
+  skillName: "L\xE1 ch\u1EAFn"
+  skillDesc: 
+  cooldownSec: 60
+  skillDuration: 4
+  skillValue: 50
+  moveSpeed: 4.4
+  startBombCount: 1
+  startBombRange: 2
+  characterSprite: {fileID: 0}
+  portraitSprite: {fileID: 21300000, guid: 7e7a626e1b2b3b2d48727703d2fa5167, type: 3}
+  skillIcon: {fileID: 21300000, guid: 4d418bf00387e7650a18541c27d82452, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: 8e72118d75b3f54a1b194092fd9acc13, type: 2}

@@ -1,0 +1,90 @@
+
+Boom65.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bomb
+  rotate: false
+  xy: 429, 429
+  size: 54, 52
+  orig: 54, 52
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 2, 60
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+fr1
+  rotate: false
+  xy: 2, 126
+  size: 64, 85
+  orig: 64, 85
+  offset: 0, 0
+  index: -1
+fr2
+  rotate: false
+  xy: 2, 301
+  size: 68, 89
+  orig: 68, 89
+  offset: 0, 0
+  index: -1
+fr3
+  rotate: false
+  xy: 2, 213
+  size: 67, 86
+  orig: 67, 86
+  offset: 0, 0
+  index: -1
+fr4
+  rotate: false
+  xy: 75, 395
+  size: 68, 86
+  orig: 68, 86
+  offset: 0, 0
+  index: -1
+fr5
+  rotate: false
+  xy: 2, 392
+  size: 71, 89
+  orig: 71, 89
+  offset: 0, 0
+  index: -1
+fr6
+  rotate: false
+  xy: 145, 398
+  size: 70, 83
+  orig: 70, 83
+  offset: 0, 0
+  index: -1
+fr7
+  rotate: false
+  xy: 289, 401
+  size: 68, 80
+  orig: 68, 80
+  offset: 0, 0
+  index: -1
+fr8
+  rotate: false
+  xy: 217, 401
+  size: 70, 80
+  orig: 70, 80
+  offset: 0, 0
+  index: -1
+fr9
+  rotate: false
+  xy: 359, 401
+  size: 68, 80
+  orig: 68, 80
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 31
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

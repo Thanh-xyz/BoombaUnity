@@ -1,0 +1,41 @@
+
+danhhieu13.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+codieukien/coin
+  rotate: false
+  xy: 198, 24
+  size: 34, 34
+  orig: 34, 34
+  offset: 0, 0
+  index: -1
+daigia/hori
+  rotate: false
+  xy: 2, 60
+  size: 241, 44
+  orig: 241, 44
+  offset: 0, 0
+  index: -1
+daigia/text
+  rotate: false
+  xy: 2, 14
+  size: 194, 44
+  orig: 194, 44
+  offset: 0, 0
+  index: -1
+daigia/verti
+  rotate: false
+  xy: 245, 13
+  size: 194, 91
+  orig: 194, 91
+  offset: 0, 0
+  index: -1
+vuapk/toe
+  rotate: false
+  xy: 441, 2
+  size: 34, 102
+  orig: 34, 102
+  offset: 0, 0
+  index: -1

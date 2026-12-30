@@ -1,0 +1,55 @@
+
+Boom58.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 128, 48
+  size: 54, 62
+  orig: 54, 62
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 184, 48
+  size: 54, 62
+  orig: 54, 62
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 2, 34
+  size: 66, 76
+  orig: 66, 76
+  offset: 0, 0
+  index: -1
+4
+  rotate: true
+  xy: 113, 20
+  size: 24, 21
+  orig: 24, 21
+  offset: 0, 0
+  index: -1
+dep2
+  rotate: true
+  xy: 2, 2
+  size: 30, 47
+  orig: 30, 47
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 70, 17
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+tuet
+  rotate: false
+  xy: 70, 46
+  size: 56, 64
+  orig: 56, 64
+  offset: 0, 0
+  index: -1

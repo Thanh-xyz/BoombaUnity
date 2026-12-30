@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 58e8fbba19910ad3bb4f638cfbd35c8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4752934427334582946
+    second: Player7_0
+  - first:
+      213: -1027622253832089368
+    second: Player7_1
+  - first:
+      213: -8339512104001695685
+    second: Player7_2
+  - first:
+      213: -7251426051064933255
+    second: Player7_3
+  - first:
+      213: 667092753712762472
+    second: Player7_4
+  - first:
+      213: 691016214920898103
+    second: Player7_5
+  - first:
+      213: -7407065247398990120
+    second: Player7_6
+  - first:
+      213: 2064588778405486906
+    second: Player7_7
+  - first:
+      213: -5647398964580751894
+    second: Player7_8
+  - first:
+      213: 3659814445138097740
+    second: Player7_9
+  - first:
+      213: -1138204336818336585
+    second: Player7_10
+  - first:
+      213: -1329501355202426563
+    second: Player7_11
+  - first:
+      213: 8044019211091744001
+    second: Player7_12
+  - first:
+      213: 3863341910411722594
+    second: Player7_13
+  - first:
+      213: 8414895140717915991
+    second: Player7_14
+  - first:
+      213: 3794437394002505640
+    second: Player7_15
+  - first:
+      213: -1082322001476916791
+    second: Player7_16
+  - first:
+      213: -8023874371410462352
+    second: Player7_17
+  - first:
+      213: -75307212173662884
+    second: Player7_18
+  - first:
+      213: 2234180355915326369
+    second: Player7_19
+  - first:
+      213: -4562957846216134854
+    second: Player7_20
+  - first:
+      213: 1410330559557317049
+    second: Player7_21
+  - first:
+      213: 8921006530943128915
+    second: Player7_22
+  - first:
+      213: 6444985925682237844
+    second: Player7_23
+  - first:
+      213: 8403333511425527834
+    second: Player7_24
+  - first:
+      213: 23778660094318180
+    second: Player7_25
+  - first:
+      213: 947433829177297385
+    second: Player7_26
+  - first:
+      213: 3517406653155852846
+    second: Player7_27
+  - first:
+      213: 8872800846945452424
+    second: Player7_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player7_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 94
+        width: 96
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2a006fda0d5f140800000000000000
+      internalID: 4752934427334582946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_1
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 68
+        width: 71
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e05d0531072db1f0800000000000000
+      internalID: -1027622253832089368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_2
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 99
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3098e01de9144c80800000000000000
+      internalID: -8339512104001695685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_3
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 104
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974d24f1d62cd5b90800000000000000
+      internalID: -7251426051064933255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_4
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 69
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e4949335df14900800000000000000
+      internalID: 667092753712762472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_5
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 69
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7362568169bf69900800000000000000
+      internalID: 691016214920898103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_6
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 69
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de64acd661d43990800000000000000
+      internalID: -7407065247398990120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 107
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31ed182e84e6ac10800000000000000
+      internalID: 2064588778405486906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_8
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5614b109860a1b0800000000000000
+      internalID: -5647398964580751894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_9
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46bc4ae8d54ac230800000000000000
+      internalID: 3659814445138097740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_10
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 69
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc4226af294430f0800000000000000
+      internalID: -1138204336818336585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_11
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1
+        width: 90
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3942cabf89ac8de0800000000000000
+      internalID: -1329501355202426563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_12
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 69
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1059a8b7ad812af60800000000000000
+      internalID: 8044019211091744001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_13
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 69
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f38f7aff85d9530800000000000000
+      internalID: 3863341910411722594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_14
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 68
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75fe6a4eb86b7c470800000000000000
+      internalID: 8414895140717915991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_15
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1
+        width: 91
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af6affb4bc88a430800000000000000
+      internalID: 3794437394002505640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_16
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1
+        width: 87
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9e061cfd1daf0f0800000000000000
+      internalID: -1082322001476916791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_17
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 69
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079f7b185c875a090800000000000000
+      internalID: -8023874371410462352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_18
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1
+        width: 90
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c552d515d7474fef0800000000000000
+      internalID: -75307212173662884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_19
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 60
+        width: 54
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a32d7e4237610f10800000000000000
+      internalID: 2234180355915326369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_20
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1
+        width: 71
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fa433b30e1da0c0800000000000000
+      internalID: -4562957846216134854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_21
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 1
+        width: 61
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1ba42fb20829310800000000000000
+      internalID: 1410330559557317049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_22
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1
+        width: 40
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3551ec3ac28cdcb70800000000000000
+      internalID: 8921006530943128915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_23
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 31
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4919eaa6d80317950800000000000000
+      internalID: 6444985925682237844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_24
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 6
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1097ad4e43ae9470800000000000000
+      internalID: 8403333511425527834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_25
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 6
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466182cb09a745000800000000000000
+      internalID: 23778660094318180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_26
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e90d444c06f52d00800000000000000
+      internalID: 947433829177297385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_27
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 1
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2243fb07b650d030800000000000000
+      internalID: 3517406653155852846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player7_28
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 1
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88108f43c55822b70800000000000000
+      internalID: 8872800846945452424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player7_0: 4752934427334582946
+      Player7_1: -1027622253832089368
+      Player7_10: -1138204336818336585
+      Player7_11: -1329501355202426563
+      Player7_12: 8044019211091744001
+      Player7_13: 3863341910411722594
+      Player7_14: 8414895140717915991
+      Player7_15: 3794437394002505640
+      Player7_16: -1082322001476916791
+      Player7_17: -8023874371410462352
+      Player7_18: -75307212173662884
+      Player7_19: 2234180355915326369
+      Player7_2: -8339512104001695685
+      Player7_20: -4562957846216134854
+      Player7_21: 1410330559557317049
+      Player7_22: 8921006530943128915
+      Player7_23: 6444985925682237844
+      Player7_24: 8403333511425527834
+      Player7_25: 23778660094318180
+      Player7_26: 947433829177297385
+      Player7_27: 3517406653155852846
+      Player7_28: 8872800846945452424
+      Player7_3: -7251426051064933255
+      Player7_4: 667092753712762472
+      Player7_5: 691016214920898103
+      Player7_6: -7407065247398990120
+      Player7_7: 2064588778405486906
+      Player7_8: -5647398964580751894
+      Player7_9: 3659814445138097740
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

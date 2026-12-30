@@ -1,0 +1,27 @@
+
+Boom30.png
+size: 256,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 2, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+la
+  rotate: false
+  xy: 59, 15
+  size: 40, 42
+  orig: 40, 42
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 101, 30
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

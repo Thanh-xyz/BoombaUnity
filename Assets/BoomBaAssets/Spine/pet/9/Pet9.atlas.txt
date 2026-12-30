@@ -1,0 +1,41 @@
+
+Pet9.png
+size: 256,32
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 88, 2
+  size: 28, 28
+  orig: 28, 28
+  offset: 0, 0
+  index: -1
+body2
+  rotate: true
+  xy: 56, 2
+  size: 28, 30
+  orig: 28, 30
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 2, 9
+  size: 52, 21
+  orig: 52, 21
+  offset: 0, 0
+  index: -1
+eye2
+  rotate: false
+  xy: 118, 8
+  size: 25, 22
+  orig: 25, 22
+  offset: 0, 0
+  index: -1
+light
+  rotate: false
+  xy: 145, 10
+  size: 17, 20
+  orig: 17, 20
+  offset: 0, 0
+  index: -1

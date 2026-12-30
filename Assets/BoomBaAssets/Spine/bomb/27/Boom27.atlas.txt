@@ -1,0 +1,55 @@
+
+Boom27.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+10
+  rotate: true
+  xy: 68, 37
+  size: 62, 65
+  orig: 62, 65
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: true
+  xy: 135, 37
+  size: 62, 65
+  orig: 62, 65
+  offset: 0, 0
+  index: -1
+bub
+  rotate: true
+  xy: 202, 37
+  size: 62, 65
+  orig: 62, 65
+  offset: 0, 0
+  index: -1
+ca
+  rotate: false
+  xy: 2, 2
+  size: 44, 31
+  orig: 44, 31
+  offset: 0, 0
+  index: -1
+ca2
+  rotate: false
+  xy: 269, 68
+  size: 44, 31
+  orig: 44, 31
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 2, 35
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 269, 39
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

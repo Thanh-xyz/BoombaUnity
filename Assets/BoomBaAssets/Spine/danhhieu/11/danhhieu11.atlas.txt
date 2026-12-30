@@ -1,0 +1,27 @@
+
+danhhieu11.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+sieupham/bgr
+  rotate: false
+  xy: 2, 154
+  size: 247, 91
+  orig: 247, 91
+  offset: 0, 0
+  index: -1
+sieupham/sp
+  rotate: false
+  xy: 2, 78
+  size: 238, 74
+  orig: 238, 74
+  offset: 0, 0
+  index: -1
+sieupham/sp2
+  rotate: false
+  xy: 2, 2
+  size: 238, 74
+  orig: 238, 74
+  offset: 0, 0
+  index: -1

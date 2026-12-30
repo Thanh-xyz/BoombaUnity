@@ -1,0 +1,1495 @@
+fileFormatVersion: 2
+guid: 3ceeb6db375eb78d1900522842222dff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8321406394880548786
+    second: Player114_0
+  - first:
+      213: 3818696325426272897
+    second: Player114_1
+  - first:
+      213: 2408515336502180097
+    second: Player114_2
+  - first:
+      213: -7686758206548073048
+    second: Player114_3
+  - first:
+      213: 4733470832006608610
+    second: Player114_4
+  - first:
+      213: -9219189729716086040
+    second: Player114_5
+  - first:
+      213: 2916629436210719012
+    second: Player114_6
+  - first:
+      213: 7110007836408376433
+    second: Player114_7
+  - first:
+      213: -3593901439866800460
+    second: Player114_8
+  - first:
+      213: 4954798074299144099
+    second: Player114_9
+  - first:
+      213: -6999328847713932158
+    second: Player114_10
+  - first:
+      213: -1010547549342233563
+    second: Player114_11
+  - first:
+      213: 7559857870875093324
+    second: Player114_12
+  - first:
+      213: -7783255645759728637
+    second: Player114_13
+  - first:
+      213: -7016747260874367536
+    second: Player114_14
+  - first:
+      213: 7843472270556571662
+    second: Player114_15
+  - first:
+      213: -3984081544832558439
+    second: Player114_16
+  - first:
+      213: -1428818188937928425
+    second: Player114_17
+  - first:
+      213: 898097394290163727
+    second: Player114_18
+  - first:
+      213: -1941501938077866163
+    second: Player114_19
+  - first:
+      213: 7714997665188819121
+    second: Player114_20
+  - first:
+      213: 1457911153635371024
+    second: Player114_21
+  - first:
+      213: 681106232462209641
+    second: Player114_22
+  - first:
+      213: 6487171768137567505
+    second: Player114_23
+  - first:
+      213: -6224040623199467448
+    second: Player114_24
+  - first:
+      213: 6776405759058574241
+    second: Player114_25
+  - first:
+      213: 933454743679340141
+    second: Player114_26
+  - first:
+      213: 2970614878072340383
+    second: Player114_27
+  - first:
+      213: -6831486063167112858
+    second: Player114_28
+  - first:
+      213: -4959570773893643850
+    second: Player114_29
+  - first:
+      213: -8709594516464812458
+    second: Player114_30
+  - first:
+      213: 4210215234865920621
+    second: Player114_31
+  - first:
+      213: -317572293267553964
+    second: Player114_32
+  - first:
+      213: -5316660268341980951
+    second: Player114_33
+  - first:
+      213: 2571258627312667828
+    second: Player114_34
+  - first:
+      213: -7750198208610437074
+    second: Player114_35
+  - first:
+      213: 2690431613783764994
+    second: Player114_36
+  - first:
+      213: 3702674126875419860
+    second: Player114_37
+  - first:
+      213: 700888335928129506
+    second: Player114_38
+  - first:
+      213: 3158191784125729134
+    second: Player114_39
+  - first:
+      213: -5183949691258755607
+    second: Player114_40
+  - first:
+      213: 2389016581298528957
+    second: Player114_41
+  - first:
+      213: 7286960936807496539
+    second: Player114_42
+  - first:
+      213: -7746110660615559793
+    second: Player114_43
+  - first:
+      213: 2104400623340983662
+    second: Player114_44
+  - first:
+      213: 8200328695207900384
+    second: Player114_45
+  - first:
+      213: -5415553378916300421
+    second: Player114_46
+  - first:
+      213: -5787535262281604818
+    second: Player114_47
+  - first:
+      213: 6994926490596725589
+    second: Player114_48
+  - first:
+      213: 54461015781185036
+    second: Player114_49
+  - first:
+      213: 2536948453159017629
+    second: Player114_50
+  - first:
+      213: -2118192640489133248
+    second: Player114_51
+  - first:
+      213: 8669250469028631832
+    second: Player114_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player114_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 432
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bfd48607039b7370800000000000000
+      internalID: 8321406394880548786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_1
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 486
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a5f1e531cbef430800000000000000
+      internalID: 3818696325426272897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 486
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109fa4c00f3cc6120800000000000000
+      internalID: 2408515336502180097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 486
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a522682326235590800000000000000
+      internalID: -7686758206548073048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_4
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 486
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e63d6884aaa0b140800000000000000
+      internalID: 4733470832006608610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_5
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 486
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ead75349cbde0080800000000000000
+      internalID: -9219189729716086040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_6
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 469
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429a9cee403f97820800000000000000
+      internalID: 2916629436210719012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_7
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 469
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c6d5fe472dba260800000000000000
+      internalID: 7110007836408376433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_8
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 391
+        width: 67
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b679f68ea5ef1ec0800000000000000
+      internalID: -3593901439866800460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_9
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 402
+        width: 73
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7d360d89af2c440800000000000000
+      internalID: 4954798074299144099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_10
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 380
+        width: 68
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ceddd3f736dde90800000000000000
+      internalID: -6999328847713932158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_11
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 352
+        width: 69
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c80d4ab50d9f1f0800000000000000
+      internalID: -1010547549342233563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_12
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 298
+        width: 72
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4963f10ea20ae860800000000000000
+      internalID: 7559857870875093324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_13
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 290
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30410764a325cf390800000000000000
+      internalID: -7783255645759728637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_14
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 269
+        width: 70
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd53e4ea818f9e90800000000000000
+      internalID: -7016747260874367536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_15
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 291
+        width: 67
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08a62c397c99dc60800000000000000
+      internalID: 7843472270556571662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_16
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 197
+        width: 78
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ad01c81f2b5b8c0800000000000000
+      internalID: -3984081544832558439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_17
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 264
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711ecb76d61db2ce0800000000000000
+      internalID: -1428818188937928425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_18
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 197
+        width: 90
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f008e5062dea67c00800000000000000
+      internalID: 898097394290163727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_19
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 264
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d47e22a16466e05e0800000000000000
+      internalID: -1941501938077866163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_20
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 197
+        width: 87
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b03c8c208d211b60800000000000000
+      internalID: 7714997665188819121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_21
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 193
+        width: 66
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018248a487a8b3410800000000000000
+      internalID: 1457911153635371024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_22
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 198
+        width: 71
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962f6308286c37900800000000000000
+      internalID: 681106232462209641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_23
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 197
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d48c44a50170a50800000000000000
+      internalID: 6487171768137567505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_24
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 230
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84848929704cf99a0800000000000000
+      internalID: -6224040623199467448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_25
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 197
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abf89a8221aa0e50800000000000000
+      internalID: 6776405759058574241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_26
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 184
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e09eac42c44fc00800000000000000
+      internalID: 933454743679340141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_27
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 136
+        width: 67
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ffdfb1e7eb93920800000000000000
+      internalID: 2970614878072340383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_28
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 197
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66974ecce9fa131a0800000000000000
+      internalID: -6831486063167112858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_29
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 197
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b109a778a01c2bb0800000000000000
+      internalID: -4959570773893643850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_30
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 142
+        width: 66
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ebc64ceed412780800000000000000
+      internalID: -8709594516464812458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_31
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 99
+        width: 98
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6afe1e0370bd6a30800000000000000
+      internalID: 4210215234865920621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_32
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 99
+        width: 98
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451084d8ea1c79bf0800000000000000
+      internalID: -317572293267553964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_33
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 120
+        width: 70
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e01b02a7ad6736b0800000000000000
+      internalID: -5316660268341980951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_34
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 125
+        width: 69
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc41a23912fea320800000000000000
+      internalID: 2571258627312667828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_35
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 130
+        width: 70
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28f7e4aac3c17490800000000000000
+      internalID: -7750198208610437074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_36
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 99
+        width: 86
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200ff085c45565520800000000000000
+      internalID: 2690431613783764994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_37
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 99
+        width: 93
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d46073308a826330800000000000000
+      internalID: 3702674126875419860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_38
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 99
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7f5326a3e0ab900800000000000000
+      internalID: 700888335928129506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_39
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 99
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e690f51e1b624db20800000000000000
+      internalID: 3158191784125729134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_40
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 63
+        width: 63
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5a607b839ee08b0800000000000000
+      internalID: -5183949691258755607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_41
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 49
+        width: 69
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db221d25ced772120800000000000000
+      internalID: 2389016581298528957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_42
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 32
+        width: 68
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bfe823d5c702560800000000000000
+      internalID: 7286960936807496539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_43
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 15
+        width: 79
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85a4231569408490800000000000000
+      internalID: -7746110660615559793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_44
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 77
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e659953a735543d10800000000000000
+      internalID: 2104400623340983662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_45
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 8
+        width: 78
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e43f47408b6dc170800000000000000
+      internalID: 8200328695207900384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_46
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 71
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79078b05e618d4b0800000000000000
+      internalID: -5415553378916300421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_47
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 1
+        width: 24
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2168a6b75b8eafa0800000000000000
+      internalID: -5787535262281604818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_48
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 2
+        width: 77
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553dcfd1598f21160800000000000000
+      internalID: 6994926490596725589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_49
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1
+        width: 77
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c069ebb510c71c000800000000000000
+      internalID: 54461015781185036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_50
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 2
+        width: 76
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9c15044d2d053320800000000000000
+      internalID: 2536948453159017629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_51
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 3
+        width: 72
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b6cc1240baa92e0800000000000000
+      internalID: -2118192640489133248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player114_52
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 1
+        width: 8
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8151753be5d5f4870800000000000000
+      internalID: 8669250469028631832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player114_0: 8321406394880548786
+      Player114_1: 3818696325426272897
+      Player114_10: -6999328847713932158
+      Player114_11: -1010547549342233563
+      Player114_12: 7559857870875093324
+      Player114_13: -7783255645759728637
+      Player114_14: -7016747260874367536
+      Player114_15: 7843472270556571662
+      Player114_16: -3984081544832558439
+      Player114_17: -1428818188937928425
+      Player114_18: 898097394290163727
+      Player114_19: -1941501938077866163
+      Player114_2: 2408515336502180097
+      Player114_20: 7714997665188819121
+      Player114_21: 1457911153635371024
+      Player114_22: 681106232462209641
+      Player114_23: 6487171768137567505
+      Player114_24: -6224040623199467448
+      Player114_25: 6776405759058574241
+      Player114_26: 933454743679340141
+      Player114_27: 2970614878072340383
+      Player114_28: -6831486063167112858
+      Player114_29: -4959570773893643850
+      Player114_3: -7686758206548073048
+      Player114_30: -8709594516464812458
+      Player114_31: 4210215234865920621
+      Player114_32: -317572293267553964
+      Player114_33: -5316660268341980951
+      Player114_34: 2571258627312667828
+      Player114_35: -7750198208610437074
+      Player114_36: 2690431613783764994
+      Player114_37: 3702674126875419860
+      Player114_38: 700888335928129506
+      Player114_39: 3158191784125729134
+      Player114_4: 4733470832006608610
+      Player114_40: -5183949691258755607
+      Player114_41: 2389016581298528957
+      Player114_42: 7286960936807496539
+      Player114_43: -7746110660615559793
+      Player114_44: 2104400623340983662
+      Player114_45: 8200328695207900384
+      Player114_46: -5415553378916300421
+      Player114_47: -5787535262281604818
+      Player114_48: 6994926490596725589
+      Player114_49: 54461015781185036
+      Player114_5: -9219189729716086040
+      Player114_50: 2536948453159017629
+      Player114_51: -2118192640489133248
+      Player114_52: 8669250469028631832
+      Player114_6: 2916629436210719012
+      Player114_7: 7110007836408376433
+      Player114_8: -3593901439866800460
+      Player114_9: 4954798074299144099
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

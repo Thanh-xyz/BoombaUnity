@@ -1,0 +1,76 @@
+
+danhhieu16.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cham
+  rotate: false
+  xy: 87, 27
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+cham2
+  rotate: false
+  xy: 137, 2
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+cham3
+  rotate: false
+  xy: 187, 2
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+cham4
+  rotate: false
+  xy: 237, 2
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+danhieu/1
+  rotate: true
+  xy: 2, 10
+  size: 65, 83
+  orig: 65, 83
+  offset: 0, 0
+  index: -1
+danhieu/2
+  rotate: true
+  xy: 147, 52
+  size: 65, 83
+  orig: 65, 83
+  offset: 0, 0
+  index: -1
+danhieu/3
+  rotate: true
+  xy: 232, 52
+  size: 65, 83
+  orig: 65, 83
+  offset: 0, 0
+  index: -1
+danhieu/4
+  rotate: true
+  xy: 317, 52
+  size: 65, 83
+  orig: 65, 83
+  offset: 0, 0
+  index: -1
+danhieu/5
+  rotate: true
+  xy: 402, 52
+  size: 65, 83
+  orig: 65, 83
+  offset: 0, 0
+  index: -1
+danhieu/a
+  rotate: false
+  xy: 2, 77
+  size: 143, 40
+  orig: 143, 40
+  offset: 0, 0
+  index: -1

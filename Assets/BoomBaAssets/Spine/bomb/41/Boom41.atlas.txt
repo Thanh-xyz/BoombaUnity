@@ -1,0 +1,69 @@
+
+Boom41.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+2
+  rotate: false
+  xy: 128, 5
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 194, 71
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 251, 71
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 308, 71
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 365, 71
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: false
+  xy: 422, 71
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 128, 62
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+light
+  rotate: false
+  xy: 2, 2
+  size: 124, 124
+  orig: 124, 124
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 479, 85
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,41 @@
+
+Boom68.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+FXResource/smoke2
+  rotate: false
+  xy: 2, 350
+  size: 157, 139
+  orig: 157, 139
+  offset: 0, 0
+  index: -1
+FXResource/splash
+  rotate: true
+  xy: 713, 891
+  size: 120, 300
+  orig: 120, 300
+  offset: 0, 0
+  index: -1
+X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock
+  rotate: false
+  xy: 2, 491
+  size: 320, 280
+  orig: 320, 280
+  offset: 0, 0
+  index: -1
+X-Mas Bomb/ice/Bomb Anim/water_below
+  rotate: false
+  xy: 2, 773
+  size: 709, 238
+  orig: 709, 238
+  offset: 0, 0
+  index: -1
+X-Mas Bomb/ice/star_point_without_lightball
+  rotate: false
+  xy: 324, 741
+  size: 32, 30
+  orig: 32, 30
+  offset: 0, 0
+  index: -1

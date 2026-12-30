@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd14e6aa722c523e88f7b95b1bd8b547, type: 3}
+  m_Name: Bomb_BiNgo
+  m_EditorClassIdentifier: 
+  id: bi_ngo
+  bombName: "B\xED ng\xF4"
+  element: "L\u1EEDa"
+  baseAtk: 100
+  fuseTime: 3
+  bombSprite: {fileID: 21300000, guid: ced241e0f7b431a038c85bfb4b01f6b3, type: 3}

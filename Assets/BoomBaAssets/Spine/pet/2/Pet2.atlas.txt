@@ -1,0 +1,132 @@
+
+Pet2.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+back1
+  rotate: false
+  xy: 2, 12
+  size: 53, 50
+  orig: 53, 50
+  offset: 0, 0
+  index: -1
+back2
+  rotate: true
+  xy: 160, 30
+  size: 32, 51
+  orig: 32, 51
+  offset: 0, 0
+  index: -1
+back3
+  rotate: false
+  xy: 57, 12
+  size: 52, 50
+  orig: 52, 50
+  offset: 0, 0
+  index: -1
+body1
+  rotate: false
+  xy: 298, 34
+  size: 27, 28
+  orig: 27, 28
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 327, 38
+  size: 28, 24
+  orig: 28, 24
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 384, 52
+  size: 30, 10
+  orig: 30, 10
+  offset: 0, 0
+  index: -1
+eye2
+  rotate: false
+  xy: 136, 2
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+flower
+  rotate: true
+  xy: 111, 2
+  size: 11, 23
+  orig: 11, 23
+  offset: 0, 0
+  index: -1
+flower1
+  rotate: false
+  xy: 357, 37
+  size: 25, 25
+  orig: 25, 25
+  offset: 0, 0
+  index: -1
+flower2
+  rotate: true
+  xy: 187, 13
+  size: 15, 24
+  orig: 15, 24
+  offset: 0, 0
+  index: -1
+flower3
+  rotate: true
+  xy: 160, 2
+  size: 26, 25
+  orig: 26, 25
+  offset: 0, 0
+  index: -1
+hand1
+  rotate: true
+  xy: 384, 35
+  size: 15, 21
+  orig: 15, 21
+  offset: 0, 0
+  index: -1
+hand2
+  rotate: true
+  xy: 213, 9
+  size: 16, 21
+  orig: 16, 21
+  offset: 0, 0
+  index: -1
+head1
+  rotate: false
+  xy: 256, 26
+  size: 40, 36
+  orig: 40, 36
+  offset: 0, 0
+  index: -1
+head2
+  rotate: false
+  xy: 213, 27
+  size: 41, 35
+  orig: 41, 35
+  offset: 0, 0
+  index: -1
+leg1
+  rotate: true
+  xy: 416, 49
+  size: 13, 17
+  orig: 13, 17
+  offset: 0, 0
+  index: -1
+leg2
+  rotate: false
+  xy: 236, 9
+  size: 15, 16
+  orig: 15, 16
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 111, 15
+  size: 47, 47
+  orig: 47, 47
+  offset: 0, 0
+  index: -1

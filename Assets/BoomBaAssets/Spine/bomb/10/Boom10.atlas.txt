@@ -1,0 +1,27 @@
+
+Boom10.png
+size: 256,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 99, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+khoi
+  rotate: true
+  xy: 2, 38
+  size: 19, 95
+  orig: 19, 95
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 9
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

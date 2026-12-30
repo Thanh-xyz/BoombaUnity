@@ -1,0 +1,630 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
+using BoomBa.Core;
+using BoomBa.Data;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace BoomBa.UI
+{
+    [Serializable]
+    public class ConsumeItemEntry
+    {
+        public int id;
+        public string name;
+        public string note;
+        public int pricetype; // 0 = Gem, 1 = Gold
+        public int price;
+    }
+
+    [Serializable]
+    public class PayOffEntry
+    {
+        public int type;
+        public int rank;
+        public int gold;
+    }
+
+    public class ShopAndSellPanelController : MonoBehaviour
+    {
+        public enum ShopCategory { Consume = 0, Bomb = 1, Hero = 2, Pet = 3, Gadget = 4, Sell = 5 }
+
+        private const string KeyItemQtyPrefix = "BoomBa_ConsumeQty_";
+
+        [Serializable] private class ConsumeWrapper { public ConsumeItemEntry[] items; }
+        [Serializable] private class PayOffWrapper { public PayOffEntry[] items; }
+
+        [Header("Legacy / Shared")]
+        public Button tabBuyButton;
+        public Button tabSellButton;
+        public Button closeButton;
+        public Text[] rowTexts;
+        public Button[] rowActionButtons;
+        public Text statusText;
+        public AudioClip cashClip;
+
+        [Header("UI_03 Exact PopupShop Layout")]
+        public bool useExactYamlLayout;
+        public Button backdropCloseButton;
+        public Text roofGoldText;
+        public Text roofGemText;
+        public Button[] verticalTabButtons; // 6 tabs: Tiêu hao, Bom, Nhân vật, Thú cưng, Phụ kiện, Thanh lý
+        public Sprite tabOnSprite;
+        public Sprite tabOffSprite;
+        public RectTransform gridContentRoot;
+        public ScrollRect gridScrollRect;
+        public Text bottomRefreshLabel;
+        public Text bottomTimerText;
+        public Button refreshShopButton;
+
+        [Header("PopupBuyItem / PopupSellItem Modal")]
+        public GameObject tradeModalRoot;
+        public Text modalTitleText;
+        public Text modalDescText;
+        public Image modalItemIcon;
+        public Button modalMinusButton;
+        public Button modalPlusButton;
+        public Text modalQtyText;
+        public Image modalCurrencyIcon;
+        public Text modalTotalCostText;
+        public Button modalConfirmButton;
+        public Text modalConfirmLabel;
+        public Button modalCloseButton;
+
+        [Header("Shop Art Assets")]
+        public Sprite shopItemBgSprite;
+        public Sprite priceLabelSprite;
+        public Sprite levelBadgeSprite;
+        public Sprite goldIconSprite;
+        public Sprite gemIconSprite;
+        public Sprite[] rankBorderSprites;
+        public Sprite[] consumeIconSprites;
+        public Sprite[] gadgetIconSprites;
+
+        private static List<ConsumeItemEntry> _consumeItems;
+        private static Dictionary<(int type, int rank), int> _payOffTable;
+        private LobbySceneController _lobby;
+        private ShopCategory _activeCat = ShopCategory.Consume;
+
+        // Current modal state
+        private bool _modalIsSell;
+        private int _modalItemId;
+        private string _modalItemName;
+        private int _modalUnitPrice;
+        private bool _modalIsGold;
+        private int _modalQty = 1;
+        private int _modalMaxQty = 99;
+        private Sprite _modalIcon;
+        private Action<int> _modalOnConfirm;
+        private int _shopRotationSeed;
+        private float _refreshCountdownSec = 3f * 3600f - 15f;
+
+        public int ShopRotationSeed => _shopRotationSeed;
+
+        private static void EnsureLoaded()
+        {
+            if (_consumeItems == null)
+            {
+                _consumeItems = new List<ConsumeItemEntry>();
+                string p = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "item_consume.txt");
+                if (File.Exists(p))
+                {
+                    try
+                    {
+                        string raw = Sanitize(File.ReadAllText(p));
+                        var w = JsonUtility.FromJson<ConsumeWrapper>("{\"items\":" + raw + "}");
+                        if (w != null && w.items != null) _consumeItems.AddRange(w.items);
+                    }
+                    catch (Exception ex) { Debug.LogWarning($"[Shop] item_consume.txt error: {ex.Message}"); }
+                }
+            }
+
+            if (_payOffTable == null)
+            {
+                _payOffTable = new Dictionary<(int, int), int>();
+                string p = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "thanhly.json");
+                if (File.Exists(p))
+                {
+                    try
+                    {
+                        string raw = Sanitize(File.ReadAllText(p));
+                        var w = JsonUtility.FromJson<PayOffWrapper>("{\"items\":" + raw + "}");
+                        if (w != null && w.items != null)
+                            foreach (var e in w.items) _payOffTable[(e.type, e.rank)] = e.gold;
+                    }
+                    catch (Exception ex) { Debug.LogWarning($"[Shop] thanhly.json error: {ex.Message}"); }
+                }
+            }
+
+            // Seed starter sellable items ONCE only (never respawn infinitely in PopulateSellCards!)
+            if (PlayerPrefs.GetInt("BoomBa_ShopStarterSeeded", 0) == 0 && _consumeItems != null)
+            {
+                PlayerPrefs.SetInt("BoomBa_ShopStarterSeeded", 1);
+                for (int i = 0; i < Mathf.Min(4, _consumeItems.Count); i++)
+                    if (GetItemQty(_consumeItems[i].id) == 0)
+                        SetItemQty(_consumeItems[i].id, 3);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private static string Sanitize(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "[]";
+            if (raw[0] == '\uFEFF') raw = raw.Substring(1);
+            return Regex.Replace(raw.Trim(), @"(:\s*)""(-?\d+)""", "$1$2");
+        }
+
+        public static int GetItemQty(int id) => UfoManager.GetConsumeItemQty(id);
+        private static void SetItemQty(int id, int qty) => UfoManager.SetConsumeItemQty(id, qty);
+
+        public static int GetSellGold(int rank)
+        {
+            EnsureLoaded();
+            int r = Mathf.Clamp(rank, 1, 5);
+            if (_payOffTable.TryGetValue((7, r), out int g)) return g;
+            return r * 1000;
+        }
+
+        public void Initialize(LobbySceneController lobby)
+        {
+            _lobby = lobby;
+            if (closeButton != null) closeButton.onClick.AddListener(() => { _lobby?.PlayClick(); _lobby?.CloseAllSubPanels(); });
+            if (backdropCloseButton != null) backdropCloseButton.onClick.AddListener(() => { _lobby?.PlayClick(); _lobby?.CloseAllSubPanels(); });
+
+            if (useExactYamlLayout && verticalTabButtons != null)
+            {
+                for (int i = 0; i < verticalTabButtons.Length; i++)
+                {
+                    int idx = i;
+                    if (verticalTabButtons[idx] != null)
+                        verticalTabButtons[idx].onClick.AddListener(() => SwitchCategory((ShopCategory)idx));
+                }
+                if (refreshShopButton != null)
+                    refreshShopButton.onClick.AddListener(OnRefreshShopClicked);
+                if (modalMinusButton != null) modalMinusButton.onClick.AddListener(() => AdjustModalQty(-1));
+                if (modalPlusButton != null) modalPlusButton.onClick.AddListener(() => AdjustModalQty(1));
+                if (modalConfirmButton != null) modalConfirmButton.onClick.AddListener(ConfirmTradeModal);
+                if (modalCloseButton != null) modalCloseButton.onClick.AddListener(() => { _lobby?.PlayClick(); if (tradeModalRoot != null) tradeModalRoot.SetActive(false); });
+                if (tradeModalRoot != null) tradeModalRoot.SetActive(false);
+                return;
+            }
+
+            if (tabBuyButton != null) tabBuyButton.onClick.AddListener(() => SwitchCategory(ShopCategory.Consume));
+            if (tabSellButton != null) tabSellButton.onClick.AddListener(() => SwitchCategory(ShopCategory.Sell));
+        }
+
+        public void SwitchCategory(ShopCategory cat)
+        {
+            _lobby?.PlayClick();
+            _activeCat = cat;
+            if (tradeModalRoot != null) tradeModalRoot.SetActive(false);
+            RefreshView();
+        }
+
+        private void Update()
+        {
+            if (!gameObject.activeInHierarchy || !useExactYamlLayout) return;
+            _refreshCountdownSec -= Time.deltaTime;
+            if (_refreshCountdownSec <= 0f)
+            {
+                _refreshCountdownSec = 3f * 3600f;
+                _shopRotationSeed++;
+                if (_activeCat != ShopCategory.Sell) RefreshView();
+            }
+            if (bottomTimerText != null && bottomTimerText.gameObject.activeSelf)
+                bottomTimerText.text = FormatCountdown(_refreshCountdownSec);
+        }
+
+        private static string FormatCountdown(float sec)
+        {
+            int total = Mathf.Max(0, Mathf.FloorToInt(sec));
+            int h = total / 3600;
+            int m = (total % 3600) / 60;
+            int s = total % 60;
+            return $"{h:00}:{m:00}:{s:00}";
+        }
+
+        public void OnRefreshShopClicked()
+        {
+            _lobby?.PlayClick();
+            if (PlayerEconomy.TrySpendGem(10))
+            {
+                _shopRotationSeed++;
+                _refreshCountdownSec = 3f * 3600f;
+                _lobby?.PlaySfxClip(cashClip);
+                _lobby?.RefreshAll();
+                RefreshView();
+            }
+        }
+
+        public void RefreshView()
+        {
+            EnsureLoaded();
+            if (!useExactYamlLayout) return;
+
+            if (roofGoldText != null) roofGoldText.text = PlayerEconomy.Gold.ToString("N0");
+            if (roofGemText != null) roofGemText.text = PlayerEconomy.Gem.ToString("N0");
+
+            // Update 6 vertical left tabs (tab_4_on / tab_4_off)
+            if (verticalTabButtons != null)
+            {
+                for (int i = 0; i < verticalTabButtons.Length; i++)
+                {
+                    if (verticalTabButtons[i] == null) continue;
+                    bool on = ((int)_activeCat == i);
+                    var im = verticalTabButtons[i].GetComponent<Image>();
+                    if (im != null)
+                    {
+                        im.sprite = on ? tabOnSprite : tabOffSprite;
+                        im.color = Color.white;
+                    }
+                }
+            }
+
+            // Bottom refresh bar
+            bool isSell = (_activeCat == ShopCategory.Sell);
+            if (bottomRefreshLabel != null)
+                bottomRefreshLabel.text = isSell ? "Túi đồ của bạn (Chọn vật phẩm để thanh lý lấy Vàng)" : "Tự động làm mới:";
+            if (bottomTimerText != null)
+            {
+                bottomTimerText.gameObject.SetActive(!isSell);
+                bottomTimerText.text = FormatCountdown(_refreshCountdownSec);
+            }
+            if (refreshShopButton != null)
+                refreshShopButton.gameObject.SetActive(!isSell);
+
+            if (gridContentRoot == null) return;
+            for (int i = gridContentRoot.childCount - 1; i >= 0; i--)
+                Destroy(gridContentRoot.GetChild(i).gameObject);
+
+            switch (_activeCat)
+            {
+                case ShopCategory.Consume: PopulateConsumeCards(); break;
+                case ShopCategory.Bomb: PopulateBombCards(); break;
+                case ShopCategory.Hero: PopulateHeroCards(); break;
+                case ShopCategory.Pet: PopulatePetCards(); break;
+                case ShopCategory.Gadget: PopulateGadgetCards(); break;
+                case ShopCategory.Sell: PopulateSellCards(); break;
+            }
+            if (gridScrollRect != null) gridScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        private void PopulateConsumeCards()
+        {
+            int totalItems = _consumeItems.Count;
+            if (totalItems == 0) return;
+            int count = Mathf.Min(totalItems, 12);
+            int offset = (_shopRotationSeed * 3) % totalItems;
+            for (int i = 0; i < count; i++)
+            {
+                var item = _consumeItems[(i + offset) % totalItems];
+                bool isGold = item.pricetype == 1;
+                Sprite ico = GetConsumeSprite(item.id);
+                int owned = GetItemQty(item.id);
+                int capId = item.id;
+                string capName = item.name;
+                string capNote = string.IsNullOrEmpty(item.note) ? "Vật phẩm tiêu hao hữu ích trong Boom Bá." : item.note;
+                int capPrice = Mathf.Max(10, item.price);
+                CreateShopItemCard(capName, ico, 1, owned, capPrice, isGold, false, () =>
+                {
+                    OpenTradeModal(false, capId, capName, capNote, ico, capPrice, isGold, 99, qty =>
+                    {
+                        int total = capPrice * qty;
+                        bool paid = isGold ? PlayerEconomy.TrySpendGold(total) : PlayerEconomy.TrySpendGem(total);
+                        if (paid)
+                        {
+                            SetItemQty(capId, GetItemQty(capId) + qty);
+                            _lobby?.PlaySfxClip(cashClip);
+                            _lobby?.RefreshAll();
+                            RefreshView();
+                        }
+                    });
+                });
+            }
+        }
+
+        private void PopulateBombCards()
+        {
+            if (_lobby == null || _lobby.bombIcons == null || _lobby.bombIcons.Length == 0) return;
+            int total = _lobby.bombIcons.Length;
+            int count = Mathf.Min(total, 12);
+            int offset = (_shopRotationSeed * 2) % total;
+            for (int i = 0; i < count; i++)
+            {
+                int idx = (i + offset) % total;
+                int bId = idx + 1;
+                var bDb = GameDatabaseLoader.GetBombById(bId);
+                string name = bDb != null ? bDb.name : $"Bom {bId}";
+                int rank = bDb != null ? Mathf.Clamp(bDb.rank, 1, 5) : 1;
+                int price = bDb != null && bDb.price > 0 ? bDb.price : (25000 + idx * 5000);
+                Sprite ico = _lobby.bombIcons[idx];
+                CreateShopItemCard(name, ico, rank, PlayerEconomy.GetBombLevel(bId), price, true, false, () =>
+                {
+                    OpenTradeModal(false, bId, name, $"Sở hữu/Mảnh nâng cấp {name} (ATK: {(bDb != null ? bDb.atk : 100)}).", ico, price, true, 10, qty =>
+                    {
+                        if (PlayerEconomy.TrySpendGold(price * qty))
+                        {
+                            PlayerPrefs.SetInt($"BoomBa_BombOwned_{bId}", 1);
+                            PlayerPrefs.Save();
+                            GameSessionConfig.SelectedBombId = bId;
+                            _lobby?.PlaySfxClip(cashClip);
+                            _lobby?.RefreshAll();
+                            RefreshView();
+                        }
+                    });
+                });
+            }
+        }
+
+        private void PopulateHeroCards()
+        {
+            if (_lobby == null || _lobby.heroCatalog == null) return;
+            int count = Mathf.Min(_lobby.heroCatalog.Length, 7);
+            for (int i = 0; i < count; i++)
+            {
+                var h = _lobby.heroCatalog[i];
+                if (h == null) continue;
+                bool owned = EquipPanelController.IsHeroOwned(h.heroId);
+                var hDb = GameDatabaseLoader.GetHeroById(h.heroId);
+                int price = (hDb != null && hDb.price > 0) ? hDb.price : (200 + i * 100);
+                string cardTitle = owned ? $"{h.characterName} (Đã sở hữu)" : h.characterName;
+                CreateShopItemCard(cardTitle, h.portraitSprite, 4, PlayerEconomy.GetHeroLevel(h.heroId), price, false, false, () =>
+                {
+                    if (EquipPanelController.IsHeroOwned(h.heroId)) return;
+                    OpenTradeModal(false, h.heroId, h.characterName, $"Kỹ năng: {h.skillName}. {h.skillDesc}", h.portraitSprite, price, false, 1, qty =>
+                    {
+                        if (PlayerEconomy.TrySpendGem(price * qty))
+                        {
+                            EquipPanelController.SetHeroOwned(h.heroId, true);
+                            GameSessionConfig.SelectedHeroId = h.heroId;
+                            _lobby?.PlaySfxClip(cashClip);
+                            _lobby?.RefreshAll();
+                            RefreshView();
+                        }
+                    });
+                });
+            }
+        }
+
+        private void PopulatePetCards()
+        {
+            if (_lobby == null || _lobby.petCatalog == null) return;
+            int count = Mathf.Min(_lobby.petCatalog.Length, 10);
+            for (int i = 0; i < count; i++)
+            {
+                var p = _lobby.petCatalog[i];
+                if (p == null) continue;
+                bool owned = EquipPanelController.IsPetOwned(p.id);
+                int price = 150 + i * 50;
+                string cardTitle = owned ? $"{p.petName} (Đã sở hữu)" : p.petName;
+                CreateShopItemCard(cardTitle, p.icon, 3, PlayerEconomy.GetPetLevel(p.id), price, false, false, () =>
+                {
+                    if (EquipPanelController.IsPetOwned(p.id)) return;
+                    OpenTradeModal(false, p.id, p.petName, $"Kỹ năng: {p.skillName1}. {p.skillDesc1}", p.icon, price, false, 1, qty =>
+                    {
+                        if (PlayerEconomy.TrySpendGem(price * qty))
+                        {
+                            EquipPanelController.SetPetOwned(p.id, true);
+                            GameSessionConfig.SelectedPetId = p.id;
+                            _lobby?.PlaySfxClip(cashClip);
+                            _lobby?.RefreshAll();
+                            RefreshView();
+                        }
+                    });
+                });
+            }
+        }
+
+        private void PopulateGadgetCards()
+        {
+            var gadgets = GadgetManager.GetAllGadgets();
+            if (gadgets.Count == 0) return;
+            int count = Mathf.Min(gadgets.Count, 12);
+            int offset = (_shopRotationSeed * 3) % gadgets.Count;
+            for (int i = 0; i < count; i++)
+            {
+                var g = gadgets[(i + offset) % gadgets.Count];
+                Sprite ico = (gadgetIconSprites != null && g.id - 1 >= 0 && g.id - 1 < gadgetIconSprites.Length) ? gadgetIconSprites[g.id - 1] : null;
+                int price = 15000 + g.rank * 5000;
+                CreateShopItemCard(g.name, ico, g.rank, GadgetManager.GetGadgetLevel(g.id), price, true, false, () =>
+                {
+                    OpenTradeModal(false, g.id, g.name, $"Phụ kiện hạng {g.rank} (+{g.hp} HP, +{g.atk} ATK).", ico, price, true, 5, qty =>
+                    {
+                        if (PlayerEconomy.TrySpendGold(price * qty))
+                        {
+                            int targetSlot = -1;
+                            for (int s = 0; s < 6; s++)
+                            {
+                                if (GadgetManager.IsSlotUnlocked(s) && GadgetManager.GetEquippedGadgetId(s) == 0)
+                                {
+                                    targetSlot = s;
+                                    break;
+                                }
+                            }
+                            if (targetSlot >= 0)
+                                GadgetManager.EquipGadget(targetSlot, g.id);
+                            _lobby?.PlaySfxClip(cashClip);
+                            _lobby?.RefreshAll();
+                            RefreshView();
+                        }
+                    });
+                });
+            }
+        }
+
+        private void PopulateSellCards()
+        {
+            int shown = 0;
+            for (int i = 0; i < _consumeItems.Count; i++)
+            {
+                var item = _consumeItems[i];
+                int owned = GetItemQty(item.id);
+                if (owned <= 0) continue;
+                shown++;
+                int sellGold = GetSellGold((i % 5) + 1);
+                Sprite ico = GetConsumeSprite(item.id);
+                int capId = item.id;
+                string capName = item.name;
+                CreateShopItemCard(capName, ico, (i % 5) + 1, owned, sellGold, true, true, () =>
+                {
+                    int curOwned = GetItemQty(capId);
+                    if (curOwned <= 0) return;
+                    OpenTradeModal(true, capId, capName, $"Thanh lý {capName} nhận {sellGold:N0} Gold mỗi món.", ico, sellGold, true, curOwned, qty =>
+                    {
+                        SetItemQty(capId, curOwned - qty);
+                        PlayerEconomy.AddGold(sellGold * qty);
+                        _lobby?.PlaySfxClip(cashClip);
+                        _lobby?.RefreshAll();
+                        RefreshView();
+                    });
+                });
+            }
+            if (shown == 0 && bottomRefreshLabel != null)
+                bottomRefreshLabel.text = "Túi đồ trống — Mua vật phẩm ở Cửa hàng để thanh lý.";
+        }
+
+        private void CreateShopItemCard(string itemName, Sprite icon, int rank, int badgeVal, int price, bool isGold, bool isSell, Action onClick)
+        {
+            // Exact YAML ShopItem: 350x150, bgr_content_15.png (Sliced)
+            var go = new GameObject($"ShopItem_{itemName}");
+            go.transform.SetParent(gridContentRoot, false);
+            var img = go.AddComponent<Image>();
+            img.sprite = shopItemBgSprite;
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(() => { _lobby?.PlayClick(); onClick?.Invoke(); });
+
+            // Left ItemReward (100x100, anchor=(0,0.5), pos=(10,0))
+            var itemBox = new GameObject("ItemReward");
+            itemBox.transform.SetParent(go.transform, false);
+            var ibRt = itemBox.AddComponent<RectTransform>();
+            ibRt.anchorMin = ibRt.anchorMax = new Vector2(0f, 0.5f);
+            ibRt.pivot = new Vector2(0f, 0.5f);
+            ibRt.anchoredPosition = new Vector2(12f, 0f);
+            ibRt.sizeDelta = new Vector2(100f, 100f);
+
+            Sprite border = (rankBorderSprites != null && rankBorderSprites.Length > 0)
+                ? rankBorderSprites[Mathf.Clamp(rank - 1, 0, rankBorderSprites.Length - 1)] : null;
+            var bImg = itemBox.AddComponent<Image>();
+            bImg.sprite = border;
+            bImg.preserveAspect = true;
+            bImg.raycastTarget = false;
+
+            CreateImg("Icon", itemBox.transform, icon != null ? icon : goldIconSprite, Vector2.zero, new Vector2(78f, 78f), true);
+
+            if (badgeVal > 0)
+            {
+                var lvl = CreateImg("Level", itemBox.transform, levelBadgeSprite, Vector2.zero, new Vector2(44f, 44f), true);
+                lvl.rectTransform.anchorMin = lvl.rectTransform.anchorMax = new Vector2(1f, 0f);
+                lvl.rectTransform.anchoredPosition = new Vector2(-8f, 10f);
+                CreateTxt("Val", lvl.transform, badgeVal.ToString(), Vector2.zero, new Vector2(38f, 26f), 17, Color.white, TextAnchor.MiddleCenter, true);
+            }
+
+            // Right vGroup: Name + Buy/Sell Price pill (bgr_label_1.png)
+            CreateTxt("Name", go.transform, itemName, new Vector2(56f, 34f), new Vector2(215f, 32f), 20, Color.white, TextAnchor.MiddleLeft, true);
+            CreateTxt("ActionHint", go.transform, isSell ? "Bán:" : "Mua:", new Vector2(-22f, -24f), new Vector2(60f, 28f), 17, Color.white, TextAnchor.MiddleLeft, true);
+
+            var priceBox = CreateImg("PricePill", go.transform, priceLabelSprite, new Vector2(82f, -24f), new Vector2(152f, 44f), false);
+            priceBox.type = Image.Type.Sliced;
+            CreateImg("PriceType", priceBox.transform, isGold ? goldIconSprite : gemIconSprite, new Vector2(-56f, 0f), new Vector2(36f, 36f), true);
+            CreateTxt("Cost", priceBox.transform, price.ToString("N0"), new Vector2(14f, 0f), new Vector2(106f, 30f), 20, new Color(0.33f, 0.26f, 0.19f, 1f), TextAnchor.MiddleCenter, false);
+        }
+
+        public void OpenTradeModal(bool isSell, int id, string title, string desc, Sprite icon, int unitPrice, bool isGold, int maxQty, Action<int> onConfirm)
+        {
+            if (tradeModalRoot == null) { onConfirm?.Invoke(1); return; }
+            _modalIsSell = isSell;
+            _modalItemId = id;
+            _modalItemName = title;
+            _modalUnitPrice = unitPrice;
+            _modalIsGold = isGold;
+            _modalQty = 1;
+            _modalMaxQty = Mathf.Max(1, maxQty);
+            _modalIcon = icon;
+            _modalOnConfirm = onConfirm;
+
+            if (modalTitleText != null) modalTitleText.text = title;
+            if (modalDescText != null) modalDescText.text = desc;
+            if (modalItemIcon != null) { modalItemIcon.sprite = icon; modalItemIcon.preserveAspect = true; }
+            if (modalCurrencyIcon != null) { modalCurrencyIcon.sprite = isGold ? goldIconSprite : gemIconSprite; modalCurrencyIcon.preserveAspect = true; }
+            if (modalConfirmLabel != null) modalConfirmLabel.text = isSell ? "Bán" : "Mua";
+            RefreshModalNumbers();
+            tradeModalRoot.SetActive(true);
+            tradeModalRoot.transform.SetAsLastSibling();
+        }
+
+        private void AdjustModalQty(int delta)
+        {
+            _lobby?.PlayClick();
+            _modalQty = Mathf.Clamp(_modalQty + delta, 1, _modalMaxQty);
+            RefreshModalNumbers();
+        }
+
+        private void RefreshModalNumbers()
+        {
+            if (modalQtyText != null) modalQtyText.text = _modalQty.ToString();
+            if (modalTotalCostText != null) modalTotalCostText.text = (_modalUnitPrice * _modalQty).ToString("N0");
+        }
+
+        public void ConfirmTradeModal()
+        {
+            _lobby?.PlayClick();
+            var cb = _modalOnConfirm;
+            int qty = _modalQty;
+            if (tradeModalRoot != null) tradeModalRoot.SetActive(false);
+            cb?.Invoke(qty);
+        }
+
+        private Dictionary<string, Sprite> _consumeIconMap;
+
+        public Sprite GetConsumeSprite(int id)
+        {
+            if (consumeIconSprites == null || consumeIconSprites.Length == 0) return goldIconSprite;
+            if (_consumeIconMap == null || _consumeIconMap.Count == 0)
+            {
+                _consumeIconMap = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+                for (int i = 0; i < consumeIconSprites.Length; i++)
+                {
+                    var sp = consumeIconSprites[i];
+                    if (sp != null && !string.IsNullOrEmpty(sp.name))
+                        _consumeIconMap[sp.name] = sp;
+                }
+            }
+
+            if (_consumeIconMap.TryGetValue($"consume_{id}", out var exact) && exact != null)
+                return exact;
+
+            int idx = Mathf.Clamp(id - 1, 0, consumeIconSprites.Length - 1);
+            return consumeIconSprites[idx] != null ? consumeIconSprites[idx] : consumeIconSprites[0];
+        }
+
+        private static Image CreateImg(string name, Transform parent, Sprite sp, Vector2 pos, Vector2 size, bool preserveAspect)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchoredPosition = pos; rt.sizeDelta = size;
+            var img = go.AddComponent<Image>();
+            img.sprite = sp; img.preserveAspect = preserveAspect; img.raycastTarget = false;
+            return img;
+        }
+
+        private static Text CreateTxt(string name, Transform parent, string text, Vector2 pos, Vector2 size, int fontSize, Color color, TextAnchor align, bool outline)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchoredPosition = pos; rt.sizeDelta = size;
+            var t = go.AddComponent<Text>();
+            t.text = text; t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.fontSize = fontSize; t.fontStyle = FontStyle.Bold; t.alignment = align; t.color = color;
+            t.raycastTarget = false;
+            if (outline) { var o = go.AddComponent<Outline>(); o.effectColor = Color.black; o.effectDistance = new Vector2(1.4f, -1.4f); }
+            return t;
+        }
+    }
+}

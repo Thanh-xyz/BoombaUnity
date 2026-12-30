@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3ad805a1d80bcfbae2077deccb8c57, type: 3}
+  m_Name: Pet_3
+  m_EditorClassIdentifier: 
+  id: 3
+  petName: "M\xE1i M\u01A1"
+  hp: 50
+  sHp: 15
+  atk: 50
+  sAtk: 15
+  isBike: 0
+  isFly: 1
+  skillName1: "M\u01B0a tr\u1EE9ng"
+  skillDesc1: "Th\u1EA3 10 qu\u1EA3 tr\u1EE9ng t\u1EEB tr\xEAn tr\u1EDDi. S\xE1t
+    th\u01B0\u01A1ng 30%. T\u1ED1i \u0111a 30% m\xE1u c\u1EE7a m\u1EE5c ti\xEAu Th\u1EDDi
+    gian h\u1ED3i 40s"
+  skillCooldown: 40
+  skillDuration: 0
+  lv15Bonuses: "\u0110\u1ED9 d\xE0i kh\u1EDFi \u0111\u1EA7u +2"
+  lv30Bonuses: "S\xE1t th\u01B0\u01A1ng +10%, m\xE1u +10%"
+  icon: {fileID: 21300000, guid: 4b91798e97cd656748c5c0c4e3a0d154, type: 3}
+  skillIcon: {fileID: 21300000, guid: cd88ab5524ebc371eb75634bcbb38da8, type: 3}
+  skeletonDataAsset: {fileID: 11400000, guid: 14d13c4221b10e52eb33b7e3f917ff1f, type: 2}

@@ -1,0 +1,62 @@
+
+Boom60.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+0
+  rotate: false
+  xy: 380, 60
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+1
+  rotate: false
+  xy: 116, 60
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 182, 60
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 248, 60
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+31
+  rotate: false
+  xy: 2, 16
+  size: 112, 110
+  orig: 112, 110
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 314, 60
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 182, 31
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1
+tuet
+  rotate: true
+  xy: 116, 2
+  size: 56, 64
+  orig: 56, 64
+  offset: 0, 0
+  index: -1

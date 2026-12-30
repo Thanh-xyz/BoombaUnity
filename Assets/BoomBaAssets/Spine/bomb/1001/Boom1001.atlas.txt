@@ -1,0 +1,97 @@
+
+Boom1001.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: true
+  xy: 457, 148
+  size: 50, 53
+  orig: 50, 53
+  offset: 0, 0
+  index: -1
+ex01
+  rotate: false
+  xy: 457, 200
+  size: 53, 54
+  orig: 53, 54
+  offset: 0, 0
+  index: -1
+ex02
+  rotate: false
+  xy: 160, 37
+  size: 58, 59
+  orig: 58, 59
+  offset: 0, 0
+  index: -1
+ex03
+  rotate: false
+  xy: 95, 33
+  size: 63, 63
+  orig: 63, 63
+  offset: 0, 0
+  index: -1
+ex04
+  rotate: false
+  xy: 134, 98
+  size: 67, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+ex05
+  rotate: false
+  xy: 383, 182
+  size: 72, 72
+  orig: 72, 72
+  offset: 0, 0
+  index: -1
+ex06
+  rotate: false
+  xy: 305, 177
+  size: 76, 77
+  orig: 76, 77
+  offset: 0, 0
+  index: -1
+ex07
+  rotate: false
+  xy: 222, 172
+  size: 81, 82
+  orig: 81, 82
+  offset: 0, 0
+  index: -1
+ex08
+  rotate: false
+  xy: 134, 167
+  size: 86, 87
+  orig: 86, 87
+  offset: 0, 0
+  index: -1
+ex09
+  rotate: false
+  xy: 2, 31
+  size: 91, 91
+  orig: 91, 91
+  offset: 0, 0
+  index: -1
+flow
+  rotate: false
+  xy: 2, 124
+  size: 130, 130
+  orig: 130, 130
+  offset: 0, 0
+  index: -1
+flow2
+  rotate: false
+  xy: 203, 119
+  size: 46, 46
+  orig: 46, 46
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

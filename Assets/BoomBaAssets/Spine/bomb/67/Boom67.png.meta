@@ -1,0 +1,3315 @@
+fileFormatVersion: 2
+guid: 853f9630bb5aa159b96eda8bd060fff7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2324600831990546499
+    second: Boom67_0
+  - first:
+      213: -8873139903359026507
+    second: Boom67_1
+  - first:
+      213: 9026632988000029952
+    second: Boom67_2
+  - first:
+      213: 709253791182254494
+    second: Boom67_3
+  - first:
+      213: -6604383304712403095
+    second: Boom67_4
+  - first:
+      213: 8359515566189515553
+    second: Boom67_5
+  - first:
+      213: 4365925080325334185
+    second: Boom67_6
+  - first:
+      213: -7048132983337697026
+    second: Boom67_7
+  - first:
+      213: 3565943718379256258
+    second: Boom67_8
+  - first:
+      213: -2777516448658421970
+    second: Boom67_9
+  - first:
+      213: -5781010113568777622
+    second: Boom67_10
+  - first:
+      213: -7718050230988144806
+    second: Boom67_11
+  - first:
+      213: 4711343435776425455
+    second: Boom67_12
+  - first:
+      213: -2063269216547291531
+    second: Boom67_13
+  - first:
+      213: -3106446487739901856
+    second: Boom67_14
+  - first:
+      213: -510072215385157712
+    second: Boom67_15
+  - first:
+      213: 8525023560829943481
+    second: Boom67_16
+  - first:
+      213: 5518569156488017759
+    second: Boom67_17
+  - first:
+      213: 132024570012115924
+    second: Boom67_18
+  - first:
+      213: -8016267764221752922
+    second: Boom67_19
+  - first:
+      213: 3535511871783350471
+    second: Boom67_20
+  - first:
+      213: -6179078549556632265
+    second: Boom67_21
+  - first:
+      213: 5876570460004070892
+    second: Boom67_22
+  - first:
+      213: -8228612083149283379
+    second: Boom67_23
+  - first:
+      213: 5908423501674554571
+    second: Boom67_24
+  - first:
+      213: 8701137678609854039
+    second: Boom67_25
+  - first:
+      213: 1661774166611906610
+    second: Boom67_26
+  - first:
+      213: 8613442575641429598
+    second: Boom67_27
+  - first:
+      213: 1930842329452697128
+    second: Boom67_28
+  - first:
+      213: 5054732106751459405
+    second: Boom67_29
+  - first:
+      213: 5487936672991311606
+    second: Boom67_30
+  - first:
+      213: -8428629821172679897
+    second: Boom67_31
+  - first:
+      213: -3600096554801218651
+    second: Boom67_32
+  - first:
+      213: -2957636777278753190
+    second: Boom67_33
+  - first:
+      213: 1500237785294712660
+    second: Boom67_34
+  - first:
+      213: -860039281609803382
+    second: Boom67_35
+  - first:
+      213: 6101315975781358875
+    second: Boom67_36
+  - first:
+      213: -6361965537683202595
+    second: Boom67_37
+  - first:
+      213: 7664167807653744514
+    second: Boom67_38
+  - first:
+      213: 2355708541902805020
+    second: Boom67_39
+  - first:
+      213: -6236864245201813066
+    second: Boom67_40
+  - first:
+      213: 4793168183056334762
+    second: Boom67_41
+  - first:
+      213: 8610136340682400591
+    second: Boom67_42
+  - first:
+      213: -6691488457585783494
+    second: Boom67_43
+  - first:
+      213: 7753513921289615216
+    second: Boom67_44
+  - first:
+      213: 5622317635736737919
+    second: Boom67_45
+  - first:
+      213: -3325657643425252298
+    second: Boom67_46
+  - first:
+      213: -3017849494371655085
+    second: Boom67_47
+  - first:
+      213: 8352789970278744987
+    second: Boom67_48
+  - first:
+      213: -3417941164369558697
+    second: Boom67_49
+  - first:
+      213: -803900135805628197
+    second: Boom67_50
+  - first:
+      213: -5173995217169868830
+    second: Boom67_51
+  - first:
+      213: -6435705789273730528
+    second: Boom67_52
+  - first:
+      213: -4671137742468038093
+    second: Boom67_53
+  - first:
+      213: -9142582234081943563
+    second: Boom67_54
+  - first:
+      213: -32696956076846707
+    second: Boom67_55
+  - first:
+      213: 7281081085044433668
+    second: Boom67_56
+  - first:
+      213: -1113074392612840512
+    second: Boom67_57
+  - first:
+      213: 663518879096556808
+    second: Boom67_58
+  - first:
+      213: 8182021900491802050
+    second: Boom67_59
+  - first:
+      213: -4477732492655697305
+    second: Boom67_60
+  - first:
+      213: 2700207861400732531
+    second: Boom67_61
+  - first:
+      213: 4923881431926466340
+    second: Boom67_62
+  - first:
+      213: -5387920431123400667
+    second: Boom67_63
+  - first:
+      213: -6915314889567618695
+    second: Boom67_64
+  - first:
+      213: -3027223138914577849
+    second: Boom67_65
+  - first:
+      213: -4369699103931023020
+    second: Boom67_66
+  - first:
+      213: -6258542964411318626
+    second: Boom67_67
+  - first:
+      213: 658316382117676542
+    second: Boom67_68
+  - first:
+      213: 5737368816909508965
+    second: Boom67_69
+  - first:
+      213: -5516433429787351924
+    second: Boom67_70
+  - first:
+      213: -5875930721175249734
+    second: Boom67_71
+  - first:
+      213: 7289510261871066466
+    second: Boom67_72
+  - first:
+      213: 5553236406928628664
+    second: Boom67_73
+  - first:
+      213: 8061444438164699272
+    second: Boom67_74
+  - first:
+      213: 6728632167554842768
+    second: Boom67_75
+  - first:
+      213: -8508767902740962697
+    second: Boom67_76
+  - first:
+      213: 2182473333382442274
+    second: Boom67_77
+  - first:
+      213: 9079981155506034023
+    second: Boom67_78
+  - first:
+      213: -8438438820498366361
+    second: Boom67_79
+  - first:
+      213: -473067040190913985
+    second: Boom67_80
+  - first:
+      213: 5499730042374770318
+    second: Boom67_81
+  - first:
+      213: 4099082471100566930
+    second: Boom67_82
+  - first:
+      213: -8662528640287794389
+    second: Boom67_83
+  - first:
+      213: -1544846378335782594
+    second: Boom67_84
+  - first:
+      213: -1333879798389433034
+    second: Boom67_85
+  - first:
+      213: 2506251414287437092
+    second: Boom67_86
+  - first:
+      213: -497299665242709217
+    second: Boom67_87
+  - first:
+      213: 5532585720086054582
+    second: Boom67_88
+  - first:
+      213: -4875771649161817968
+    second: Boom67_89
+  - first:
+      213: -8582298805494072448
+    second: Boom67_90
+  - first:
+      213: 2476934912937485278
+    second: Boom67_91
+  - first:
+      213: 8710600454058317263
+    second: Boom67_92
+  - first:
+      213: 1207677405455704990
+    second: Boom67_93
+  - first:
+      213: 7408337166476185376
+    second: Boom67_94
+  - first:
+      213: 4318634472120986063
+    second: Boom67_95
+  - first:
+      213: -6484774099372656891
+    second: Boom67_96
+  - first:
+      213: 9176488746778683364
+    second: Boom67_97
+  - first:
+      213: 4427965362918320942
+    second: Boom67_98
+  - first:
+      213: -482660269178751380
+    second: Boom67_99
+  - first:
+      213: 1261756131340834285
+    second: Boom67_100
+  - first:
+      213: -2792383097143785925
+    second: Boom67_101
+  - first:
+      213: -2704280910273767864
+    second: Boom67_102
+  - first:
+      213: 8140438925740606291
+    second: Boom67_103
+  - first:
+      213: -2300539091087896702
+    second: Boom67_104
+  - first:
+      213: -598520738059125383
+    second: Boom67_105
+  - first:
+      213: 8474809538375559478
+    second: Boom67_106
+  - first:
+      213: 192937362208260272
+    second: Boom67_107
+  - first:
+      213: 5007718624113953547
+    second: Boom67_108
+  - first:
+      213: -8653378652122894085
+    second: Boom67_109
+  - first:
+      213: -617251347614686319
+    second: Boom67_110
+  - first:
+      213: -3227957866854473087
+    second: Boom67_111
+  - first:
+      213: -546636103889148529
+    second: Boom67_112
+  - first:
+      213: -4144022391416527507
+    second: Boom67_113
+  - first:
+      213: -3445325067839944643
+    second: Boom67_114
+  - first:
+      213: -8300328454078886029
+    second: Boom67_115
+  - first:
+      213: -4156564407485575930
+    second: Boom67_116
+  - first:
+      213: -3062244653352276964
+    second: Boom67_117
+  - first:
+      213: -8347918458825717874
+    second: Boom67_118
+  - first:
+      213: -3999772045723475040
+    second: Boom67_119
+  - first:
+      213: -4350722944128909156
+    second: Boom67_120
+  - first:
+      213: 7813302570688591236
+    second: Boom67_121
+  - first:
+      213: -923518802499862493
+    second: Boom67_122
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boom67_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 935
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf30ac0cdb5dbfd0800000000000000
+      internalID: -2324600831990546499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 833
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5baf0f115464cd480800000000000000
+      internalID: -8873139903359026507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 833
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d809f90ea054d70800000000000000
+      internalID: 9026632988000029952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_3
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 738
+        width: 76
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e917407b096c7d900800000000000000
+      internalID: 709253791182254494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 731
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967c81a30648854a0800000000000000
+      internalID: -6604383304712403095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_5
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 731
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1231319ed17f20470800000000000000
+      internalID: 8359515566189515553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_6
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 654
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4a2c89ab1e69c30800000000000000
+      internalID: 4365925080325334185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_7
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 654
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0417ee460003e90800000000000000
+      internalID: -7048132983337697026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_8
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 674
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9f70f2be6cc7130800000000000000
+      internalID: 3565943718379256258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_9
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 635
+        width: 67
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2709ef71874479d0800000000000000
+      internalID: -2777516448658421970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_10
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 629
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6adac94ee9b5cfa0800000000000000
+      internalID: -5781010113568777622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_11
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 629
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f7457f43af3e490800000000000000
+      internalID: -7718050230988144806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_12
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 523
+        width: 57
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed7250a4ed026140800000000000000
+      internalID: 4711343435776425455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_13
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 600
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e33b7449bcd53e0800000000000000
+      internalID: -2063269216547291531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_14
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 575
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068d088c06fa3e4d0800000000000000
+      internalID: -3106446487739901856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_15
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 573
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfcb28c50cdbe8f0800000000000000
+      internalID: -510072215385157712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_16
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 546
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9beba15d2c7fe4670800000000000000
+      internalID: 8525023560829943481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_17
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 582
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5735e0c865e59c40800000000000000
+      internalID: 5518569156488017759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_18
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 527
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3223d95ab05d100800000000000000
+      internalID: 132024570012115924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_19
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 527
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9c521c0fe70c090800000000000000
+      internalID: -8016267764221752922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_20
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 552
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0b2d0c059a01130800000000000000
+      internalID: 3535511871783350471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_21
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 533
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735e07e1cc08f3aa0800000000000000
+      internalID: -6179078549556632265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_22
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 563
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5b81ea2b5cd8150800000000000000
+      internalID: 5876570460004070892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_23
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 554
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf566d48e81ecd80800000000000000
+      internalID: -8228612083149283379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_24
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 555
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4a1efdedfeef150800000000000000
+      internalID: 5908423501674554571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_25
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 555
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75eae4b3e96a0c870800000000000000
+      internalID: 8701137678609854039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_26
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 531
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230d2d1dccecf0710800000000000000
+      internalID: 1661774166611906610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_27
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 542
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e564556f268198770800000000000000
+      internalID: 8613442575641429598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_28
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 538
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826d05c5edabbca10800000000000000
+      internalID: 1930842329452697128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_29
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 424
+        width: 68
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40cea9e114062640800000000000000
+      internalID: 5054732106751459405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_30
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 491
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f67c77e351192c40800000000000000
+      internalID: 5487936672991311606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_31
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 498
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72bfcbd95dd770b80800000000000000
+      internalID: -8428629821172679897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_32
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 428
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab37fde143e90ec0800000000000000
+      internalID: -3600096554801218651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_33
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 473
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a563ba3750d54f6d0800000000000000
+      internalID: -2957636777278753190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_34
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 439
+        width: 60
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f2c1f215ae1d410800000000000000
+      internalID: 1500237785294712660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_35
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 471
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89f3ce74d68014f0800000000000000
+      internalID: -860039281609803382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_36
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 460
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d1dd6cd8a3ca450800000000000000
+      internalID: 6101315975781358875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_37
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 463
+        width: 41
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd9d15fc02c5b7a0800000000000000
+      internalID: -6361965537683202595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_38
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 425
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f8f2ab3089c5a60800000000000000
+      internalID: 7664167807653744514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_39
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 425
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c185872107821b020800000000000000
+      internalID: 2355708541902805020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_40
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 452
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1496863053279a0800000000000000
+      internalID: -6236864245201813066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_41
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 453
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaff6c33111c48240800000000000000
+      internalID: 4793168183056334762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_42
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 432
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f436e0622695d7770800000000000000
+      internalID: 8610136340682400591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_43
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 450
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d09fa63be0323a0800000000000000
+      internalID: -6691488457585783494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_44
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 444
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077738fd4d30a9b60800000000000000
+      internalID: 7753513921289615216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_45
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 453
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f789084f91c760e40800000000000000
+      internalID: 5622317635736737919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_46
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 428
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c331f4ef3e8d1d0800000000000000
+      internalID: -3325657643425252298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_47
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 434
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352a266cfd17e16d0800000000000000
+      internalID: -3017849494371655085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_48
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 321
+        width: 69
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9309e519321be370800000000000000
+      internalID: 8352789970278744987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_49
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 391
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753419abe980190d0800000000000000
+      internalID: -3417941164369558697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_50
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 397
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0da62f519f7d4f0800000000000000
+      internalID: -803900135805628197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_51
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 324
+        width: 63
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7150353c64238b0800000000000000
+      internalID: -5173995217169868830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_52
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 354
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0221a67bea7cfa6a0800000000000000
+      internalID: -6435705789273730528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_53
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 371
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332c543d8f8cc2fb0800000000000000
+      internalID: -4671137742468038093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_54
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 334
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff9fb7c5e50f1180800000000000000
+      internalID: -9142582234081943563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_55
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 381
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d819dcbaa46db8ff0800000000000000
+      internalID: -32696956076846707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_56
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 323
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403a3e68ba89b0560800000000000000
+      internalID: 7281081085044433668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_57
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 323
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb5abbbcb09d80f0800000000000000
+      internalID: -1113074392612840512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_58
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 338
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80dc052b7ea453900800000000000000
+      internalID: 663518879096556808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_59
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 370
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5c74b71916c8170800000000000000
+      internalID: 8182021900491802050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_60
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 366
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7626800a506ebd1c0800000000000000
+      internalID: -4477732492655697305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_61
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 350
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373028e5eb0197520800000000000000
+      internalID: 2700207861400732531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_62
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 350
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4276e121314255440800000000000000
+      internalID: 4923881431926466340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_63
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 326
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528f1d01ae24a35b0800000000000000
+      internalID: -5387920431123400667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_64
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 351
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9793a513fbdd700a0800000000000000
+      internalID: -6915314889567618695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_65
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 326
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742572518942df5d0800000000000000
+      internalID: -3027223138914577849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_66
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 332
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45149de01d5bb53c0800000000000000
+      internalID: -4369699103931023020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_67
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 282
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e3eb245503529a0800000000000000
+      internalID: -6258542964411318626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_68
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 218
+        width: 70
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5c1f9f24fc22900800000000000000
+      internalID: 658316382117676542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_69
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 291
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5616b458a8a3f9f40800000000000000
+      internalID: 5737368816909508965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_70
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 296
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c846f6ed501b173b0800000000000000
+      internalID: -5516433429787351924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_71
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 230
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc5b8f1420847ea0800000000000000
+      internalID: -5875930721175249734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_72
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 221
+        width: 65
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26db36136fa892560800000000000000
+      internalID: 7289510261871066466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_73
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 277
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb5fbcf61f011d40800000000000000
+      internalID: 5553236406928628664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_74
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 270
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888fa51510100ef60800000000000000
+      internalID: 8061444438164699272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_75
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 230
+        width: 73
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0908f5b7e47e06d50800000000000000
+      internalID: 6728632167554842768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_76
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 279
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77221e08ca8cae980800000000000000
+      internalID: -8508767902740962697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_77
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 221
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22de508fee3b94e10800000000000000
+      internalID: 2182473333382442274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_78
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 221
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7659d2dc0c2920e70800000000000000
+      internalID: 9079981155506034023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_79
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 255
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760245df994a4ea80800000000000000
+      internalID: -8438438820498366361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_80
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 237
+        width: 26
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32a97a88045f69f0800000000000000
+      internalID: -473067040190913985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_81
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 270
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8eca40b557f25c40800000000000000
+      internalID: 5499730042374770318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_82
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 248
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dcaf22acdd2e830800000000000000
+      internalID: 4099082471100566930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_83
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 249
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b9ff2091488c780800000000000000
+      internalID: -8662528640287794389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_84
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 241
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e393fb2676a9f8ae0800000000000000
+      internalID: -1544846378335782594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_85
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 249
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d9debf36b1d7de0800000000000000
+      internalID: -1333879798389433034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_86
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 225
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d4c62f16ef7c220800000000000000
+      internalID: 2506251414287437092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_87
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 227
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13a94ad69c3919f0800000000000000
+      internalID: -497299665242709217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_88
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 183
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6c0274661b7cc40800000000000000
+      internalID: 5532585720086054582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_89
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 115
+        width: 57
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0901acd9487c55cb0800000000000000
+      internalID: -4875771649161817968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_90
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 190
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b344615bc85e880800000000000000
+      internalID: -8582298805494072448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_91
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 194
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3e6611e27df5220800000000000000
+      internalID: 2476934912937485278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_92
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 125
+        width: 62
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5908456f442e870800000000000000
+      internalID: 8710600454058317263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_93
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 118
+        width: 67
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93e373a33882c010800000000000000
+      internalID: 1207677405455704990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_94
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 166
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f0320e663bfc660800000000000000
+      internalID: 7408337166476185376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_95
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 176
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc92789db2fdeeb30800000000000000
+      internalID: 4318634472120986063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_96
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 168
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5073d3e70547106a0800000000000000
+      internalID: -6484774099372656891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_97
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 126
+        width: 76
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7ec1565ef695f70800000000000000
+      internalID: 9176488746778683364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_98
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 119
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bea76890b437d30800000000000000
+      internalID: 4427965362918320942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_99
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 137
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c66f76cda0f3d49f0800000000000000
+      internalID: -482660269178751380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_100
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 146
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5ddb13488a28110800000000000000
+      internalID: 1261756131340834285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_101
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 147
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3680f92e567f39d0800000000000000
+      internalID: -2792383097143785925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_102
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 153
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846134a07d6787ad0800000000000000
+      internalID: -2704280910273767864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_103
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 139
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3530884b216a8f070800000000000000
+      internalID: 8140438925740606291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_104
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 123
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f4ecba2e7d210e0800000000000000
+      internalID: -2300539091087896702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_105
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 83
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97df7415f80a1b7f0800000000000000
+      internalID: -598520738059125383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_106
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 13
+        width: 57
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639a7f9af529c9570800000000000000
+      internalID: 8474809538375559478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_107
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 89
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0035a32837da200800000000000000
+      internalID: 192937362208260272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_108
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 94
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b8b6d7e8dfe7540800000000000000
+      internalID: 5007718624113953547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_109
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 31
+        width: 43
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf03445a6f509e780800000000000000
+      internalID: -8653378652122894085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_110
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 20
+        width: 59
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193ab407b251f67f0800000000000000
+      internalID: -617251347614686319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_111
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 16
+        width: 68
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182263c2c6df333d0800000000000000
+      internalID: -3227957866854473087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_112
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85a8461c55f968f0800000000000000
+      internalID: -546636103889148529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_113
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 74
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d656a5a47997d76c0800000000000000
+      internalID: -4144022391416527507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_114
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 67
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38c6abda1fbf20d0800000000000000
+      internalID: -3445325067839944643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_115
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 24
+        width: 76
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f8f8f7f3f4fcc80800000000000000
+      internalID: -8300328454078886029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_116
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 17
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d4acd91bae056c0800000000000000
+      internalID: -4156564407485575930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_117
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 17
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c299556b8b085d0800000000000000
+      internalID: -3062244653352276964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_118
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 35
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8744cf046c362c80800000000000000
+      internalID: -8347918458825717874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_119
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 44
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a36d102484fd78c0800000000000000
+      internalID: -3999772045723475040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_120
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 44
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c900e0f88802f93c0800000000000000
+      internalID: -4350722944128909156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_121
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 38
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4853a889a4d6e6c60800000000000000
+      internalID: 7813302570688591236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boom67_122
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 21
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3200a99ca800f23f0800000000000000
+      internalID: -923518802499862493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boom67_0: -2324600831990546499
+      Boom67_1: -8873139903359026507
+      Boom67_10: -5781010113568777622
+      Boom67_100: 1261756131340834285
+      Boom67_101: -2792383097143785925
+      Boom67_102: -2704280910273767864
+      Boom67_103: 8140438925740606291
+      Boom67_104: -2300539091087896702
+      Boom67_105: -598520738059125383
+      Boom67_106: 8474809538375559478
+      Boom67_107: 192937362208260272
+      Boom67_108: 5007718624113953547
+      Boom67_109: -8653378652122894085
+      Boom67_11: -7718050230988144806
+      Boom67_110: -617251347614686319
+      Boom67_111: -3227957866854473087
+      Boom67_112: -546636103889148529
+      Boom67_113: -4144022391416527507
+      Boom67_114: -3445325067839944643
+      Boom67_115: -8300328454078886029
+      Boom67_116: -4156564407485575930
+      Boom67_117: -3062244653352276964
+      Boom67_118: -8347918458825717874
+      Boom67_119: -3999772045723475040
+      Boom67_12: 4711343435776425455
+      Boom67_120: -4350722944128909156
+      Boom67_121: 7813302570688591236
+      Boom67_122: -923518802499862493
+      Boom67_13: -2063269216547291531
+      Boom67_14: -3106446487739901856
+      Boom67_15: -510072215385157712
+      Boom67_16: 8525023560829943481
+      Boom67_17: 5518569156488017759
+      Boom67_18: 132024570012115924
+      Boom67_19: -8016267764221752922
+      Boom67_2: 9026632988000029952
+      Boom67_20: 3535511871783350471
+      Boom67_21: -6179078549556632265
+      Boom67_22: 5876570460004070892
+      Boom67_23: -8228612083149283379
+      Boom67_24: 5908423501674554571
+      Boom67_25: 8701137678609854039
+      Boom67_26: 1661774166611906610
+      Boom67_27: 8613442575641429598
+      Boom67_28: 1930842329452697128
+      Boom67_29: 5054732106751459405
+      Boom67_3: 709253791182254494
+      Boom67_30: 5487936672991311606
+      Boom67_31: -8428629821172679897
+      Boom67_32: -3600096554801218651
+      Boom67_33: -2957636777278753190
+      Boom67_34: 1500237785294712660
+      Boom67_35: -860039281609803382
+      Boom67_36: 6101315975781358875
+      Boom67_37: -6361965537683202595
+      Boom67_38: 7664167807653744514
+      Boom67_39: 2355708541902805020
+      Boom67_4: -6604383304712403095
+      Boom67_40: -6236864245201813066
+      Boom67_41: 4793168183056334762
+      Boom67_42: 8610136340682400591
+      Boom67_43: -6691488457585783494
+      Boom67_44: 7753513921289615216
+      Boom67_45: 5622317635736737919
+      Boom67_46: -3325657643425252298
+      Boom67_47: -3017849494371655085
+      Boom67_48: 8352789970278744987
+      Boom67_49: -3417941164369558697
+      Boom67_5: 8359515566189515553
+      Boom67_50: -803900135805628197
+      Boom67_51: -5173995217169868830
+      Boom67_52: -6435705789273730528
+      Boom67_53: -4671137742468038093
+      Boom67_54: -9142582234081943563
+      Boom67_55: -32696956076846707
+      Boom67_56: 7281081085044433668
+      Boom67_57: -1113074392612840512
+      Boom67_58: 663518879096556808
+      Boom67_59: 8182021900491802050
+      Boom67_6: 4365925080325334185
+      Boom67_60: -4477732492655697305
+      Boom67_61: 2700207861400732531
+      Boom67_62: 4923881431926466340
+      Boom67_63: -5387920431123400667
+      Boom67_64: -6915314889567618695
+      Boom67_65: -3027223138914577849
+      Boom67_66: -4369699103931023020
+      Boom67_67: -6258542964411318626
+      Boom67_68: 658316382117676542
+      Boom67_69: 5737368816909508965
+      Boom67_7: -7048132983337697026
+      Boom67_70: -5516433429787351924
+      Boom67_71: -5875930721175249734
+      Boom67_72: 7289510261871066466
+      Boom67_73: 5553236406928628664
+      Boom67_74: 8061444438164699272
+      Boom67_75: 6728632167554842768
+      Boom67_76: -8508767902740962697
+      Boom67_77: 2182473333382442274
+      Boom67_78: 9079981155506034023
+      Boom67_79: -8438438820498366361
+      Boom67_8: 3565943718379256258
+      Boom67_80: -473067040190913985
+      Boom67_81: 5499730042374770318
+      Boom67_82: 4099082471100566930
+      Boom67_83: -8662528640287794389
+      Boom67_84: -1544846378335782594
+      Boom67_85: -1333879798389433034
+      Boom67_86: 2506251414287437092
+      Boom67_87: -497299665242709217
+      Boom67_88: 5532585720086054582
+      Boom67_89: -4875771649161817968
+      Boom67_9: -2777516448658421970
+      Boom67_90: -8582298805494072448
+      Boom67_91: 2476934912937485278
+      Boom67_92: 8710600454058317263
+      Boom67_93: 1207677405455704990
+      Boom67_94: 7408337166476185376
+      Boom67_95: 4318634472120986063
+      Boom67_96: -6484774099372656891
+      Boom67_97: 9176488746778683364
+      Boom67_98: 4427965362918320942
+      Boom67_99: -482660269178751380
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

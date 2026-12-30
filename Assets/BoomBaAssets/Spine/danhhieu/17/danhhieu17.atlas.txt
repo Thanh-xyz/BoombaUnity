@@ -1,0 +1,41 @@
+
+danhhieu17.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+DanhHieu/NgheNhan01
+  rotate: false
+  xy: 2, 413
+  size: 186, 85
+  orig: 186, 85
+  offset: 0, 0
+  index: -1
+DanhHieu/NgheNhan02
+  rotate: false
+  xy: 282, 610
+  size: 181, 78
+  orig: 181, 78
+  offset: 0, 0
+  index: -1
+DanhHieu/danh hieu moi
+  rotate: false
+  xy: 2, 690
+  size: 800, 300
+  orig: 800, 300
+  offset: 0, 0
+  index: -1
+DanhHieu/flower01
+  rotate: false
+  xy: 2, 500
+  size: 278, 188
+  orig: 278, 188
+  offset: 0, 0
+  index: -1
+DanhHieu/flower02
+  rotate: true
+  xy: 804, 712
+  size: 278, 188
+  orig: 278, 188
+  offset: 0, 0
+  index: -1

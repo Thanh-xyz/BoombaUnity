@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: f59f3e5a9961faee58708caf0c3cbd4a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8459696831023331171
+    second: map_boss_tg3_0
+  - first:
+      213: -6337366009865022916
+    second: map_boss_tg3_1
+  - first:
+      213: -6855428087532501452
+    second: map_boss_tg3_2
+  - first:
+      213: 7650046113343326812
+    second: map_boss_tg3_3
+  - first:
+      213: -877038049559247675
+    second: map_boss_tg3_4
+  - first:
+      213: 7740614181010833897
+    second: map_boss_tg3_5
+  - first:
+      213: 3082716203541134684
+    second: map_boss_tg3_6
+  - first:
+      213: 1010197385441704106
+    second: map_boss_tg3_7
+  - first:
+      213: 742890736697516805
+    second: map_boss_tg3_8
+  - first:
+      213: -3174320155630040731
+    second: map_boss_tg3_9
+  - first:
+      213: -5416305103231041984
+    second: map_boss_tg3_10
+  - first:
+      213: 2685027175349329698
+    second: map_boss_tg3_11
+  - first:
+      213: 3868278289316636354
+    second: map_boss_tg3_12
+  - first:
+      213: -8246098224126965434
+    second: map_boss_tg3_13
+  - first:
+      213: 5149374801354336035
+    second: map_boss_tg3_14
+  - first:
+      213: -835668387992589025
+    second: map_boss_tg3_15
+  - first:
+      213: 1937412155205960537
+    second: map_boss_tg3_16
+  - first:
+      213: -6782886509101462271
+    second: map_boss_tg3_17
+  - first:
+      213: 7115685163683402071
+    second: map_boss_tg3_18
+  - first:
+      213: 7452108488794594607
+    second: map_boss_tg3_19
+  - first:
+      213: -5622509478987495762
+    second: map_boss_tg3_20
+  - first:
+      213: -4122978605575168989
+    second: map_boss_tg3_21
+  - first:
+      213: 8061291470554356266
+    second: map_boss_tg3_22
+  - first:
+      213: -5666779414735701021
+    second: map_boss_tg3_23
+  - first:
+      213: 3662667207925735609
+    second: map_boss_tg3_24
+  - first:
+      213: 8586686382827605772
+    second: map_boss_tg3_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: map_boss_tg3_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 143
+        width: 172
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367b4a84271e66570800000000000000
+      internalID: 8459696831023331171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_1
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 161
+        width: 170
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c325c5ad0372d08a0800000000000000
+      internalID: -6337366009865022916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_2
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 233
+        width: 113
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436c36bd970acd0a0800000000000000
+      internalID: -6855428087532501452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_3
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 233
+        width: 60
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5acf2d886c6a2a60800000000000000
+      internalID: 7650046113343326812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_4
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 71
+        width: 66
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c405896a8224d3f0800000000000000
+      internalID: -877038049559247675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_5
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 71
+        width: 66
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1808a069f2c6b60800000000000000
+      internalID: 7740614181010833897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_6
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 71
+        width: 66
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5df86fdd0208ca20800000000000000
+      internalID: 3082716203541134684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 150
+        width: 72
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8f7487b21f40e00800000000000000
+      internalID: 1010197385441704106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_8
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 150
+        width: 72
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503a8c360374f4a00800000000000000
+      internalID: 742890736697516805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_9
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 150
+        width: 74
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5690f4003ac82f3d0800000000000000
+      internalID: -3174320155630040731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_10
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 150
+        width: 72
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e37c6943b65d4b0800000000000000
+      internalID: -5416305103231041984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 70
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f97f67df1234520800000000000000
+      internalID: 2685027175349329698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_12
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 70
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6e21feb92eea530800000000000000
+      internalID: 3868278289316636354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_13
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 70
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649cee7da59ff8d80800000000000000
+      internalID: -8246098224126965434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_14
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 76
+        width: 57
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a21a6911467740800000000000000
+      internalID: 5149374801354336035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_15
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 76
+        width: 57
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1dada7570c1764f0800000000000000
+      internalID: -835668387992589025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953439e171213ea10800000000000000
+      internalID: 1937412155205960537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_17
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10dc73148a85ed1a0800000000000000
+      internalID: -6782886509101462271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_18
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 2
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751ddd2b4fdffb260800000000000000
+      internalID: 7115685163683402071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_19
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 2
+        width: 64
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d564600353b6760800000000000000
+      internalID: 7452108488794594607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_20
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 2
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea60fae0b65d8f1b0800000000000000
+      internalID: -5622509478987495762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_21
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 2
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c182e7dcc38c6c0800000000000000
+      internalID: -4122978605575168989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_22
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 0
+        width: 61
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a5745c1e57fdf60800000000000000
+      internalID: 8061291470554356266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_23
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 0
+        width: 63
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ebbe2c652e8b51b0800000000000000
+      internalID: -5666779414735701021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_24
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 0
+        width: 61
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0a2e28b6864d230800000000000000
+      internalID: 3662667207925735609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_boss_tg3_25
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 0
+        width: 61
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f8f1e55c90a2770800000000000000
+      internalID: 8586686382827605772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      map_boss_tg3_0: 8459696831023331171
+      map_boss_tg3_1: -6337366009865022916
+      map_boss_tg3_10: -5416305103231041984
+      map_boss_tg3_11: 2685027175349329698
+      map_boss_tg3_12: 3868278289316636354
+      map_boss_tg3_13: -8246098224126965434
+      map_boss_tg3_14: 5149374801354336035
+      map_boss_tg3_15: -835668387992589025
+      map_boss_tg3_16: 1937412155205960537
+      map_boss_tg3_17: -6782886509101462271
+      map_boss_tg3_18: 7115685163683402071
+      map_boss_tg3_19: 7452108488794594607
+      map_boss_tg3_2: -6855428087532501452
+      map_boss_tg3_20: -5622509478987495762
+      map_boss_tg3_21: -4122978605575168989
+      map_boss_tg3_22: 8061291470554356266
+      map_boss_tg3_23: -5666779414735701021
+      map_boss_tg3_24: 3662667207925735609
+      map_boss_tg3_25: 8586686382827605772
+      map_boss_tg3_3: 7650046113343326812
+      map_boss_tg3_4: -877038049559247675
+      map_boss_tg3_5: 7740614181010833897
+      map_boss_tg3_6: 3082716203541134684
+      map_boss_tg3_7: 1010197385441704106
+      map_boss_tg3_8: 742890736697516805
+      map_boss_tg3_9: -3174320155630040731
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

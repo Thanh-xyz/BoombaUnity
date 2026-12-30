@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 4ea92dff7f347f059a38f8d4231759c7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6388845550974108071
+    second: Pet600_0
+  - first:
+      213: 9194853975377170919
+    second: Pet600_1
+  - first:
+      213: -1823857802713049779
+    second: Pet600_2
+  - first:
+      213: -1546925796550422600
+    second: Pet600_3
+  - first:
+      213: 7089457120727242884
+    second: Pet600_4
+  - first:
+      213: 2794282702943988673
+    second: Pet600_5
+  - first:
+      213: -8646325104224160582
+    second: Pet600_6
+  - first:
+      213: 874664226884808109
+    second: Pet600_7
+  - first:
+      213: -8620545814048507761
+    second: Pet600_8
+  - first:
+      213: 1517431849640050754
+    second: Pet600_9
+  - first:
+      213: 4127054495038039564
+    second: Pet600_10
+  - first:
+      213: -7820712477727837392
+    second: Pet600_11
+  - first:
+      213: 1683473667885840864
+    second: Pet600_12
+  - first:
+      213: -6396529592525335149
+    second: Pet600_13
+  - first:
+      213: 5698588797361883186
+    second: Pet600_14
+  - first:
+      213: 7922488692577687276
+    second: Pet600_15
+  - first:
+      213: 3404024842679916825
+    second: Pet600_16
+  - first:
+      213: -1748629163789820092
+    second: Pet600_17
+  - first:
+      213: 4417364395125174500
+    second: Pet600_18
+  - first:
+      213: 1567805923657947004
+    second: Pet600_19
+  - first:
+      213: -6510863322314329008
+    second: Pet600_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pet600_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 126
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e7a5922d24657a0800000000000000
+      internalID: -6388845550974108071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 82
+        width: 57
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1d1f369feaa9f70800000000000000
+      internalID: 9194853975377170919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 10
+        width: 72
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45d67cddfa50b6e0800000000000000
+      internalID: -1823857802713049779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_3
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 82
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf49ba1f27388ae0800000000000000
+      internalID: -1546925796550422600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_4
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 1
+        width: 80
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4889f4390bfc26260800000000000000
+      internalID: 7089457120727242884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_5
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 82
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cbaef6405947c620800000000000000
+      internalID: 2794282702943988673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_6
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 82
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab43d2eb025120880800000000000000
+      internalID: -8646325104224160582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_7
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 78
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dade53dea7e632c00800000000000000
+      internalID: 874664226884808109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_8
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 67
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8878a7714bad5880800000000000000
+      internalID: -8620545814048507761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_9
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 69
+        width: 32
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240c8a04a300f0510800000000000000
+      internalID: 1517431849640050754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_10
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 67
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06eb69723e364930800000000000000
+      internalID: 4127054495038039564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_11
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 66
+        width: 62
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033319aff6f377390800000000000000
+      internalID: -7820712477727837392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_12
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 1
+        width: 84
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e93f0ba166ec5710800000000000000
+      internalID: 1683473667885840864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_13
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 1
+        width: 79
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395d042d936fa37a0800000000000000
+      internalID: -6396529592525335149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_14
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1
+        width: 73
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23886cb9154751f40800000000000000
+      internalID: 5698588797361883186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_15
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 42
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce65422ad7552fd60800000000000000
+      internalID: 7922488692577687276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_16
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 1
+        width: 40
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9199a822f868d3f20800000000000000
+      internalID: 3404024842679916825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_17
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 42
+        width: 36
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f5b684a0f9bb7e0800000000000000
+      internalID: -1748629163789820092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_18
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 24
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0f4ee5381ad4d30800000000000000
+      internalID: 4417364395125174500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_19
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7792645e27f1c510800000000000000
+      internalID: 1567805923657947004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pet600_20
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 054b55ced44c4a5a0800000000000000
+      internalID: -6510863322314329008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pet600_0: -6388845550974108071
+      Pet600_1: 9194853975377170919
+      Pet600_10: 4127054495038039564
+      Pet600_11: -7820712477727837392
+      Pet600_12: 1683473667885840864
+      Pet600_13: -6396529592525335149
+      Pet600_14: 5698588797361883186
+      Pet600_15: 7922488692577687276
+      Pet600_16: 3404024842679916825
+      Pet600_17: -1748629163789820092
+      Pet600_18: 4417364395125174500
+      Pet600_19: 1567805923657947004
+      Pet600_2: -1823857802713049779
+      Pet600_20: -6510863322314329008
+      Pet600_3: -1546925796550422600
+      Pet600_4: 7089457120727242884
+      Pet600_5: 2794282702943988673
+      Pet600_6: -8646325104224160582
+      Pet600_7: 874664226884808109
+      Pet600_8: -8620545814048507761
+      Pet600_9: 1517431849640050754
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

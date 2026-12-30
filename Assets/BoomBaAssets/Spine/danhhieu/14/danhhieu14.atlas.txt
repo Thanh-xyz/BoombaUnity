@@ -1,0 +1,41 @@
+
+danhhieu14.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 151, 2
+  size: 161, 78
+  orig: 161, 78
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 314, 43
+  size: 151, 35
+  orig: 151, 35
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 151, 82
+  size: 178, 62
+  orig: 178, 62
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 2, 9
+  size: 147, 135
+  orig: 147, 135
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 331, 80
+  size: 161, 64
+  orig: 161, 64
+  offset: 0, 0
+  index: -1

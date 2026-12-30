@@ -1,0 +1,34 @@
+
+Boom37.png
+size: 128,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+5
+  rotate: false
+  xy: 2, 2
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+boom00
+  rotate: false
+  xy: 68, 68
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+flare2
+  rotate: false
+  xy: 2, 59
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 59, 16
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,90 @@
+
+Boom3.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom00
+  rotate: false
+  xy: 745, 68
+  size: 49, 52
+  orig: 49, 52
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 679, 56
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+fr1
+  rotate: true
+  xy: 428, 56
+  size: 64, 85
+  orig: 64, 85
+  offset: 0, 0
+  index: -1
+fr2
+  rotate: false
+  xy: 75, 31
+  size: 68, 89
+  orig: 68, 89
+  offset: 0, 0
+  index: -1
+fr3
+  rotate: false
+  xy: 215, 34
+  size: 67, 86
+  orig: 67, 86
+  offset: 0, 0
+  index: -1
+fr4
+  rotate: false
+  xy: 145, 34
+  size: 68, 86
+  orig: 68, 86
+  offset: 0, 0
+  index: -1
+fr5
+  rotate: false
+  xy: 2, 31
+  size: 71, 89
+  orig: 71, 89
+  offset: 0, 0
+  index: -1
+fr6
+  rotate: false
+  xy: 284, 37
+  size: 70, 83
+  orig: 70, 83
+  offset: 0, 0
+  index: -1
+fr7
+  rotate: true
+  xy: 515, 52
+  size: 68, 80
+  orig: 68, 80
+  offset: 0, 0
+  index: -1
+fr8
+  rotate: false
+  xy: 356, 40
+  size: 70, 80
+  orig: 70, 80
+  offset: 0, 0
+  index: -1
+fr9
+  rotate: true
+  xy: 597, 52
+  size: 68, 80
+  orig: 68, 80
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 2
+  size: 41, 27
+  orig: 41, 27
+  offset: 0, 0
+  index: -1

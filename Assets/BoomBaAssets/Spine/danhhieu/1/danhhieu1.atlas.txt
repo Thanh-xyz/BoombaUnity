@@ -1,0 +1,34 @@
+
+danhhieu1.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boomber/bom
+  rotate: false
+  xy: 2, 2
+  size: 148, 41
+  orig: 148, 41
+  offset: 0, 0
+  index: -1
+boomber/bom2
+  rotate: false
+  xy: 152, 2
+  size: 148, 41
+  orig: 148, 41
+  offset: 0, 0
+  index: -1
+boomber/bomvbb
+  rotate: true
+  xy: 392, 9
+  size: 34, 37
+  orig: 34, 37
+  offset: 0, 0
+  index: -1
+boomber/ss
+  rotate: false
+  xy: 302, 20
+  size: 88, 23
+  orig: 88, 23
+  offset: 0, 0
+  index: -1

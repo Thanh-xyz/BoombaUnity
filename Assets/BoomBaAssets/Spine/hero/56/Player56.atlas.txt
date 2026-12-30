@@ -1,0 +1,230 @@
+
+Player56.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1a
+  rotate: false
+  xy: 921, 36
+  size: 51, 43
+  orig: 51, 43
+  offset: 0, 0
+  index: -1
+body1b
+  rotate: false
+  xy: 612, 59
+  size: 18, 12
+  orig: 18, 12
+  offset: 0, 0
+  index: -1
+body2a
+  rotate: false
+  xy: 921, 81
+  size: 51, 45
+  orig: 51, 45
+  offset: 0, 0
+  index: -1
+body2b
+  rotate: false
+  xy: 279, 51
+  size: 43, 20
+  orig: 43, 20
+  offset: 0, 0
+  index: -1
+duoi1
+  rotate: false
+  xy: 586, 51
+  size: 24, 20
+  orig: 24, 20
+  offset: 0, 0
+  index: -1
+duoi2
+  rotate: false
+  xy: 519, 50
+  size: 33, 21
+  orig: 33, 21
+  offset: 0, 0
+  index: -1
+duoi3
+  rotate: false
+  xy: 142, 37
+  size: 35, 15
+  orig: 35, 15
+  offset: 0, 0
+  index: -1
+eye_die
+  rotate: false
+  xy: 474, 58
+  size: 43, 13
+  orig: 43, 13
+  offset: 0, 0
+  index: -1
+flag
+  rotate: true
+  xy: 2, 7
+  size: 5, 42
+  orig: 5, 42
+  offset: 0, 0
+  index: -1
+flag0
+  rotate: false
+  xy: 2, 14
+  size: 75, 18
+  orig: 75, 18
+  offset: 0, 0
+  index: -1
+flag1
+  rotate: false
+  xy: 525, 73
+  size: 70, 53
+  orig: 70, 53
+  offset: 0, 0
+  index: -1
+flag2
+  rotate: false
+  xy: 669, 74
+  size: 70, 52
+  orig: 70, 52
+  offset: 0, 0
+  index: -1
+flag3
+  rotate: false
+  xy: 597, 73
+  size: 70, 53
+  orig: 70, 53
+  offset: 0, 0
+  index: -1
+flag4
+  rotate: false
+  xy: 741, 73
+  size: 68, 53
+  orig: 68, 53
+  offset: 0, 0
+  index: -1
+head1
+  rotate: false
+  xy: 279, 73
+  size: 80, 53
+  orig: 80, 53
+  offset: 0, 0
+  index: -1
+head1a
+  rotate: false
+  xy: 443, 73
+  size: 80, 53
+  orig: 80, 53
+  offset: 0, 0
+  index: -1
+head2
+  rotate: false
+  xy: 811, 74
+  size: 53, 52
+  orig: 53, 52
+  offset: 0, 0
+  index: -1
+head2a
+  rotate: false
+  xy: 866, 74
+  size: 53, 52
+  orig: 53, 52
+  offset: 0, 0
+  index: -1
+head3
+  rotate: false
+  xy: 361, 73
+  size: 80, 53
+  orig: 80, 53
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 82, 37
+  size: 58, 15
+  orig: 58, 15
+  offset: 0, 0
+  index: -1
+tay
+  rotate: false
+  xy: 554, 46
+  size: 30, 25
+  orig: 30, 25
+  offset: 0, 0
+  index: -1
+toc1
+  rotate: true
+  xy: 82, 54
+  size: 72, 97
+  orig: 72, 97
+  offset: 0, 0
+  index: -1
+toc3
+  rotate: true
+  xy: 82, 54
+  size: 72, 97
+  orig: 72, 97
+  offset: 0, 0
+  index: -1
+toc2
+  rotate: false
+  xy: 2, 34
+  size: 78, 92
+  orig: 78, 92
+  offset: 0, 0
+  index: -1
+tocaaa
+  rotate: true
+  xy: 441, 45
+  size: 26, 31
+  orig: 26, 31
+  offset: 0, 0
+  index: -1
+tocmai
+  rotate: true
+  xy: 181, 55
+  size: 71, 96
+  orig: 71, 96
+  offset: 0, 0
+  index: -1
+wing_font1
+  rotate: true
+  xy: 974, 86
+  size: 40, 48
+  orig: 40, 48
+  offset: 0, 0
+  index: -1
+wing_font1a
+  rotate: false
+  xy: 324, 42
+  size: 37, 29
+  orig: 37, 29
+  offset: 0, 0
+  index: -1
+wing_font2
+  rotate: true
+  xy: 974, 44
+  size: 40, 48
+  orig: 40, 48
+  offset: 0, 0
+  index: -1
+wing_font2a
+  rotate: false
+  xy: 363, 42
+  size: 37, 29
+  orig: 37, 29
+  offset: 0, 0
+  index: -1
+wing_font3
+  rotate: true
+  xy: 974, 2
+  size: 40, 48
+  orig: 40, 48
+  offset: 0, 0
+  index: -1
+wing_font3a
+  rotate: false
+  xy: 402, 42
+  size: 37, 29
+  orig: 37, 29
+  offset: 0, 0
+  index: -1

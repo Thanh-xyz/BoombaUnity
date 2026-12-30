@@ -1,0 +1,1053 @@
+{
+"skeleton": { "hash": "ckxoiENtUZA3rhie9xOAzThlLfo", "spine":"3.4.02", "width": 627.16, "height": 597.41, "images": "../assets/" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "smoke01", "parent": "root" },
+	{ "name": "FXResource/smoke2", "parent": "smoke01", "x": -90.23, "y": -80.52 },
+	{ "name": "FXResource/smoke3", "parent": "smoke01", "x": -29.38, "y": -38.97 },
+	{ "name": "FXResource/smoke4", "parent": "smoke01", "x": 39.84, "y": -82.83 },
+	{ "name": "FXResource/smoke5", "parent": "smoke01", "x": 36.53, "y": 7.73 },
+	{ "name": "FXResource/smoke6", "parent": "smoke01", "x": -20.54, "y": 15.1 },
+	{ "name": "FXResource/smoke7", "parent": "smoke01", "x": -2.73, "y": -103.62 },
+	{ "name": "smoke1", "parent": "root" },
+	{ "name": "FXResource/smoke8", "parent": "smoke1", "x": -125.15, "y": -80.52 },
+	{ "name": "FXResource/smoke9", "parent": "smoke1", "x": -99.22, "y": -2.5 },
+	{ "name": "FXResource/smoke10", "parent": "smoke1", "x": 39.84, "y": -82.83 },
+	{ "name": "FXResource/smoke11", "parent": "smoke1", "x": 76.1, "y": 7.73 },
+	{ "name": "FXResource/smoke12", "parent": "smoke1", "x": -20.54, "y": -16.72 },
+	{ "name": "FXResource/smoke13", "parent": "smoke1", "x": 41.5, "y": -103.62 },
+	{ "name": "FXResource/splash", "parent": "root", "rotation": -46.42, "x": -251.98, "y": -103, "scaleY": 1.364, "shearX": 32.75 },
+	{ "name": "FXResource/splash2", "parent": "root", "rotation": -46.42, "x": -161.71, "y": 142.44, "scaleX": 1.275, "scaleY": 1.364 },
+	{ "name": "X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock", "parent": "root", "x": -0.38, "y": -78.55 },
+	{ "name": "X-Mas Bomb/ice/Bomb Anim/water_below", "parent": "root", "x": -2.13, "y": -90.77 },
+	{ "name": "X-Mas Bomb/ice/star_point_without_lightball", "parent": "root", "x": -111.15, "y": 80.3 },
+	{ "name": "X-Mas Bomb/ice/star_point_without_lightball2", "parent": "root", "x": -73.03, "y": -123.01 },
+	{ "name": "X-Mas Bomb/ice/star_point_without_lightball3", "parent": "root", "x": 47.27, "y": 56.62 },
+	{ "name": "X-Mas Bomb/ice/star_point_without_lightball4", "parent": "root", "x": 2.96, "y": 108.55 }
+],
+"slots": [
+	{
+		"name": "X-Mas Bomb/ice/Bomb Anim/water_below",
+		"bone": "X-Mas Bomb/ice/Bomb Anim/water_below",
+		"attachment": "X-Mas Bomb/ice/Bomb Anim/water_below"
+	},
+	{ "name": "mask_water", "bone": "X-Mas Bomb/ice/Bomb Anim/water_below", "attachment": "mask_water" },
+	{ "name": "FXResource/splash", "bone": "FXResource/splash", "attachment": "FXResource/splash", "blend": "additive" },
+	{
+		"name": "X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock",
+		"bone": "X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock",
+		"attachment": "X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock"
+	},
+	{ "name": "mask_ice", "bone": "X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock", "attachment": "mask_ice" },
+	{ "name": "FXResource/splash2", "bone": "FXResource/splash2", "attachment": "FXResource/splash", "blend": "additive" },
+	{
+		"name": "X-Mas Bomb/ice/star_point_without_lightball",
+		"bone": "X-Mas Bomb/ice/star_point_without_lightball",
+		"blend": "additive"
+	},
+	{
+		"name": "X-Mas Bomb/ice/star_point_without_lightball2",
+		"bone": "X-Mas Bomb/ice/star_point_without_lightball2",
+		"blend": "additive"
+	},
+	{
+		"name": "X-Mas Bomb/ice/star_point_without_lightball3",
+		"bone": "X-Mas Bomb/ice/star_point_without_lightball3",
+		"blend": "additive"
+	},
+	{
+		"name": "X-Mas Bomb/ice/star_point_without_lightball4",
+		"bone": "X-Mas Bomb/ice/star_point_without_lightball4",
+		"blend": "additive"
+	},
+	{ "name": "FXResource/smoke2", "bone": "FXResource/smoke2", "blend": "additive" },
+	{ "name": "FXResource/smoke8", "bone": "FXResource/smoke8", "blend": "additive" },
+	{ "name": "FXResource/smoke7", "bone": "FXResource/smoke7", "blend": "additive" },
+	{ "name": "FXResource/smoke13", "bone": "FXResource/smoke13", "blend": "additive" },
+	{ "name": "FXResource/smoke3", "bone": "FXResource/smoke3", "blend": "additive" },
+	{ "name": "FXResource/smoke9", "bone": "FXResource/smoke9", "blend": "additive" },
+	{ "name": "FXResource/smoke4", "bone": "FXResource/smoke4", "blend": "additive" },
+	{ "name": "FXResource/smoke10", "bone": "FXResource/smoke10", "blend": "additive" },
+	{ "name": "FXResource/smoke6", "bone": "FXResource/smoke6", "blend": "additive" },
+	{ "name": "FXResource/smoke12", "bone": "FXResource/smoke12", "blend": "additive" },
+	{ "name": "FXResource/smoke5", "bone": "FXResource/smoke5", "blend": "additive" },
+	{ "name": "FXResource/smoke11", "bone": "FXResource/smoke11", "blend": "additive" }
+],
+"skins": {
+	"default": {
+		"FXResource/smoke10": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke11": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke12": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke13": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke2": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke3": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke4": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke5": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke6": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke7": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke8": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/smoke9": {
+			"FXResource/smoke2": { "color": "90ecffff", "x": 3.95, "y": 1.72, "width": 157, "height": 139 }
+		},
+		"FXResource/splash": {
+			"FXResource/splash": { "color": "66ecffff", "x": 1.77, "y": 7.67, "scaleX": 1.111, "width": 120, "height": 300 }
+		},
+		"FXResource/splash2": {
+			"FXResource/splash": { "color": "26e4ffff", "x": 1.77, "y": 7.67, "width": 120, "height": 300 }
+		},
+		"X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock": {
+			"X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock": { "x": 11.9, "y": 94.14, "width": 320, "height": 280 }
+		},
+		"X-Mas Bomb/ice/Bomb Anim/water_below": {
+			"X-Mas Bomb/ice/Bomb Anim/water_below": { "x": 8.91, "y": -5.89, "scaleX": 0.454, "scaleY": 0.454, "width": 709, "height": 238 }
+		},
+		"X-Mas Bomb/ice/star_point_without_lightball": {
+			"X-Mas Bomb/ice/star_point_without_lightball": { "color": "6fc6ffff", "x": 4.57, "y": 7.87, "scaleX": 3.913, "scaleY": 3.913, "width": 32, "height": 30 }
+		},
+		"X-Mas Bomb/ice/star_point_without_lightball2": {
+			"X-Mas Bomb/ice/star_point_without_lightball": { "color": "6fc6ffff", "x": 4.57, "y": 7.87, "scaleX": 3.913, "scaleY": 3.913, "width": 32, "height": 30 }
+		},
+		"X-Mas Bomb/ice/star_point_without_lightball3": {
+			"X-Mas Bomb/ice/star_point_without_lightball": { "color": "6fc6ffff", "x": 4.57, "y": 7.87, "scaleX": 3.913, "scaleY": 3.913, "width": 32, "height": 30 }
+		},
+		"X-Mas Bomb/ice/star_point_without_lightball4": {
+			"X-Mas Bomb/ice/star_point_without_lightball": { "color": "6fc6ffff", "x": 4.57, "y": 7.87, "scaleX": 3.913, "scaleY": 3.913, "width": 32, "height": 30 }
+		},
+		"mask_ice": {
+			"mask_ice": {
+				"type": "clipping",
+				"end": "FXResource/splash2",
+				"vertexCount": 53,
+				"vertices": [ -126.98, 159.36, -124.79, 164.61, -116.97, 170.79, -106.27, 174.03, -93.42, 179.56, -82.39, 185.61, -57.85, 197.48, -37.42, 198.21, -26.87, 199.57, -13.3, 198.99, 3.87, 198.02, 17.91, 198.75, 30.46, 199.09, 42.11, 197.32, 52.66, 197.16, 67.6, 197.42, 80.86, 197.01, 94.42, 196.12, 104.88, 194.3, 109.66, 190.71, 111.06, 186.29, 113, 166.72, 113.8, 135.95, 114.98, 116.39, 114.71, 90.23, 112.55, 52.05, 112.01, 33.67, 109.73, 26.25, 102.45, 5.77, 96.58, -6.05, 87.87, -19.56, 84.36, -24.11, 73.31, -28.26, 56.64, -29.32, 19.32, -28.05, -30.05, -28.68, -64.45, -28.05, -95, -22.73, -103.61, -21.13, -108.72, -18.21, -113.25, -13.97, -115.73, -8.57, -116.46, 3.69, -117.48, 20.34, -120.69, 35.23, -121.29, 45.79, -125.07, 60.88, -125.69, 70.91, -125.67, 95.2, -127.62, 106.1, -126.17, 125.98, -127.12, 145.14, -128.38, 154.87 ],
+				"color": "ce3a3aff"
+			}
+		},
+		"mask_water": {
+			"mask_water": {
+				"type": "clipping",
+				"end": "FXResource/splash",
+				"vertexCount": 57,
+				"vertices": [ -147.53, -6.59, -146.99, -8.91, -145.89, -10.93, -143.6, -12.67, -140.48, -14.19, -136.4, -15.81, -128.69, -19.1, -119.33, -21.34, -110.21, -24.62, -100.45, -27.74, -92.45, -31.9, -82.64, -37.08, -71.92, -39.8, -59.92, -40.52, -46.47, -41.08, -35.51, -40.04, -23.43, -36.52, -7.59, -31.24, 1.45, -31.56, 14.81, -34.68, 28.98, -35.24, 44.74, -33.16, 56.82, -30.84, 69.86, -26.12, 76.36, -22.27, 85.8, -21.14, 98.35, -21, 113.86, -17.47, 132.78, -9.25, 145.33, -2.76, 152.67, 1.75, 154.5, 4.99, 153.79, 8.38, 151.71, 10.29, 145.81, 13.27, 133.8, 17.82, 123.76, 20.82, 109.47, 23.54, 93.35, 25.9, 80.02, 27.3, 63.54, 28.46, 46.28, 29.48, 30.52, 29.84, 12.61, 30.16, -9.73, 29.56, -31.18, 28.92, -47.98, 27.96, -68.16, 26.48, -81.72, 24.52, -96.97, 20.73, -107.01, 17.85, -119.01, 13.29, -128.89, 9.29, -136.96, 4.63, -142.12, 1.55, -145.52, -1.13, -147.36, -4.25 ],
+				"color": "ce3a3aff"
+			}
+		}
+	}
+},
+"animations": {
+	"Idle": {
+		"slots": {
+			"FXResource/splash": {
+				"color": [
+					{ "time": 0.1333, "color": "ffffff00" },
+					{ "time": 0.3, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.8, "color": "ffffffff" },
+					{ "time": 0.9667, "color": "ffffff00" }
+				]
+			},
+			"FXResource/splash2": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.3, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball2": {
+				"color": [
+					{ "time": 0.4333, "color": "ffffff00" },
+					{ "time": 0.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.7, "color": "ffffffff" },
+					{ "time": 0.8667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.4333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball3": {
+				"color": [
+					{ "time": 0.4333, "color": "ffffff00" },
+					{ "time": 0.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.7, "color": "ffffffff" },
+					{ "time": 0.8667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.4333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball4": {
+				"color": [
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6333, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.3333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			}
+		},
+		"bones": {
+			"X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock": {
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.031,
+						"y": 1.031,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.8333,
+						"x": 0.911,
+						"y": 0.911,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 1.031, "y": 1.031 }
+				]
+			},
+			"X-Mas Bomb/ice/Bomb Anim/water_below": {
+				"scale": [
+					{
+						"time": 0,
+						"x": 0.911,
+						"y": 0.911,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.8333,
+						"x": 1.031,
+						"y": 1.031,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 0.911, "y": 0.911 }
+				]
+			},
+			"FXResource/splash": {
+				"translate": [
+					{
+						"time": 0.1333,
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.9667, "x": 477.24, "y": 0 }
+				]
+			},
+			"FXResource/splash2": {
+				"translate": [
+					{
+						"time": 0,
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.8333, "x": 295.39, "y": -251.02 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball": {
+				"scale": [
+					{ "time": 0, "x": 1, "y": 1 },
+					{ "time": 0.5, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball2": {
+				"scale": [
+					{ "time": 0.4333, "x": 1, "y": 1 },
+					{ "time": 0.8667, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball3": {
+				"scale": [
+					{ "time": 0.4333, "x": 1, "y": 1 },
+					{ "time": 0.8667, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball4": {
+				"scale": [
+					{ "time": 0.3333, "x": 1, "y": 1 },
+					{ "time": 0.8333, "x": 1.198, "y": 1.198 }
+				]
+			}
+		}
+	},
+	"Idle_shop": {
+		"slots": {
+			"FXResource/smoke2": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffffff" },
+					{ "time": 1, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke3": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1, "color": "ffffffff" },
+					{ "time": 1.3333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 0.3333, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke4": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.5, "color": "ffffff00" },
+					{ "time": 0.8667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.1667, "color": "ffffffff" },
+					{ "time": 1.5, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 0.5, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke5": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffff00" },
+					{ "time": 1.0333, "color": "ffffffff" },
+					{ "time": 1.3333, "color": "ffffffb0" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke6": {
+				"color": [
+					{ "time": 0, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.1667, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.1667, "color": "ffffff00" },
+					{ "time": 1.5333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke7": {
+				"color": [
+					{ "time": 0, "color": "ffffffff" },
+					{ "time": 0.3333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke8": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.5, "color": "ffffff00" },
+					{ "time": 0.8667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.1667, "color": "ffffffff" },
+					{ "time": 1.5, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke9": {
+				"color": [
+					{ "time": 0, "color": "ffffffe7" },
+					{ "time": 0.0333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.3333, "color": "ffffffff" },
+					{ "time": 0.6667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.6667, "color": "ffffffe7" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 0.3333, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke10": {
+				"color": [
+					{ "time": 0, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.1667, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.1667, "color": "ffffff00" },
+					{ "time": 1.5333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 0.5, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke12": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffffff" },
+					{ "time": 1, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/smoke13": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.7, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1,
+						"color": "ffffffff",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.3333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "FXResource/smoke2" },
+					{ "time": 1.6667, "name": "FXResource/smoke2" }
+				]
+			},
+			"FXResource/splash": {
+				"color": [
+					{ "time": 0.1333, "color": "ffffff00" },
+					{ "time": 0.3, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.8, "color": "ffffffff" },
+					{ "time": 0.9667, "color": "ffffff00" }
+				]
+			},
+			"FXResource/splash2": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball": {
+				"color": [
+					{ "time": 0, "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.3, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball2": {
+				"color": [
+					{ "time": 0.4333, "color": "ffffff00" },
+					{ "time": 0.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.7, "color": "ffffffff" },
+					{ "time": 0.8667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.4333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball3": {
+				"color": [
+					{ "time": 0.4333, "color": "ffffff00" },
+					{ "time": 0.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.7, "color": "ffffffff" },
+					{ "time": 0.8667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.4333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball4": {
+				"color": [
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6333, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.3333, "name": "X-Mas Bomb/ice/star_point_without_lightball" }
+				]
+			}
+		},
+		"bones": {
+			"X-Mas Bomb/ice/Bomb Anim/Bomb Ice Rock": {
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.031,
+						"y": 1.031,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.8333,
+						"x": 0.911,
+						"y": 0.911,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 1.031, "y": 1.031 }
+				]
+			},
+			"X-Mas Bomb/ice/Bomb Anim/water_below": {
+				"scale": [
+					{
+						"time": 0,
+						"x": 0.911,
+						"y": 0.911,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.8333,
+						"x": 1.031,
+						"y": 1.031,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 0.911, "y": 0.911 }
+				]
+			},
+			"FXResource/splash": {
+				"translate": [
+					{
+						"time": 0.1333,
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.9667, "x": 477.24, "y": 0 }
+				]
+			},
+			"FXResource/splash2": {
+				"translate": [
+					{
+						"time": 0,
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.8333, "x": 295.39, "y": -251.02 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball": {
+				"scale": [
+					{ "time": 0, "x": 1, "y": 1 },
+					{ "time": 0.5, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball2": {
+				"scale": [
+					{ "time": 0.4333, "x": 1, "y": 1 },
+					{ "time": 0.8667, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball3": {
+				"scale": [
+					{ "time": 0.4333, "x": 1, "y": 1 },
+					{ "time": 0.8667, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"X-Mas Bomb/ice/star_point_without_lightball4": {
+				"scale": [
+					{ "time": 0.3333, "x": 1, "y": 1 },
+					{ "time": 0.8333, "x": 1.198, "y": 1.198 }
+				]
+			},
+			"FXResource/smoke2": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "angle": 51.24 },
+					{ "time": 1.6667, "angle": 0 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 1.54 }
+				],
+				"scale": [
+					{
+						"time": 0,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 0.812, "y": 0.812 }
+				]
+			},
+			"FXResource/smoke3": {
+				"rotate": [
+					{ "time": 0, "angle": 0, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.3333, "angle": 51.24 },
+					{ "time": 1.6667, "angle": 0 }
+				],
+				"translate": [
+					{ "time": 0, "x": 12.34, "y": 1.54, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.3333, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 1.54 }
+				],
+				"scale": [
+					{ "time": 0, "x": 0.812, "y": 0.812, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.3333, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 0.812, "y": 0.812 }
+				]
+			},
+			"FXResource/smoke4": {
+				"rotate": [
+					{ "time": 0, "angle": 0, "curve": "stepped" },
+					{
+						"time": 0.5,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "angle": -75.5 },
+					{ "time": 1.6667, "angle": 0 }
+				],
+				"translate": [
+					{ "time": 0, "x": 12.34, "y": 1.54, "curve": "stepped" },
+					{
+						"time": 0.5,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 1.54 }
+				],
+				"scale": [
+					{ "time": 0, "x": 0.812, "y": 0.812, "curve": "stepped" },
+					{
+						"time": 0.5,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 0.812, "y": 0.812 }
+				]
+			},
+			"FXResource/smoke5": {
+				"rotate": [
+					{ "time": 0, "angle": -34.46 },
+					{
+						"time": 0.6667,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "angle": -34.46 }
+				],
+				"translate": [
+					{ "time": 0, "x": 12.34, "y": 76.33 },
+					{
+						"time": 0.6667,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 12.34, "y": 76.33 }
+				],
+				"scale": [
+					{ "time": 0, "x": 2.23, "y": 2.23 },
+					{
+						"time": 0.6667,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 2.23, "y": 2.23 }
+				]
+			},
+			"FXResource/smoke6": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": -37.75,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "angle": -75.5 },
+					{
+						"time": 1.1667,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.625, 0.5 ]
+					},
+					{ "time": 1.6667, "angle": -37.75 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 38.94,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "x": 12.34, "y": 76.33 },
+					{
+						"time": 1.1667,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "x": 12.34, "y": 38.94 }
+				],
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.521,
+						"y": 1.521,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "x": 2.23, "y": 2.23 },
+					{ "time": 1.1667, "x": 0.812, "y": 0.812 },
+					{ "time": 1.6667, "x": 1.521, "y": 1.521 }
+				]
+			},
+			"FXResource/smoke7": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": 36.7,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 0.3333, "angle": 51.24 },
+					{
+						"time": 1,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "angle": 36.7 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 55.11,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 0.3333, "x": 12.34, "y": 76.33 },
+					{ "time": 1, "x": 12.34, "y": 1.54 },
+					{ "time": 1.6667, "x": 12.34, "y": 55.11 }
+				],
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.827,
+						"y": 1.827,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 0.3333, "x": 2.23, "y": 2.23 },
+					{
+						"time": 1,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.243, 0, 0.649, 0.6 ]
+					},
+					{ "time": 1.6667, "x": 1.827, "y": 1.827 }
+				]
+			},
+			"FXResource/smoke8": {
+				"rotate": [
+					{ "time": 0, "angle": 38.43 },
+					{
+						"time": 0.5,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "angle": 51.24 },
+					{ "time": 1.6667, "angle": 38.43 }
+				],
+				"translate": [
+					{ "time": 0, "x": 12.34, "y": 57.63 },
+					{
+						"time": 0.5,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 57.63 }
+				],
+				"scale": [
+					{ "time": 0, "x": 1.875, "y": 1.875 },
+					{
+						"time": 0.5,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.5, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 1.875, "y": 1.875 }
+				]
+			},
+			"FXResource/smoke9": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": 14.54,
+						"curve": [ 0.351, 0.4, 0.757, 1 ]
+					},
+					{ "time": 0.6667, "angle": 51.24 },
+					{ "time": 1, "angle": 0, "curve": "stepped" },
+					{
+						"time": 1.3333,
+						"angle": 0,
+						"curve": [ 0.265, 0, 0.618, 0.43 ]
+					},
+					{ "time": 1.6667, "angle": 14.54 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 22.77,
+						"curve": [ 0.351, 0.4, 0.757, 1 ]
+					},
+					{ "time": 0.6667, "x": 12.34, "y": 76.33 },
+					{ "time": 1, "x": 12.34, "y": 1.54, "curve": "stepped" },
+					{
+						"time": 1.3333,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.265, 0, 0.618, 0.43 ]
+					},
+					{ "time": 1.6667, "x": 12.34, "y": 22.77 }
+				],
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.214,
+						"y": 1.214,
+						"curve": [ 0.351, 0.4, 0.757, 1 ]
+					},
+					{ "time": 0.6667, "x": 2.23, "y": 2.23 },
+					{ "time": 1, "x": 0.812, "y": 0.812, "curve": "stepped" },
+					{
+						"time": 1.3333,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.265, 0, 0.618, 0.43 ]
+					},
+					{ "time": 1.6667, "x": 1.214, "y": 1.214 }
+				]
+			},
+			"FXResource/smoke10": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": -37.75,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "angle": -75.5 },
+					{ "time": 0.6667, "angle": 0, "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.625, 0.5 ]
+					},
+					{ "time": 1.6667, "angle": -37.75 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 38.94,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "x": 12.34, "y": 76.33 },
+					{ "time": 0.6667, "x": 12.34, "y": 1.54, "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.625, 0.5 ]
+					},
+					{ "time": 1.6667, "x": 12.34, "y": 38.94 }
+				],
+				"scale": [
+					{
+						"time": 0,
+						"x": 1.521,
+						"y": 1.521,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 0.5, "x": 2.23, "y": 2.23 },
+					{ "time": 0.6667, "x": 0.812, "y": 0.812, "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.25, 0, 0.625, 0.5 ]
+					},
+					{ "time": 1.6667, "x": 1.521, "y": 1.521 }
+				]
+			},
+			"FXResource/smoke12": {
+				"rotate": [
+					{
+						"time": 0,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.625, 0.5 ]
+					},
+					{
+						"time": 0.5,
+						"angle": -37.75,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 1, "angle": -75.5 },
+					{ "time": 1.6667, "angle": 0 }
+				],
+				"translate": [
+					{
+						"time": 0,
+						"x": 12.34,
+						"y": 1.54,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.5,
+						"x": 12.34,
+						"y": 38.94,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 1, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 1.54 }
+				],
+				"scale": [
+					{ "time": 0, "x": 0.812, "y": 0.812 },
+					{
+						"time": 0.5,
+						"x": 1.521,
+						"y": 1.521,
+						"curve": [ 0.375, 0.5, 0.75, 1 ]
+					},
+					{ "time": 1, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 0.812, "y": 0.812 }
+				]
+			},
+			"FXResource/smoke13": {
+				"rotate": [
+					{ "time": 0, "angle": 25.62 },
+					{
+						"time": 0.3333,
+						"angle": 0,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 1,
+						"angle": 36.7,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 1.3333, "angle": 51.24 },
+					{ "time": 1.6667, "angle": 25.62 }
+				],
+				"translate": [
+					{ "time": 0, "x": 12.34, "y": 38.94 },
+					{ "time": 0.3333, "x": 12.34, "y": 1.54 },
+					{
+						"time": 1,
+						"x": 12.34,
+						"y": 55.11,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 1.3333, "x": 12.34, "y": 76.33 },
+					{ "time": 1.6667, "x": 12.34, "y": 38.94 }
+				],
+				"scale": [
+					{ "time": 0, "x": 1.521, "y": 1.521 },
+					{
+						"time": 0.3333,
+						"x": 0.812,
+						"y": 0.812,
+						"curve": [ 0.243, 0, 0.649, 0.6 ]
+					},
+					{
+						"time": 1,
+						"x": 1.827,
+						"y": 1.827,
+						"curve": [ 0.382, 0.57, 0.735, 1 ]
+					},
+					{ "time": 1.3333, "x": 2.23, "y": 2.23 },
+					{ "time": 1.6667, "x": 1.521, "y": 1.521 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,1391 @@
+fileFormatVersion: 2
+guid: 7add0c33e190ca192ab6e77c46ae6691
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2175155981368797655
+    second: img_rank_effect_0
+  - first:
+      213: 679280129443030555
+    second: img_rank_effect_1
+  - first:
+      213: -8073451009416275196
+    second: img_rank_effect_2
+  - first:
+      213: -704425575837250046
+    second: img_rank_effect_3
+  - first:
+      213: 6098155530755817757
+    second: img_rank_effect_4
+  - first:
+      213: -8508830425205521879
+    second: img_rank_effect_5
+  - first:
+      213: -3549627503454131514
+    second: img_rank_effect_6
+  - first:
+      213: -8248030483966920613
+    second: img_rank_effect_7
+  - first:
+      213: -594755628994852574
+    second: img_rank_effect_8
+  - first:
+      213: -6290082336579431660
+    second: img_rank_effect_9
+  - first:
+      213: -3516256663994777053
+    second: img_rank_effect_10
+  - first:
+      213: 1257305024743636091
+    second: img_rank_effect_11
+  - first:
+      213: 6886989685962572477
+    second: img_rank_effect_12
+  - first:
+      213: 2599672967321356737
+    second: img_rank_effect_13
+  - first:
+      213: 1654334116039753251
+    second: img_rank_effect_14
+  - first:
+      213: -4921171776189105968
+    second: img_rank_effect_15
+  - first:
+      213: 5698502789046504552
+    second: img_rank_effect_16
+  - first:
+      213: -6661794267664533266
+    second: img_rank_effect_17
+  - first:
+      213: 6042478787189285816
+    second: img_rank_effect_18
+  - first:
+      213: 6249149694522697340
+    second: img_rank_effect_19
+  - first:
+      213: 6896312521011476481
+    second: img_rank_effect_20
+  - first:
+      213: -460904084337706526
+    second: img_rank_effect_21
+  - first:
+      213: -8363994882478728157
+    second: img_rank_effect_22
+  - first:
+      213: 1221939773732245425
+    second: img_rank_effect_23
+  - first:
+      213: -6853318139253038442
+    second: img_rank_effect_24
+  - first:
+      213: -6387778751978152132
+    second: img_rank_effect_25
+  - first:
+      213: -7316956430127285851
+    second: img_rank_effect_26
+  - first:
+      213: 7883310695042802361
+    second: img_rank_effect_27
+  - first:
+      213: 5249711341266094299
+    second: img_rank_effect_28
+  - first:
+      213: 336156264113120085
+    second: img_rank_effect_29
+  - first:
+      213: -1961677846741120879
+    second: img_rank_effect_30
+  - first:
+      213: -3475398544602253895
+    second: img_rank_effect_31
+  - first:
+      213: -8935063862048132176
+    second: img_rank_effect_32
+  - first:
+      213: 1702279432637435397
+    second: img_rank_effect_33
+  - first:
+      213: 2647009115035932554
+    second: img_rank_effect_34
+  - first:
+      213: -4918641095938819423
+    second: img_rank_effect_35
+  - first:
+      213: -6563701269062430988
+    second: img_rank_effect_36
+  - first:
+      213: 2527061423137834592
+    second: img_rank_effect_37
+  - first:
+      213: 2620950785937965167
+    second: img_rank_effect_38
+  - first:
+      213: -362615567023971809
+    second: img_rank_effect_39
+  - first:
+      213: -6574879370629733074
+    second: img_rank_effect_40
+  - first:
+      213: 6412943873479959454
+    second: img_rank_effect_41
+  - first:
+      213: 6921102413132290112
+    second: img_rank_effect_42
+  - first:
+      213: 4389023797719001614
+    second: img_rank_effect_43
+  - first:
+      213: -3513443232933336641
+    second: img_rank_effect_44
+  - first:
+      213: 5378773685070786016
+    second: img_rank_effect_45
+  - first:
+      213: 5540350455491133512
+    second: img_rank_effect_46
+  - first:
+      213: 1345497708773065409
+    second: img_rank_effect_47
+  - first:
+      213: -3773430297316796538
+    second: img_rank_effect_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: img_rank_effect_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 461
+        width: 120
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9ad8037d4bf2e10800000000000000
+      internalID: 2175155981368797655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 452
+        width: 183
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16ee62cda94d6900800000000000000
+      internalID: 679280129443030555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 398
+        width: 125
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b5938f41755ff80800000000000000
+      internalID: -8073451009416275196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_3
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 396
+        width: 111
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e4585cba06936f0800000000000000
+      internalID: -704425575837250046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_4
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 387
+        width: 122
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d11c8c3552001a450800000000000000
+      internalID: 6098155530755817757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 171
+        width: 369
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922c69b5fcf8ae980800000000000000
+      internalID: -8508830425205521879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_6
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 280
+        width: 120
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cae8a3a7903dbec0800000000000000
+      internalID: -3549627503454131514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_7
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 273
+        width: 119
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58fe8a89fb198d80800000000000000
+      internalID: -8248030483966920613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_8
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 320
+        width: 70
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229099518e00fb7f0800000000000000
+      internalID: -594755628994852574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 367
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4135930f07325b8a0800000000000000
+      internalID: -6290082336579431660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_10
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 355
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322cd7ba13fb33fc0800000000000000
+      internalID: -3516256663994777053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_11
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 373
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c782e2248d27110800000000000000
+      internalID: 1257305024743636091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_12
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 342
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2049b61a0839f50800000000000000
+      internalID: 6886989685962572477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_13
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 329
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c900654ac4e31420800000000000000
+      internalID: 2599672967321356737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_14
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 178
+        width: 182
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32efb5e0d1065f610800000000000000
+      internalID: 1654334116039753251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_15
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 180
+        width: 89
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8f191d75c74bbb0800000000000000
+      internalID: -4921171776189105968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_16
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 181
+        width: 89
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c80bc3816251f40800000000000000
+      internalID: 5698502789046504552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_17
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 240
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee83f15c86d8c83a0800000000000000
+      internalID: -6661794267664533266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_18
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 252
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3204941723bd350800000000000000
+      internalID: 6042478787189285816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_19
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 220
+        width: 19
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76244aa98079b650800000000000000
+      internalID: 6249149694522697340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_20
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 208
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108b7fa13bf94bf50800000000000000
+      internalID: 6896312521011476481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_21
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 211
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e936816d2a8a99f0800000000000000
+      internalID: -460904084337706526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_22
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 181
+        width: 44
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c9baef7fe1deb80800000000000000
+      internalID: -8363994882478728157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_23
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 87
+        width: 322
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf4b3600c335f010800000000000000
+      internalID: 1221939773732245425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_24
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 154
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692e419767f14e0a0800000000000000
+      internalID: -6853318139253038442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_25
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 112
+        width: 67
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fdd88a11d0a57a0800000000000000
+      internalID: -6387778751978152132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_26
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 160
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9b049c4e2f47a90800000000000000
+      internalID: -7316956430127285851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_27
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 157
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b260104f45276d60800000000000000
+      internalID: 7883310695042802361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_28
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 152
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8418596a8bad840800000000000000
+      internalID: 5249711341266094299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_29
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 170
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5532c7757544aa400800000000000000
+      internalID: 336156264113120085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_30
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 124
+        width: 79
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1980e3d4468b6c4e0800000000000000
+      internalID: -1961677846741120879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_31
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 118
+        width: 65
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5b218ef67e4cfc0800000000000000
+      internalID: -3475398544602253895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_32
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 144
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3f039e1c6400480800000000000000
+      internalID: -8935063862048132176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_33
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 146
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ececaff16bf9710800000000000000
+      internalID: 1702279432637435397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_34
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 141
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8710f204c01cb420800000000000000
+      internalID: 2647009115035932554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_35
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 127
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aabdeabbf97dbbb0800000000000000
+      internalID: -4918641095938819423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_36
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 135
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fec0c5c87c09e4a0800000000000000
+      internalID: -6563701269062430988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_37
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 119
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06649b3b9fce11320800000000000000
+      internalID: 2527061423137834592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_38
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 132
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f600d997adc7f5420800000000000000
+      internalID: 2620950785937965167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_39
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 137
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f126281201bb7faf0800000000000000
+      internalID: -362615567023971809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_40
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 126
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2522903c0651c4a0800000000000000
+      internalID: -6574879370629733074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_41
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 135
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e936a47c97a5ff850800000000000000
+      internalID: 6412943873479959454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_42
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 122
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04859d4a9f1bc0060800000000000000
+      internalID: 6921102413132290112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_43
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 121
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ae6c5d3e1f8ec30800000000000000
+      internalID: 4389023797719001614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_44
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 119
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb92282aefdbd3fc0800000000000000
+      internalID: -3513443232933336641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_45
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 112
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0edecd92b2e35aa40800000000000000
+      internalID: 5378773685070786016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_46
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 109
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84009be926743ec40800000000000000
+      internalID: 5540350455491133512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_47
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 118
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c24581990b2ca210800000000000000
+      internalID: 1345497708773065409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: img_rank_effect_48
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 0
+        width: 322
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6875cb7132512abc0800000000000000
+      internalID: -3773430297316796538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      img_rank_effect_0: 2175155981368797655
+      img_rank_effect_1: 679280129443030555
+      img_rank_effect_10: -3516256663994777053
+      img_rank_effect_11: 1257305024743636091
+      img_rank_effect_12: 6886989685962572477
+      img_rank_effect_13: 2599672967321356737
+      img_rank_effect_14: 1654334116039753251
+      img_rank_effect_15: -4921171776189105968
+      img_rank_effect_16: 5698502789046504552
+      img_rank_effect_17: -6661794267664533266
+      img_rank_effect_18: 6042478787189285816
+      img_rank_effect_19: 6249149694522697340
+      img_rank_effect_2: -8073451009416275196
+      img_rank_effect_20: 6896312521011476481
+      img_rank_effect_21: -460904084337706526
+      img_rank_effect_22: -8363994882478728157
+      img_rank_effect_23: 1221939773732245425
+      img_rank_effect_24: -6853318139253038442
+      img_rank_effect_25: -6387778751978152132
+      img_rank_effect_26: -7316956430127285851
+      img_rank_effect_27: 7883310695042802361
+      img_rank_effect_28: 5249711341266094299
+      img_rank_effect_29: 336156264113120085
+      img_rank_effect_3: -704425575837250046
+      img_rank_effect_30: -1961677846741120879
+      img_rank_effect_31: -3475398544602253895
+      img_rank_effect_32: -8935063862048132176
+      img_rank_effect_33: 1702279432637435397
+      img_rank_effect_34: 2647009115035932554
+      img_rank_effect_35: -4918641095938819423
+      img_rank_effect_36: -6563701269062430988
+      img_rank_effect_37: 2527061423137834592
+      img_rank_effect_38: 2620950785937965167
+      img_rank_effect_39: -362615567023971809
+      img_rank_effect_4: 6098155530755817757
+      img_rank_effect_40: -6574879370629733074
+      img_rank_effect_41: 6412943873479959454
+      img_rank_effect_42: 6921102413132290112
+      img_rank_effect_43: 4389023797719001614
+      img_rank_effect_44: -3513443232933336641
+      img_rank_effect_45: 5378773685070786016
+      img_rank_effect_46: 5540350455491133512
+      img_rank_effect_47: 1345497708773065409
+      img_rank_effect_48: -3773430297316796538
+      img_rank_effect_5: -8508830425205521879
+      img_rank_effect_6: -3549627503454131514
+      img_rank_effect_7: -8248030483966920613
+      img_rank_effect_8: -594755628994852574
+      img_rank_effect_9: -6290082336579431660
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
