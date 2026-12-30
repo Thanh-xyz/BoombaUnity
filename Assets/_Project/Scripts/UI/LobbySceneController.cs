@@ -375,6 +375,14 @@ namespace BoomBa.UI
             if (firstRechargePanel != null) firstRechargePanel.gameObject.SetActive(false);
             if (quickMenuPanel != null) quickMenuPanel.gameObject.SetActive(false);
             if (extraMenuDrawer != null) extraMenuDrawer.SetActive(false);
+            var actCtrl = FindFirstObjectByType<ExplorationActivitiesController>(FindObjectsInactive.Include);
+            if (actCtrl != null)
+            {
+                if (actCtrl.activityHubRoot != null) actCtrl.activityHubRoot.SetActive(false);
+                if (actCtrl.popupHunting != null) actCtrl.popupHunting.SetActive(false);
+                if (actCtrl.popupMaterialAction != null) actCtrl.popupMaterialAction.SetActive(false);
+                if (actCtrl.popupSysTable != null) actCtrl.popupSysTable.SetActive(false);
+            }
             SetMainMenuVisible(true);
             if (hinh1HomeGroup != null) SetPreviewVisible(false);
         }

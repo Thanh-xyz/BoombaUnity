@@ -542,8 +542,8 @@ namespace BoomBa.UI
                     });
                 }
 
-                // Portrait box (Rounded / Rounded_hide) + IconHero + NameHero (#473C3C 16pt)
-                var portBox = CreateSlicedImg("PortraitBg", card.transform, portBgSp, new Vector2(-95f, 16f), new Vector2(106f, 152f), Color.white);
+                // Portrait box without dashed rectangle border
+                var portBox = CreateSlicedImg("PortraitBg", card.transform, null, new Vector2(-95f, 16f), new Vector2(106f, 152f), Color.clear);
                 CreateImg("IconHero", portBox.transform, h.portraitSprite, Vector2.zero, new Vector2(96f, 142f), owned ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.9f), true);
                 CreateTxt("NameHero", card.transform, h.characterName, new Vector2(-95f, -84f), new Vector2(124f, 26f), 16, ColHeroName, TextAnchor.MiddleCenter, false);
 
