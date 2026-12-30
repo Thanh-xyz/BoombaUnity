@@ -796,37 +796,23 @@ namespace BoomBa.UI
                     });
                 }
 
-                // Rank Banner (rank_pet_1..5) + NamePet (17pt white)
-                int evoId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, 30);
-                bool hasEvolution = evoId != petId;
-                bool isEvolved = hasEvolution && lv >= 30;
-                string displayPetName = p.petName;
-                if (isEvolved)
-                {
-                    displayPetName = evoId switch
-                    {
-                        300 => "Phượng Hoàng",
-                        400 => "Gấu Bắc Cực",
-                        600 => "Kỳ Lân Cánh",
-                        1100 => "Thần Long",
-                        _ => p.petName
-                    };
-                }
+                // Rank Banner (rank_pet_1..5) + NamePet (17pt white) — authentic APK ItemPet.prefab
                 int rankIdx = Mathf.Clamp((petId - 1) % 5, 0, (rankPetSprites != null && rankPetSprites.Length > 0) ? rankPetSprites.Length - 1 : 0);
                 Sprite rankSp = (rankPetSprites != null && rankPetSprites.Length > 0) ? rankPetSprites[rankIdx] : labelBannerSprite;
                 var banner = CreateImg("Boder", card.transform, rankSp, new Vector2(-224f, 102f), new Vector2(181f, 38f), Color.white, false);
-                CreateTxt("NamePet", banner.transform, displayPetName, Vector2.zero, new Vector2(168f, 28f), 17, Color.white, TextAnchor.MiddleCenter, true);
+                CreateTxt("NamePet", banner.transform, p.petName, Vector2.zero, new Vector2(168f, 28f), 17, Color.white, TextAnchor.MiddleCenter, true);
 
-                // Left Pet Portrait (144x144) — show evolved icon (e.g. Gấu Bắc Cực ico_pet_400) when evolved
+                // Left Pet Portrait (144x144) — show evolved icon (ico_pet_300/400/600/1100) only when star >= 5 per APK pet.txt
                 Sprite petIconSp = p.icon;
-                if (isEvolved && fullRoster != null)
+                int activeVisualId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, lv);
+                if (activeVisualId != petId && fullRoster != null)
                 {
-                    var evoSp = fullRoster.GetPetIcon(evoId);
+                    var evoSp = fullRoster.GetPetIcon(activeVisualId);
                     if (evoSp != null) petIconSp = evoSp;
                 }
                 CreateImg("IconPet", card.transform, petIconSp, new Vector2(-232f, -14f), new Vector2(144f, 144f), owned ? Color.white : new Color(0.52f, 0.52f, 0.52f, 0.92f), true);
 
-                // Mode Toggle Buttons: Cơ bản (btn_cb/btn_cb1) & Đặc biệt (bnt_db/bnt_db1)
+                // Mode Toggle Buttons: Cơ bản (btn_cb/btn_cb1) & Đặc biệt (bnt_db/bnt_db1) — exact APK ItemPet.prefab
                 var btnCb = CreateSpriteButton("BtnCoBan", card.transform, !isSpecial ? (btnCbOnSprite ?? cardCreamSprite) : (btnCbOffSprite ?? cardCreamSprite), new Vector2(-58f, 96f), new Vector2(106f, 34f), Color.white);
                 CreateTxt("Lbl", btnCb.transform, "Cơ bản", Vector2.zero, new Vector2(96f, 24f), 14, !isSpecial ? Color.white : ColDarkBrown, TextAnchor.MiddleCenter, !isSpecial);
                 btnCb.onClick.AddListener(() => { _lobby.PlayClick(); _petSpecialMode[petId] = false; RefreshView(); });
@@ -834,32 +820,6 @@ namespace BoomBa.UI
                 var btnDb = CreateSpriteButton("BtnDacBiet", card.transform, isSpecial ? (btnDbOnSprite ?? cardCreamSprite) : (btnDbOffSprite ?? cardCreamSprite), new Vector2(56f, 96f), new Vector2(106f, 34f), Color.white);
                 CreateTxt("Lbl", btnDb.transform, "Đặc biệt", Vector2.zero, new Vector2(96f, 24f), 14, isSpecial ? Color.white : ColDarkBrown, TextAnchor.MiddleCenter, isSpecial);
                 btnDb.onClick.AddListener(() => { _lobby.PlayClick(); _petSpecialMode[petId] = true; RefreshView(); });
-
-                // Evolution quick toggle for evolvable pets (3->300, 4->400 Gấu Bắc Cực, 6->600, 11->1100)
-                if (hasEvolution && owned)
-                {
-                    var btnEvo = CreateSpriteButton("BtnTienHoa", card.transform, isEvolved ? (btnDbOnSprite ?? cardCreamSprite) : (btnCbOffSprite ?? cardCreamSprite), new Vector2(174f, 96f), new Vector2(114f, 34f), isEvolved ? new Color(0.55f, 0.92f, 1f, 1f) : Color.white);
-                    CreateTxt("Lbl", btnEvo.transform, isEvolved ? "Dạng gốc" : "Tiến hóa", Vector2.zero, new Vector2(104f, 24f), 14, isEvolved ? Color.white : ColDarkBrown, TextAnchor.MiddleCenter, isEvolved);
-                    int capPetId = petId;
-                    bool capIsEvolved = isEvolved;
-                    int capEvoId = evoId;
-                    btnEvo.onClick.AddListener(() =>
-                    {
-                        _lobby.PlayClick();
-                        GameSessionConfig.SelectedPetId = capPetId;
-                        if (UnlockAllForTesting)
-                        {
-                            PlayerEconomy.SetPetLevel(capPetId, capIsEvolved ? 1 : 30);
-                            _previewPetSpineOverride = 0;
-                        }
-                        else
-                        {
-                            _previewPetSpineOverride = (_previewPetSpineOverride == capEvoId) ? 0 : capEvoId;
-                        }
-                        _lobby.RefreshAll();
-                        RefreshView();
-                    });
-                }
 
                 if (!isSpecial)
                 {

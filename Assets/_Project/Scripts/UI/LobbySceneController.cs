@@ -284,7 +284,8 @@ namespace BoomBa.UI
             if (hinh1HomeGroup != null)
             {
                 hinh1HomeGroup.SetActive(visible);
-                if (!visible && extraMenuDrawer != null) extraMenuDrawer.SetActive(false);
+                if (extraMenuDrawer != null) extraMenuDrawer.SetActive(false);
+                SetBottomPrimaryButtonsActive(visible);
                 return;
             }
             if (equipButton != null) equipButton.gameObject.SetActive(visible);
@@ -306,7 +307,23 @@ namespace BoomBa.UI
         {
             PlayClick();
             if (extraMenuDrawer != null)
-                extraMenuDrawer.SetActive(!extraMenuDrawer.activeSelf);
+            {
+                bool showSubMenu = !extraMenuDrawer.activeSelf;
+                extraMenuDrawer.SetActive(showSubMenu);
+                SetBottomPrimaryButtonsActive(!showSubMenu);
+                if (menuToggleButton != null) menuToggleButton.transform.SetAsLastSibling();
+            }
+        }
+
+        private void SetBottomPrimaryButtonsActive(bool active)
+        {
+            if (hinh1HomeGroup == null) return;
+            string[] primaryNames = { "ChestIconBtn", "SpinIconBtn", "BagIconBtn", "UpgradeIconBtn", "SlotMachineIconBtn" };
+            for (int i = 0; i < primaryNames.Length; i++)
+            {
+                var tr = hinh1HomeGroup.transform.Find(primaryNames[i]);
+                if (tr != null) tr.gameObject.SetActive(active);
+            }
         }
 
         public void ClaimOnlineReward()

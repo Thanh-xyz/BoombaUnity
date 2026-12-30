@@ -39,11 +39,13 @@ namespace BoomBa.Player
 
         public static int ResolveActivePetVisualId(int basePetId, int petLevel)
         {
-            if (petLevel < 30) return basePetId;
+            // Authentic APK pet.txt: evolutionStar = [5] (evolves at 5 stars, NOT level 30)
+            int star = PlayerPrefs.GetInt($"BoomBa_PetStar_{basePetId}", 1);
+            if (star < 5) return basePetId;
             return basePetId switch
             {
                 3 => 300,   // Mái Mơ tiến hóa (lstFly)
-                4 => 400,   // Gấu Tồ tiến hóa (lstBike — chuyển từ Đi Theo sang Cưỡi!)
+                4 => 400,   // Gấu Tồ tiến hóa (lstBike — Gấu Bắc Cực)
                 6 => 600,   // Ngựa Bảnh tiến hóa (lstFly)
                 11 => 1100, // Rồng HP tiến hóa (lstBike)
                 _ => basePetId

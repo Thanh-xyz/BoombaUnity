@@ -157,12 +157,6 @@ namespace BoomBa.Core
         public static int GetHeroLevel(int heroId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyHeroLvPrefix + heroId, 1)); }
         public static int GetBombLevel(int bombId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyBombLvPrefix + bombId, 1)); }
         public static int GetPetLevel(int petId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyPetLvPrefix + petId, 1)); }
-        public static void SetPetLevel(int petId, int level)
-        {
-            EnsureInitialized();
-            PlayerPrefs.SetInt(KeyPetLvPrefix + petId, Mathf.Clamp(level, 1, 50));
-            PlayerPrefs.Save();
-        }
 
         public static int GetHeroUpgradeCost(int nextLevel) => Mathf.Max(5000, ExpHeroUpLevel(nextLevel) * 25);
         public static int GetPetUpgradeCost(int nextLevel) => Mathf.Max(8000, ExpPetUpLevel(nextLevel) * 15);

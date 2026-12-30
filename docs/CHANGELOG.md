@@ -1,6 +1,17 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Mount Pet Alignment & Evolved Pet (Gấu Bắc Cực) Toggle (`14/14 Tests PASS`, `0 Errors/Warnings`)
+## [2026-12-30] — Authentic APK Pet Evolution (`evolutionStar: 5`) & Sub Menu (`Bottom_0 ↔ Bottom_1`) (`14/14 Tests PASS`, `0 Errors/Warnings`)
+- **Khôi phục thẻ Pet đúng chuẩn APK `ItemPet.prefab` & `pet.txt` (`EquipPanelController`, `PetFollower`, `PlayerEconomy`):**
+  - Gỡ bỏ nút `"Tiến hóa"` và các tên tự đặt không có trong APK; giữ nguyên cấu trúc 2 nút `Cơ bản` / `Đặc biệt` và tên gốc từ `pet.txt`.
+  - Sửa `PetFollower.ResolveActivePetVisualId` chuyển tiến hóa theo đúng **`evolutionStar: [5]`** (đạt 5 sao qua `ToolTipUpgradePet` khi bấm `+` ở thanh sao) thay vì Level 30 — đúng `pet.txt` APK (`3 → 300`, `4 Gấu Tồ → 400 Gấu Bắc Cực [lstBike]`, `6 → 600`, `11 → 1100`).
+  - Giữ phần căn chỉnh nhân vật cưỡi pet (`EquipPanelController`, `LobbySceneController`, `RoomTeamPanelController`) để nhân vật ngồi khít lên thú cưỡi không bị trống khoảng ở dưới.
+- **Sửa lại Sub Menu đúng 100% `GameSelectScene.unity` APK (`LobbySceneController`, `LobbyScene.unity`):**
+  - Import bổ sung 2 texture gốc từ APK bị thiếu: `Bottom.png` và `friend.png` vào `Assets/BoomBaAssets/UI_Original/lobby_icons/`.
+  - `Bottom_0` (mặc định, nền `Bottom.png`): đúng 4 nút APK — **Rương** (`chest.png`), **Xèng** (`slotmachine.png`), **Vòng quay** (`lucky_spin.png`), **Túi đồ** (`inventory.png`).
+  - `Bottom_1` (`extraMenuDrawer`, bật/tắt qua `Menu_Btn` `menu_btn.png` đổi qua lại ngay trên thanh dưới giống `GameSelectScene.MenuOnclick`): đúng 5 nút APK — **Bạn bè** (`friend.png`), **Hòm thư** (`mail.png`), **Chế tạo** (`icon_graft.png`), **Tinh luyện** (`upgrade_bomb.png`), **Cài đặt** (`setting.png`).
+- **Verified:** Chụp kiểm tra trực tiếp Play Mode trên Unity (`Bottom_0`, `Bottom_1` Sub Menu, `PopupEquip` Tab Thú cưng), **14/14 EditMode Tests PASS (1.26s)**, **0 Console Errors / 0 Warnings**.
+
+## [2026-12-30] — Mount Pet Alignment (`53e3414`)
 - **Sửa nhân vật bị đẩy lên trống 1 khoảng khi chọn Pet cưỡi (`EquipPanelController`, `LobbySceneController`, `RoomTeamPanelController`):** Khi chọn pet cưỡi (`lstBike`: `6, 7, 8, 10, 11, 400, 1100`), `leftPetSpine` / `petPreviewSpine` / `playerPetSpine` tự động di chuyển vào chính giữa ngay dưới chân nhân vật (cùng tỉ lệ và thứ tự vẽ nằm sau nhân vật) để nhân vật ngồi khít lên lưng thú cưỡi không còn khoảng trống; khi đổi về pet đi theo (`1..5, 9`), pet tự trở về vị trí bên trái mặc định.
 - **Mở nhanh Pet tiến hóa & Gấu Bắc Cực (`EquipPanelController`, `PlayerEconomy`):** Xác minh từ `pet.txt` gốc — **Gấu Bắc Cực (`Pet 400` / `ico_pet_400.png`)** là dạng **Tiến hóa Lv.30 của Pet 4 (Gấu Tồ)** (chuyển từ pet đi theo sang pet cưỡi). Đã bổ sung nút bật/tắt **"Tiến hóa" / "Dạng gốc"** trực tiếp trên thẻ của 4 pet có tiến hóa (`3 → 300 Phượng Hoàng`, `4 → 400 Gấu Bắc Cực`, `6 → 600 Kỳ Lân Cánh`, `11 → 1100 Thần Long`), tự đổi icon + tên + Spine cưỡi/bay tương ứng.
 - **Verified:** Chụp kiểm tra trực tiếp Play Mode trên Unity (Ngựa Bảnh, Gấu Bắc Cực, Cánh Cụt), **14/14 EditMode Tests PASS (0.89s)**, **0 Console Errors / 0 Warnings**.
