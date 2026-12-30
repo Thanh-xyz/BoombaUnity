@@ -1,6 +1,16 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Loop 14 Verified (`18/18 EditMode Tests`, `BUG-035..037` Core Infra)
+## [2026-12-30] — UI Visual Audit Batch 1 Verified (6 Popups Play Mode Check — `50/50 Tests PASS`)
+- **Rà soát trực tiếp 6 popup bằng ảnh Play Mode trên Unity (`LuckyBox`, `SlotMachine`, `LuckySpin`, `Craft`, `Upgrade`, `WorldBoss`):**
+  - **Rương (`LuckyBox`):** Sửa sai giá hiển thị Rương Kim Cương `30 / 270` → `50 / 450` khớp logic `OpenGemBox()`; đẩy nhãn `"Có thể nhận:"` sang phải `+18px` khỏi viền.
+  - **Vòng quay (`LuckySpin`):** Ẩn thanh tài nguyên trùng đè lên thanh trên của Sảnh (`Holder/Stamina, Gold, Diamond`); đẩy icon sao vàng sang trái hết đè chữ `"Tặng +1 Điểm May Mắn"`; tách khoảng cách vòng quay và danh sách thưởng.
+  - **Chế tạo (`Craft`):** Xóa chữ kỹ thuật `(material.json)` ở tiêu đề (`CraftPanelController.cs`); sửa giá trên nút `6,000G` → `3,000G` khớp `BuyTier1()`; hạ khung `-24px` không còn cắt ngang thanh tài nguyên trên.
+  - **Tinh luyện (`Upgrade`):** Ẩn thanh tài nguyên trùng ở trên; thay 3 ô trắng trơn (`Material_0..2`, `ForgeGadgetIcon`) thành khung bo tối `bgr_round_1` (`Sliced`).
+  - **Boss Thế Giới (`WorldBoss`):** Thay khung viền trắng thô `BossFrame` bằng khung bo xanh đậm `bgr_round_1` (`Sliced`); hạ khung `-24px` không cắt thanh tài nguyên trên.
+  - **Xèng (`SlotMachine`):** Đạt chuẩn sạch đẹp (không lỗi).
+- **Verified:** Chụp kiểm chứng lại Play Mode sau sửa, **50/50 EditMode Tests PASS (`1.35s`)**, **0 Console Errors / 0 Warnings**.
+
+## [2026-12-30] — Loop 14 Verified (`8d6204d`)
 - **3/3 Worker Loop 14 hoàn tất:**
   - `T-1401` (Worker 13 — `BoomBaRegressionTests.cs`): bổ sung **4 EditMode NUnit tests (#15–18)** khóa cứng `BattleConsumableController.IsValidBattleItemId`, `RankSystem.RecordPvpDraw`, `PetFollower` tiến hóa 5 sao, `LuckyBox` & `Craft` invalid parameters.
   - `T-1402` (Worker 14 — `LOOP14_W14_CORE_INFRA_AUDIT.md`): phát hiện `BUG-035..037` ở `PlayerEconomy`, `AudioManager`, `LoginSceneController`.

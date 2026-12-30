@@ -77,7 +77,7 @@ namespace BoomBa.UI
             if (inventoryText != null)
             {
                 inventoryText.text =
-                    $"KHO NGUYÊN LIỆU CHẾ TẠO (material.json):\n" +
+                    $"KHO NGUYÊN LIỆU CHẾ TẠO:\n" +
                     $"• {n1} (Bậc 1): {GetMatQty(1)} cái\n" +
                     $"• {n2} (Bậc 2): {GetMatQty(2)} cái\n" +
                     $"• {n3} (Bậc 3): {GetMatQty(3)} cái";
