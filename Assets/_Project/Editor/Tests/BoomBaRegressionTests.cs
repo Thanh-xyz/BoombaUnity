@@ -228,6 +228,44 @@ namespace BoomBa.Editor.Tests
                 Assert.GreaterOrEqual(GameManager.ComputeMaterialPoisonDamage(10, level), 1);
         }
 
+        [Test]
+        public void ClanManager_RecordWarClanBattle_BlockedWhenNoClan()
+        {
+            const string hasClanKey = "BoomBa_Clan_Has";
+            const string goldKey = "BoomBa_Gold";
+            const int gateId = 7;
+            string gatePointsKey = "BoomBa_Clan_WarGatePts_" + gateId;
+
+            bool hadClanKey = PlayerPrefs.HasKey(hasClanKey);
+            int oldHasClan = PlayerPrefs.GetInt(hasClanKey, 0);
+            bool hadGoldKey = PlayerPrefs.HasKey(goldKey);
+            int oldGold = PlayerPrefs.GetInt(goldKey, 100000);
+            bool hadGatePointsKey = PlayerPrefs.HasKey(gatePointsKey);
+            int oldGatePoints = PlayerPrefs.GetInt(gatePointsKey, 0);
+            try
+            {
+                PlayerPrefs.SetInt(hasClanKey, 0);
+                PlayerPrefs.SetInt(goldKey, 12345);
+                PlayerPrefs.SetInt(gatePointsKey, 67);
+
+                ClanManager.RecordWarClanBattle(gateId, true);
+
+                Assert.IsFalse(ClanManager.HasClan);
+                Assert.AreEqual(12345, PlayerEconomy.Gold, "Gold must not change without a clan");
+                Assert.AreEqual(67, ClanManager.GetGatePoints(gateId), "War gate points must not change without a clan");
+            }
+            finally
+            {
+                if (hadClanKey) PlayerPrefs.SetInt(hasClanKey, oldHasClan);
+                else PlayerPrefs.DeleteKey(hasClanKey);
+                if (hadGoldKey) PlayerPrefs.SetInt(goldKey, oldGold);
+                else PlayerPrefs.DeleteKey(goldKey);
+                if (hadGatePointsKey) PlayerPrefs.SetInt(gatePointsKey, oldGatePoints);
+                else PlayerPrefs.DeleteKey(gatePointsKey);
+                PlayerPrefs.Save();
+            }
+        }
+
         private static int CountDbFiles(string root)
         {
             int count = 0;

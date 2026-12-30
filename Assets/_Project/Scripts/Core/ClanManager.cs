@@ -352,6 +352,8 @@ namespace BoomBa.Core
 
         public static void RecordWarClanBattle(int gateId, bool won)
         {
+            if (!HasClan) return;
+
             int g = Mathf.Clamp(gateId, 1, TotalWarGates);
             int ptsGain = won ? 50 : 15;
             int expGain = won ? 150 : 50;
@@ -361,7 +363,7 @@ namespace BoomBa.Core
             PlayerPrefs.SetInt(KeyWarGatePrefix + g, GetGatePoints(g) + ptsGain);
             PlayerPrefs.Save();
 
-            if (HasClan) AddClanExp(expGain);
+            AddClanExp(expGain);
             PlayerEconomy.AddGold(goldGain);
             if (medalGain > 0) ClanMedals = ClanMedals + medalGain;
         }

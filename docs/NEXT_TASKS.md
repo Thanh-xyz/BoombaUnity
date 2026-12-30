@@ -1,13 +1,13 @@
-# Next Tasks — Boom Bá Online (3-Worker Continuous Queue)
+# Next Tasks — Boom Bá Online
 
-Cập nhật lần cuối: 2026-12-30 (Loop 2 Running)
+Cập nhật lần cuối: 2026-12-30 (Offline Milestone Complete — 0 P0/P1 Bugs)
 
-## Đang chạy (Loop 2)
-- **`T-201` [P1] — Worker 13:** Sửa `BUG-005` (`UnitStats.cs` slow/boost multiplier) & `BUG-006` (`BattleHUD.cs` stamina check + `GetStageEnergyCost`), bổ sung 2 Unit Tests mới vào `BoomBaRegressionTests.cs` (tổng 10 tests).
-- **`T-202` [P2] — Worker 14:** Kiểm tra & gán `GridManager.caltropsSprite` (`nail.png`) & `pitSprite` (`Pit.png`) trên `BattleScene.unity` qua `unityMCP`, kiểm tra `BombManager`/`MonsterSpawner` trên `BattleScene`, chạy kiểm tra Console.
-- **`T-203` [P1] — Worker 15:** Lập bảng đối chiếu chi tiết 7 Hero Skills + 11 Pet Skills + 11 Battle Items giữa code thực thi hiện tại (`HeroSkillController`, `PetSkillController`, `BattleConsumableController`) và DB gốc (`character.txt`, `pet.txt`, `item_consume.txt`).
+## Trạng thái Offline hiện tại
+- **11/11 bug phát hiện qua 6 vòng liên tục đều đã `VERIFIED`.**
+- **13/13 EditMode Unit Tests PASS (`0.82s`), 0 Compiler Errors, 0 Compiler Warnings.**
+- **294/294 DB SHA-256 đồng bộ `StreamingAssets`, 0 Missing Scripts trên 1,944 GameObjects, Build Linux64 `Succeeded`.**
 
-## Hàng đợi tiếp theo (Loop 3)
-- **`T-301` — Orchestrator & Worker 14:** Chạy `run_tests` (EditMode 10/10 PASS) & `read_console` (0 errors) xác nhận toàn bộ sửa đổi của Loop 2 → Commit sạch vào Git.
-- **`T-302` — Worker 13 & 14:** Sửa mọi sai lệch P0/P1 từ bảng đối chiếu `T-203` (7 Hero / 11 Pet / 11 Battle Items).
-- **`T-303` — Worker 15:** QA xác minh lại sau khi sửa + đối chiếu sâu Boss AI & 8 map có cảnh báo.
+## Đề xuất tiếp theo (Chờ chỉ thị của bạn)
+1. **Chơi thử thực tế (Playtest tay trên bản Build `Builds/Linux/BoomBa.x86_64` hoặc Unity Play Mode)** để ghi nhận thêm cảm giác chơi/visual polish (nếu có) trước khi đóng băng bản Offline.
+2. **Mở rộng PlayMode Integration Tests** (tự động hóa kiểm thử chạy trận thực tế PvP / Campaign / Boss / Đi Săn / Tinh Thạch).
+3. **Khi bạn cho phép mở khóa Online:** Chuyển sang Giai đoạn 2 — Thiết kế & dựng lát cắt dọc **Online 1v1 Authoritative** (Auth/Profile → Room/Matchmaking → Sync Battle 2 máy thật → Lưu kho/thưởng server).
