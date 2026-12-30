@@ -342,9 +342,19 @@ namespace BoomBa.UI
                 Sprite ico = _lobby.bombIcons[idx];
                 CreateShopItemCard(name, ico, rank, PlayerEconomy.GetBombLevel(bId), price, true, false, () =>
                 {
-                    OpenTradeModal(false, bId, name, $"Sở hữu/Mảnh nâng cấp {name} (ATK: {(bDb != null ? bDb.atk : 100)}).", ico, price, true, 10, qty =>
+                    if (EquipPanelController.IsBombOwned(bId))
                     {
-                        if (PlayerEconomy.TrySpendGold(price * qty))
+                        if (statusText != null) statusText.text = $"Đã sở hữu {name}.";
+                        return;
+                    }
+                    OpenTradeModal(false, bId, name, $"Sở hữu/Mảnh nâng cấp {name} (ATK: {(bDb != null ? bDb.atk : 100)}).", ico, price, true, 1, qty =>
+                    {
+                        if (EquipPanelController.IsBombOwned(bId))
+                        {
+                            if (statusText != null) statusText.text = $"Đã sở hữu {name}.";
+                            return;
+                        }
+                        if (PlayerEconomy.TrySpendGold(price))
                         {
                             PlayerPrefs.SetInt($"BoomBa_BombOwned_{bId}", 1);
                             PlayerPrefs.Save();
@@ -375,7 +385,7 @@ namespace BoomBa.UI
                     if (EquipPanelController.IsHeroOwned(h.heroId)) return;
                     OpenTradeModal(false, h.heroId, h.characterName, $"Kỹ năng: {h.skillName}. {h.skillDesc}", h.portraitSprite, price, false, 1, qty =>
                     {
-                        if (PlayerEconomy.TrySpendGem(price * qty))
+                        if (PlayerEconomy.TrySpendGem(price))
                         {
                             EquipPanelController.SetHeroOwned(h.heroId, true);
                             GameSessionConfig.SelectedHeroId = h.heroId;
@@ -404,7 +414,7 @@ namespace BoomBa.UI
                     if (EquipPanelController.IsPetOwned(p.id)) return;
                     OpenTradeModal(false, p.id, p.petName, $"Kỹ năng: {p.skillName1}. {p.skillDesc1}", p.icon, price, false, 1, qty =>
                     {
-                        if (PlayerEconomy.TrySpendGem(price * qty))
+                        if (PlayerEconomy.TrySpendGem(price))
                         {
                             EquipPanelController.SetPetOwned(p.id, true);
                             GameSessionConfig.SelectedPetId = p.id;
@@ -430,21 +440,25 @@ namespace BoomBa.UI
                 int price = 15000 + g.rank * 5000;
                 CreateShopItemCard(g.name, ico, g.rank, GadgetManager.GetGadgetLevel(g.id), price, true, false, () =>
                 {
-                    OpenTradeModal(false, g.id, g.name, $"Phụ kiện hạng {g.rank} (+{g.hp} HP, +{g.atk} ATK).", ico, price, true, 5, qty =>
+                    OpenTradeModal(false, g.id, g.name, $"Phụ kiện hạng {g.rank} (+{g.hp} HP, +{g.atk} ATK).", ico, price, true, 1, qty =>
                     {
-                        if (PlayerEconomy.TrySpendGold(price * qty))
+                        int targetSlot = -1;
+                        for (int s = 0; s < 6; s++)
                         {
-                            int targetSlot = -1;
-                            for (int s = 0; s < 6; s++)
+                            if (GadgetManager.IsSlotUnlocked(s) && GadgetManager.GetEquippedGadgetId(s) == 0)
                             {
-                                if (GadgetManager.IsSlotUnlocked(s) && GadgetManager.GetEquippedGadgetId(s) == 0)
-                                {
-                                    targetSlot = s;
-                                    break;
-                                }
+                                targetSlot = s;
+                                break;
                             }
-                            if (targetSlot >= 0)
-                                GadgetManager.EquipGadget(targetSlot, g.id);
+                        }
+                        if (targetSlot < 0)
+                        {
+                            if (statusText != null) statusText.text = "Đã đầy 6 ô phụ kiện.";
+                            return;
+                        }
+                        if (PlayerEconomy.TrySpendGold(price))
+                        {
+                            GadgetManager.EquipGadget(targetSlot, g.id);
                             _lobby?.PlaySfxClip(cashClip);
                             _lobby?.RefreshAll();
                             RefreshView();

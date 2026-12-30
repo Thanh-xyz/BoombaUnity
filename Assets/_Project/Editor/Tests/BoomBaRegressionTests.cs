@@ -5,7 +5,6 @@ using BoomBa.Data;
 using BoomBa.Monster;
 using BoomBa.Player;
 using BoomBa.UI;
-using BoomBa.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -194,6 +193,29 @@ namespace BoomBa.Editor.Tests
         {
             Assert.AreEqual(1, CampaignPanelController.GetStageEnergyCost(1));
             Assert.AreEqual(5, CampaignPanelController.GetStageEnergyCost(1001));
+        }
+
+        [Test]
+        public void LobbyOnlineReward_EnforcesCooldownAfterClaim()
+        {
+            const string key = "BoomBa_OnlineRewardNextUtc";
+            bool hadKey = PlayerPrefs.HasKey(key);
+            string oldValue = PlayerPrefs.GetString(key, "0");
+            try
+            {
+                PlayerPrefs.SetString(key, "0");
+                Assert.IsTrue(LobbySceneController.CanClaimOnlineReward());
+
+                PlayerPrefs.SetString(key, (System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 300).ToString());
+                Assert.IsFalse(LobbySceneController.CanClaimOnlineReward());
+                Assert.Greater(LobbySceneController.GetOnlineRewardCooldownSeconds(), 0);
+            }
+            finally
+            {
+                if (hadKey) PlayerPrefs.SetString(key, oldValue);
+                else PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.Save();
+            }
         }
 
         private static int CountDbFiles(string root)

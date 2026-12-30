@@ -1,3 +1,4 @@
+using System;
 using BoomBa.Core;
 using BoomBa.Data;
 using Spine.Unity;
@@ -132,7 +133,7 @@ namespace BoomBa.UI
 
         private void Start()
         {
-            AudioClip chosenBgm = (bgmClipAlt != null && Random.value > 0.5f) ? bgmClipAlt : bgmClip;
+            AudioClip chosenBgm = (bgmClipAlt != null && UnityEngine.Random.value > 0.5f) ? bgmClipAlt : bgmClip;
             if (chosenBgm != null)
             {
                 _bgmSource.clip = chosenBgm;
@@ -311,10 +312,35 @@ namespace BoomBa.UI
         public void ClaimOnlineReward()
         {
             PlayClick();
+            if (!CanClaimOnlineReward())
+            {
+                if (onlineTimerText != null)
+                    onlineTimerText.text = $"Còn {GetOnlineRewardCooldownSeconds()} giây";
+                return;
+            }
+
+            long nextUtc = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 300;
+            PlayerPrefs.SetString("BoomBa_OnlineRewardNextUtc", nextUtc.ToString());
+            PlayerPrefs.Save();
             PlayerEconomy.AddGold(2000);
             PlayerEconomy.AddGem(10);
             if (onlineTimerText != null) onlineTimerText.text = "+2kG +10G!";
             RefreshAll();
+        }
+
+        public static bool CanClaimOnlineReward()
+        {
+            long nextUtc = 0;
+            long.TryParse(PlayerPrefs.GetString("BoomBa_OnlineRewardNextUtc", "0"), out nextUtc);
+            return DateTimeOffset.UtcNow.ToUnixTimeSeconds() >= nextUtc;
+        }
+
+        public static int GetOnlineRewardCooldownSeconds()
+        {
+            long nextUtc = 0;
+            long.TryParse(PlayerPrefs.GetString("BoomBa_OnlineRewardNextUtc", "0"), out nextUtc);
+            long remaining = nextUtc - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            return remaining > 0 ? (int)Math.Min(remaining, int.MaxValue) : 0;
         }
 
         public void CloseAllSubPanels()
