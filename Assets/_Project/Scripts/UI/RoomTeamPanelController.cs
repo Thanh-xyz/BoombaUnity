@@ -311,7 +311,6 @@ namespace BoomBa.UI
                 int petId = Mathf.Clamp(GameSessionConfig.SelectedPetId, 1, 11);
                 int petLv = PlayerEconomy.GetPetLevel(petId);
                 int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
-                bool heroRiding = BoomBa.Player.PetFollower.IsBikeVisualId(targetPetId);
 
                 var petAsset = rosterCatalog.GetPetSkeleton(targetPetId) ?? rosterCatalog.GetPetSkeleton(petId);
                 if (petAsset != null)
@@ -328,29 +327,12 @@ namespace BoomBa.UI
                         if (!string.IsNullOrEmpty(anim)) playerPetSpine.AnimationState.SetAnimation(0, anim, true);
                     }
 
+                    // Authentic APK CanvasAvatarUI: Pet stands beside Hero in its own slot in RoomTeamScene
                     var petRt = playerPetSpine.GetComponent<RectTransform>();
                     if (petRt != null)
                     {
-                        if (heroRiding)
-                        {
-                            petRt.anchoredPosition = heroPos;
-                            petRt.localScale = heroRt != null ? heroRt.localScale : new Vector3(0.85f, 0.85f, 1f);
-                            if (playerPetSpine.transform.parent == playerHeroSpine.transform.parent &&
-                                playerPetSpine.transform.GetSiblingIndex() > playerHeroSpine.transform.GetSiblingIndex())
-                            {
-                                playerPetSpine.transform.SetSiblingIndex(playerHeroSpine.transform.GetSiblingIndex());
-                            }
-                            if (playerHeroSpine.AnimationState != null && playerHeroSpine.SkeletonData != null &&
-                                playerHeroSpine.SkeletonData.FindAnimation("Idle_Down_Pet") != null)
-                            {
-                                playerHeroSpine.AnimationState.SetAnimation(0, "Idle_Down_Pet", true);
-                            }
-                        }
-                        else
-                        {
-                            petRt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
-                            petRt.localScale = new Vector3(0.65f, 0.65f, 1f);
-                        }
+                        petRt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
+                        petRt.localScale = new Vector3(0.65f, 0.65f, 1f);
                     }
                 }
             }

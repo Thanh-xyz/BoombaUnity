@@ -304,11 +304,6 @@ namespace BoomBa.UI
         }
 
         private EquipTab _lastScrollTab = (EquipTab)(-1);
-        private bool _leftPreviewDefaultsCaptured;
-        private Vector2 _leftPetDefaultPos;
-        private Vector3 _leftPetDefaultScale = Vector3.one;
-        private Vector2 _leftHeroDefaultPos;
-        private Vector3 _leftHeroDefaultScale = Vector3.one;
 
         private void RefreshLeftPreviewStats()
         {
@@ -342,7 +337,6 @@ namespace BoomBa.UI
             int targetPetId = _previewPetSpineOverride > 0
                 ? _previewPetSpineOverride
                 : BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
-            bool heroRiding = BoomBa.Player.PetFollower.IsBikeVisualId(targetPetId);
 
             if (leftHeroSpine != null && _lobby.heroCatalog != null && heroId >= 1 && heroId <= _lobby.heroCatalog.Length && _lobby.heroCatalog[heroId - 1] != null)
             {
@@ -364,47 +358,16 @@ namespace BoomBa.UI
                         if (skins[i].id == selSkin && i < hero1SkinSkeletons.Length && hero1SkinSkeletons[i] != null)
                             hSkel = hero1SkinSkeletons[i];
                 }
-                if (heroRiding) ApplySpineGraphic(leftHeroSpine, hSkel, "Idle_Down_Pet", "Idle_Down");
-                else ApplySpineGraphic(leftHeroSpine, hSkel, "Idle_Down");
+                // Authentic APK CanvasAvatarUI: Hero always stands on its feet (Idle_Down) in Equip preview — riding only happens in Battle!
+                ApplySpineGraphic(leftHeroSpine, hSkel, "Idle_Down");
             }
             if (leftPetSpine != null)
             {
                 SkeletonDataAsset pSkel = fullRoster != null ? fullRoster.GetPetSkeleton(targetPetId) : null;
                 if (pSkel == null && _lobby.petCatalog != null && petId >= 1 && petId <= _lobby.petCatalog.Length && _lobby.petCatalog[petId - 1] != null)
                     pSkel = _lobby.petCatalog[petId - 1].skeletonDataAsset;
-                // Evolved/mount pets (100, 300, 400, 600, 1100) MUST prefer Idle_Down_Pet so they are never invisible!
+                // Authentic APK CanvasAvatarUI: Pet stands beside Hero in its own slot; prefer Idle_Down_Pet so mount/evolved pets are never invisible
                 ApplySpineGraphic(leftPetSpine, pSkel, "Idle_Down_Pet", "Idle_Down", "Idle");
-
-                // Align mount pet directly under hero so hero sits ON TOP of the mount (zero floating gap)
-                var petRt = leftPetSpine.GetComponent<RectTransform>();
-                var heroRt = leftHeroSpine != null ? leftHeroSpine.GetComponent<RectTransform>() : null;
-                if (petRt != null && heroRt != null)
-                {
-                    if (!_leftPreviewDefaultsCaptured)
-                    {
-                        _leftPetDefaultPos = petRt.anchoredPosition;
-                        _leftPetDefaultScale = petRt.localScale;
-                        _leftHeroDefaultPos = heroRt.anchoredPosition;
-                        _leftHeroDefaultScale = heroRt.localScale;
-                        _leftPreviewDefaultsCaptured = true;
-                    }
-
-                    if (heroRiding)
-                    {
-                        petRt.anchoredPosition = _leftHeroDefaultPos;
-                        petRt.localScale = _leftHeroDefaultScale;
-                        if (leftPetSpine.transform.parent == leftHeroSpine.transform.parent &&
-                            leftPetSpine.transform.GetSiblingIndex() > leftHeroSpine.transform.GetSiblingIndex())
-                        {
-                            leftPetSpine.transform.SetSiblingIndex(leftHeroSpine.transform.GetSiblingIndex());
-                        }
-                    }
-                    else
-                    {
-                        petRt.anchoredPosition = _leftPetDefaultPos;
-                        petRt.localScale = _leftPetDefaultScale;
-                    }
-                }
             }
             if (leftBombSpine != null)
             {

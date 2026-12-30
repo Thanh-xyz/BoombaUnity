@@ -895,17 +895,12 @@ namespace BoomBa.UI
             RefreshSpinePreview(heroId, bombId, petId);
         }
 
-        private bool _lobbyPetPreviewDefaultsCaptured;
-        private Vector3 _lobbyPetPreviewDefaultPos;
-        private Vector3 _lobbyPetPreviewDefaultScale = Vector3.one;
-
         private void RefreshSpinePreview(int heroId, int bombId, int petId)
         {
             int petLv = PlayerEconomy.GetPetLevel(petId);
             int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
-            bool heroRiding = BoomBa.Player.PetFollower.IsBikeVisualId(targetPetId);
 
-            // Hero preview
+            // Hero preview — authentic APK: Hero always stands on its feet (Idle_Down) in Lobby
             if (heroPreviewSpine != null && heroCatalog != null && heroId >= 1 && heroId <= heroCatalog.Length)
             {
                 var hData = heroCatalog[heroId - 1];
@@ -915,12 +910,11 @@ namespace BoomBa.UI
                     heroPreviewSpine.pmaVertexColors = false;
                     heroPreviewSpine.loop = true;
                     heroPreviewSpine.Initialize(true);
-                    string anim = (heroRiding && heroPreviewSpine.skeleton.Data.FindAnimation("Idle_Down_Pet") != null) ? "Idle_Down_Pet" : "Idle_Down";
-                    heroPreviewSpine.AnimationName = anim;
+                    heroPreviewSpine.AnimationName = "Idle_Down";
                 }
             }
 
-            // Pet preview
+            // Pet preview — authentic APK: Pet stands beside Hero in its own slot (Idle_Down)
             if (petPreviewSpine != null && petCatalog != null && petId >= 1 && petId <= petCatalog.Length)
             {
                 SkeletonDataAsset pSkel = (equipPanel != null && equipPanel.fullRoster != null)
@@ -939,23 +933,6 @@ namespace BoomBa.UI
                         ? "Idle_Down_Pet"
                         : (petPreviewSpine.skeleton.Data.FindAnimation("Idle_Down") != null ? "Idle_Down" : "Idle");
                     petPreviewSpine.AnimationName = pAnim;
-
-                    if (!_lobbyPetPreviewDefaultsCaptured)
-                    {
-                        _lobbyPetPreviewDefaultPos = petPreviewSpine.transform.localPosition;
-                        _lobbyPetPreviewDefaultScale = petPreviewSpine.transform.localScale;
-                        _lobbyPetPreviewDefaultsCaptured = true;
-                    }
-                    if (heroRiding && heroPreviewSpine != null)
-                    {
-                        petPreviewSpine.transform.localPosition = heroPreviewSpine.transform.localPosition + new Vector3(0f, 0f, 0.05f);
-                        petPreviewSpine.transform.localScale = heroPreviewSpine.transform.localScale;
-                    }
-                    else
-                    {
-                        petPreviewSpine.transform.localPosition = _lobbyPetPreviewDefaultPos;
-                        petPreviewSpine.transform.localScale = _lobbyPetPreviewDefaultScale;
-                    }
                 }
             }
 

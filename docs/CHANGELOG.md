@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Authentic APK Pet Evolution (`evolutionStar: 5`) & Sub Menu (`Bottom_0 ↔ Bottom_1`) (`14/14 Tests PASS`, `0 Errors/Warnings`)
+## [2026-12-30] — Revert Riding in Lobby/Equip/Room per Authentic APK `CanvasAvatarUI` (`14/14 Tests PASS`, `0 Errors/Warnings`)
+- **Đối chiếu trực tiếp APK `PopupEquip.prefab`, `RoomTeamScene.unity` & `CanvasAvatarUI.cs`:** Trong game gốc, ở Sảnh chờ, Tab Trang bị và Phòng chờ, **nhân vật KHÔNG cưỡi pet** — nhân vật luôn đứng bằng chân (`Idle_Down`) trên bệ còn pet đứng ở ô riêng bên cạnh (cưỡi pet chỉ diễn ra trong trận đấu ở `BattleScene`).
+- **Đã revert & sửa chuẩn (`EquipPanelController`, `LobbySceneController`, `RoomTeamPanelController`):**
+  - Nhân vật luôn chạy `Idle_Down` (hết hoàn toàn lỗi bị đẩy lên trống 1 khoảng ở dưới).
+  - Pet luôn đứng ở ô riêng bên cạnh nhân vật (ưu tiên `Idle_Down_Pet` trên Spine pet để các pet cưỡi `6, 7, 8, 10, 11, 400, 1100` luôn hiển thị rõ ràng, không bị ẩn).
+- **Verified:** Chụp kiểm tra trực tiếp Play Mode (`PopupEquip` với Pet 6 Ngựa Bảnh đứng cạnh nhân vật), **14/14 EditMode Tests PASS (0.84s)**, **0 Console Errors / 0 Warnings**.
+
+## [2026-12-30] — Authentic APK Pet Evolution (`evolutionStar: 5`) & Sub Menu (`Bottom_0 ↔ Bottom_1`) (`a339dd0`)
 - **Khôi phục thẻ Pet đúng chuẩn APK `ItemPet.prefab` & `pet.txt` (`EquipPanelController`, `PetFollower`, `PlayerEconomy`):**
   - Gỡ bỏ nút `"Tiến hóa"` và các tên tự đặt không có trong APK; giữ nguyên cấu trúc 2 nút `Cơ bản` / `Đặc biệt` và tên gốc từ `pet.txt`.
   - Sửa `PetFollower.ResolveActivePetVisualId` chuyển tiến hóa theo đúng **`evolutionStar: [5]`** (đạt 5 sao qua `ToolTipUpgradePet` khi bấm `+` ở thanh sao) thay vì Level 30 — đúng `pet.txt` APK (`3 → 300`, `4 Gấu Tồ → 400 Gấu Bắc Cực [lstBike]`, `6 → 600`, `11 → 1100`).
