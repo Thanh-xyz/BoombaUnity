@@ -55,6 +55,7 @@ namespace BoomBa.UI
         private LobbySceneController _lobby;
         private Font _font;
         private float _timerTick;
+        private bool _showKnockoutTab;
 
         public int LastStandingRowCount { get; private set; }
 
@@ -76,18 +77,14 @@ namespace BoomBa.UI
                 tabGroupButton.onClick.AddListener(() =>
                 {
                     _lobby?.PlayClick();
-                    ArenaTournamentManager.SetTournamentStage(ArenaTournamentManager.STATUS_ARENA_GROUP);
+                    _showKnockoutTab = false;
                     RefreshView();
                 });
             if (tabKnockoutButton != null)
                 tabKnockoutButton.onClick.AddListener(() =>
                 {
                     _lobby?.PlayClick();
-                    int st = ArenaTournamentManager.CurrentStatus;
-                    int next = (st == ArenaTournamentManager.STATUS_ARENA_GROUP_8) ? ArenaTournamentManager.STATUS_ARENA_GROUP_4
-                             : (st == ArenaTournamentManager.STATUS_ARENA_GROUP_4) ? ArenaTournamentManager.STATUS_ARENA_GROUP_2
-                             : ArenaTournamentManager.STATUS_ARENA_GROUP_8;
-                    ArenaTournamentManager.SetTournamentStage(next);
+                    _showKnockoutTab = true;
                     RefreshView();
                 });
             if (resetTournamentButton != null)
@@ -155,6 +152,8 @@ namespace BoomBa.UI
             ApplyHeroSpine(meHeroSpine, ResolvePlayerAvatarId());
 
             int status = ArenaTournamentManager.CurrentStatus;
+            if (_showKnockoutTab && status == ArenaTournamentManager.STATUS_ARENA_GROUP)
+                status = ArenaTournamentManager.STATUS_ARENA_GROUP_8;
             bool isGroup = (status == ArenaTournamentManager.STATUS_ARENA_GROUP);
             if (panelPointRoot != null) panelPointRoot.SetActive(isGroup);
             if (panelKnockoutRoot != null) panelKnockoutRoot.SetActive(!isGroup);

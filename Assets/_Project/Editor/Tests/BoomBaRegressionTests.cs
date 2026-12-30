@@ -266,6 +266,61 @@ namespace BoomBa.Editor.Tests
             }
         }
 
+        [Test]
+        public void ArenaTournament_PreventsDuplicateKnockoutRewardFarm()
+        {
+            const string statusKey = "BoomBa_Arena_Status";
+            const string pointsKey = "BoomBa_Arena_PlayerPoints";
+            const string eliminatedKey = "BoomBa_Arena_Eliminated";
+            const string endTimestampKey = "BoomBa_Arena_EndUtcSec";
+            const string rewardMaskKey = "BoomBa_Arena_KnockoutRewardsClaimed";
+            const string goldKey = "BoomBa_Gold";
+            const string medalsKey = "BoomBa_PlayerMedals";
+
+            string[] intKeys = { statusKey, pointsKey, eliminatedKey, rewardMaskKey, goldKey, medalsKey };
+            var hadIntKey = new bool[intKeys.Length];
+            var oldIntValues = new int[intKeys.Length];
+            for (int i = 0; i < intKeys.Length; i++)
+            {
+                hadIntKey[i] = PlayerPrefs.HasKey(intKeys[i]);
+                oldIntValues[i] = PlayerPrefs.GetInt(intKeys[i], 0);
+            }
+            bool hadEndTimestamp = PlayerPrefs.HasKey(endTimestampKey);
+            string oldEndTimestamp = PlayerPrefs.GetString(endTimestampKey, "");
+            try
+            {
+                PlayerPrefs.SetInt(statusKey, ArenaTournamentManager.STATUS_ARENA_GROUP_8);
+                PlayerPrefs.SetInt(rewardMaskKey, 0);
+                PlayerPrefs.SetInt(goldKey, 0);
+                PlayerPrefs.SetInt(medalsKey, 0);
+
+                ArenaTournamentManager.RecordArenaMatchResult(true);
+                Assert.AreEqual(ArenaTournamentManager.STATUS_ARENA_GROUP_4, ArenaTournamentManager.CurrentStatus);
+                Assert.AreEqual(3000, PlayerEconomy.Gold);
+                Assert.AreEqual(20, RankSystem.Medals);
+
+                ArenaTournamentManager.SetTournamentStage(ArenaTournamentManager.STATUS_ARENA_GROUP_8);
+                Assert.AreEqual(ArenaTournamentManager.STATUS_ARENA_GROUP_4, ArenaTournamentManager.CurrentStatus,
+                    "Completed knockout stages cannot be replayed by setting an earlier stage");
+                PlayerPrefs.SetInt(statusKey, ArenaTournamentManager.STATUS_ARENA_GROUP_8);
+                ArenaTournamentManager.RecordArenaMatchResult(true);
+                Assert.AreEqual(3000, PlayerEconomy.Gold, "The GROUP_8 reward must not be paid twice");
+                Assert.AreEqual(20, RankSystem.Medals, "The GROUP_8 medal reward must not be paid twice");
+                Assert.AreEqual(ArenaTournamentManager.STATUS_ARENA_GROUP_8, ArenaTournamentManager.CurrentStatus);
+            }
+            finally
+            {
+                for (int i = 0; i < intKeys.Length; i++)
+                {
+                    if (hadIntKey[i]) PlayerPrefs.SetInt(intKeys[i], oldIntValues[i]);
+                    else PlayerPrefs.DeleteKey(intKeys[i]);
+                }
+                if (hadEndTimestamp) PlayerPrefs.SetString(endTimestampKey, oldEndTimestamp);
+                else PlayerPrefs.DeleteKey(endTimestampKey);
+                PlayerPrefs.Save();
+            }
+        }
+
         private static int CountDbFiles(string root)
         {
             int count = 0;

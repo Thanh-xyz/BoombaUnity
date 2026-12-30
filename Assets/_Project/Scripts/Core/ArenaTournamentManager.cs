@@ -37,6 +37,7 @@ namespace BoomBa.Core
         private const string KeyEliminated = "BoomBa_Arena_Eliminated";
         private const string KeyEndTimestamp = "BoomBa_Arena_EndUtcSec";
         private const string KeyAiPointsPrefix = "BoomBa_Arena_AiPts_";
+        private const string KeyKnockoutRewardsClaimed = "BoomBa_Arena_KnockoutRewardsClaimed";
 
         private struct AiSeed
         {
@@ -164,9 +165,36 @@ namespace BoomBa.Core
                 status == STATUS_ARENA_GROUP_4 || status == STATUS_ARENA_GROUP_2 ||
                 status == STATUS_ARENA_END)
             {
+                if (GetStageOrder(status) < GetStageOrder(CurrentStatus)) return;
                 CurrentStatus = status;
                 if (status != STATUS_ARENA_END) IsPlayerEliminated = false;
             }
+        }
+
+        private static int GetStageOrder(int status)
+        {
+            switch (status)
+            {
+                case STATUS_ARENA_GROUP: return 0;
+                case STATUS_ARENA_GROUP_8: return 1;
+                case STATUS_ARENA_GROUP_4: return 2;
+                case STATUS_ARENA_GROUP_2: return 3;
+                case STATUS_ARENA_END: return 4;
+                default: return 0;
+            }
+        }
+
+        private static bool TryClaimKnockoutReward(int status)
+        {
+            int bit = status == STATUS_ARENA_GROUP_8 ? 1
+                    : status == STATUS_ARENA_GROUP_4 ? 2
+                    : status == STATUS_ARENA_GROUP_2 ? 4 : 0;
+            if (bit == 0) return false;
+            int claimed = PlayerPrefs.GetInt(KeyKnockoutRewardsClaimed, 0);
+            if ((claimed & bit) != 0) return false;
+            PlayerPrefs.SetInt(KeyKnockoutRewardsClaimed, claimed | bit);
+            PlayerPrefs.Save();
+            return true;
         }
 
         public static void ResetTournament()
@@ -174,6 +202,7 @@ namespace BoomBa.Core
             CurrentStatus = STATUS_ARENA_GROUP;
             PlayerArenaPoints = 0;
             IsPlayerEliminated = false;
+            PlayerPrefs.SetInt(KeyKnockoutRewardsClaimed, 0);
             for (int i = 0; i < FixedOpponents.Length; i++)
                 SetAiPoints(i, FixedOpponents[i].basePoints);
             long endSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 24 * 3600;
@@ -213,6 +242,7 @@ namespace BoomBa.Core
             {
                 if (won)
                 {
+                    if (!TryClaimKnockoutReward(st)) return;
                     if (st == STATUS_ARENA_GROUP_8)
                     {
                         PlayerEconomy.AddGold(3000);
