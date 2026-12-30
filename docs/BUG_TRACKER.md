@@ -1,10 +1,13 @@
 # Bug Tracker — Boom Bá Online (Offline)
 
-Cập nhật lần cuối: 2026-12-30 (Loop 12 Completed — **28/28 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
+Cập nhật lần cuối: 2026-12-30 (Loop 13 Completed — **31/31 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
 
 | ID | Mức độ | Mô tả | File / Thành phần | Worker | Trạng thái |
 |---|---|---|---|---|---|
-| `BUG-031` | `P2` | `PetFoodPanelController` không khóa `_pendingPetId`, đổi Pet trước khi xác nhận sẽ cộng EXP nhầm Pet | `PetFoodPanelController.cs` | 15 (`T-1203`) | `FIXED` |
+| `BUG-034` | `P2` | `MailPanelController` không disable `claimSelectedButton` khi thư đã nhận/trống và không reset `_selectedMailId` | `MailPanelController.cs` | 15 (`T-1303`) | `FIXED` |
+| `BUG-033` | `P1` | `RankSystem.TryClaimRankMilestone` khóa cờ nhận trước khi cộng thưởng; thiếu `RecordPvpDraw()` tách riêng PvP hòa | `RankSystem.cs` | 14 (`T-1302`) | `FIXED` |
+| `BUG-032` | `P2` | `GameManager` bật PvP Sudden Death (rơi khối) nhầm trong chế độ Zombie (`SelectedMode == 3`) và Hoạt động | `GameManager.cs` | 13 (`T-1301`) | `FIXED` |
+| `BUG-031` | `P2` | `PetFoodPanelController` không khóa `_pendingPetId`, đổi Pet trước khi xác nhận sẽ cộng EXP nhầm Pet | `PetFoodPanelController.cs` | 15 (`T-1203`) | `VERIFIED` |
 | `BUG-030` | `P2` | `MonsterSpawner` tăng `spawned` kể cả khi `SpawnNormalInternal`/`SpawnBossInternal` trả `null` | `MonsterSpawner.cs` | 13 (`T-1201`) | `FIXED` |
 | `BUG-029` | `P1` | `CampaignPanelController.QuickSweep` bỏ qua giới hạn lượt ngày `times_atk` và không tăng lượt đã dùng | `CampaignPanelController.cs` | 14 (`T-1202`) | `FIXED` |
 | `BUG-028` | `P1` | `CampaignPanelController.QuickSweep` không kiểm tra `IsStageUnlocked(_selectedStageId)` | `CampaignPanelController.cs` | 14 (`T-1202`) | `FIXED` |

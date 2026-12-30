@@ -176,10 +176,10 @@ namespace BoomBa.Core
             var entry = GetRankById(rankId);
             medals = GetBonusMedals(entry);
             gems = GetBonusGems(entry);
-            PlayerPrefs.SetInt(KeyRankClaimedPrefix + rankId, 1);
-            PlayerPrefs.Save();
             if (medals > 0) AddMedals(medals);
             if (gems > 0) PlayerEconomy.AddGem(gems);
+            PlayerPrefs.SetInt(KeyRankClaimedPrefix + rankId, 1);
+            PlayerPrefs.Save();
             return true;
         }
 
@@ -198,6 +198,12 @@ namespace BoomBa.Core
         public static string CurrentRankName => GetCurrentRank().name;
 
         public static int CurrentRankBadgeIndex => Mathf.Clamp(GetRankTierIndex(GetCurrentRank().id) - 1, 0, 6);
+
+        public static int RecordPvpDraw()
+        {
+            // PvP Draw: no trophy loss, no PvpLosses increment, streak preserved
+            return 0;
+        }
 
         public static int RecordPvpResult(bool won)
         {

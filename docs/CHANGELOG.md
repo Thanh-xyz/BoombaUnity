@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Loop 12 Verified (`BUG-028..031` Campaign Sweep, MonsterSpawner, PetFood)
+## [2026-12-30] — Loop 13 Verified (`BUG-032..034` SuddenDeath, RankSystem, MailPanel)
+- **3/3 Worker Loop 13 hoàn tất báo cáo:**
+  - `T-1301` (Worker 13 — `LOOP13_W13_BATTLE_CORE.md`): phát hiện `BUG-032` PvP Sudden Death bật nhầm ở Zombie/Hoạt động.
+  - `T-1302` (Worker 14 — `LOOP13_W14_HUD_ENDGAME_RANK.md`): phát hiện `BUG-033` ở `RankSystem.cs`.
+  - `T-1303` (Worker 15 — `LOOP13_W15_CLAN_MAIL_VIP_QA.md`): phát hiện `BUG-034` ở `MailPanelController.cs`.
+- **Fixed `BUG-032..034`:** Giới hạn PvP Sudden Death chỉ chạy ở PvP 1v1/2v2 (`GameManager`); cộng thưởng trước khi khóa cờ nhận & thêm `RecordPvpDraw()` (`RankSystem`); disable `claimSelectedButton` khi thư đã nhận/trống và reset `_selectedMailId` (`MailPanelController`).
+
+## [2026-12-30] — Loop 12 Verified (`68c3ab5`)
 - **3/3 Worker Loop 12 hoàn tất báo cáo:**
   - `T-1201` (Worker 13 — `LOOP12_W13_BOSS_MONSTER.md`): phát hiện `BUG-030` ở `MonsterSpawner.cs`.
   - `T-1202` (Worker 14 — `LOOP12_W14_CAMPAIGN_ACTIVITIES.md`): phát hiện `BUG-028` & `BUG-029` ở `CampaignPanelController.QuickSweep`.

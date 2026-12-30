@@ -77,6 +77,12 @@ namespace BoomBa.UI
             for (int i = 0; i < mails.Count; i++)
                 if (mails[i].id == _selectedMailId) { found = mails[i]; break; }
 
+            if (found == null)
+                _selectedMailId = null;
+
+            if (claimSelectedButton != null)
+                claimSelectedButton.interactable = (found != null && !found.isClaimed);
+
             if (selectedMailBodyText != null)
             {
                 if (found != null)

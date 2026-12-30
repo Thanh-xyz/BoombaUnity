@@ -19,6 +19,12 @@ namespace BoomBa.Core
     {
         public static GameManager Instance { get; private set; }
 
+        // Keyboard, HUD, skills and AI must observe the same match gate.
+        public static bool CanResolveHazards => Time.timeScale > 0f &&
+            (Instance == null || (Instance.State == MatchState.Playing &&
+             !Instance.IsCountdownActive));
+        public static bool CanRunGameplay => CanResolveHazards && (Instance == null || !Instance._endingPending);
+
         [Header("Match Settings")]
         public float matchDurationSeconds = 180f;
         public float endMatchDelay = 0.8f;
@@ -37,6 +43,7 @@ namespace BoomBa.Core
         public int LastRewardExp { get; private set; }
         public int LastRewardGem { get; private set; }
         public int LastTrophyDelta { get; private set; }
+        public string RestartFailureReason { get; private set; }
 
         public bool IsCountdownActive { get; private set; }
         public float CountdownRemaining { get; private set; }
@@ -48,6 +55,8 @@ namespace BoomBa.Core
         public event Action OnSuddenDeathStarted;
 
         private bool _endingPending;
+        private bool _eliminationCheckPending;
+        private bool _restartRequested;
         private Coroutine _countdownCo;
         private float _suddenDeathDropTimer;
         private float _toxicTickTimer;
@@ -274,10 +283,13 @@ namespace BoomBa.Core
 
             TimeRemaining -= Time.deltaTime;
 
-            // BATTLE_01: Sudden Death in final 30s of PvP
+            // BATTLE_01: Sudden Death in final 30s of PvP (1v1 & 2v2 ONLY — NOT PvE, Zombie, or Activities)
             int curCampStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
             int curMode = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedMode : 0;
-            if (curCampStage == 0 && curMode != 1)
+            int curActivity = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedActivityType : 0;
+            int curWarClan = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedWarClanGateId : 0;
+            bool isPvpSuddenDeathMode = curCampStage == 0 && curActivity == 0 && curWarClan == 0 && (curMode == 0 || curMode == 2);
+            if (isPvpSuddenDeathMode)
             {
                 if (!IsSuddenDeathActive && TimeRemaining <= 30f && TimeRemaining > 0f)
                 {
@@ -342,7 +354,19 @@ namespace BoomBa.Core
         private void HandleUnitDied(UnitStats unit)
         {
             if (State != MatchState.Playing || _endingPending) return;
+            _eliminationCheckPending = true;
+        }
 
+        private void LateUpdate()
+        {
+            if (!_eliminationCheckPending || State != MatchState.Playing || _endingPending) return;
+            _eliminationCheckPending = false;
+            MatchState? result = GetEliminationResult();
+            if (result.HasValue) ScheduleEndMatch(result.Value, recheckEliminations: true);
+        }
+
+        private MatchState? GetEliminationResult()
+        {
             bool anyTeam0Alive = false;
             bool anyTeam1Alive = false;
             for (int i = 0; i < UnitStats.AllUnits.Count; i++)
@@ -353,21 +377,20 @@ namespace BoomBa.Core
                 else anyTeam1Alive = true;
             }
 
+            bool isPurePve = GameSessionConfig.UseSessionInBattle &&
+                (GameSessionConfig.SelectedCampaignStageId > 0 || GameSessionConfig.SelectedMode == 1 ||
+                 GameSessionConfig.SelectedActivityType > 0);
             if (!anyTeam0Alive)
-                ScheduleEndMatch(MatchState.Lose);
-            else if (!anyTeam1Alive && MonsterController.AllMonsters.Count == 0)
-                ScheduleEndMatch(MatchState.Win);
+                return !isPurePve && !anyTeam1Alive ? MatchState.Draw : MatchState.Lose;
+            if (!anyTeam1Alive && MonsterController.AllMonsters.Count == 0)
+                return MatchState.Win;
+            return null;
         }
 
         public void NotifyMonsterDied()
         {
             if (State != MatchState.Playing || _endingPending) return;
-            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
-            bool botDead = (botStats == null || !botStats.IsAlive);
-            if (MonsterController.AllMonsters.Count == 0 && (campStage > 0 || botDead))
-            {
-                ScheduleEndMatch(MatchState.Win);
-            }
+            _eliminationCheckPending = true;
         }
 
         public static int ComputeStars(MatchState result, float timeRemaining, float totalDuration = 180f)
@@ -403,16 +426,27 @@ namespace BoomBa.Core
                 ScheduleEndMatch(result);
         }
 
-        private void ScheduleEndMatch(MatchState result)
+        private void ScheduleEndMatch(MatchState result, bool recheckEliminations = false)
         {
             if (State != MatchState.Playing || _endingPending) return;
             _endingPending = true;
-            StartCoroutine(EndMatchDelayedRoutine(result));
+            StartCoroutine(EndMatchDelayedRoutine(result, recheckEliminations));
         }
 
-        private IEnumerator EndMatchDelayedRoutine(MatchState result)
+        private IEnumerator EndMatchDelayedRoutine(MatchState result, bool recheckEliminations)
         {
             yield return new WaitForSeconds(endMatchDelay);
+            // Lingering flames/chain reactions may finish another unit during the end delay.
+            if (recheckEliminations)
+            {
+                MatchState? currentResult = GetEliminationResult();
+                if (!currentResult.HasValue)
+                {
+                    _endingPending = false;
+                    yield break;
+                }
+                result = currentResult.Value;
+            }
             FinalizeEndMatch(result);
         }
 
@@ -440,7 +474,6 @@ namespace BoomBa.Core
                 int[] huntGold = { 80000, 120000, 180000, 260000, 400000 };
                 LastRewardGold = (result == MatchState.Win) ? huntGold[actLv - 1] : 0;
                 LastRewardExp = (result == MatchState.Win) ? (80 + actLv * 25) : 20;
-                GameSessionConfig.SelectedActivityType = 0;
             }
             else if (actType == 2)
             {
@@ -453,7 +486,6 @@ namespace BoomBa.Core
                     PlayerPrefs.SetInt(matKey, PlayerPrefs.GetInt(matKey, 0) + 3);
                     PlayerPrefs.Save();
                 }
-                GameSessionConfig.SelectedActivityType = 0;
             }
             else if ((campStage >= 1 && campStage <= 70) || (campStage >= 1001 && campStage <= 1070))
             {
@@ -477,7 +509,7 @@ namespace BoomBa.Core
             MissionManager.ReportEvent(MissionEventType.PlayMatch, 1);
             if (result == MatchState.Win) MissionManager.ReportEvent(MissionEventType.WinMatch, 1);
             if ((GameSessionConfig.SelectedMode == 0 || GameSessionConfig.SelectedMode == 2 || GameSessionConfig.SelectedMode == 3)
-                && !GameSessionConfig.IsPracticeMode && campStage == 0)
+                && !GameSessionConfig.IsPracticeMode && campStage == 0 && result != MatchState.Draw)
                 LastTrophyDelta = RankSystem.RecordPvpResult(result == MatchState.Win);
 
             if (GameSessionConfig.IsArenaMatch)
@@ -506,8 +538,28 @@ namespace BoomBa.Core
             OnMatchEnded?.Invoke(result);
         }
 
-        public void RestartMatch()
+        public bool RestartMatch()
         {
+            if (_restartRequested) return true;
+            RestartFailureReason = null;
+            if (GameSessionConfig.UseSessionInBattle)
+            {
+                int activity = GameSessionConfig.SelectedActivityType;
+                int stage = GameSessionConfig.SelectedCampaignStageId;
+                if (activity > 0 && !BoomBa.UI.ExplorationActivitiesController.TryConsumeActivityAttempt(activity))
+                {
+                    RestartFailureReason = "Hết lượt hoạt động hôm nay!";
+                    return false;
+                }
+                bool isCampaignStage = (stage >= 1 && stage <= 70) || (stage >= 1001 && stage <= 1070);
+                if (activity == 0 && isCampaignStage &&
+                    !BoomBa.UI.CampaignPanelController.TryPayStageEntry(stage, out string failure))
+                {
+                    RestartFailureReason = failure;
+                    return false;
+                }
+            }
+            _restartRequested = true;
             if (GameSessionConfig.UseSessionInBattle
                 && GameSessionConfig.SelectedCampaignStageId <= 0
                 && GameSessionConfig.SelectedActivityType == 0
@@ -517,6 +569,7 @@ namespace BoomBa.Core
             }
             Time.timeScale = 1f;
             BoomBa.UI.SceneLoadingOverlay.LoadScene(SceneManager.GetActiveScene().name);
+            return true;
         }
     }
 }
