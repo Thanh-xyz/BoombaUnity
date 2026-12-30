@@ -878,8 +878,16 @@ namespace BoomBa.UI
             RefreshSpinePreview(heroId, bombId, petId);
         }
 
+        private bool _lobbyPetPreviewDefaultsCaptured;
+        private Vector3 _lobbyPetPreviewDefaultPos;
+        private Vector3 _lobbyPetPreviewDefaultScale = Vector3.one;
+
         private void RefreshSpinePreview(int heroId, int bombId, int petId)
         {
+            int petLv = PlayerEconomy.GetPetLevel(petId);
+            int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
+            bool heroRiding = BoomBa.Player.PetFollower.IsBikeVisualId(targetPetId);
+
             // Hero preview
             if (heroPreviewSpine != null && heroCatalog != null && heroId >= 1 && heroId <= heroCatalog.Length)
             {
@@ -890,7 +898,7 @@ namespace BoomBa.UI
                     heroPreviewSpine.pmaVertexColors = false;
                     heroPreviewSpine.loop = true;
                     heroPreviewSpine.Initialize(true);
-                    string anim = (petId == 6 && heroPreviewSpine.skeleton.Data.FindAnimation("Idle_Down_Pet") != null) ? "Idle_Down_Pet" : "Idle_Down";
+                    string anim = (heroRiding && heroPreviewSpine.skeleton.Data.FindAnimation("Idle_Down_Pet") != null) ? "Idle_Down_Pet" : "Idle_Down";
                     heroPreviewSpine.AnimationName = anim;
                 }
             }
@@ -898,14 +906,39 @@ namespace BoomBa.UI
             // Pet preview
             if (petPreviewSpine != null && petCatalog != null && petId >= 1 && petId <= petCatalog.Length)
             {
-                var pData = petCatalog[petId - 1];
-                if (pData != null && pData.skeletonDataAsset != null)
+                SkeletonDataAsset pSkel = (equipPanel != null && equipPanel.fullRoster != null)
+                    ? equipPanel.fullRoster.GetPetSkeleton(targetPetId)
+                    : null;
+                if (pSkel == null && petCatalog[petId - 1] != null)
+                    pSkel = petCatalog[petId - 1].skeletonDataAsset;
+
+                if (pSkel != null)
                 {
-                    petPreviewSpine.skeletonDataAsset = pData.skeletonDataAsset;
+                    petPreviewSpine.skeletonDataAsset = pSkel;
                     petPreviewSpine.pmaVertexColors = false;
                     petPreviewSpine.loop = true;
                     petPreviewSpine.Initialize(true);
-                    petPreviewSpine.AnimationName = "Idle_Down";
+                    string pAnim = petPreviewSpine.skeleton.Data.FindAnimation("Idle_Down_Pet") != null
+                        ? "Idle_Down_Pet"
+                        : (petPreviewSpine.skeleton.Data.FindAnimation("Idle_Down") != null ? "Idle_Down" : "Idle");
+                    petPreviewSpine.AnimationName = pAnim;
+
+                    if (!_lobbyPetPreviewDefaultsCaptured)
+                    {
+                        _lobbyPetPreviewDefaultPos = petPreviewSpine.transform.localPosition;
+                        _lobbyPetPreviewDefaultScale = petPreviewSpine.transform.localScale;
+                        _lobbyPetPreviewDefaultsCaptured = true;
+                    }
+                    if (heroRiding && heroPreviewSpine != null)
+                    {
+                        petPreviewSpine.transform.localPosition = heroPreviewSpine.transform.localPosition + new Vector3(0f, 0f, 0.05f);
+                        petPreviewSpine.transform.localScale = heroPreviewSpine.transform.localScale;
+                    }
+                    else
+                    {
+                        petPreviewSpine.transform.localPosition = _lobbyPetPreviewDefaultPos;
+                        petPreviewSpine.transform.localScale = _lobbyPetPreviewDefaultScale;
+                    }
                 }
             }
 

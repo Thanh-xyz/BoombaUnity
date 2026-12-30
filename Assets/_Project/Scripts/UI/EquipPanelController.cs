@@ -304,6 +304,11 @@ namespace BoomBa.UI
         }
 
         private EquipTab _lastScrollTab = (EquipTab)(-1);
+        private bool _leftPreviewDefaultsCaptured;
+        private Vector2 _leftPetDefaultPos;
+        private Vector3 _leftPetDefaultScale = Vector3.one;
+        private Vector2 _leftHeroDefaultPos;
+        private Vector3 _leftHeroDefaultScale = Vector3.one;
 
         private void RefreshLeftPreviewStats()
         {
@@ -369,6 +374,37 @@ namespace BoomBa.UI
                     pSkel = _lobby.petCatalog[petId - 1].skeletonDataAsset;
                 // Evolved/mount pets (100, 300, 400, 600, 1100) MUST prefer Idle_Down_Pet so they are never invisible!
                 ApplySpineGraphic(leftPetSpine, pSkel, "Idle_Down_Pet", "Idle_Down", "Idle");
+
+                // Align mount pet directly under hero so hero sits ON TOP of the mount (zero floating gap)
+                var petRt = leftPetSpine.GetComponent<RectTransform>();
+                var heroRt = leftHeroSpine != null ? leftHeroSpine.GetComponent<RectTransform>() : null;
+                if (petRt != null && heroRt != null)
+                {
+                    if (!_leftPreviewDefaultsCaptured)
+                    {
+                        _leftPetDefaultPos = petRt.anchoredPosition;
+                        _leftPetDefaultScale = petRt.localScale;
+                        _leftHeroDefaultPos = heroRt.anchoredPosition;
+                        _leftHeroDefaultScale = heroRt.localScale;
+                        _leftPreviewDefaultsCaptured = true;
+                    }
+
+                    if (heroRiding)
+                    {
+                        petRt.anchoredPosition = _leftHeroDefaultPos;
+                        petRt.localScale = _leftHeroDefaultScale;
+                        if (leftPetSpine.transform.parent == leftHeroSpine.transform.parent &&
+                            leftPetSpine.transform.GetSiblingIndex() > leftHeroSpine.transform.GetSiblingIndex())
+                        {
+                            leftPetSpine.transform.SetSiblingIndex(leftHeroSpine.transform.GetSiblingIndex());
+                        }
+                    }
+                    else
+                    {
+                        petRt.anchoredPosition = _leftPetDefaultPos;
+                        petRt.localScale = _leftPetDefaultScale;
+                    }
+                }
             }
             if (leftBombSpine != null)
             {
@@ -761,13 +797,34 @@ namespace BoomBa.UI
                 }
 
                 // Rank Banner (rank_pet_1..5) + NamePet (17pt white)
+                int evoId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, 30);
+                bool hasEvolution = evoId != petId;
+                bool isEvolved = hasEvolution && lv >= 30;
+                string displayPetName = p.petName;
+                if (isEvolved)
+                {
+                    displayPetName = evoId switch
+                    {
+                        300 => "Phượng Hoàng",
+                        400 => "Gấu Bắc Cực",
+                        600 => "Kỳ Lân Cánh",
+                        1100 => "Thần Long",
+                        _ => p.petName
+                    };
+                }
                 int rankIdx = Mathf.Clamp((petId - 1) % 5, 0, (rankPetSprites != null && rankPetSprites.Length > 0) ? rankPetSprites.Length - 1 : 0);
                 Sprite rankSp = (rankPetSprites != null && rankPetSprites.Length > 0) ? rankPetSprites[rankIdx] : labelBannerSprite;
                 var banner = CreateImg("Boder", card.transform, rankSp, new Vector2(-224f, 102f), new Vector2(181f, 38f), Color.white, false);
-                CreateTxt("NamePet", banner.transform, p.petName, Vector2.zero, new Vector2(168f, 28f), 17, Color.white, TextAnchor.MiddleCenter, true);
+                CreateTxt("NamePet", banner.transform, displayPetName, Vector2.zero, new Vector2(168f, 28f), 17, Color.white, TextAnchor.MiddleCenter, true);
 
-                // Left Pet Portrait (144x144)
-                CreateImg("IconPet", card.transform, p.icon, new Vector2(-232f, -14f), new Vector2(144f, 144f), owned ? Color.white : new Color(0.52f, 0.52f, 0.52f, 0.92f), true);
+                // Left Pet Portrait (144x144) — show evolved icon (e.g. Gấu Bắc Cực ico_pet_400) when evolved
+                Sprite petIconSp = p.icon;
+                if (isEvolved && fullRoster != null)
+                {
+                    var evoSp = fullRoster.GetPetIcon(evoId);
+                    if (evoSp != null) petIconSp = evoSp;
+                }
+                CreateImg("IconPet", card.transform, petIconSp, new Vector2(-232f, -14f), new Vector2(144f, 144f), owned ? Color.white : new Color(0.52f, 0.52f, 0.52f, 0.92f), true);
 
                 // Mode Toggle Buttons: Cơ bản (btn_cb/btn_cb1) & Đặc biệt (bnt_db/bnt_db1)
                 var btnCb = CreateSpriteButton("BtnCoBan", card.transform, !isSpecial ? (btnCbOnSprite ?? cardCreamSprite) : (btnCbOffSprite ?? cardCreamSprite), new Vector2(-58f, 96f), new Vector2(106f, 34f), Color.white);
@@ -777,6 +834,32 @@ namespace BoomBa.UI
                 var btnDb = CreateSpriteButton("BtnDacBiet", card.transform, isSpecial ? (btnDbOnSprite ?? cardCreamSprite) : (btnDbOffSprite ?? cardCreamSprite), new Vector2(56f, 96f), new Vector2(106f, 34f), Color.white);
                 CreateTxt("Lbl", btnDb.transform, "Đặc biệt", Vector2.zero, new Vector2(96f, 24f), 14, isSpecial ? Color.white : ColDarkBrown, TextAnchor.MiddleCenter, isSpecial);
                 btnDb.onClick.AddListener(() => { _lobby.PlayClick(); _petSpecialMode[petId] = true; RefreshView(); });
+
+                // Evolution quick toggle for evolvable pets (3->300, 4->400 Gấu Bắc Cực, 6->600, 11->1100)
+                if (hasEvolution && owned)
+                {
+                    var btnEvo = CreateSpriteButton("BtnTienHoa", card.transform, isEvolved ? (btnDbOnSprite ?? cardCreamSprite) : (btnCbOffSprite ?? cardCreamSprite), new Vector2(174f, 96f), new Vector2(114f, 34f), isEvolved ? new Color(0.55f, 0.92f, 1f, 1f) : Color.white);
+                    CreateTxt("Lbl", btnEvo.transform, isEvolved ? "Dạng gốc" : "Tiến hóa", Vector2.zero, new Vector2(104f, 24f), 14, isEvolved ? Color.white : ColDarkBrown, TextAnchor.MiddleCenter, isEvolved);
+                    int capPetId = petId;
+                    bool capIsEvolved = isEvolved;
+                    int capEvoId = evoId;
+                    btnEvo.onClick.AddListener(() =>
+                    {
+                        _lobby.PlayClick();
+                        GameSessionConfig.SelectedPetId = capPetId;
+                        if (UnlockAllForTesting)
+                        {
+                            PlayerEconomy.SetPetLevel(capPetId, capIsEvolved ? 1 : 30);
+                            _previewPetSpineOverride = 0;
+                        }
+                        else
+                        {
+                            _previewPetSpineOverride = (_previewPetSpineOverride == capEvoId) ? 0 : capEvoId;
+                        }
+                        _lobby.RefreshAll();
+                        RefreshView();
+                    });
+                }
 
                 if (!isSpecial)
                 {
