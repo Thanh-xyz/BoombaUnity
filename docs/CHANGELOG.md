@@ -1,6 +1,14 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Revert Riding in Lobby/Equip/Room per Authentic APK `CanvasAvatarUI` (`14/14 Tests PASS`, `0 Errors/Warnings`)
+## [2026-12-30] — Loop 10 Verified (`BUG-021..024` Pet 4/6/7/10 Skills chuẩn APK `pet.txt`)
+- **Báo cáo Worker 13 (`T-1001` — `LOOP10_W13_HERO_PET_SKILLS.md`):** Đối chiếu toàn bộ 7 Hero (`character.txt`) & 11 Pet (`pet.txt`), phát hiện 4 lỗi P1 ở `PetSkillController.cs`.
+- **Fixed `BUG-021..024` (`PetSkillController.cs`):**
+  - Pet 4 (Gấu Tồ `Bomb hóa lá`): phạm vi đúng 2 ô, hấp thụ **20% sát thương thực tế** của từng bom bị hóa giải thành máu.
+  - Pet 6 (Ngựa Bảnh `Đứng hình`): thêm đúng **2s kích hoạt** (`Pet6FreezeRoutine`) và phạm vi **4 ô**.
+  - Pet 7 (Trâu Chọi `Trâu húc`): thêm đúng **2s kích hoạt** (`Pet7ChargeRoutine`) và phạm vi **3 ô**.
+  - Pet 10 (Heo Hớn `Rải bomb`): ném đúng **`5 + _ownerStats.MaxBombs`** quả bom thay vì cố định 5.
+
+## [2026-12-30] — Revert Riding in Lobby/Equip/Room per Authentic APK `CanvasAvatarUI` (`9ec5d87`)
 - **Đối chiếu trực tiếp APK `PopupEquip.prefab`, `RoomTeamScene.unity` & `CanvasAvatarUI.cs`:** Trong game gốc, ở Sảnh chờ, Tab Trang bị và Phòng chờ, **nhân vật KHÔNG cưỡi pet** — nhân vật luôn đứng bằng chân (`Idle_Down`) trên bệ còn pet đứng ở ô riêng bên cạnh (cưỡi pet chỉ diễn ra trong trận đấu ở `BattleScene`).
 - **Đã revert & sửa chuẩn (`EquipPanelController`, `LobbySceneController`, `RoomTeamPanelController`):**
   - Nhân vật luôn chạy `Idle_Down` (hết hoàn toàn lỗi bị đẩy lên trống 1 khoảng ở dưới).

@@ -163,22 +163,30 @@ namespace BoomBa.Player
                     StartCooldown(40f);
                     return true;
 
-                case 4: // Gấu Tồ — Bomb hóa lá (xóa bom phạm vi 2 ô bằng DisarmWithoutExploding & hồi 20%, CD 30s)
+                case 4: // Gấu Tồ — Bomb hóa lá (APK pet.txt: phạm vi 2 ô, hấp thụ 20% sát thương từ mỗi bom thành máu, CD 30s)
                     AudioManager.Instance?.PlayHeal();
                     FloatingText.Spawn(transform.position, "BOMB HÓA LÁ!", Color.green);
                     SpineCharacterController.SpawnSpineVfx(pandaVfx, petPos, "Active", null, 1f, 1.2f);
                     var allBombs = FindObjectsByType<Bomb.Bomb>(FindObjectsSortMode.None);
-                    int cleared = 0;
+                    var g4 = GridManager.Instance;
+                    Vector2Int origin4 = g4 != null ? g4.WorldToGrid(transform.position) : Vector2Int.zero;
+                    int totalAbsorbedHeal = 0;
                     for (int i = 0; i < allBombs.Length; i++)
                     {
-                        if (allBombs[i] != null && Vector2.Distance(transform.position, allBombs[i].transform.position) <= 2.5f)
+                        var b = allBombs[i];
+                        if (b == null) continue;
+                        bool inRange = g4 != null
+                            ? (Mathf.Max(Mathf.Abs(b.Cell.x - origin4.x), Mathf.Abs(b.Cell.y - origin4.y)) <= 2)
+                            : (Vector2.Distance(transform.position, b.transform.position) <= 2.1f);
+                        if (inRange)
                         {
-                            SpineCharacterController.SpawnSpineVfx(pandaPopVfx, allBombs[i].transform.position, "Active", null, 0.9f, 0.8f);
-                            allBombs[i].DisarmWithoutExploding();
-                            cleared++;
+                            int bombDmg = (b.Owner != null && b.Owner.AttackPower > 0) ? b.Owner.AttackPower : _ownerStats.AttackPower;
+                            totalAbsorbedHeal += Mathf.Max(1, Mathf.RoundToInt(bombDmg * 0.20f));
+                            SpineCharacterController.SpawnSpineVfx(pandaPopVfx, b.transform.position, "Active", null, 0.9f, 0.8f);
+                            b.DisarmWithoutExploding();
                         }
                     }
-                    if (cleared > 0) _ownerStats.Heal(Mathf.Max(5, Mathf.RoundToInt(_ownerStats.MaxHp * 0.20f)));
+                    if (totalAbsorbedHeal > 0) _ownerStats.Heal(totalAbsorbedHeal);
                     StartExactCooldown(30f);
                     return true;
 
@@ -202,67 +210,21 @@ namespace BoomBa.Player
                     StartCooldown(40f);
                     return true;
 
-                case 6: // Ngựa Bảnh — Đứng Hình (đóng băng địch & quái 4 ô trong 2s, CD 40s)
+                case 6: // Ngựa Bảnh — Đứng Hình (APK pet.txt: kích hoạt 2s, bất động địch 2s, phạm vi 4 ô, CD 40s)
                     AudioManager.Instance?.PlayAmulet();
-                    FloatingText.Spawn(transform.position, "ĐỨNG HÌNH 2s!", Color.cyan);
+                    FloatingText.Spawn(transform.position, "ĐỨNG HÌNH (2s)!", Color.cyan);
                     if (vfxUnicornAura != null)
-                        SpineCharacterController.SpawnSpineVfx(vfxUnicornAura, petPos, "Idle", transform, 0.9f, 1.5f);
-                    for (int i = UnitStats.AllUnits.Count - 1; i >= 0; i--)
-                    {
-                        UnitStats u = UnitStats.AllUnits[i];
-                        if (u == null || u == _ownerStats || !u.IsAlive || u.teamId == _ownerStats.teamId) continue;
-                        if (Vector2.Distance(transform.position, u.transform.position) <= 4.5f)
-                        {
-                            u.ApplyFreeze(2f);
-                            SpineCharacterController.SpawnSpineVfx(freezeVfx, u.transform.position, "Idle", u.transform, 1f, 2f);
-                        }
-                    }
-                    for (int i = BoomBa.Monster.MonsterController.AllMonsters.Count - 1; i >= 0; i--)
-                    {
-                        var m = BoomBa.Monster.MonsterController.AllMonsters[i];
-                        if (m == null || !m.IsAlive) continue;
-                        if (Vector2.Distance(transform.position, m.transform.position) <= 4.5f)
-                        {
-                            m.ApplyFreeze(2f);
-                            SpineCharacterController.SpawnSpineVfx(freezeVfx, m.transform.position, "Idle", m.transform, 1f, 2f);
-                        }
-                    }
-                    StartCooldown(40f);
+                        SpineCharacterController.SpawnSpineVfx(vfxUnicornAura, petPos, "Idle", transform, 0.9f, 2.0f);
+                    StartCoroutine(Pet6FreezeRoutine(2.0f, 4, 2.0f));
+                    StartExactCooldown(40f);
                     return true;
 
-                case 7: // Trâu Chọi — Trâu húc (CD 35s, 40% ATK cap 40% HP + Slow, 3 ô)
-                    AudioManager.Instance?.PlayExplosion();
-                    FloatingText.Spawn(transform.position, "TRÂU HÚC (40% + SLOW)!", new Color(1f, 0.5f, 0.2f, 1f));
+                case 7: // Trâu Chọi — Trâu húc (APK pet.txt: kích hoạt 2s, nổ 3 ô, 40% ATK cap 40% HP + giảm tốc, CD 35s)
+                    AudioManager.Instance?.PlayAlert();
+                    FloatingText.Spawn(transform.position, "TRÂU HÚC (2s)!", new Color(1f, 0.5f, 0.2f, 1f));
                     if (vfxBuffaloFeetAura != null)
                         SpineCharacterController.SpawnSpineVfx(vfxBuffaloFeetAura, transform.position, "Active", transform, 0.9f, 2.0f);
-                    for (int i = UnitStats.AllUnits.Count - 1; i >= 0; i--)
-                    {
-                        UnitStats u = UnitStats.AllUnits[i];
-                        if (u == null || u == _ownerStats || !u.IsAlive || u.teamId == _ownerStats.teamId) continue;
-                        if (Vector2.Distance(transform.position, u.transform.position) <= 3.5f)
-                        {
-                            int raw = Mathf.RoundToInt(petAtk * 0.40f);
-                            int cap = Mathf.Max(1, Mathf.RoundToInt(u.MaxHp * 0.40f));
-                            u.TakeDamage(Mathf.Clamp(raw, 1, cap));
-                            u.ApplySlow(0.55f, 4f);
-                            if (vfxBuffaloHit != null)
-                                SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, u.transform.position, "Hit", null, 0.85f, 0.9f);
-                        }
-                    }
-                    for (int i = BoomBa.Monster.MonsterController.AllMonsters.Count - 1; i >= 0; i--)
-                    {
-                        var m = BoomBa.Monster.MonsterController.AllMonsters[i];
-                        if (m == null || !m.IsAlive) continue;
-                        if (Vector2.Distance(transform.position, m.transform.position) <= 3.5f)
-                        {
-                            int raw = Mathf.RoundToInt(petAtk * 0.40f);
-                            int cap = Mathf.Max(1, Mathf.RoundToInt(m.maxHp * 0.40f));
-                            m.TakeDamage(Mathf.Clamp(raw, 1, cap));
-                            m.ApplySlow(0.55f, 4f);
-                            if (vfxBuffaloHit != null)
-                                SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, m.transform.position, "Hit", null, 0.85f, 0.9f);
-                        }
-                    }
+                    StartCoroutine(Pet7ChargeRoutine(2.0f, 3, petAtk));
                     StartExactCooldown(35f);
                     return true;
 
@@ -290,18 +252,20 @@ namespace BoomBa.Player
                     StartExactCooldown(20f);
                     return true;
 
-                case 10: // Heo Hớn — Rải bomb (CD 45s, ném tối đa 5 quả bom phía trước, bỏ qua MaxBombs)
+                case 10: // Heo Hớn — Rải bomb (APK pet.txt: ném 5 quả bom + số bom đang có về trước, CD 45s)
                     AudioManager.Instance?.PlayDropBomb();
-                    FloatingText.Spawn(transform.position, "RẢI 5 BOMB!", Color.yellow);
+                    int totalBombs = 5 + Mathf.Max(0, _ownerStats.MaxBombs);
+                    FloatingText.Spawn(transform.position, $"RẢI {totalBombs} BOMB!", Color.yellow);
                     if (GridManager.Instance != null && BombManager.Instance != null)
                     {
                         Vector2Int orig = GridManager.Instance.WorldToGrid(transform.position);
                         Vector2Int dir = GetFacingVector();
                         int placedCount = 0;
-                        for (int s = 1; s <= 5; s++)
+                        for (int s = 1; s <= totalBombs; s++)
                         {
                             Vector2Int c = orig + dir * s;
-                            if (GridManager.Instance.IsInBounds(c) && GridManager.Instance.IsWalkable(c, false))
+                            if (!GridManager.Instance.IsInBounds(c)) break;
+                            if (GridManager.Instance.IsWalkable(c, false))
                             {
                                 if (BombManager.Instance.TryPlaceBonusBomb(_ownerStats, c))
                                     placedCount++;
@@ -372,6 +336,89 @@ namespace BoomBa.Player
                     int raw = Mathf.RoundToInt(baseAtk * atkRatio);
                     int cap = Mathf.Max(1, Mathf.RoundToInt(m.maxHp * hpCapRatio));
                     m.TakeDamage(Mathf.Clamp(raw, 1, cap));
+                }
+            }
+        }
+
+        private System.Collections.IEnumerator Pet6FreezeRoutine(float activationDelay, int tileRadius, float freezeDuration)
+        {
+            if (activationDelay > 0f) yield return new WaitForSeconds(activationDelay);
+            if (_ownerStats == null || !_ownerStats.IsAlive) yield break;
+            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) yield break;
+
+            var grid = GridManager.Instance;
+            Vector2Int origin = grid != null ? grid.WorldToGrid(transform.position) : Vector2Int.zero;
+
+            for (int i = UnitStats.AllUnits.Count - 1; i >= 0; i--)
+            {
+                UnitStats u = UnitStats.AllUnits[i];
+                if (u == null || u == _ownerStats || !u.IsAlive || u.teamId == _ownerStats.teamId) continue;
+                bool inRange = grid != null
+                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(u.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(u.transform.position).y - origin.y)) <= tileRadius)
+                    : (Vector2.Distance(transform.position, u.transform.position) <= tileRadius + 0.5f);
+                if (inRange)
+                {
+                    u.ApplyFreeze(freezeDuration);
+                    SpineCharacterController.SpawnSpineVfx(freezeVfx, u.transform.position, "Idle", u.transform, 1f, freezeDuration);
+                }
+            }
+            for (int i = BoomBa.Monster.MonsterController.AllMonsters.Count - 1; i >= 0; i--)
+            {
+                var m = BoomBa.Monster.MonsterController.AllMonsters[i];
+                if (m == null || !m.IsAlive) continue;
+                bool inRange = grid != null
+                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(m.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(m.transform.position).y - origin.y)) <= tileRadius)
+                    : (Vector2.Distance(transform.position, m.transform.position) <= tileRadius + 0.5f);
+                if (inRange)
+                {
+                    m.ApplyFreeze(freezeDuration);
+                    SpineCharacterController.SpawnSpineVfx(freezeVfx, m.transform.position, "Idle", m.transform, 1f, freezeDuration);
+                }
+            }
+        }
+
+        private System.Collections.IEnumerator Pet7ChargeRoutine(float activationDelay, int tileRadius, int petAtk)
+        {
+            if (activationDelay > 0f) yield return new WaitForSeconds(activationDelay);
+            if (_ownerStats == null || !_ownerStats.IsAlive) yield break;
+            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) yield break;
+
+            AudioManager.Instance?.PlayExplosion();
+            var grid = GridManager.Instance;
+            Vector2Int origin = grid != null ? grid.WorldToGrid(transform.position) : Vector2Int.zero;
+
+            for (int i = UnitStats.AllUnits.Count - 1; i >= 0; i--)
+            {
+                UnitStats u = UnitStats.AllUnits[i];
+                if (u == null || u == _ownerStats || !u.IsAlive || u.teamId == _ownerStats.teamId) continue;
+                bool inRange = grid != null
+                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(u.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(u.transform.position).y - origin.y)) <= tileRadius)
+                    : (Vector2.Distance(transform.position, u.transform.position) <= tileRadius + 0.5f);
+                if (inRange)
+                {
+                    int raw = Mathf.RoundToInt(petAtk * 0.40f);
+                    int cap = Mathf.Max(1, Mathf.RoundToInt(u.MaxHp * 0.40f));
+                    u.TakeDamage(Mathf.Clamp(raw, 1, cap));
+                    u.ApplySlow(0.75f, 4f);
+                    if (vfxBuffaloHit != null)
+                        SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, u.transform.position, "Hit", null, 0.85f, 0.9f);
+                }
+            }
+            for (int i = BoomBa.Monster.MonsterController.AllMonsters.Count - 1; i >= 0; i--)
+            {
+                var m = BoomBa.Monster.MonsterController.AllMonsters[i];
+                if (m == null || !m.IsAlive) continue;
+                bool inRange = grid != null
+                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(m.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(m.transform.position).y - origin.y)) <= tileRadius)
+                    : (Vector2.Distance(transform.position, m.transform.position) <= tileRadius + 0.5f);
+                if (inRange)
+                {
+                    int raw = Mathf.RoundToInt(petAtk * 0.40f);
+                    int cap = Mathf.Max(1, Mathf.RoundToInt(m.maxHp * 0.40f));
+                    m.TakeDamage(Mathf.Clamp(raw, 1, cap));
+                    m.ApplySlow(0.75f, 4f);
+                    if (vfxBuffaloHit != null)
+                        SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, m.transform.position, "Hit", null, 0.85f, 0.9f);
                 }
             }
         }

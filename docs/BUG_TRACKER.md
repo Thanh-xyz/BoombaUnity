@@ -1,9 +1,13 @@
 # Bug Tracker — Boom Bá Online (Offline)
 
-Cập nhật lần cuối: 2026-12-30 (Loop 9 Completed — **17/17 BUGS VERIFIED, 0 OPEN P0/P1**)
+Cập nhật lần cuối: 2026-12-30 (Loop 10 Completed — **21/21 BUGS VERIFIED, 0 OPEN P0/P1**)
 
 | ID | Mức độ | Mô tả | File / Thành phần | Worker | Trạng thái |
 |---|---|---|---|---|---|
+| `BUG-024` | `P1` | Pet 10 (Heo Hớn `Rải bomb`) chỉ đặt cố định 5 bom thay vì `5 + số bom hiện có` theo `pet.txt` | `PetSkillController.cs` | 13 (`T-1001`) | `FIXED` |
+| `BUG-023` | `P1` | Pet 7 (Trâu Chọi `Trâu húc`) nổ tức thời thiếu 2s kích hoạt & dùng `3.5f` thay vì 3 ô | `PetSkillController.cs` | 13 (`T-1001`) | `FIXED` |
+| `BUG-022` | `P1` | Pet 6 (Ngựa Bảnh `Đứng hình`) đóng băng tức thời thiếu 2s kích hoạt & dùng `4.5f` thay vì 4 ô | `PetSkillController.cs` | 13 (`T-1001`) | `FIXED` |
+| `BUG-021` | `P1` | Pet 4 (Gấu Tồ `Bomb hóa lá`) hồi cố định 20% MaxHP thay vì hấp thụ 20% sát thương bom trong phạm vi 2 ô | `PetSkillController.cs` | 13 (`T-1001`) | `FIXED` |
 | `BUG-020` | `P1` | Bấm tab Knockout tự gọi `SetTournamentStage(GROUP_8)` cho phép bỏ vòng bảng & farm thưởng Knockout vô hạn | `ArenaPanelController.cs`, `ArenaTournamentManager.cs` | 13 (`T-901`) | `VERIFIED` (Test #14 PASS) |
 | `BUG-015` | `P1` | `Bomb.ThrowInDirection()` không check `IsOccupiedByUnitOrMonster()` & không `ClearRadarPreview()` lúc bay | `Bomb.cs` | 13 (`T-801`) | `VERIFIED` |
 | `BUG-016` | `P1` | `FireTrailPatch` tick sau khi kết trận & đẻ chồng nhiều patch cùng cell | `PetSkillController.cs` | 14 (`T-802`) | `VERIFIED` |
