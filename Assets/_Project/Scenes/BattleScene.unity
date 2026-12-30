@@ -11060,8 +11060,8 @@ MonoBehaviour:
   hardPillarSprite: {fileID: 21300000, guid: 68e53907cba195c89b9e1ed9764828f4, type: 3}
   softBushSprite1: {fileID: 21300000, guid: 1e929e8b3f42a56278f4482c6344a091, type: 3}
   softBushSprite2: {fileID: 21300000, guid: 7d0cd58e39c17df19929dcff2e25da4b, type: 3}
-  caltropsSprite: {fileID: 0}
-  pitSprite: {fileID: 0}
+  caltropsSprite: {fileID: 21300000, guid: 45e52251c0349e3039ba8d7f060a3608, type: 3}
+  pitSprite: {fileID: 21300000, guid: 6ce94b78f1c5c0eceb6febcf9a923416, type: 3}
   powerUpPrefab: {fileID: 6038774118978443549, guid: 275dac59673a8d0a5b5d3cdf02be3906, type: 3}
   powerUpTable:
   - {fileID: 11400000, guid: 9f3766ba274ffaed0b3484808cdee892, type: 2}

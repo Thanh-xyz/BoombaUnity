@@ -1,0 +1,8 @@
+# T-301 — Worker 13 (worker13/gpt-6.3-astra) — bug_hunter_lobby_equip_shop_room
+- Exit: `0` | Duration: `292.4s` | ToolCalls: `3` | Retries: `2` | Tokens: `in=51041, out=1180`
+
+- **[P1] | `Assets/_Project/Scripts/UI/LobbySceneController.cs:311-315` |** `ClaimOnlineReward()` cộng 2.000 Gold và 10 Gem mỗi lần gọi, không kiểm tra thời gian chờ hay trạng thái đã nhận. **Ảnh hưởng:** người chơi có thể bấm nút liên tục để nhận thưởng lặp vô hạn. **Cách sửa:** lưu và kiểm tra thời điểm/trạng thái nhận thưởng trước khi cộng tiền; chỉ mở nhận lại khi hết cooldown.
+
+- **[P1] | `Assets/_Project/Scripts/UI/ShopAndSellPanelController.cs:343-351` |** Cửa hàng Bom vẫn mở giao dịch với bom đã sở hữu; số lượng modal cho phép mua tới 10, nhưng khi xác nhận chỉ tiêu tiền theo `price * qty` rồi đặt trạng thái sở hữu thành `1` một lần. **Ảnh hưởng:** người chơi bị trừ tiền cho nhiều bản nhưng chỉ nhận một cờ sở hữu, không có phần thưởng tương ứng. **Cách sửa:** ẩn/khóa giao dịch khi bom đã sở hữu, hoặc thiết kế giao dịch thành mảnh/đơn vị có số lượng và cập nhật tiến trình tương ứng.
+
+- **[P1] | `Assets/_Project/Scripts/UI/ShopAndSellPanelController.cs:435-450` |** Mua Gadget trừ `price * qty`, nhưng chỉ thử gắn **một** Gadget vào ô trống đầu tiên; nếu không còn ô trống, vẫn phát âm thanh thành công và làm mới UI dù không gắn được gì. **Ảnh hưởng:** mất Gold khi mua số lượng lớn hoặc khi các ô đã đầy, trong khi không nhận đủ Gadget đã trả tiền. **Cách sửa:** giới hạn số lượng theo số ô có thể nhận trước khi mở modal, hoặc lưu Gadget đã mua vào kho và chỉ trừ tiền khi giao dịch được ghi nhận đầy đủ.
