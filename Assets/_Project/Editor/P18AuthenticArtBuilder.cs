@@ -74,8 +74,10 @@ namespace BoomBa.Editor
         {
             var imp = AssetImporter.GetAtPath(MapBossPath) as TextureImporter;
             if (imp == null) return;
+#pragma warning disable CS0618
             if (imp.spriteImportMode == SpriteImportMode.Multiple && imp.spritesheet != null && imp.spritesheet.Length >= 7)
                 return;
+#pragma warning restore CS0618
 
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Multiple;
@@ -99,9 +101,9 @@ namespace BoomBa.Editor
                     alignment = (int)SpriteAlignment.Center
                 });
             }
-#pragma warning disable 0618
+#pragma warning disable CS0618
             imp.spritesheet = metas.ToArray();
-#pragma warning restore 0618
+#pragma warning restore CS0618
             imp.SaveAndReimport();
         }
 

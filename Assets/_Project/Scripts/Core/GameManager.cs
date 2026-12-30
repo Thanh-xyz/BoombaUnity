@@ -234,15 +234,20 @@ namespace BoomBa.Core
             if (IsCountdownActive) return;
 
             // DUNGEON_01: Periodic Toxic damage in Material Action (SelectedActivityType == 2)
-            if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedActivityType == 2 && playerStats != null && playerStats.IsAlive)
+            if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedActivityType == 2)
             {
                 _toxicTickTimer += Time.deltaTime;
                 if (_toxicTickTimer >= 4.0f)
                 {
                     _toxicTickTimer = 0f;
-                    int toxicDmg = 2 + Mathf.Clamp(GameSessionConfig.SelectedActivityLevel, 1, 5);
-                    playerStats.TakeDamage(toxicDmg);
-                    BoomBa.UI.FloatingText.Spawn(playerStats.transform.position + Vector3.up * 0.6f, "ĐỘC!", new Color(0.49f, 0.92f, 0.24f, 1f));
+                    int level = Mathf.Clamp(GameSessionConfig.SelectedActivityLevel, 1, 5);
+                    for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                    {
+                        UnitStats u = UnitStats.AllUnits[i];
+                        if (u == null || u.teamId != 0 || !u.IsAlive) continue;
+                        u.TakeDamage(ComputeMaterialPoisonDamage(u.MaxHp, level));
+                        BoomBa.UI.FloatingText.Spawn(u.transform.position + Vector3.up * 0.6f, "ĐỘC!", new Color(0.49f, 0.92f, 0.24f, 1f));
+                    }
                 }
             }
 
@@ -373,6 +378,20 @@ namespace BoomBa.Core
             if (ratio >= 0.60f) return 3;
             if (ratio >= 0.30f) return 2;
             return 1;
+        }
+
+        public static int ComputeMaterialPoisonDamage(int maxHp, int level)
+        {
+            int percent;
+            switch (Mathf.Clamp(level, 1, 5))
+            {
+                case 1: percent = 2; break;
+                case 2: percent = 4; break;
+                case 3: percent = 7; break;
+                case 4: percent = 10; break;
+                default: percent = 14; break;
+            }
+            return Mathf.Max(1, Mathf.RoundToInt(Mathf.Max(0, maxHp) * (percent / 100f)));
         }
 
         public void ForceEndMatch(MatchState result, bool immediate = false)

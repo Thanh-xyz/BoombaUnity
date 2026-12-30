@@ -19,6 +19,9 @@ namespace BoomBa.Monster
         public int attackDamage = 18;
         public float moveSpeed = 2.0f;
 
+        [SerializeField] private float contactDamageCooldown = 1.0f;
+        private float _contactDamageTimer;
+
         protected int _currentHp;
         protected SkeletonAnimation _spine;
         protected Vector2Int _moveDir = Vector2Int.right;
@@ -95,6 +98,7 @@ namespace BoomBa.Monster
 
         protected virtual void Update()
         {
+            if (_contactDamageTimer > 0f) _contactDamageTimer -= Time.deltaTime;
             if (_isDead) return;
             if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) return;
 
@@ -157,10 +161,15 @@ namespace BoomBa.Monster
                 if (u == null || u.teamId != 0) continue;
                 if (grid.WorldToGrid(u.transform.position) == myCell)
                 {
-                    if (u.IsBurning)
-                        u.ExecuteFromBurning();
-                    else if (u.IsAlive)
-                        u.TakeDamage(attackDamage);
+                    if (_contactDamageTimer <= 0f)
+                    {
+                        if (u.IsBurning)
+                            u.ExecuteFromBurning();
+                        else if (u.IsAlive)
+                            u.TakeDamage(attackDamage);
+                        _contactDamageTimer = contactDamageCooldown;
+                    }
+                    break;
                 }
             }
         }

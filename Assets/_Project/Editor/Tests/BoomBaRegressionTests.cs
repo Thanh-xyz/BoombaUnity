@@ -218,6 +218,16 @@ namespace BoomBa.Editor.Tests
             }
         }
 
+        [Test]
+        public void GameManager_MaterialPoisonDamage_ScalesWithLevelAndMaxHp()
+        {
+            Assert.AreEqual(20, GameManager.ComputeMaterialPoisonDamage(1000, 1));
+            Assert.AreEqual(70, GameManager.ComputeMaterialPoisonDamage(1000, 3));
+            Assert.AreEqual(140, GameManager.ComputeMaterialPoisonDamage(1000, 5));
+            for (int level = 1; level <= 5; level++)
+                Assert.GreaterOrEqual(GameManager.ComputeMaterialPoisonDamage(10, level), 1);
+        }
+
         private static int CountDbFiles(string root)
         {
             int count = 0;
