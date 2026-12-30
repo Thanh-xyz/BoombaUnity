@@ -94,6 +94,8 @@ namespace BoomBa.Bomb
                 }
             }
             bomb.Initialize(owner, data, cell, owner.BombRange, HandleBombExploded);
+            if (grid.GetCellType(cell) == CellType.Caltrops)
+                bomb.DetonateNow();
 
             if (owner.isPlayer) MissionManager.ReportEvent(MissionEventType.PlaceBombs, 1);
             AudioManager.Instance?.PlayDropBomb();
@@ -165,7 +167,7 @@ namespace BoomBa.Bomb
                     Sprite segSprite = isEnd ? blastEndSprite : blastArmSprite;
 
                     blastSet.Add(cell);
-                    SpawnBlastSegment(cell, segSprite, angle, damage, vfx, atkElement, hitMonsters, immuneUnit, immuneTeamId, sharedHitSet);
+                    SpawnBlastSegment(cell, segSprite, angle, damage, vfx, atkElement, hitMonsters, immuneUnit, immuneTeamId, sharedHitSet, dealDamage: !isSoft);
 
                     // PVP_FIX_01: Simultaneous chain detonation when chainDetonateDelay <= 0.001f
                     Bomb otherBomb = grid.GetBombAt(cell);
@@ -196,11 +198,11 @@ namespace BoomBa.Bomb
             }
         }
 
-        private void SpawnBlastSegment(Vector2Int cell, Sprite sprite, float angleZ, int damage, SkeletonDataAsset spineVfx, int atkElement = 0, bool hitMonsters = true, UnitStats immuneUnit = null, int immuneTeamId = -1, HashSet<object> sharedHitSet = null)
+        private void SpawnBlastSegment(Vector2Int cell, Sprite sprite, float angleZ, int damage, SkeletonDataAsset spineVfx, int atkElement = 0, bool hitMonsters = true, UnitStats immuneUnit = null, int immuneTeamId = -1, HashSet<object> sharedHitSet = null, bool dealDamage = true)
         {
             var grid = GridManager.Instance;
             BlastEffect blast = Instantiate(blastPrefab, grid.GridToWorld(cell), Quaternion.identity);
-            blast.Initialize(cell, sprite, damage, spineVfx, atkElement, hitMonsters, immuneUnit, immuneTeamId, angleZ, sharedHitSet);
+            blast.Initialize(cell, sprite, damage, spineVfx, atkElement, hitMonsters, immuneUnit, immuneTeamId, angleZ, sharedHitSet, dealDamage);
         }
     }
 }

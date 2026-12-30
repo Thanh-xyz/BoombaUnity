@@ -18,6 +18,7 @@ namespace BoomBa.Bomb
         private int _damage;
         private int _atkElement;
         private bool _hitMonsters = true;
+        private bool _dealDamage = true;
         private UnitStats _immuneUnit;
         private int _immuneTeamId = -1;
         private float _elapsed;
@@ -28,12 +29,13 @@ namespace BoomBa.Bomb
         private bool _usingSpine;
         private HashSet<object> _sharedHitSet;
 
-        public void Initialize(Vector2Int cell, Sprite sprite, int damage, SkeletonDataAsset spineVfx = null, int atkElement = 0, bool hitMonsters = true, UnitStats immuneUnit = null, int immuneTeamId = -1, float angleZ = 0f, HashSet<object> sharedHitSet = null)
+        public void Initialize(Vector2Int cell, Sprite sprite, int damage, SkeletonDataAsset spineVfx = null, int atkElement = 0, bool hitMonsters = true, UnitStats immuneUnit = null, int immuneTeamId = -1, float angleZ = 0f, HashSet<object> sharedHitSet = null, bool dealDamage = true)
         {
             _cell = cell;
             _damage = damage;
             _atkElement = atkElement;
             _hitMonsters = hitMonsters;
+            _dealDamage = dealDamage;
             _immuneUnit = immuneUnit;
             _immuneTeamId = immuneTeamId;
             _sharedHitSet = sharedHitSet ?? new HashSet<object>();
@@ -143,6 +145,7 @@ namespace BoomBa.Bomb
 
         private void CheckUnitHits()
         {
+            if (!_dealDamage) return;
             var grid = GridManager.Instance;
             if (grid == null) return;
 

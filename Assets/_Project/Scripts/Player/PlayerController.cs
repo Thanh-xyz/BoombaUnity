@@ -415,7 +415,23 @@ namespace BoomBa.Player
 
             if (_rawInput.sqrMagnitude < 0.001f)
             {
-                _rb.linearVelocity = conveyorVel;
+                if (conveyorVel.sqrMagnitude < 0.001f)
+                {
+                    Vector2 target = grid.GridToWorld(currentCell);
+                    Vector2 diff = target - pos;
+                    float dist = diff.magnitude;
+                    if (dist > 0.03f && dist < 0.65f)
+                        _rb.linearVelocity = (diff / dist) * Mathf.Min(_stats.MoveSpeed, dist / Time.fixedDeltaTime);
+                    else if (dist <= 0.03f)
+                    {
+                        _rb.position = target;
+                        _rb.linearVelocity = Vector2.zero;
+                    }
+                    else
+                        _rb.linearVelocity = Vector2.zero;
+                }
+                else
+                    _rb.linearVelocity = conveyorVel;
                 PushAnimatorVelocity(Vector2.zero);
                 return;
             }

@@ -90,6 +90,7 @@ namespace BoomBa.Player
         private float _shieldBuffTimer;
         private float _berserkTimer;
         private float _radarTimer;
+        private float _savedRangeBeforeRadar = -1f;
         private float _tempMaxBombTimer;
         private float _invisTimer;
         private float _revealTimer;
@@ -329,6 +330,16 @@ namespace BoomBa.Player
 
         public void ApplyRadarMaxRange(float duration)
         {
+            if (_savedRangeBeforeRadar < 0f) _savedRangeBeforeRadar = BombRange;
+            HasRadar = true;
+            _radarTimer = Mathf.Max(_radarTimer, duration);
+            BombRange = MaxRangeCap;
+            FloatingText.Spawn(transform.position, "RADA 30s!", Color.cyan);
+            OnStatsChanged?.Invoke(this);
+        }
+
+        public void ApplyRadarOnly(float duration)
+        {
             HasRadar = true;
             _radarTimer = Mathf.Max(_radarTimer, duration);
             FloatingText.Spawn(transform.position, "RADA 30s!", Color.cyan);
@@ -495,6 +506,11 @@ namespace BoomBa.Player
                 if (_radarTimer <= 0f)
                 {
                     HasRadar = false;
+                    if (_savedRangeBeforeRadar >= 0f)
+                    {
+                        BombRange = Mathf.RoundToInt(_savedRangeBeforeRadar);
+                        _savedRangeBeforeRadar = -1f;
+                    }
                     OnStatsChanged?.Invoke(this);
                 }
             }

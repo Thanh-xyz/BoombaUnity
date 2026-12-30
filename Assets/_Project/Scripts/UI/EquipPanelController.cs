@@ -279,6 +279,10 @@ namespace BoomBa.UI
             }
             else if (scrollContentRoot != null)
             {
+                bool tabChanged = (_activeTab != _lastScrollTab);
+                float savedScroll = (scrollRect != null) ? scrollRect.verticalNormalizedPosition : 1f;
+                _lastScrollTab = _activeTab;
+
                 for (int i = scrollContentRoot.childCount - 1; i >= 0; i--)
                     Destroy(scrollContentRoot.GetChild(i).gameObject);
 
@@ -291,9 +295,15 @@ namespace BoomBa.UI
                     case EquipTab.Symbol: BuildSymbolCards(); break;
                     case EquipTab.Ufo: OnCustomUfoTabRender?.Invoke(scrollContentRoot); break;
                 }
-                if (scrollRect != null) scrollRect.verticalNormalizedPosition = 1f;
+                if (scrollRect != null)
+                {
+                    Canvas.ForceUpdateCanvases();
+                    scrollRect.verticalNormalizedPosition = tabChanged ? 1f : Mathf.Clamp01(savedScroll);
+                }
             }
         }
+
+        private EquipTab _lastScrollTab = (EquipTab)(-1);
 
         private void RefreshLeftPreviewStats()
         {
@@ -444,22 +454,23 @@ namespace BoomBa.UI
         }
 
         // ==================== OWNERSHIP & PROGRESSION HELPERS ====================
-        public static bool IsHeroOwned(int heroId) => PlayerPrefs.GetInt($"BoomBa_HeroOwned_{heroId}", heroId <= 4 ? 1 : 0) == 1;
+        public static bool UnlockAllForTesting = true;
+        public static bool IsHeroOwned(int heroId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_HeroOwned_{heroId}", heroId <= 4 ? 1 : 0) == 1;
         public static void SetHeroOwned(int heroId, bool owned) { PlayerPrefs.SetInt($"BoomBa_HeroOwned_{heroId}", owned ? 1 : 0); PlayerPrefs.Save(); }
 
-        public static bool IsPetOwned(int petId) => PlayerPrefs.GetInt($"BoomBa_PetOwned_{petId}", petId <= 6 ? 1 : 0) == 1;
+        public static bool IsPetOwned(int petId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_PetOwned_{petId}", petId <= 6 ? 1 : 0) == 1;
         public static void SetPetOwned(int petId, bool owned) { PlayerPrefs.SetInt($"BoomBa_PetOwned_{petId}", owned ? 1 : 0); PlayerPrefs.Save(); }
         public static int GetPetStar(int petId) => Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_PetStar_{petId}", 1));
         public static void SetPetStar(int petId, int star) { PlayerPrefs.SetInt($"BoomBa_PetStar_{petId}", Mathf.Clamp(star, 1, 5)); PlayerPrefs.Save(); }
         public static int GetPetFragments(int petId) => PlayerPrefs.GetInt($"BoomBa_PetFrag_{petId}", IsPetOwned(petId) ? 35 : 20);
         public static void SetPetFragments(int petId, int frag) { PlayerPrefs.SetInt($"BoomBa_PetFrag_{petId}", Mathf.Max(0, frag)); PlayerPrefs.Save(); }
 
-        public static bool IsSkinOwned(int skinId) => PlayerPrefs.GetInt($"BoomBa_SkinOwned_{skinId}", skinId <= 2 ? 1 : 0) == 1;
+        public static bool IsSkinOwned(int skinId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_SkinOwned_{skinId}", skinId <= 2 ? 1 : 0) == 1;
         public static void SetSkinOwned(int skinId, bool owned) { PlayerPrefs.SetInt($"BoomBa_SkinOwned_{skinId}", owned ? 1 : 0); PlayerPrefs.Save(); }
         public static int GetSkinLevel(int skinId) => Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_SkinLv_{skinId}", 1));
         public static void SetSkinLevel(int skinId, int lv) { PlayerPrefs.SetInt($"BoomBa_SkinLv_{skinId}", Mathf.Max(1, lv)); PlayerPrefs.Save(); }
 
-        public static bool IsSymbolOwned(int symId) => PlayerPrefs.GetInt($"BoomBa_SymbolOwned_{symId}", symId <= 6 ? 1 : 0) == 1;
+        public static bool IsSymbolOwned(int symId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_SymbolOwned_{symId}", symId <= 6 ? 1 : 0) == 1;
         public static void SetSymbolOwned(int symId, bool owned) { PlayerPrefs.SetInt($"BoomBa_SymbolOwned_{symId}", owned ? 1 : 0); PlayerPrefs.Save(); }
 
         // ==================== TAB 1: ItemHero (YAML 340x250 → 326x240 2-col) ====================
@@ -587,7 +598,7 @@ namespace BoomBa.UI
         }
 
         // ==================== TAB 2: ItemBoom (All 67 Bombs from bomb.txt, Owned/Unowned + Live Spine) ====================
-        public static bool IsBombOwned(int bombId) => PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", bombId <= 25 ? 1 : 0) == 1;
+        public static bool IsBombOwned(int bombId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", bombId <= 25 ? 1 : 0) == 1;
 
         private void BuildBombCards()
         {
@@ -971,8 +982,8 @@ namespace BoomBa.UI
                 var banner = CreateImg("Banner", card.transform, rankSp, new Vector2(-68f, 78f), new Vector2(174f, 34f), Color.white, false);
                 CreateTxt("Name", banner.transform, sk.name, Vector2.zero, new Vector2(160f, 26f), 15, Color.white, TextAnchor.MiddleCenter, true);
 
-                // Left Portrait — ALWAYS use set_avatar.id (NEVER imageId!)
-                Sprite heroPort = fullRoster != null ? fullRoster.GetHeroIcon(sk.id) : null;
+                // Left Portrait — try set_avatar.id first, then imageId, then hero portrait
+                Sprite heroPort = fullRoster != null ? (fullRoster.GetHeroIcon(sk.id) ?? (sk.imageId > 0 ? fullRoster.GetHeroIcon(sk.imageId) : null)) : null;
                 if (heroPort == null && _lobby.heroCatalog != null && sk.characterId >= 1 && sk.characterId <= _lobby.heroCatalog.Length && _lobby.heroCatalog[sk.characterId - 1] != null)
                     heroPort = _lobby.heroCatalog[sk.characterId - 1].portraitSprite;
                 CreateImg("IconAvatar", card.transform, heroPort, new Vector2(-100f, -14f), new Vector2(96f, 134f), owned ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.9f), true);
@@ -1220,6 +1231,9 @@ namespace BoomBa.UI
             img.sprite = bgSprite;
             img.type = Image.Type.Sliced;
             img.color = bgColor;
+            var cardOutline = go.AddComponent<Outline>();
+            cardOutline.effectColor = new Color(0.55f, 0.35f, 0.14f, 0.90f);
+            cardOutline.effectDistance = new Vector2(2f, -2f);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             return go;

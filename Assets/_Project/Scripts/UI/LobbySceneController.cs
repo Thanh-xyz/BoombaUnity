@@ -204,13 +204,13 @@ namespace BoomBa.UI
             if (mapSelectButton != null)
                 mapSelectButton.onClick.AddListener(() =>
                 {
-                    if (roomTeamPanel != null) OpenRoomTeamPanel(true);
+                    if (roomTeamPanel != null) OpenRoomTeamPanel(false);
                     else OpenMapSelectPanel();
                 });
             if (enterBattleButton != null)
                 enterBattleButton.onClick.AddListener(() =>
                 {
-                    if (roomTeamPanel != null) OpenRoomTeamPanel(false);
+                    if (roomTeamPanel != null) OpenRoomTeamPanel(true);
                     else { GameSessionConfig.SelectedCampaignStageId = 0; EnterBattle(); }
                 });
             if (musicToggleButton != null)

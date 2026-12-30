@@ -60,11 +60,10 @@ namespace BoomBa.Editor
             const string caltropsPath = "Assets/BoomBaAssets/UI_Original/map/nail.png";
 
             // move1.png is a 275x165 spritesheet (5x3 grid of 55x55 right-pointing chevron tiles)
-            // Slice top-left frame 0 so GetConveyorAngle(ConveyorRight == 0f) matches chevron direction
-            var moveRects = new List<ParsedRect>
-            {
-                new ParsedRect { kind = "Move", imgId = 0, rect = new Rect(0f, 110f, 55f, 55f) }
-            };
+            // Slice the five top-row conveyor animation frames.
+            var moveRects = new List<ParsedRect>();
+            for (int frame = 0; frame < 5; frame++)
+                moveRects.Add(new ParsedRect { kind = "Move", imgId = frame, rect = new Rect(frame * 55f, 110f, 55f, 55f) });
             SliceMultipleAtlas(movePath, moveRects, TilePPU);
             Sprite conveyorFrame0 = null;
             foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(movePath))

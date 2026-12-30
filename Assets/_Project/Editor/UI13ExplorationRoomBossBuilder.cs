@@ -219,7 +219,7 @@ namespace BoomBa.Editor
             var ddList = CreateSliced("BossDropdownList", rbFrame.transform, LoadSprite($"{UiRoot}/common/background/bgr_content_1.png"), new Vector2(288f, 40f), new Vector2(265f, 360f), Color.white);
             var ddVlg = ddList.AddComponent<VerticalLayoutGroup>();
             ddVlg.spacing = 4f; ddVlg.padding = new RectOffset(6, 6, 6, 6);
-            string[] islNames = { "Đảo 1: Khu Rừng", "Đảo 2: Băng Tuyết", "Đảo 3: Nham Thạch", "Đảo 4: Bánh Kẹo", "Đảo 5: Sa Mạc", "Đảo 6: Thuyền Chiến", "Đảo 7: Đại Dương" };
+            string[] islNames = { "Đảo 1: Khu Rừng", "Đảo 2: Băng Tuyết", "Đảo 3: Sa Mạc", "Đảo 4: Bánh Kẹo", "Đảo 5: Nham Thạch", "Đảo 6: Thuyền Chiến", "Đảo 7: Đại Dương" };
             for (int i = 0; i < islNames.Length; i++)
             {
                 var opt = CreateBtn($"ItemTypeMapRank_{i}", ddList.transform, LoadSprite($"{UiRoot}/equipscene/bgr_label.png"), islNames[i], Vector2.zero, new Vector2(248f, 44f), 18, Color.white, true);

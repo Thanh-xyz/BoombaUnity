@@ -159,6 +159,11 @@ namespace BoomBa.Bomb
                         if (_registeredDangerCells != null) grid.RemoveDangerCells(_registeredDangerCells);
                         _cell = nextCell;
                         transform.position = targetWorld;
+                        if (grid.GetCellType(_cell) == CellType.Caltrops)
+                        {
+                            DetonateNow();
+                            return;
+                        }
                         grid.RegisterBomb(_cell, this);
                         _registeredDangerCells = grid.ComputeBlastCells(_cell, _range);
                         grid.AddDangerCells(_registeredDangerCells);

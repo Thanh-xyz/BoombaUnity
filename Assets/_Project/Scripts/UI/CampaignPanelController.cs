@@ -207,7 +207,12 @@ namespace BoomBa.UI
             bool isSuper = GameSessionConfig.IsSuperBossMode;
             int baseId = GetBaseStageId(_currentIslandIndex, isSuper);
             if (headerStarsText != null)
-                headerStarsText.text = $"CHIẾN DỊCH PvE ({GameSessionConfig.GetIslandTotalStars(_currentIslandIndex, isSuper)}/30 ★)";
+            {
+                bool showGateHeader = (gateBossPopupRoot != null && gateBossPopupRoot.activeSelf);
+                headerStarsText.gameObject.SetActive(showGateHeader);
+                if (showGateHeader)
+                    headerStarsText.text = $"CHIẾN DỊCH PvE ({GameSessionConfig.GetIslandTotalStars(_currentIslandIndex, isSuper)}/30 ★)";
+            }
 
             if (useExactYamlLayout && islandMapRoot != null && gateBossPopupRoot != null && !islandMapRoot.activeSelf && !gateBossPopupRoot.activeSelf)
             {

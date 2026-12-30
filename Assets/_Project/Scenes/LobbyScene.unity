@@ -98871,7 +98871,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0110\u1EA3o 3: Nham Th\u1EA1ch"
+  m_Text: "\u0110\u1EA3o 3: Sa M\u1EA1c"
 --- !u!222 &1298138312
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -135997,7 +135997,7 @@ MonoBehaviour:
   modalConfirmButton: {fileID: 627521}
   modalConfirmLabel: {fileID: 1559164680}
   modalCloseButton: {fileID: 586073080}
-  shopItemBgSprite: {fileID: 5428348521350456734, guid: fe66658674f63d0ef9e1ad9ef3302fef, type: 3}
+  shopItemBgSprite: {fileID: 21300000, guid: fe66658674f63d0ef9e1ad9ef3302fef, type: 3}
   priceLabelSprite: {fileID: 21300000, guid: 8a0979300ddb6fc72a24f8448148a716, type: 3}
   levelBadgeSprite: {fileID: 21300000, guid: 5c7a82e9d4083ad7bb100ed0db113525, type: 3}
   goldIconSprite: {fileID: 21300000, guid: 40907622ebb4724ae9a3e382e659cd87, type: 3}
@@ -146433,7 +146433,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0110\u1EA3o 5: Sa M\u1EA1c"
+  m_Text: "\u0110\u1EA3o 5: Nham Th\u1EA1ch"
 --- !u!222 &1955818089
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -148846,6 +148846,8 @@ MonoBehaviour:
   spineUiMaterial: {fileID: 2100000, guid: 7f1656242a0e025e99851da581abf9f2, type: 2}
   searchOverlay: {fileID: 1949559614}
   playerHeroSpine: {fileID: 2013443011}
+  playerPetSpine: {fileID: 0}
+  playerBombSpine: {fileID: 0}
   playerNameText: {fileID: 75105209}
   playerRankSmallIcon: {fileID: 1819461392}
   playerLevelText: {fileID: 1904817185}

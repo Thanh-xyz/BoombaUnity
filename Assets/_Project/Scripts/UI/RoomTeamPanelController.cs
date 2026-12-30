@@ -17,6 +17,8 @@ namespace BoomBa.UI
 
         [Header("Slot 1 (Player)")]
         public SkeletonGraphic playerHeroSpine;
+        public SkeletonGraphic playerPetSpine;
+        public SkeletonGraphic playerBombSpine;
         public Text playerNameText;
         public Image playerRankSmallIcon;
         public Text playerLevelText;
@@ -263,12 +265,84 @@ namespace BoomBa.UI
                 }
             }
 
-            // Spine avatars
+            // Spine avatars (Hero + Pet + Bomb)
             ApplyHeroSpine(playerHeroSpine, ResolvePlayerHeroAvatarId());
+            EnsureAndApplyRoomCompanions();
             if (is2v2)
             {
                 int allyHeroId = (GameSessionConfig.SelectedHeroId % 7) + 1;
                 ApplyHeroSpine(teammateHeroSpine, ResolveDefaultHeroAvatarId(allyHeroId));
+            }
+        }
+
+        private void EnsureAndApplyRoomCompanions()
+        {
+            if (playerHeroSpine == null || rosterCatalog == null) return;
+            var parent = playerHeroSpine.transform.parent;
+            var heroRt = playerHeroSpine.GetComponent<RectTransform>();
+            Vector2 heroPos = heroRt != null ? heroRt.anchoredPosition : Vector2.zero;
+
+            if (playerPetSpine == null && parent != null)
+            {
+                var petGo = new GameObject("PlayerPetSpine");
+                petGo.transform.SetParent(parent, false);
+                var rt = petGo.AddComponent<RectTransform>();
+                rt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
+                rt.sizeDelta = new Vector2(180f, 180f);
+                rt.localScale = new Vector3(0.65f, 0.65f, 1f);
+                playerPetSpine = petGo.AddComponent<SkeletonGraphic>();
+                playerPetSpine.raycastTarget = false;
+                petGo.transform.SetSiblingIndex(Mathf.Max(0, playerHeroSpine.transform.GetSiblingIndex()));
+            }
+            if (playerBombSpine == null && parent != null)
+            {
+                var bombGo = new GameObject("PlayerBombSpine");
+                bombGo.transform.SetParent(parent, false);
+                var rt = bombGo.AddComponent<RectTransform>();
+                rt.anchoredPosition = heroPos + new Vector2(96f, -16f);
+                rt.sizeDelta = new Vector2(160f, 160f);
+                rt.localScale = new Vector3(0.70f, 0.70f, 1f);
+                playerBombSpine = bombGo.AddComponent<SkeletonGraphic>();
+                playerBombSpine.raycastTarget = false;
+            }
+
+            if (playerPetSpine != null)
+            {
+                int petId = Mathf.Clamp(GameSessionConfig.SelectedPetId, 1, 11);
+                var petAsset = rosterCatalog.GetPetSkeleton(petId);
+                if (petAsset != null)
+                {
+                    playerPetSpine.gameObject.SetActive(true);
+                    playerPetSpine.skeletonDataAsset = petAsset;
+                    if (spineUiMaterial != null) playerPetSpine.material = spineUiMaterial;
+                    playerPetSpine.Initialize(true);
+                    if (playerPetSpine.AnimationState != null && playerPetSpine.SkeletonData != null)
+                    {
+                        string anim = playerPetSpine.SkeletonData.FindAnimation("Idle_Down_Pet") != null ? "Idle_Down_Pet" :
+                            (playerPetSpine.SkeletonData.FindAnimation("Idle_Down") != null ? "Idle_Down" :
+                            (playerPetSpine.SkeletonData.Animations.Count > 0 ? playerPetSpine.SkeletonData.Animations.Items[0].Name : ""));
+                        if (!string.IsNullOrEmpty(anim)) playerPetSpine.AnimationState.SetAnimation(0, anim, true);
+                    }
+                }
+            }
+
+            if (playerBombSpine != null)
+            {
+                int bombId = Mathf.Clamp(GameSessionConfig.SelectedBombId, 1, 69);
+                var bombAsset = rosterCatalog.GetBombSkeleton(bombId);
+                if (bombAsset != null)
+                {
+                    playerBombSpine.gameObject.SetActive(true);
+                    playerBombSpine.skeletonDataAsset = bombAsset;
+                    if (spineUiMaterial != null) playerBombSpine.material = spineUiMaterial;
+                    playerBombSpine.Initialize(true);
+                    if (playerBombSpine.AnimationState != null && playerBombSpine.SkeletonData != null)
+                    {
+                        string anim = playerBombSpine.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
+                            (playerBombSpine.SkeletonData.Animations.Count > 0 ? playerBombSpine.SkeletonData.Animations.Items[0].Name : "");
+                        if (!string.IsNullOrEmpty(anim)) playerBombSpine.AnimationState.SetAnimation(0, anim, true);
+                    }
+                }
             }
         }
 

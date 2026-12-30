@@ -119,6 +119,12 @@ namespace BoomBa.Player
             {
                 case 1: // Cánh cụt — Tinh mắt (Radar + Max Range 30s, CD 30s)
                     _ownerStats.ApplyRadarMaxRange(_currentPet.skillDuration > 0f ? _currentPet.skillDuration : 30f);
+                    for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                    {
+                        UnitStats teammate = UnitStats.AllUnits[i];
+                        if (teammate != null && teammate != _ownerStats && teammate.IsAlive && teammate.teamId == _ownerStats.teamId)
+                            teammate.ApplyRadarOnly(30f);
+                    }
                     AudioManager.Instance?.PlayRadar();
                     FloatingText.Spawn(transform.position, "TINH MẮT (MAX LỬA)!", Color.cyan);
                     SpineCharacterController.SpawnSpineVfx(penguinVfx, petPos, "Active", null, 1f, 1.5f);
@@ -127,6 +133,12 @@ namespace BoomBa.Player
 
                 case 2: // Rùa Ú Nu — Check Hàng (Max Bombs 10s, CD 30s)
                     _ownerStats.ApplyTempMaxBombs(_currentPet.skillDuration > 0f ? _currentPet.skillDuration : 10f);
+                    for (int i = 0; i < UnitStats.AllUnits.Count; i++)
+                    {
+                        UnitStats teammate = UnitStats.AllUnits[i];
+                        if (teammate != null && teammate.IsAlive && teammate.teamId == _ownerStats.teamId)
+                            teammate.ApplyRevealStealth(10f);
+                    }
                     AudioManager.Instance?.PlayPowerUp();
                     FloatingText.Spawn(transform.position, "CHECK HÀNG (MAX BOM)!", Color.green);
                     SpineCharacterController.SpawnSpineVfx(turtleVfx, petPos, "Active", null, 1f, 1.5f);

@@ -507,7 +507,10 @@ namespace BoomBa.UI
             var img = go.AddComponent<Image>();
             img.sprite = shopItemBgSprite;
             img.type = Image.Type.Sliced;
-            img.color = Color.white;
+            img.color = shopItemBgSprite != null ? new Color(1f, 0.97f, 0.90f, 1f) : new Color(0.95f, 0.89f, 0.78f, 1f);
+            var cardOutline = go.AddComponent<Outline>();
+            cardOutline.effectColor = new Color(0.55f, 0.34f, 0.14f, 0.92f);
+            cardOutline.effectDistance = new Vector2(2f, -2f);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             btn.onClick.AddListener(() => { _lobby?.PlayClick(); onClick?.Invoke(); });
@@ -525,8 +528,12 @@ namespace BoomBa.UI
                 ? rankBorderSprites[Mathf.Clamp(rank - 1, 0, rankBorderSprites.Length - 1)] : null;
             var bImg = itemBox.AddComponent<Image>();
             bImg.sprite = border;
+            bImg.color = border != null ? Color.white : new Color(0.86f, 0.76f, 0.60f, 1f);
             bImg.preserveAspect = true;
             bImg.raycastTarget = false;
+            var boxOutline = itemBox.AddComponent<Outline>();
+            boxOutline.effectColor = new Color(0.48f, 0.28f, 0.12f, 0.9f);
+            boxOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
             CreateImg("Icon", itemBox.transform, icon != null ? icon : goldIconSprite, Vector2.zero, new Vector2(78f, 78f), true);
 

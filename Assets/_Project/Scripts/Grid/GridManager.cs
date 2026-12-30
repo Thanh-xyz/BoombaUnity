@@ -6,6 +6,42 @@ using UnityEngine;
 
 namespace BoomBa.Grid
 {
+    public class ConveyorTileAnimator : MonoBehaviour
+    {
+        private SpriteRenderer _renderer;
+        private Sprite[] _frames;
+        private float _frameTimer;
+        private int _frameIndex;
+        private Vector3 _baseScale;
+
+        public void Initialize(Sprite[] frames)
+        {
+            _renderer = GetComponent<SpriteRenderer>();
+            _frames = frames;
+            _baseScale = transform.localScale;
+            _frameTimer = 0f;
+            _frameIndex = 0;
+            if (_renderer != null && _frames != null && _frames.Length > 0)
+                _renderer.sprite = _frames[0];
+        }
+
+        private void Update()
+        {
+            if (_renderer == null || _frames == null || _frames.Length == 0) return;
+            if (_frames.Length == 1)
+            {
+                float pulse = 1f + 0.025f * Mathf.Sin(Time.time * 10f);
+                transform.localScale = _baseScale * pulse;
+                return;
+            }
+            _frameTimer += Time.deltaTime;
+            if (_frameTimer < 0.1f) return;
+            _frameTimer -= 0.1f;
+            _frameIndex = (_frameIndex + 1) % _frames.Length;
+            _renderer.sprite = _frames[_frameIndex];
+        }
+    }
+
     public enum CellType
     {
         Empty = 0,
@@ -267,6 +303,22 @@ namespace BoomBa.Grid
                             $"Conveyor_{cellType}_{x}_{y}", convSp, worldPos, "Ground", 2, _groundContainer,
                             addCollider: false, addYSort: false);
                         convGo.transform.rotation = Quaternion.Euler(0f, 0f, GetConveyorAngle(cellType));
+                        if (convSp != null && convSp.rect.width >= 55f && convSp.rect.height >= 55f)
+                        {
+                            Rect frameRect = convSp.rect;
+                            Texture2D texture = convSp.texture;
+                            var frames = new Sprite[5];
+                            for (int frame = 0; frame < frames.Length; frame++)
+                            {
+                                Rect rect = new Rect(frame * 55f, frameRect.y, 55f, 55f);
+                                frames[frame] = Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f), 55f);
+                            }
+                            convGo.AddComponent<ConveyorTileAnimator>().Initialize(frames);
+                        }
+                        else if (convSp != null)
+                        {
+                            convGo.AddComponent<ConveyorTileAnimator>().Initialize(new[] { convSp });
+                        }
                         if (themeCatalog == null || themeCatalog.conveyorSprite == null)
                         {
                             var sr = convGo.GetComponent<SpriteRenderer>();
