@@ -89,7 +89,7 @@ namespace BoomBa.Core
             _configLoaded = true;
             _configs.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "clan_config.json");
+            string path = BoomBaAssetPaths.ResolveAssetPath("Database", "clan_config.json");
             if (!File.Exists(path)) return;
             try
             {

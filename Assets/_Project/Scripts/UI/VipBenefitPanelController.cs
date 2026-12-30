@@ -52,7 +52,7 @@ namespace BoomBa.UI
         {
             if (_vipList != null) return;
             _vipList = new List<VipBenefitEntry>();
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "vip_benefit.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "vip_benefit.txt");
             if (!File.Exists(path)) return;
             try
             {

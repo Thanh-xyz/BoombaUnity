@@ -79,7 +79,7 @@ namespace BoomBa.Data
             _petsLoaded = true;
             _pets.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "pet.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "pet.txt");
             if (!File.Exists(path))
             {
                 Debug.LogWarning($"[HeroDatabaseLoader] Missing {path}");

@@ -88,7 +88,7 @@ namespace BoomBa.Core
             _bombUpgradeGold.Clear();
             _dailyRewards.Clear();
 
-            string upPath = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "upgrade_bomb.json");
+            string upPath = BoomBaAssetPaths.ResolveAssetPath("Database", "upgrade_bomb.json");
             if (File.Exists(upPath))
             {
                 try
@@ -104,7 +104,7 @@ namespace BoomBa.Core
                 catch (Exception ex) { Debug.LogWarning($"[PlayerEconomy] upgrade_bomb.json parse error: {ex.Message}"); }
             }
 
-            string dailyPath = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "login_7_days.json");
+            string dailyPath = BoomBaAssetPaths.ResolveAssetPath("Database", "login_7_days.json");
             if (File.Exists(dailyPath))
             {
                 try

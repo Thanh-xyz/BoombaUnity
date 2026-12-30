@@ -42,7 +42,7 @@ namespace BoomBa.UI
         {
             if (_materials != null) return;
             _materials = new List<MaterialDbEntry>();
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "material.json");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "material.json");
             if (!File.Exists(path)) return;
             try
             {

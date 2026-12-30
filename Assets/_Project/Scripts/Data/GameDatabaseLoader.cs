@@ -130,7 +130,7 @@ namespace BoomBa.Data
 
         private static void LoadHeroes()
         {
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "character.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "character.txt");
             if (!File.Exists(path))
             {
                 Debug.LogWarning($"[GameDatabaseLoader] Missing {path}");
@@ -154,7 +154,7 @@ namespace BoomBa.Data
 
         private static void LoadBombs()
         {
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "bomb.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "bomb.txt");
             if (!File.Exists(path))
             {
                 Debug.LogWarning($"[GameDatabaseLoader] Missing {path}");

@@ -1,0 +1,205 @@
+﻿[{
+	"id": 1,
+	"name": "Sún Ngơ",
+	"boom_min": 1,
+	"boom_max": 8,
+	"length_min": 1,
+	"length_max": 7,
+	"speed_min": 4,
+	"speed_max": 9,
+	"hp": 65,
+	"atk": 55,
+	"shp": 55,
+	"satk": 45,
+	"content": "{}",
+	"skill_name": "Hồi máu",
+	"skill": {
+		"desc": "Hồi 50% máu tối đa của bản thân cho cả đội. Thời gian hồi 60s",
+		"time_recover": 60,
+		"effect": 1,
+		"data": [{
+			"id": 1004,
+			"value": [50],
+			"target": 1,
+			"duration": 0,
+			"effect": 0
+		}]
+	},
+	"price_type": "2",
+	"price": "300",
+	"avatarId": "1"
+}, {
+	"id": "2",
+	"name": "Trẩu Tre",
+	"boom_min": "1",
+	"boom_max": "7",
+	"length_min": "2",
+	"length_max": "10",
+	"speed_min": "4",
+	"speed_max": "9",
+	"hp": "45",
+	"atk": "75",
+	"shp": "30",
+	"satk": "70",
+	"content": "{}",
+	"skill_name": "Lá chắn",
+	"skill": {
+		"desc": "Giảm 95% sát thương nhận vào trong 3s cho cả đội . Thời gian hồi 60s",
+		"time_recover": 60,
+		"effect": 0,
+		"data": [{
+			"id": 1018,
+			"value": [95],
+			"target": 1,
+			"duration": 4,
+			"effect": 0
+		}]
+	},
+	"price_type": "2",
+	"price": "1200",
+	"avatarId": "11"
+}, {
+	"id": "3",
+	"name": "Mốc Xoăn",
+	"boom_min": "2",
+	"boom_max": "8",
+	"length_min": "2",
+	"length_max": "8",
+	"speed_min": "4",
+	"speed_max": "9",
+	"hp": "60",
+	"atk": "60",
+	"shp": "50",
+	"satk": "50",
+	"content": "{}",
+	"skill_name": "Cuồng bạo",
+	"skill": {
+		"desc": "Tăng 50% damage . Trong 15s. Thời gian hồi 30s",
+		"time_recover": 30,
+		"effect": 2,
+		"data": [{
+			"id": 1005,
+			"value": [50],
+			"target": 0,
+			"duration": 15,
+			"effect": 0
+		}]
+	},
+	"price_type": "2",
+	"price": "300",
+	"avatarId": "21"
+}, {
+	"id": 4,
+	"name": "Phệ Dô",
+	"boom_min": 2,
+	"boom_max": 10,
+	"length_min": 1,
+	"length_max": 9,
+	"speed_min": 4,
+	"speed_max": 7,
+	"hp": 80,
+	"atk": 40,
+	"shp": 70,
+	"satk": 30,
+	"content": "{}",
+	"skill_name": "Bẫy gấu",
+	"skill": {
+		"desc": "Đặt 1 bẫy gấu 30% sát thương, tối đa 30% máu đối thủ. Thời gian hồi 10s",
+		"time_recover": 10,
+		"data": [{
+			"id": 1007,
+			"value": [43, 30],
+			"target": 0,
+			"duration": 0
+		}]
+	},
+	"price_type": 2,
+	"price": 1200,
+	"avatarId": 31
+}, {
+	"id": "5",
+	"name": "Tí Lùn",
+	"boom_min": "1",
+	"boom_max": "5",
+	"length_min": "1",
+	"length_max": "7",
+	"speed_min": "5",
+	"speed_max": "10",
+	"hp": "55",
+	"atk": "65",
+	"shp": "45",
+	"satk": "55",
+	"content": "{}",
+	"skill_name": "Bật nhảy",
+	"skill": {
+		"desc": "Nhảy qua vật cản tối đa 4 ô. Thời gian hồi 15s",
+		"time_recover": 15,
+		"data": [{
+			"id": 32,
+			"value": [0],
+			"target": 0,
+			"duration": 0
+		}]
+	},
+	"price_type": "2",
+	"price": "1200",
+	"avatarId": "41"
+}, {
+	"id": "6",
+	"name": "Tiên cá",
+	"boom_min": "2",
+	"boom_max": "7",
+	"length_min": "2",
+	"length_max": "7",
+	"speed_min": "4",
+	"speed_max": "8",
+	"hp": "55",
+	"atk": "65",
+	"shp": "45",
+	"satk": "65",
+	"content": "{}",
+	"skill_name": "Thôi miên",
+	"skill": {
+		"desc": "Tạo 1 vùng ảnh hưởng trong 5s gây sát thương 35%, làm đối thủ bị rối loạn. Thời gian hồi 60s",
+		"time_recover": 60,
+                 "effect": 14,
+		"data": [{
+			"id": 1021,
+			"value": [35],
+			"target": 0,
+			"duration": 5
+		}]
+	},
+	"price_type": "2",
+	"price": "1200",
+	"avatarId": "51"
+}, {
+	"id": "7",
+	"name": "Sóc",
+	"boom_min": "1",
+	"boom_max": "5",
+	"length_min": "1",
+	"length_max": "7",
+	"speed_min": "5",
+	"speed_max": "10",
+	"hp": "65",
+	"atk": "55",
+	"shp": "65",
+	"satk": "55",
+	"content": "{}",
+	"skill_name": "Tốc hành",
+	"skill": {
+		"desc": "Lướt về phía trước. Thời gian hồi 15s",
+		"time_recover": 15,
+                 "effect": 14,
+		"data": [{
+			"id": 1023,
+			"value": [35],
+			"target": 0,
+			"duration": 5
+		}]
+	},
+	"price_type": "2",
+	"price": "1200",
+	"avatarId": "84"
+}]

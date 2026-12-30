@@ -163,7 +163,7 @@ namespace BoomBa.Editor
 
             var root = CreateFullscreenRoot("PopupGraft", canvas, new Color(0f, 0f, 0f, 0.67f));
             var ctrl = root.AddComponent<CraftPanelController>();
-            ctrl.openChestClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/BoomBaAssets/Sounds/GetGold.ogg");
+            ctrl.openChestClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/BoomBaAssets/Sounds/open_chest.ogg");
 
             var holder = CreateScaledHolder(root.transform, 1.06f, 1.05f);
             var content = CreateSliced("Content", holder.transform, LoadSprite($"{UiRoot}/common/background/bgr_round_7.png"), Color.white, Vector2.zero, new Vector2(1078f, 600f));
@@ -220,7 +220,7 @@ namespace BoomBa.Editor
 
             var root = CreateFullscreenRoot("PopupPetFood", canvas, new Color(0f, 0f, 0f, 0.71f));
             var ctrl = root.AddComponent<PetFoodPanelController>();
-            ctrl.levelUpClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/BoomBaAssets/Sounds/GetGold.ogg");
+            ctrl.levelUpClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/BoomBaAssets/Sounds/levelUp.ogg");
 
             var holder = CreateScaledHolder(root.transform, 1.08f, 1.06f);
             var content = CreateSliced("Content", holder.transform, LoadSprite($"{UiRoot}/common/background/bgr_round_1.png"), Color.white, Vector2.zero, new Vector2(740f, 564f));

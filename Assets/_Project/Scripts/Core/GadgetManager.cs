@@ -46,7 +46,7 @@ namespace BoomBa.Core
             _loaded = true;
             _gadgets.Clear();
 
-            string gPath = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "item_gadget.txt");
+            string gPath = BoomBaAssetPaths.ResolveAssetPath("Database", "item_gadget.txt");
             if (File.Exists(gPath))
             {
                 try
@@ -58,7 +58,7 @@ namespace BoomBa.Core
                 catch (Exception ex) { Debug.LogWarning($"[GadgetManager] item_gadget.txt error: {ex.Message}"); }
             }
 
-            string uPath = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "unlock_gadget.json");
+            string uPath = BoomBaAssetPaths.ResolveAssetPath("Database", "unlock_gadget.json");
             if (File.Exists(uPath))
             {
                 try

@@ -16,7 +16,7 @@ namespace BoomBa.Grid
             }
             else
             {
-                string filePath = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "map", $"map_{mapId}.json");
+                string filePath = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "map", $"map_{mapId}.json");
                 if (File.Exists(filePath))
                 {
                     json = File.ReadAllText(filePath);

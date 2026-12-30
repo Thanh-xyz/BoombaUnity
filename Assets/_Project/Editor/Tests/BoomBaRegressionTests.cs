@@ -1,0 +1,185 @@
+using System.Collections.Generic;
+using System.IO;
+using BoomBa.Core;
+using BoomBa.Data;
+using BoomBa.Monster;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace BoomBa.Editor.Tests
+{
+    [TestFixture]
+    public class BoomBaRegressionTests
+    {
+        [Test]
+        public void Database_All294FilesExist_AndStreamingAssetsSynced()
+        {
+            string editorDbDir = Path.Combine(Application.dataPath, "BoomBaAssets", "Database");
+            string streamingDbDir = Path.Combine(Application.streamingAssetsPath, "BoomBaAssets", "Database");
+
+            Assert.IsTrue(Directory.Exists(editorDbDir), $"Missing editor DB dir: {editorDbDir}");
+            Assert.IsTrue(Directory.Exists(streamingDbDir), $"Missing StreamingAssets DB dir: {streamingDbDir}");
+
+            int editorCount = CountDbFiles(editorDbDir);
+            int streamingCount = CountDbFiles(streamingDbDir);
+
+            Assert.AreEqual(294, editorCount, "Expected 294 .txt/.json files in Assets/BoomBaAssets/Database/");
+            Assert.AreEqual(294, streamingCount, "Expected 294 .txt/.json files in Assets/StreamingAssets/BoomBaAssets/Database/");
+        }
+
+        [Test]
+        public void Roster_FullEquipCatalog_HasAllHeroesBombsPetsTitles()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<FullEquipRosterCatalog>("Assets/BoomBaAssets/FullEquipRosterCatalog.asset");
+            Assert.IsNotNull(catalog, "FullEquipRosterCatalog.asset not found");
+            Assert.GreaterOrEqual(catalog.heroSpines.Count, 117, "Expected >= 117 heroSpines");
+            Assert.GreaterOrEqual(catalog.petSpines.Count, 16, "Expected >= 16 petSpines");
+
+            var sk53 = catalog.GetBombSkeleton(53);
+            var sk54 = catalog.GetBombSkeleton(54);
+            Assert.IsNotNull(sk53, "Boom53 SkeletonDataAsset is null");
+            Assert.IsNotNull(sk54, "Boom54 SkeletonDataAsset is null");
+            StringAssert.Contains("Boom53", sk53.name, "Expected Boom53 skeleton, not fallback Boom1");
+            StringAssert.Contains("Boom54", sk54.name, "Expected Boom54 skeleton, not fallback Boom1");
+        }
+
+        [Test]
+        public void GameSessionConfig_SelectedBombId_AllowsFullRange1To69()
+        {
+            int oldId = GameSessionConfig.SelectedBombId;
+            try
+            {
+                GameSessionConfig.SelectedBombId = 54;
+                Assert.AreEqual(54, GameSessionConfig.SelectedBombId);
+
+                GameSessionConfig.SelectedBombId = 69;
+                Assert.AreEqual(69, GameSessionConfig.SelectedBombId);
+            }
+            finally
+            {
+                GameSessionConfig.SelectedBombId = oldId;
+            }
+        }
+
+        [Test]
+        public void PlayerEconomy_RejectsNegativeSpend_AndAllowsZero()
+        {
+            int oldGold = PlayerEconomy.Gold;
+            int oldGem = PlayerEconomy.Gem;
+            try
+            {
+                Assert.IsFalse(PlayerEconomy.TrySpendGold(-100), "TrySpendGold(-100) must return false");
+                Assert.IsFalse(PlayerEconomy.TrySpendGem(-10), "TrySpendGem(-10) must return false");
+                Assert.IsTrue(PlayerEconomy.TrySpendGold(0), "TrySpendGold(0) must return true");
+                Assert.IsTrue(PlayerEconomy.TrySpendGem(0), "TrySpendGem(0) must return true");
+                Assert.AreEqual(oldGold, PlayerEconomy.Gold, "Gold should remain unchanged");
+                Assert.AreEqual(oldGem, PlayerEconomy.Gem, "Gem should remain unchanged");
+            }
+            finally
+            {
+                // No mutation occurred
+            }
+        }
+
+        [Test]
+        public void MapTxt_Stage1And1001_ParseAuthenticFields()
+        {
+            var s1 = MonsterSpawner.GetStageData(1);
+            Assert.IsNotNull(s1, "Stage 1 data missing from map.txt");
+            Assert.AreEqual(1, s1.energy, "Stage 1 energy should be 1");
+            Assert.AreEqual(-1, s1.times_atk, "Stage 1 times_atk should be -1 (unlimited)");
+            Assert.IsNotNull(s1.data_monster);
+            Assert.GreaterOrEqual(s1.data_monster.Length, 1);
+            Assert.AreEqual(80, s1.data_monster[0].hp, "Stage 1 monster[0].hp should be 80");
+            Assert.AreEqual(13, s1.data_monster[0].atk, "Stage 1 monster[0].atk should be 13");
+
+            var s1001 = MonsterSpawner.GetStageData(1001);
+            Assert.IsNotNull(s1001, "Stage 1001 data missing from map.txt");
+            Assert.AreEqual(5, s1001.energy, "Stage 1001 energy should be 5");
+            Assert.AreEqual(3, s1001.times_atk, "Stage 1001 times_atk should be 3");
+            Assert.IsNotNull(s1001.data_monster);
+            Assert.GreaterOrEqual(s1001.data_monster.Length, 1);
+            Assert.AreEqual(160, s1001.data_monster[0].hp, "Stage 1001 monster[0].hp should be 160");
+            Assert.AreEqual(27, s1001.data_monster[0].atk, "Stage 1001 monster[0].atk should be 27");
+        }
+
+        [Test]
+        public void MapArchiveCatalog_Loads267Maps_AndExcludesTestMapsFromPvP()
+        {
+            string mapDir = BoomBaAssetPaths.ResolveAssetDir("Database", "map");
+            Assert.IsTrue(Directory.Exists(mapDir), $"Map dir missing: {mapDir}");
+            string[] files = Directory.GetFiles(mapDir, "map_*.json");
+            Assert.AreEqual(267, files.Length, "Expected 267 map_*.json files");
+
+            var excluded = new HashSet<int> { 999, 9000, 9998, 9999, 10000, 10001 };
+            foreach (string theme in MapArchiveCatalog.ThemeOrder)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    int picked = MapArchiveCatalog.GetRandomPvpMapInTheme(theme);
+                    Assert.IsFalse(excluded.Contains(picked), $"Excluded test map {picked} returned for theme {theme}");
+                }
+            }
+        }
+
+        [Test]
+        public void AudioAssets_All43OriginalOggClipsExist()
+        {
+            string soundsDir = Path.Combine(Application.dataPath, "BoomBaAssets", "Sounds");
+            Assert.IsTrue(Directory.Exists(soundsDir), $"Missing Sounds dir: {soundsDir}");
+            string[] oggFiles = Directory.GetFiles(soundsDir, "*.ogg", SearchOption.TopDirectoryOnly);
+            Assert.AreEqual(43, oggFiles.Length, "Expected 43 .ogg files in Assets/BoomBaAssets/Sounds/");
+
+            string[] required =
+            {
+                "levelUp.ogg", "open_chest.ogg", "sm_bet.ogg", "sm_spinning.ogg",
+                "sm_result.ogg", "sm_cashout.ogg", "alert.ogg"
+            };
+            foreach (string name in required)
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/BoomBaAssets/Sounds/{name}");
+                Assert.IsNotNull(clip, $"AudioClip failed to load: {name}");
+            }
+        }
+
+        [Test]
+        public void BattleConsumables_InventoryReadWriteConsume_Works()
+        {
+            const int testItemId = 47;
+            string key = "BoomBa_ConsumeQty_" + testItemId;
+            bool hadKey = PlayerPrefs.HasKey(key);
+            int oldVal = PlayerPrefs.GetInt(key, 5);
+            try
+            {
+                UfoManager.SetConsumeItemQty(testItemId, 5);
+                Assert.AreEqual(5, UfoManager.GetConsumeItemQty(testItemId));
+                Assert.IsTrue(UfoManager.TryConsumeItem(testItemId));
+                Assert.AreEqual(4, UfoManager.GetConsumeItemQty(testItemId));
+
+                UfoManager.SetConsumeItemQty(testItemId, 0);
+                Assert.IsFalse(UfoManager.TryConsumeItem(testItemId));
+            }
+            finally
+            {
+                if (hadKey) PlayerPrefs.SetInt(key, oldVal);
+                else PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private static int CountDbFiles(string root)
+        {
+            int count = 0;
+            foreach (string f in Directory.GetFiles(root, "*", SearchOption.AllDirectories))
+            {
+                if (f.EndsWith(".txt", System.StringComparison.OrdinalIgnoreCase) ||
+                    f.EndsWith(".json", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
+}

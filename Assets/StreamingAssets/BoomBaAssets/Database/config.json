@@ -1,0 +1,14 @@
+{
+  "star_pet_max" : 20,
+  "level_pet_max" : 50,
+  "level_hero_max" : 70,
+  "level_user_max" : 70,
+  "level_avatar_max" : 20,
+  "bomb_level_max" : 150,
+  "time_fix_stamina" : 900,
+  "cost_create_clan" : 2000,
+  "cost_change_name_clan" : 1000,
+  "require_level_user_clan" : 10,
+  "gadget_level_max" : 500,
+  "ufo_point_max":200000
+}

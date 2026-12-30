@@ -30,7 +30,7 @@ namespace BoomBa.Data
             _loaded = true;
             _monsterElements.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "element_monster.json");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "element_monster.json");
             if (!File.Exists(path)) return;
 
             try

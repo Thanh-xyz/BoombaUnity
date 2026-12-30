@@ -43,7 +43,7 @@ namespace BoomBa.Core
             _loaded = true;
             _ufos.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "Ufo.txt");
+            string path = BoomBaAssetPaths.ResolveAssetPath("Database", "Ufo.txt");
             if (File.Exists(path))
             {
                 try

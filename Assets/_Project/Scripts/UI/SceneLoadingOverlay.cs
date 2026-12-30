@@ -53,7 +53,7 @@ namespace BoomBa.UI
         private void LoadTips()
         {
             _tips.Clear();
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "tip.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "tip.txt");
             if (File.Exists(path))
             {
                 string raw = File.ReadAllText(path);
@@ -78,7 +78,7 @@ namespace BoomBa.UI
             if (loadingBgSprite != null) return loadingBgSprite;
             string[] candidates =
             {
-                Path.Combine(Application.dataPath, "BoomBaAssets", "UI_Original", "scene", "background.png")
+                BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("UI_Original", "scene", "background.png")
             };
             foreach (var p in candidates)
             {
@@ -101,7 +101,7 @@ namespace BoomBa.UI
         private Sprite LoadLogoSprite()
         {
             if (_logoSprite != null) return _logoSprite;
-            string p = Path.Combine(Application.dataPath, "BoomBaAssets", "UI_Original", "loginscene", "logo.png");
+            string p = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("UI_Original", "loginscene", "logo.png");
             if (!File.Exists(p)) return null;
             try
             {
@@ -218,7 +218,7 @@ namespace BoomBa.UI
         private void LoadBombFrames()
         {
             _bombFrames.Clear();
-            string dir = Path.Combine(Application.dataPath, "BoomBaAssets", "UI_Original", "loading", "bomb");
+            string dir = BoomBa.Core.BoomBaAssetPaths.ResolveAssetDir("UI_Original", "loading", "bomb");
             for (int i = 0; i <= 7; i++)
             {
                 string p = Path.Combine(dir, $"Boom01-Idle_{i}.png");

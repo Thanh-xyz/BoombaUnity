@@ -53,7 +53,7 @@ namespace BoomBa.Data
             foreach (var t in ThemeOrderArray)
                 _byTheme[t] = new List<MapArchiveEntry>();
 
-            string dir = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "map");
+            string dir = BoomBa.Core.BoomBaAssetPaths.ResolveAssetDir("Database", "map");
             if (!Directory.Exists(dir)) return;
 
             string[] files = Directory.GetFiles(dir, "map_*.json");

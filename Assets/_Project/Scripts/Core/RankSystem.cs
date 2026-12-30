@@ -39,7 +39,7 @@ namespace BoomBa.Core
             _loaded = true;
             _ranks.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "rank.txt");
+            string path = BoomBaAssetPaths.ResolveAssetPath("Database", "rank.txt");
             if (!File.Exists(path)) return;
             try
             {

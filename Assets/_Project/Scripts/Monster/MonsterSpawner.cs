@@ -16,6 +16,8 @@ namespace BoomBa.Monster
         public int id;
         public int gold;
         public int exp;
+        public int energy = 1;
+        public int times_atk = -1;
         public string name;
         public GateBossMonsterJson[] data_monster;
     }
@@ -45,7 +47,7 @@ namespace BoomBa.Monster
         {
             if (_stages != null) return _stages;
             _stages = new List<GateBossStageJson>();
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "map.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "map.txt");
             if (!File.Exists(path)) return _stages;
             try
             {
@@ -134,8 +136,12 @@ namespace BoomBa.Monster
                     int mId = Mathf.Clamp(rawId, 1, monsterSkeletons.Length);
 
                     bool isBoss = IsBossMonsterId(rawId) || (isBossStage && !hasExplicitBoss && i == stage.data_monster.Length - 1);
-                    int scaledHp = Mathf.RoundToInt((isBoss ? (240 + island * 220) : (60 + island * 45)) * superMult);
-                    int scaledAtk = Mathf.RoundToInt((isBoss ? (20 + island * 6) : (12 + island * 4)) * superMult);
+                    int scaledHp = m.hp > 0
+                        ? m.hp
+                        : Mathf.RoundToInt((isBoss ? (240 + island * 220) : (60 + island * 45)) * superMult);
+                    int scaledAtk = m.atk > 0
+                        ? m.atk
+                        : Mathf.RoundToInt((isBoss ? (20 + island * 6) : (12 + island * 4)) * superMult);
 
                     Vector2Int cell = PopRandomCell(validCells);
                     if (isBoss)

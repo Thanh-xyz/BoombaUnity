@@ -224,7 +224,7 @@ namespace BoomBa.Core
             _categories.Clear();
             _funcMap.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "quick_menu.json");
+            string path = BoomBaAssetPaths.ResolveAssetPath("Database", "quick_menu.json");
             if (!File.Exists(path)) return;
             try
             {

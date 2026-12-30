@@ -57,7 +57,7 @@ namespace BoomBa.UI
         {
             if (_allFruits != null) return;
             _allFruits = new List<PetFruitEntry>();
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "pet_fruit.txt");
+            string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "pet_fruit.txt");
             if (!File.Exists(path)) return;
             try
             {

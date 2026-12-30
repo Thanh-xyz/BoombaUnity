@@ -308,7 +308,7 @@ namespace BoomBa.Core
             _giftsLoaded = true;
             _gifts.Clear();
 
-            string path = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "item_marries.txt");
+            string path = BoomBaAssetPaths.ResolveAssetPath("Database", "item_marries.txt");
             if (!File.Exists(path)) return;
             try
             {

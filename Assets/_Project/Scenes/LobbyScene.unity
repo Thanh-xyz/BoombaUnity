@@ -114506,7 +114506,7 @@ MonoBehaviour:
   confirmButton: {fileID: 1785763885}
   cancelButton: {fileID: 0}
   closeButton: {fileID: 161415784}
-  levelUpClip: {fileID: 8300000, guid: 675544889b8c3d7a19d683ab4a625f50, type: 3}
+  levelUpClip: {fileID: 8300000, guid: 8bf922d84abeee003b484910b308fd52, type: 3}
 --- !u!1 &1493071674
 GameObject:
   m_ObjectHideFlags: 0
@@ -116170,7 +116170,7 @@ MonoBehaviour:
   craftTier2To3Button: {fileID: 672212455}
   buyTier1Button: {fileID: 1254420906}
   closeButton: {fileID: 1940217529}
-  openChestClip: {fileID: 8300000, guid: 675544889b8c3d7a19d683ab4a625f50, type: 3}
+  openChestClip: {fileID: 8300000, guid: 744c083cf1e61a3e396e233cc7bee160, type: 3}
 --- !u!1 &1518430163
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,547 @@
+﻿[{
+	"id": 1,
+	"name": "Cánh cụt",
+	"lock": 0,
+	"rank": 1,
+	"hp": 45,
+	"sHp": 14,
+	"atk": 55,
+	"sAtk": 16,
+	"food": [1, 2, 13, 24, 35,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[],
+	"skill_name_1": "Tinh mắt",
+	"skill_1": "Cả đội có thể nhìn thấy độ dài của bomb và vị trí bẫy. Chủ nhân tăng tối đa đội dài bomb. Hiệu ứng trong 30s. Thời gian hồi 30s",
+	"skill_name_15": "Tăng Tốc",
+	"skill_15": "Tốc độ khởi đầu +1, bom khởi đầu +1",
+	"skill_name_30": "Hăng máu",
+	"skill_30": "Sát thương + 20%",
+	"skills": [{
+		"time_recover": 30,
+		"effect": 3,
+		"data": [{
+			"id": 21,
+			"value": [],
+			"target": 1,
+			"duration": 30
+		}, {
+			"id": 1019,
+			"value": [],
+			"target": 0,
+			"duration": 30
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 1, 0, 1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [7, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 2,
+	"name": "Rùa Ú Nu",
+	"lock": 0,
+	"rank": 1,
+	"hp": 55,
+	"sHp": 16,
+	"atk": 45,
+	"sAtk": 14,
+	"food": [1, 3, 14, 25, 36,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[],
+	"skill_name_1": "Check Hàng",
+	"skill_1": "Cả đội có thể nhìn thấy tàng hình. Chủ nhân tăng tối đa số lượng bomb . Hiệu ứng trong 10s. Thời gian hồi 30s",
+	"skill_name_15": "Tiếp Tế",
+	"skill_15": "Bomb tối đa +2",
+	"skill_name_30": "Mai cứng",
+	"skill_30": "Máu +20%",
+	"skills": [{
+		"time_recover": 30,
+		"effect": 4,
+		"data": [{
+			"id": 24,
+			"value": [],
+			"target": 1,
+			"duration": 10
+		}, {
+			"id": 25,
+			"value": [],
+			"target": 1,
+			"duration": 10
+		}, {
+			"id": 1020,
+			"value": [],
+			"target": 0,
+			"duration": 10
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [1, 2],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 3,
+	"name": "Mái Mơ",
+	"lock": 0,
+	"rank": 3,
+	"hp": 50,
+	"sHp": 15,
+	"atk": 50,
+	"sAtk": 15,
+	"food": [1, 4, 15, 26, 37,46,47],
+	"evolutionAvatar": [300],
+	"evolutionStat": [20],
+	"evolutionMega": [200],
+	"evolutionStar": [5],
+    "lstFly":[300],
+    "lstBike":[],
+	"skill_name_1": "Mưa trứng",
+	"skill_1": "Thả 10 quả trứng từ trên trời. Sát thương 30%. Tối đa 30% máu của mục tiêu Thời gian hồi 40s",
+	"skill_name_15": "Gáy to",
+	"skill_15": "Độ dài khởi đầu +2",
+	"skill_name_30": "Sung Mãn",
+	"skill_30": "Sát thương +10%, máu +10%",
+	"skills": [{
+		"time_recover": 40,
+		"effect": 5,
+		"data": [{
+			"id": 1015,
+			"value": [30],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [2, 2],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 10, 7, 10],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 4,
+	"name": "Gấu Tồ",
+	"lock": 0,
+	"rank": 4,
+	"hp": 45,
+	"sHp": 14,
+	"atk": 55,
+	"sAtk": 16,
+	"food": [1, 5, 16, 27, 38,46,47],
+	"evolutionAvatar": [400],
+	"evolutionStat": [20],
+	"evolutionMega": [200],
+	"evolutionStar": [5],
+    "lstFly":[],
+    "lstBike":[400],
+	"skill_name_1": "Bomb hóa lá",
+	"skill_1": "Biến bom xung quanh thành lá trúc  và hấp thụ 20% sát thương từ bomb thành máu. Phạm vi 2 ô. Thời gian hồi 30s. ",
+	"skill_name_15": "Bứt Phá",
+	"skill_15": "Tốc độ khởi đầu +2",
+	"skill_name_30": "Gấu điên",
+	"skill_30": "Sát thương +20%",
+	"skills": [{
+		"time_recover": 30,
+		"effect": 6,
+		"data": [{
+			"id": 1011,
+			"value": [20],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 2],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [7, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 5,
+	"name": "Khỉ Khờ",
+	"lock": 0,
+	"rank": 4,
+	"hp": 60,
+	"sHp": 17,
+	"atk": 40,
+	"sAtk": 13,
+	"food": [1, 6, 17, 28, 39,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[],
+	"skill_name_1": "Chuối như ý",
+	"skill_1": "Sử dụng gậy như ý đập xuống đất theo hướng trước mặt. Sát thương 40%. Tối đa 40% máu của mục tiêu. Độ rộng 3 ô. Thời gian hồi 40s",
+	"skill_name_15": "Sung Sức",
+	"skill_15": "Tốc độ khởi đầu +1, Bom khởi đầu +1",
+	"skill_name_30": "Kiên Cường",
+	"skill_30": "Máu +20%",
+	"skills": [{
+		"time_recover": 40,
+		"data": [{
+			"id": 1014,
+			"value": [40],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 1,0,1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 6,
+	"name": "Ngựa Bảnh",
+	"lock": 0,
+	"rank": 2,
+	"hp": 40,
+	"sHp": 13,
+	"atk": 60,
+	"sAtk": 17,
+	"food": [1, 7, 18, 29, 40,46,47],
+	"evolutionAvatar": [600],
+	"evolutionStat": [20],
+	"evolutionMega": [200],
+	"evolutionStar": [5],
+    "lstFly":[600],
+    "lstBike":[6],
+	"skill_name_1": "Đứng Hình",
+	"skill_1": "Đưa đối thủ về trạng thái bất động trong 2s. Phạm vi 4 ô. Thời gian hồi 40s(Thời gian kích hoạt 2s)",
+	"skill_name_15": "Thần Tốc",
+	"skill_15": "Tốc độ khởi đầu + 1, Tốc độ tối đa +1",
+	"skill_name_30": "Cường Hóa",
+	"skill_30": "Sát thương +20%",
+	"skills": [{
+		"time_recover": 40,
+		"effect": 9,
+		"data": [{
+			"id": 1009,
+			"value": [],
+			"target": 0,
+			"duration": 2
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 1,5,1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [7, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 7,
+	"name": "Trâu Chọi",
+	"lock": 0,
+	"rank": 3,
+	"hp": 70,
+	"sHp": 18,
+	"atk": 30,
+	"sAtk": 12,
+	"food": [1, 8, 19, 30, 41,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[7],
+	"skill_name_1": "Trâu húc",
+	"skill_1": "Tạo vụ nổ xung quanh mình. Gây sát thương 40%. Tối đa 40% máu của mục tiêu và giảm 1 tốc độ. Phạm vi 3 ô. Thời gian hồi 35s. (Thời gian kích hoạt 2s)",
+	"skill_name_15": "Bomb trâu",
+	"skill_15": "Bomb khởi đầu +1, Tốc độ tối đa + 1",
+	"skill_name_30": "Máu trâu",
+	"skill_30": "Máu  +15%, Sát thương 5%",
+	"skills": [{
+		"time_recover": 35,
+		"effect": 8,
+		"data": [{
+			"id": 1010,
+			"value": [40],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [0, 1, 5, 1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 15, 7, 5],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 8,
+	"name": "Lân Lửa",
+	"lock": 0,
+	"rank": 3,
+	"hp": 30,
+	"sHp": 12,
+	"atk": 70,
+	"sAtk": 18,
+	"food": [1, 9, 20, 31, 42,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[8],
+	"skill_name_1": "Xả Linh Tinh",
+	"skill_1": "Trong 10s có thể tạo đám lửa cháy trên mặt đất trong 10s.Sát thương 20%. Tối đa 20% máu của mục tiêu . Thời gian hồi 30s",
+	"skill_name_15": "Tiếp Sức",
+	"skill_15": "Tốc độ khởi đầu +1 Tốc độ tối đa cộng 1",
+	"skill_name_30": "Hung Bạo",
+	"skill_30": "Sát thương + 25%",
+	"skills": [{
+		"time_recover": 30,
+		"effect": 0,
+		"data": [{
+			"id": 1013,
+			"value": [20],
+			"target": 0,
+			"duration": 10
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 1, 5, 1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [7, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 9,
+	"name": "Tinh Linh",
+	"lock": 0,
+	"rank": 2,
+	"hp": 60,
+	"sHp": 13,
+	"atk": 40,
+	"sAtk": 17,
+	"food": [1, 10, 21, 32, 43,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[],
+	"skill_name_1": "Tàng hình",
+	"skill_1": "Cả đội tăng tối đa tốc độ và trở thành tàng hình trong 8s. Thời gian hồi 20s",
+	"skill_name_15": "Tốc Hành",
+	"skill_15": "Tốc độ khởi đầu + 1, Tốc độ tối đa +1",
+	"skill_name_30": "Nộ Khí",
+	"skill_30": "Sát thương + 20%",
+	"skills": [{
+		"time_recover": 20,
+		"data": [{
+			"id": 6,
+			"value": [],
+			"target": 1,
+			"duration": 8
+		}, {
+			"id": 1017,
+			"value": [],
+			"target": 1,
+			"duration": 8
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [4, 1, 5, 1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [7, 20],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 10,
+	"name": "Heo Hớn",
+	"lock": 0,
+	"rank": 5,
+	"hp": 55,
+	"sHp": 16,
+	"atk": 45,
+	"sAtk": 14,
+	"food": [1, 11, 22, 33, 44,46,47],
+	"evolutionAvatar": [],
+	"evolutionStat": [],
+	"evolutionMega": [],
+	"evolutionStar": [],
+    "lstFly":[],
+    "lstBike":[10],
+	"skill_name_1": "Rải bomb",
+	"skill_1": "Ném 5 quả bomb + số bomb đang có về phía trước. Thời gian hồi 45s",
+	"skill_name_15": "Bomb béo",
+	"skill_15": "Bomb khởi đầu +1, Bomb tối đa +1",
+	"skill_name_30": "Da dày",
+	"skill_30": "Máu + 15%, sát thương + 5%",
+	"skills": [{
+		"time_recover": 45,
+		"effect": 10,
+		"data": [{
+			"id": 1012,
+			"value": [100,5],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [0, 1, 1, 1],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 15, 7, 5],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}, {
+	"id": 11,
+	"name": "Rồng HP",
+	"lock": 0,
+	"rank": 5,
+	"hp": 60,
+	"sHp": 13,
+	"atk": 40,
+	"sAtk": 17,
+	"food": [1, 12, 23, 34, 45,46,47],
+	"evolutionAvatar": [1100],
+	"evolutionStat": [20],
+	"evolutionMega": [200],
+	"evolutionStar": [5],
+    "lstFly":[],
+    "lstBike":[11, 1100],
+	"skill_name_1": "Thần tốc",
+	"skill_1": "Hồi 100% thời gian hồi chiêu. Thời gian hồi 30s. ",
+	"skill_name_15": "Khai Sáng",
+	"skill_15": "Bomb khởi đầu + 2",
+	"skill_name_30": "Thần thú",
+	"skill_30": "Sát thương + 15%, Máu + 5%",
+	"skills": [{
+		"time_recover": 30,
+		"effect": 9,
+		"data": [{
+			"id": 41,
+			"value": [],
+			"target": 1,
+			"duration": 0
+		}]
+	}, {
+		"level": 15,
+		"data": [{
+			"id": 1016,
+			"value": [0, 2],
+			"target": 0,
+			"duration": 0
+		}]
+	}, {
+		"level": 30,
+		"data": [{
+			"id": 1016,
+			"value": [6, 5, 7, 15],
+			"target": 0,
+			"duration": 0
+		}]
+	}]
+}]

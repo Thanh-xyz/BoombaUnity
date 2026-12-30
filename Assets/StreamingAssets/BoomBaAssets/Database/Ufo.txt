@@ -1,0 +1,46 @@
+﻿[{
+	"id": 1,
+	"name": "Đĩa bay",
+	"des": "Đạt level 5",
+	"effect": "ATK 20 HP 20",
+	"atk": 0,
+	"hp": 0,
+	"require": "5",
+         "price":0
+}, {
+	"id": 2,
+	"name": "TC1",
+	"des": "Xếp hạng 150 trận",
+	"effect": "ATK 50",
+	"atk": 500,
+	"hp": 500,
+	"require": "150",
+         "price":3000
+}, {
+	"id": 3,
+	"name": "Cá đuối",
+	"des": "Có 30 bạn",
+	"effect": "HP 50",
+	"atk": 0,
+	"hp": 500,
+	"require": "30",
+         "price":1500
+}, {
+	"id": 4,
+	"name": "Đài sen",
+	"des": "Rank 1000 trận",
+	"effect": "ATK 100",
+	"atk": 300,
+	"hp": 0,
+	"require": "1000",
+         "price":500
+}, {
+	"id": 5,
+	"name": "Cân đẩu vân",
+	"des": "TOP 1 sát thương boss thế giới",
+	"effect": "ATK 150 HP 150",
+	"atk": 150,
+	"hp": 150,
+	"require": "1",
+         "price":1000
+}]

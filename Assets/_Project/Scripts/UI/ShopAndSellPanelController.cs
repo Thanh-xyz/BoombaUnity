@@ -108,7 +108,7 @@ namespace BoomBa.UI
             if (_consumeItems == null)
             {
                 _consumeItems = new List<ConsumeItemEntry>();
-                string p = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "item_consume.txt");
+                string p = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "item_consume.txt");
                 if (File.Exists(p))
                 {
                     try
@@ -124,7 +124,7 @@ namespace BoomBa.UI
             if (_payOffTable == null)
             {
                 _payOffTable = new Dictionary<(int, int), int>();
-                string p = Path.Combine(Application.dataPath, "BoomBaAssets", "Database", "thanhly.json");
+                string p = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "thanhly.json");
                 if (File.Exists(p))
                 {
                     try

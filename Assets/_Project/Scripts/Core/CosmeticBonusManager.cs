@@ -65,7 +65,7 @@ namespace BoomBa.Core
             _loaded = true;
             _skins.Clear(); _symbols.Clear(); _stones.Clear();
 
-            string db = Path.Combine(Application.dataPath, "BoomBaAssets", "Database");
+            string db = BoomBaAssetPaths.ResolveAssetDir("Database");
 
             string p1 = Path.Combine(db, "set_avatar.txt");
             if (File.Exists(p1))
