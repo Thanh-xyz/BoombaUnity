@@ -1,6 +1,15 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — UI Visual Audit Batch 1 Verified (6 Popups Play Mode Check — `50/50 Tests PASS`)
+## [2026-12-30] — UI Visual Audit Batch 2 Verified (6 Popups Play Mode Check — `50/50 Tests PASS`)
+- **Rà soát trực tiếp 6 popup Đợt 2 bằng ảnh Play Mode (`VIP`, `DailyReward`, `Event`, `Mission`, `Clan`, `Mail`):**
+  - **Điểm danh (`DailyReward`):** Ẩn text thừa `"ĐIỂM DANH 7 NGÀY"` bị vẽ chồng lên hình tiêu đề nghệ thuật `"ĐIỂM DANH NHẬN THƯỞNG"`; hạ khung `-18px` khỏi thanh tài nguyên trên.
+  - **VIP (`VipPanel`):** Căn giữa popup `(0, -24)`, ẩn `previewPedestalGo` trong `LobbySceneController.OpenVipPanel()` và thêm lớp nền tối `VipBackdrop` để không lộ khung trống phía sau.
+  - **Sự kiện (`Event`) & Nhiệm vụ (`Mission`):** Hạ khung `-20px` để không cắt thanh tài nguyên trên của Sảnh.
+  - **Bang hội (`Clan`):** Sửa `preserveAspect = true` cho nút làm mới `RefreshBtn`.
+  - **Hòm thư (`Mail`):** Đạt chuẩn sạch đẹp (không lỗi).
+- **Verified:** Chụp ảnh Play Mode kiểm chứng sau sửa, **50/50 EditMode Tests PASS (`1.41s`)**, **0 Console Errors / 0 Warnings**.
+
+## [2026-12-30] — UI Visual Audit Batch 1 Verified (`ba3c329`)
 - **Rà soát trực tiếp 6 popup bằng ảnh Play Mode trên Unity (`LuckyBox`, `SlotMachine`, `LuckySpin`, `Craft`, `Upgrade`, `WorldBoss`):**
   - **Rương (`LuckyBox`):** Sửa sai giá hiển thị Rương Kim Cương `30 / 270` → `50 / 450` khớp logic `OpenGemBox()`; đẩy nhãn `"Có thể nhận:"` sang phải `+18px` khỏi viền.
   - **Vòng quay (`LuckySpin`):** Ẩn thanh tài nguyên trùng đè lên thanh trên của Sảnh (`Holder/Stamina, Gold, Diamond`); đẩy icon sao vàng sang trái hết đè chữ `"Tặng +1 Điểm May Mắn"`; tách khoảng cách vòng quay và danh sách thưởng.

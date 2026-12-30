@@ -663,6 +663,7 @@ namespace BoomBa.UI
             if (vipPanel != null)
             {
                 SetMainMenuVisible(false);
+                SetPreviewVisible(false);
                 vipPanel.gameObject.SetActive(true);
                 vipPanel.RefreshView();
             }
