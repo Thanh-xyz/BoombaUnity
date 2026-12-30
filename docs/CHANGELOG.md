@@ -1,6 +1,14 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — UI Visual Audit Batch 2 Verified (6 Popups Play Mode Check — `50/50 Tests PASS`)
+## [2026-12-30] — UI Visual Audit Batch 3 Verified (6 Popups Play Mode Check — `50/50 Tests PASS`)
+- **Rà soát trực tiếp 6 popup Đợt 3 bằng ảnh Play Mode (`Friends`, `RankTop`, `Arena`, `Settings`, `Chat`, `MyProfile`):**
+  - **Bảng xếp hạng (`RankTop`):** Hạ khung `Holder` `-26px` để không đè lên thanh tài nguyên trên & nút đóng không đè lên Gem.
+  - **Cài đặt (`Settings`):** Chuyển 3 ô nền trắng gắt (`PanelSound`, `PanelControl`, `PanelOther`) sang khung bo kem ấm `bgr_round_4` đồng bộ thẩm mỹ Boom Bá Online.
+  - **Chat (`ChatPopup`):** Đổi chữ 3 nút chat nhanh (`Chào mọi người!`, `Lập team 2v2?`, `GG! Quá hay!`) sang màu nâu đậm rõ nét trên nền kem.
+  - **Bạn bè (`Friends`), Đấu trường (`Arena`), Hồ sơ cá nhân (`MyProfile`):** Đạt chuẩn sạch đẹp (tất cả 18/18 popup Lobby đã qua kiểm duyệt ảnh Play Mode!).
+- **Verified:** **50/50 EditMode Tests PASS**, **0 Console Errors / 0 Warnings**.
+
+## [2026-12-30] — UI Visual Audit Batch 2 Verified (`db12439`)
 - **Rà soát trực tiếp 6 popup Đợt 2 bằng ảnh Play Mode (`VIP`, `DailyReward`, `Event`, `Mission`, `Clan`, `Mail`):**
   - **Điểm danh (`DailyReward`):** Ẩn text thừa `"ĐIỂM DANH 7 NGÀY"` bị vẽ chồng lên hình tiêu đề nghệ thuật `"ĐIỂM DANH NHẬN THƯỞNG"`; hạ khung `-18px` khỏi thanh tài nguyên trên.
   - **VIP (`VipPanel`):** Căn giữa popup `(0, -24)`, ẩn `previewPedestalGo` trong `LobbySceneController.OpenVipPanel()` và thêm lớp nền tối `VipBackdrop` để không lộ khung trống phía sau.
