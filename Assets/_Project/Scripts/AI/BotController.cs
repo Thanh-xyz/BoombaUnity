@@ -459,7 +459,8 @@ namespace BoomBa.AI
                 grid,
                 c => c != currentCell && !hypotheticalBlast.Contains(c) && !grid.IsCellDangerous(c),
                 maxSteps: 6,
-                allowDangerStep: true
+                allowDangerStep: true,
+                forbiddenMidCells: hypotheticalBlast
             );
 
             if (escapePath != null && escapePath.Count > 0)
@@ -504,11 +505,12 @@ namespace BoomBa.AI
             System.Func<Vector2Int, bool> goalPredicate,
             int maxSteps,
             bool allowDangerStep,
-            bool avoidTraps = true)
+            bool avoidTraps = true,
+            HashSet<Vector2Int> forbiddenMidCells = null)
         {
-            var path = RunBfs(start, grid, goalPredicate, maxSteps, allowDangerStep, avoidTraps);
+            var path = RunBfs(start, grid, goalPredicate, maxSteps, allowDangerStep, avoidTraps, forbiddenMidCells);
             if (path == null && avoidTraps)
-                path = RunBfs(start, grid, goalPredicate, maxSteps, allowDangerStep, false);
+                path = RunBfs(start, grid, goalPredicate, maxSteps, allowDangerStep, false, forbiddenMidCells);
             return path;
         }
 
@@ -518,7 +520,8 @@ namespace BoomBa.AI
             System.Func<Vector2Int, bool> goalPredicate,
             int maxSteps,
             bool allowDangerStep,
-            bool avoidTraps)
+            bool avoidTraps,
+            HashSet<Vector2Int> forbiddenMidCells)
         {
             var queue = new Queue<(Vector2Int cell, int depth)>();
             var cameFrom = new Dictionary<Vector2Int, Vector2Int>();
@@ -536,6 +539,7 @@ namespace BoomBa.AI
                 {
                     Vector2Int next = curr + d;
                     if (visited.Contains(next)) continue;
+                    if (forbiddenMidCells != null && forbiddenMidCells.Contains(next)) continue;
                     if (!grid.IsWalkable(next, false, _standingOnBombCell)) continue;
                     if (!allowDangerStep && grid.IsCellDangerous(next)) continue;
                     if (avoidTraps && !goalPredicate(next))

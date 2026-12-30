@@ -28,6 +28,7 @@ namespace BoomBa.Player
         private bool _isFlyMode;
         private int _activeVisualId;
         private Vector3 _baseVisualPos;
+        private Coroutine _jumpRoutine;
         private YSortRenderer _ySort;
         private MeshRenderer _petMr;
 
@@ -121,6 +122,14 @@ namespace BoomBa.Player
         public void ApplyPetData(PetData data, SkeletonDataAsset overrideSkeleton, int visualId)
         {
             if (data == null) return;
+            if (_jumpRoutine != null)
+            {
+                StopCoroutine(_jumpRoutine);
+                _jumpRoutine = null;
+            }
+            if (skeletonAnimation != null)
+                skeletonAnimation.transform.localPosition = _baseVisualPos;
+
             currentPetData = data;
             _activeVisualId = visualId > 0 ? visualId : data.id;
             _isRidingMode = _activeVisualId > 0 ? IsBikeVisualId(_activeVisualId) : data.isBike;
@@ -160,7 +169,9 @@ namespace BoomBa.Player
 
         public void TriggerDelayedJump(Vector3 targetGroundPos, float jumpDuration, float arcHeight)
         {
-            StartCoroutine(DelayedJumpRoutine(targetGroundPos, jumpDuration, arcHeight));
+            if (_jumpRoutine != null)
+                StopCoroutine(_jumpRoutine);
+            _jumpRoutine = StartCoroutine(DelayedJumpRoutine(targetGroundPos, jumpDuration, arcHeight));
         }
 
         private IEnumerator DelayedJumpRoutine(Vector3 targetGroundPos, float jumpDuration, float arcHeight)
@@ -183,6 +194,7 @@ namespace BoomBa.Player
             }
             if (skeletonAnimation != null)
                 skeletonAnimation.transform.localPosition = _baseVisualPos;
+            _jumpRoutine = null;
         }
 
         public void PlayPetSkillAnim()

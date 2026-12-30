@@ -149,6 +149,7 @@ namespace BoomBa.Monster
             IsEnraged = true;
             attackInterval = Mathf.Max(2.5f, attackInterval * 0.65f);
             moveSpeed *= 1.25f;
+            AudioManager.Instance?.PlayAlert();
             if (_spine != null && _spine.skeleton != null)
                 _spine.skeleton.SetColor(EnrageTint);
             FloatingText.Spawn(transform.position + Vector3.up * 0.7f, "CUỒNG NỘ!", new Color(1f, 0.25f, 0.15f, 1f));

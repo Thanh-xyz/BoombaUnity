@@ -204,6 +204,7 @@ namespace BoomBa.Battle
                         break;
                     case BattleConsumableEffect.RevealLens:
                         _stats.ApplyRevealStealth(10f);
+                        AudioManager.Instance?.PlayLens();
                         break;
                     case BattleConsumableEffect.EatBomb:
                         ExecuteEatBombs(2);
@@ -214,6 +215,7 @@ namespace BoomBa.Battle
                         break;
                     case BattleConsumableEffect.StealthCloak:
                         _stats.ApplyInvisibilityMaxSpeed(8f);
+                        AudioManager.Instance?.PlayBombInvisible();
                         if (vfxInvisible != null)
                             SpineCharacterController.SpawnSpineVfx(vfxInvisible, transform.position, "Idle_Down", transform, 0.95f, 1.4f);
                         FloatingText.Spawn(transform.position, "TÀNG HÌNH 8s!", new Color(0.75f, 0.85f, 1f, 1f));

@@ -1,13 +1,13 @@
-# Next Tasks — Boom Bá Online
+# Next Tasks — Boom Bá Online (Continuous Offline Loop 7+)
 
-Cập nhật lần cuối: 2026-12-30 (Offline Milestone Complete — 0 P0/P1 Bugs)
+Cập nhật lần cuối: 2026-12-30 (Loop 7 Running)
 
-## Trạng thái Offline hiện tại
-- **11/11 bug phát hiện qua 6 vòng liên tục đều đã `VERIFIED`.**
-- **13/13 EditMode Unit Tests PASS (`0.82s`), 0 Compiler Errors, 0 Compiler Warnings.**
-- **294/294 DB SHA-256 đồng bộ `StreamingAssets`, 0 Missing Scripts trên 1,944 GameObjects, Build Linux64 `Succeeded`.**
+## Đang chạy (Loop 7 — Deep Runtime, Physics/AI & Audio/VFX Polish)
+- **`T-701` [P1] — Worker 13:** Quét sâu edge-case vật lý & AI trong `Bomb.cs`, `PlayerController.cs`, `BotController.cs`, `PetFollower.cs`, `PetSkillController.cs` (đá/ném bom, băng chuyền, radar cleanup, bot kẹt tường/tự sát, pet mount/follower).
+- **`T-702` [P1] — Worker 14:** Chạy PlayMode thực tế trên `BattleScene` & `LobbyScene` qua `unityMCP` để bắt mọi runtime exception/warning/null-ref mà static scan không thấy.
+- **`T-703` [P1] — Worker 15:** Kiểm kê tất cả SFX trong `AudioManager.cs` xem method nào đã khai báo nhưng CHƯA được gọi trong gameplay + đối chiếu tìm asset VFX gốc trong `MetaBomb_Exported` cho Mermaid/Fire.
 
-## Đề xuất tiếp theo (Chờ chỉ thị của bạn)
-1. **Chơi thử thực tế (Playtest tay trên bản Build `Builds/Linux/BoomBa.x86_64` hoặc Unity Play Mode)** để ghi nhận thêm cảm giác chơi/visual polish (nếu có) trước khi đóng băng bản Offline.
-2. **Mở rộng PlayMode Integration Tests** (tự động hóa kiểm thử chạy trận thực tế PvP / Campaign / Boss / Đi Săn / Tinh Thạch).
-3. **Khi bạn cho phép mở khóa Online:** Chuyển sang Giai đoạn 2 — Thiết kế & dựng lát cắt dọc **Online 1v1 Authoritative** (Auth/Profile → Room/Matchmaking → Sync Battle 2 máy thật → Lưu kho/thưởng server).
+## Hàng đợi tiếp theo (Loop 8+)
+- **`T-801` — Worker 13:** Sửa toàn bộ bug P0/P1 phát hiện ở Loop 7 + nối đủ các SFX gốc còn thiếu caller + mở rộng `BoomBaRegressionTests.cs`.
+- **`T-802` — Worker 14:** Áp sửa Unity Scene/Prefab (nếu cần), chạy `run_tests` + PlayMode verify + chạy lại Build Standalone Linux64 mới nhất để xác nhận bản build sạch 100%.
+- **`T-803` — Worker 15:** QA xác minh hồi quy sau Loop 8 và kiểm tra tiếp các chế độ phụ (Zombie, Arena 16, Bang Chiến, Đi Săn, Tinh Thạch).

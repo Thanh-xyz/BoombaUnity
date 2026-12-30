@@ -253,7 +253,7 @@ namespace BoomBa.Bomb
             for (int step = tiles; step >= 1; step--)
             {
                 Vector2Int c = _cell + dir * step;
-                if (grid.IsInBounds(c) && grid.IsWalkable(c, ignoreBombs: false))
+                if (grid.IsInBounds(c) && grid.IsWalkable(c, ignoreBombs: false) && !IsOccupiedByUnitOrMonster(grid, c))
                 {
                     landing = c;
                     break;
@@ -271,6 +271,7 @@ namespace BoomBa.Bomb
             var grid = GridManager.Instance;
             grid.UnregisterBomb(_cell, this);
             if (_registeredDangerCells != null) grid.RemoveDangerCells(_registeredDangerCells);
+            ClearRadarPreview();
 
             Vector3 startPos = transform.position;
             Vector3 endPos = grid.GridToWorld(landingCell);
@@ -290,6 +291,7 @@ namespace BoomBa.Bomb
             if (!_exploded)
             {
                 _cell = landingCell;
+                _lastRadarCell = new Vector2Int(-999, -999);
                 transform.position = endPos;
                 grid.RegisterBomb(_cell, this);
                 _registeredDangerCells = grid.ComputeBlastCells(_cell, _range);
@@ -415,6 +417,12 @@ namespace BoomBa.Bomb
 
         private void UpdateRadarPreview()
         {
+            if (_isThrowing)
+            {
+                if (_radarShown) ClearRadarPreview();
+                return;
+            }
+
             bool playerHasRadar = false;
             for (int i = 0; i < UnitStats.AllUnits.Count; i++)
             {

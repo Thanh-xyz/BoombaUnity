@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BoomBa.Bomb;
 using BoomBa.Core;
 using BoomBa.Data;
@@ -261,6 +262,7 @@ namespace BoomBa.Player
                     return true;
 
                 case 9: // Tinh Linh — Tàng hình (CD 20s, CẢ ĐỘI tàng hình + max tốc 8s)
+                    AudioManager.Instance?.PlayBombInvisible();
                     AudioManager.Instance?.PlayPowerUp();
                     FloatingText.Spawn(transform.position, "TÀNG HÌNH CẢ ĐỘI!", Color.cyan);
                     for (int i = 0; i < UnitStats.AllUnits.Count; i++)
@@ -368,6 +370,9 @@ namespace BoomBa.Player
             const float interval = 0.65f;
             while (elapsed < duration && _ownerStats != null && _ownerStats.IsAlive)
             {
+                if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing)
+                    yield break;
+
                 var grid = GridManager.Instance;
                 if (grid != null)
                 {
@@ -382,6 +387,9 @@ namespace BoomBa.Player
 
         private void SpawnFireTrailPatch(Vector2Int cell, Vector3 worldPos, int petAtk, float life)
         {
+            if (FireTrailPatch.TryResetExisting(cell, life))
+                return;
+
             var go = new GameObject($"LanLua_Fire_{cell.x}_{cell.y}");
             go.transform.position = worldPos;
             var patch = go.AddComponent<FireTrailPatch>();
@@ -403,6 +411,7 @@ namespace BoomBa.Player
 
     public class FireTrailPatch : MonoBehaviour
     {
+        private static readonly Dictionary<Vector2Int, FireTrailPatch> _activePatches = new Dictionary<Vector2Int, FireTrailPatch>();
         private UnitStats _owner;
         private Vector2Int _cell;
         private int _petAtk;
@@ -410,8 +419,23 @@ namespace BoomBa.Player
         private float _tickTimer;
         private static Sprite _fireSprite;
 
+        public static bool TryResetExisting(Vector2Int cell, float duration)
+        {
+            if (!_activePatches.TryGetValue(cell, out var patch))
+                return false;
+            if (patch == null)
+            {
+                _activePatches.Remove(cell);
+                return false;
+            }
+
+            patch.ResetDuration(duration);
+            return true;
+        }
+
         public void Initialize(UnitStats owner, Vector2Int cell, int petAtk, float duration, SkeletonDataAsset fireVfx = null)
         {
+            _activePatches[cell] = this;
             _owner = owner;
             _cell = cell;
             _petAtk = petAtk;
@@ -451,8 +475,19 @@ namespace BoomBa.Player
             }
         }
 
+        public void ResetDuration(float duration)
+        {
+            _remaining = duration;
+        }
+
         private void Update()
         {
+            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             _remaining -= Time.deltaTime;
             if (_remaining <= 0f) { Destroy(gameObject); return; }
 
@@ -489,6 +524,12 @@ namespace BoomBa.Player
                     m.TakeDamage(Mathf.Clamp(raw, 1, cap));
                 }
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (_activePatches.TryGetValue(_cell, out var patch) && patch == this)
+                _activePatches.Remove(_cell);
         }
 
         private static Sprite GetOrCreateFireSprite()

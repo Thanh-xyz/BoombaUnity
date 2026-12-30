@@ -162,6 +162,7 @@ namespace BoomBa.Core
             {
                 IsSuddenDeathActive = true;
                 _suddenDeathDropTimer = 0.45f;
+                AudioManager.Instance?.PlayAlert();
                 OnSuddenDeathStarted?.Invoke();
             }
             if (BoomBa.Grid.GridManager.Instance != null && BoomBa.Grid.GridManager.Instance.DropNextSuddenDeathBlock())
