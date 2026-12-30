@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using BoomBa.Core;
+using BoomBa.Battle;
 using BoomBa.Data;
 using BoomBa.Monster;
 using BoomBa.Player;
@@ -318,6 +319,95 @@ namespace BoomBa.Editor.Tests
                 if (hadEndTimestamp) PlayerPrefs.SetString(endTimestampKey, oldEndTimestamp);
                 else PlayerPrefs.DeleteKey(endTimestampKey);
                 PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void BattleConsumable_RejectsInvalidItemIds()
+        {
+            Assert.IsTrue(BattleConsumableController.IsValidBattleItemId(18));
+            Assert.IsTrue(BattleConsumableController.IsValidBattleItemId(38));
+            Assert.IsTrue(BattleConsumableController.IsValidBattleItemId(47));
+            Assert.IsFalse(BattleConsumableController.IsValidBattleItemId(0));
+            Assert.IsFalse(BattleConsumableController.IsValidBattleItemId(99));
+            Assert.IsFalse(BattleConsumableController.IsValidBattleItemId(1));
+        }
+
+        [Test]
+        public void RankSystem_RecordPvpDraw_DoesNotLoseTrophyOrStreak()
+        {
+            string[] keys = { "BoomBa_PlayerTrophy", "BoomBa_PvpLosses", "BoomBa_WinStreak" };
+            bool[] hadKeys = new bool[keys.Length];
+            int[] oldValues = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                hadKeys[i] = PlayerPrefs.HasKey(keys[i]);
+                oldValues[i] = PlayerPrefs.GetInt(keys[i], 0);
+            }
+            try
+            {
+                RankSystem.Trophy = 1234;
+                RankSystem.PvpLosses = 7;
+                RankSystem.WinStreak = 4;
+
+                int delta = RankSystem.RecordPvpDraw();
+
+                Assert.AreEqual(0, delta);
+                Assert.AreEqual(1234, RankSystem.Trophy);
+                Assert.AreEqual(7, RankSystem.PvpLosses);
+                Assert.AreEqual(4, RankSystem.WinStreak);
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (hadKeys[i]) PlayerPrefs.SetInt(keys[i], oldValues[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void PetFollower_EvolutionRequires5Stars_NotLevel30()
+        {
+            const string key = "BoomBa_PetStar_4";
+            bool hadKey = PlayerPrefs.HasKey(key);
+            int oldValue = PlayerPrefs.GetInt(key, 0);
+            try
+            {
+                PlayerPrefs.SetInt(key, 1);
+                Assert.AreEqual(4, PetFollower.ResolveActivePetVisualId(4, 30));
+
+                PlayerPrefs.SetInt(key, 5);
+                Assert.AreEqual(400, PetFollower.ResolveActivePetVisualId(4, 1));
+            }
+            finally
+            {
+                if (hadKey) PlayerPrefs.SetInt(key, oldValue);
+                else PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void LuckyBox_And_Craft_RejectInvalidParameters()
+        {
+            var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
+            try
+            {
+                var luckyBox = gameObject.AddComponent<LuckyBoxPanelController>();
+                var craft = gameObject.AddComponent<CraftPanelController>();
+
+                Assert.IsFalse(luckyBox.OpenGoldBox(0));
+                Assert.IsFalse(luckyBox.OpenGoldBox(2));
+                Assert.IsFalse(luckyBox.OpenGemBox(-1));
+                Assert.IsFalse(craft.CraftTier(0));
+                Assert.IsFalse(craft.CraftTier(3));
+            }
+            finally
+            {
+                Object.DestroyImmediate(gameObject);
             }
         }
 

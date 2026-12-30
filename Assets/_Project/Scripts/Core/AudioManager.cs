@@ -119,6 +119,11 @@ namespace BoomBa.Core
             int next = IsSfxEnabled ? 0 : 1;
             PlayerPrefs.SetInt("SFX", next);
             PlayerPrefs.Save();
+            if (sfxSource != null)
+            {
+                sfxSource.mute = (next == 0);
+                if (next == 0) sfxSource.Stop();
+            }
         }
 
         public void PlaySfx(AudioClip clip, float volumeScale = 1f)

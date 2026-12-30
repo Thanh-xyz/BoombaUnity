@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-30] — Loop 13 Verified (`BUG-032..034` SuddenDeath, RankSystem, MailPanel)
+## [2026-12-30] — Loop 14 Verified (`18/18 EditMode Tests`, `BUG-035..037` Core Infra)
+- **3/3 Worker Loop 14 hoàn tất:**
+  - `T-1401` (Worker 13 — `BoomBaRegressionTests.cs`): bổ sung **4 EditMode NUnit tests (#15–18)** khóa cứng `BattleConsumableController.IsValidBattleItemId`, `RankSystem.RecordPvpDraw`, `PetFollower` tiến hóa 5 sao, `LuckyBox` & `Craft` invalid parameters.
+  - `T-1402` (Worker 14 — `LOOP14_W14_CORE_INFRA_AUDIT.md`): phát hiện `BUG-035..037` ở `PlayerEconomy`, `AudioManager`, `LoginSceneController`.
+  - `T-1403` (Worker 15 — `LOOP14_W15_COSMETIC_EVENT_QA.md`): xác nhận `UfoAndChooseEquipController`, `FirstRechargePopupController`, `QuickMenuPopupController` **CLEAN (0 P0/P1/P2)**.
+- **Fixed `BUG-035..037`:** Chống tràn `int` khi cộng Gold/Gem/Stamina/SweepTickets/UserExp + trần Lv.99 (`PlayerEconomy`); mute & stop `sfxSource` ngay khi tắt SFX (`AudioManager`); lọc ký tự điều khiển & giới hạn tên tối đa 20 ký tự (`LoginSceneController`).
+
+## [2026-12-30] — Loop 13 Verified (`4e7f1c6`)
 - **3/3 Worker Loop 13 hoàn tất báo cáo:**
   - `T-1301` (Worker 13 — `LOOP13_W13_BATTLE_CORE.md`): phát hiện `BUG-032` PvP Sudden Death bật nhầm ở Zombie/Hoạt động.
   - `T-1302` (Worker 14 — `LOOP13_W14_HUD_ENDGAME_RANK.md`): phát hiện `BUG-033` ở `RankSystem.cs`.

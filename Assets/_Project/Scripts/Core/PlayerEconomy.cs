@@ -170,13 +170,13 @@ namespace BoomBa.Core
         public static void AddGold(int amount)
         {
             if (amount <= 0) return;
-            Gold += amount;
+            Gold = (int)Math.Min(int.MaxValue, (long)Gold + amount);
         }
 
         public static void AddGem(int amount)
         {
             if (amount <= 0) return;
-            Gem += amount;
+            Gem = (int)Math.Min(int.MaxValue, (long)Gem + amount);
         }
 
         public static int TotalGemSpent
@@ -209,17 +209,17 @@ namespace BoomBa.Core
         public static bool AddUserExp(int amount)
         {
             if (amount <= 0) return false;
-            int exp = UserExp + amount;
+            long exp = (long)UserExp + amount;
             int lv = UserLevel;
             bool leveledUp = false;
-            while (exp >= ExpUserUpLevel(lv))
+            while (lv < 99 && exp >= ExpUserUpLevel(lv))
             {
                 exp -= ExpUserUpLevel(lv);
                 lv++;
                 leveledUp = true;
             }
             UserLevel = lv;
-            UserExp = exp;
+            UserExp = (int)Math.Min(int.MaxValue, Math.Max(0L, exp));
             return leveledUp;
         }
 
@@ -253,7 +253,7 @@ namespace BoomBa.Core
         public static void AddStamina(int amount)
         {
             if (amount <= 0) return;
-            Stamina = Mathf.Min(MaxStamina, Stamina + amount);
+            Stamina = (int)Math.Min(MaxStamina, (long)Stamina + amount);
         }
 
         public static int SweepTickets
@@ -274,7 +274,7 @@ namespace BoomBa.Core
         public static void AddSweepTickets(int count)
         {
             if (count <= 0) return;
-            SweepTickets += count;
+            SweepTickets = (int)Math.Min(int.MaxValue, (long)SweepTickets + count);
         }
 
         public static bool TryUpgradeBomb(int bombId, out int newLevel, out int cost)

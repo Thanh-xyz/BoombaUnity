@@ -1,10 +1,13 @@
 # Bug Tracker — Boom Bá Online (Offline)
 
-Cập nhật lần cuối: 2026-12-30 (Loop 13 Completed — **31/31 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
+Cập nhật lần cuối: 2026-12-30 (Loop 14 Completed — **34/34 BUGS FIXED/VERIFIED, 0 OPEN P0/P1**)
 
 | ID | Mức độ | Mô tả | File / Thành phần | Worker | Trạng thái |
 |---|---|---|---|---|---|
-| `BUG-034` | `P2` | `MailPanelController` không disable `claimSelectedButton` khi thư đã nhận/trống và không reset `_selectedMailId` | `MailPanelController.cs` | 15 (`T-1303`) | `FIXED` |
+| `BUG-037` | `P2` | `LoginSceneController.OnConfirmCharacter` không giới hạn độ dài tên hoặc lọc ký tự điều khiển | `LoginSceneController.cs` | 14 (`T-1402`) | `FIXED` |
+| `BUG-036` | `P2` | `AudioManager.ToggleSfx()` không mute/stop `sfxSource` ngay khi tắt SFX | `AudioManager.cs` | 14 (`T-1402`) | `FIXED` |
+| `BUG-035` | `P1` | `PlayerEconomy` cộng Gold/Gem/Stamina/SweepTickets/UserExp không chống tràn `int` & thiếu trần cấp 99 | `PlayerEconomy.cs` | 14 (`T-1402`) | `FIXED` |
+| `BUG-034` | `P2` | `MailPanelController` không disable `claimSelectedButton` khi thư đã nhận/trống và không reset `_selectedMailId` | `MailPanelController.cs` | 15 (`T-1303`) | `VERIFIED` |
 | `BUG-033` | `P1` | `RankSystem.TryClaimRankMilestone` khóa cờ nhận trước khi cộng thưởng; thiếu `RecordPvpDraw()` tách riêng PvP hòa | `RankSystem.cs` | 14 (`T-1302`) | `FIXED` |
 | `BUG-032` | `P2` | `GameManager` bật PvP Sudden Death (rơi khối) nhầm trong chế độ Zombie (`SelectedMode == 3`) và Hoạt động | `GameManager.cs` | 13 (`T-1301`) | `FIXED` |
 | `BUG-031` | `P2` | `PetFoodPanelController` không khóa `_pendingPetId`, đổi Pet trước khi xác nhận sẽ cộng EXP nhầm Pet | `PetFoodPanelController.cs` | 15 (`T-1203`) | `VERIFIED` |

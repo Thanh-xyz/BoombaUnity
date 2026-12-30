@@ -134,7 +134,12 @@ namespace BoomBa.UI
         public void OnConfirmCharacter()
         {
             PlayClick();
-            string entered = nameInputField != null ? nameInputField.text.Trim() : "";
+            string raw = nameInputField != null ? nameInputField.text : "";
+            var sb = new System.Text.StringBuilder(raw.Length);
+            for (int i = 0; i < raw.Length; i++)
+                if (!char.IsControl(raw[i])) sb.Append(raw[i]);
+            string entered = sb.ToString().Trim();
+            if (entered.Length > 20) entered = entered.Substring(0, 20);
             if (string.IsNullOrEmpty(entered))
             {
                 if (errorText != null) errorText.text = "Vui lòng nhập tên nhân vật!";
