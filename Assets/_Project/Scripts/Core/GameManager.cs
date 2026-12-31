@@ -546,12 +546,21 @@ namespace BoomBa.Core
             LastTrophyDelta = 0;
             LastRewardItemsSummary = "";
 
-            // P07/P08/P16/DUNGEON_01: Award Gold & EXP (WorldBoss, 140 Campaign stages, Hunting, Material)
+            // P07/P08/P16/DUNGEON_01: Award Gold & EXP (WorldBoss, 140 Campaign stages, Hunting, Material, 100-Level)
             int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            int levelModeStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedLevelModeId : 0;
             int actType = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedActivityType : 0;
             int actLv = Mathf.Clamp(GameSessionConfig.SelectedActivityLevel, 1, 5);
 
-            if (campStage == 200)
+            if (levelModeStage > 0)
+            {
+                int score = Mathf.RoundToInt(Mathf.Max(0f, TimeRemaining) * 100f);
+                LevelModeManager.RecordLevelResult(levelModeStage, result == MatchState.Win, TimeRemaining, score, out int lvlStars, out _);
+                StarCount = lvlStars;
+                LastRewardGold = (result == MatchState.Win) ? (500 + levelModeStage * 25) : 100;
+                LastRewardExp = (result == MatchState.Win) ? (50 + levelModeStage * 5) : 15;
+            }
+            else if (campStage == 200)
             {
                 WorldBossManager.RecordBattleDamage(WorldBossManager.CurrentSessionDamage, out int wbGold, out int wbGem);
                 LastRewardGold = wbGold;

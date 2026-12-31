@@ -126,6 +126,9 @@ namespace BoomBa.Core
             set { PlayerPrefs.SetInt(KeyMapId, value); PlayerPrefs.Save(); }
         }
 
+        /// <summary>0 = inactive, 1..100 = offline Level mode stage (PACK_45..48).</summary>
+        public static int SelectedLevelModeId { get; set; }
+
         /// <summary>0 = PvP Bot, 1 = PvE Monsters, 2 = 2v2 Team, 3 = Zombie Survival</summary>
         public static int SelectedMode
         {

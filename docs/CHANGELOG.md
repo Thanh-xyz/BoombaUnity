@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 12 Verified (`PACK_56+58`, `PACK_70`, `PACK_83` — **63/63 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 13 Verified (`PACK_45..48` — **64/64 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_45..48` (`M2-04` — `LevelModeManager.cs`, `GameSessionConfig.cs`, `GameManager.cs`):** Triển khai trọn nhánh 100 màn Level offline độc lập hoàn toàn với Chiến dịch:
+  - Phân trang 7 trang (`15×6 + 10 = 100` màn), chỉ mở màn 1 ban đầu, lưu sao & điểm tốt nhất từng màn, trần mở khóa tại màn 100.
+  - Thể lực Level riêng (`MaxLevelStamina = 15`, tự hồi `+1 / 900s`, đổi `1 Gem = +1 TL`), chỉ trừ 1 TL khi **Thắng** (Thua không mất TL, không đụng thể lực Chiến dịch).
+  - Luật chiến đấu chuẩn APK (`500 HP`, `1 bom`, `lửa 1`, map `61..69` không đè Boss 61, quái khởi đầu `26/27`) và ngưỡng sao `120s (3★) / 60s (2★) / <60s (1★)`.
+- **Verified:** Bổ sung Test #32 (`MicroBatch13_LevelMode100_Stamina_Rules_And_Stars`) → **64/64 EditMode Tests PASS (`1.38s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 12 Verified (`d703c91`)
 - **`PACK_56 + PACK_58` (`M3-14/15` — `ClanManager.cs`):** Lưu lịch sử từng trận Chiến Bang cục bộ (`BoomBa_WarClanHistoryJson`), cung cấp `GetWarClanHistory()` và `GetWarClanPersonalStats(battles, wins, totalPoints)` tính tổng điểm thật từ lịch sử (xử lý sạch trạng thái 0 trận).
 - **`PACK_70` (`M3-16/22` — `WorldBossManager.cs`):** Thống nhất nguồn thưởng mốc sát thương qua `GetRewardForDamage(...)` và `GetRewardTierDescriptions()` đảm bảo nhãn hiển thị khớp 100% biên nhận thực tế (không gắn hạng giả hay hệ số chưa triển khai).
 - **`PACK_83` (`M5-16` — `ShopAndSellPanelController.cs`):** Bổ sung `ValidateShopPurchase(...)` trả lý do tiếng Việt cụ thể cho 4 trường hợp từ chối (không mở bán, đã sở hữu, kho Phụ kiện đầy, không đủ Vàng/Gem) và không trừ tiền.

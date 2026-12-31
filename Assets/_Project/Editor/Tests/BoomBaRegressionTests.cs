@@ -949,6 +949,93 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch13_LevelMode100_Stamina_Rules_And_Stars()
+        {
+            // PACK_45: 7 pages (15x6 + 10 = 100)
+            Assert.AreEqual(15, LevelModeManager.GetPageLevelCount(1));
+            Assert.AreEqual(10, LevelModeManager.GetPageLevelCount(7));
+            LevelModeManager.GetPageLevelRange(7, out int s7, out int e7);
+            Assert.AreEqual(91, s7);
+            Assert.AreEqual(100, e7);
+
+            // PACK_47: Maps 61..69, starter monsters 26/27, base stats 500 HP / 1 bomb / range 1
+            Assert.AreEqual(61, LevelModeManager.ResolveLevelMapId(1));
+            Assert.AreEqual(69, LevelModeManager.ResolveLevelMapId(9));
+            Assert.AreEqual(500, LevelModeManager.LevelPlayerBaseHp);
+            Assert.AreEqual(1, LevelModeManager.LevelPlayerBaseBombs);
+            Assert.AreEqual(1, LevelModeManager.LevelPlayerBaseRange);
+            CollectionAssert.AreEqual(new[] { 26, 27 }, LevelModeManager.GetStarterMonsterIds(1));
+
+            // PACK_48: Star thresholds 59/60/119/120s
+            Assert.AreEqual(1, LevelModeManager.ComputeLevelStars(true, 59f));
+            Assert.AreEqual(2, LevelModeManager.ComputeLevelStars(true, 60f));
+            Assert.AreEqual(2, LevelModeManager.ComputeLevelStars(true, 119f));
+            Assert.AreEqual(3, LevelModeManager.ComputeLevelStars(true, 120f));
+            Assert.AreEqual(0, LevelModeManager.ComputeLevelStars(false, 180f));
+
+            // PACK_46+48: Independent stamina (15 max, +1/900s, 1 Gem), win-only deduction, cap at 100
+            string[] keys = {
+                "BoomBa_LevelMode_Stamina", "BoomBa_LevelMode_StaminaUtc",
+                "BoomBa_LevelMode_HighestUnlocked", "BoomBa_LevelMode_Stars_1",
+                "BoomBa_LevelMode_Score_1", "BoomBa_LevelMode_Stars_100", "BoomBa_Gem"
+            };
+            bool[] had = new bool[keys.Length];
+            string[] oldStr = new string[keys.Length];
+            int[] oldInt = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                had[i] = PlayerPrefs.HasKey(keys[i]);
+                if (keys[i].EndsWith("Utc")) oldStr[i] = PlayerPrefs.GetString(keys[i], "");
+                else oldInt[i] = PlayerPrefs.GetInt(keys[i], 0);
+            }
+            try
+            {
+                int campaignStaminaBefore = PlayerEconomy.Stamina;
+                long nowUtc = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                PlayerPrefs.SetInt("BoomBa_LevelMode_Stamina", 10);
+                PlayerPrefs.SetString("BoomBa_LevelMode_StaminaUtc", (nowUtc - 1800).ToString());
+                PlayerPrefs.SetInt("BoomBa_LevelMode_HighestUnlocked", 1);
+                PlayerPrefs.SetInt("BoomBa_Gem", 10);
+                PlayerPrefs.Save();
+
+                LevelModeManager.RefreshLevelStaminaRegen(nowUtc);
+                Assert.AreEqual(12, PlayerPrefs.GetInt("BoomBa_LevelMode_Stamina", 0)); // +2 ticks
+
+                Assert.IsTrue(LevelModeManager.TryBuyLevelStaminaWithGem());
+                Assert.AreEqual(13, PlayerPrefs.GetInt("BoomBa_LevelMode_Stamina", 0));
+                Assert.AreEqual(9, PlayerEconomy.Gem);
+
+                // Lose does NOT deduct stamina
+                LevelModeManager.RecordLevelResult(1, false, 90f, 100, out int loseStars, out int loseNext);
+                Assert.AreEqual(0, loseStars);
+                Assert.AreEqual(1, loseNext);
+                Assert.AreEqual(13, PlayerPrefs.GetInt("BoomBa_LevelMode_Stamina", 0));
+
+                // Win deducts 1 Level stamina & unlocks level 2, without touching Campaign stamina
+                LevelModeManager.RecordLevelResult(1, true, 125f, 12500, out int winStars, out int winNext);
+                Assert.AreEqual(3, winStars);
+                Assert.AreEqual(2, winNext);
+                Assert.AreEqual(2, LevelModeManager.HighestUnlockedLevel);
+                Assert.AreEqual(12, PlayerPrefs.GetInt("BoomBa_LevelMode_Stamina", 0));
+                Assert.AreEqual(campaignStaminaBefore, PlayerEconomy.Stamina);
+
+                // Level 100 never exceeds 100
+                LevelModeManager.RecordLevelResult(100, true, 130f, 13000, out _, out int next100);
+                Assert.AreEqual(100, next100);
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (!had[i]) PlayerPrefs.DeleteKey(keys[i]);
+                    else if (keys[i].EndsWith("Utc")) PlayerPrefs.SetString(keys[i], oldStr[i]);
+                    else PlayerPrefs.SetInt(keys[i], oldInt[i]);
+                }
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
