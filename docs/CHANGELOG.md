@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 7 Verified (`PACK_29`, `PACK_35+36`, `PACK_41+67` — **58/58 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 8 Verified (`PACK_13`, `PACK_38+39`, `PACK_61+69` — **59/59 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_13` (`M1-03` — `BombManager.cs`, `PetSkillController.cs`):** Chặn đơn vị bị nhiễm Zombie (`isZombie` hoặc team địch trong mode 3) đặt bom và kích hoạt kỹ năng Pet.
+- **`PACK_38 + PACK_39` (`M3-02/03` — `UfoManager.cs`, `UfoAndChooseEquipController.cs`):** Lưu điểm HP & ATK riêng cho từng UFO (`BoomBa_UfoHpPts_{id}`, `BoomBa_UfoAtkPts_{id}`, trần `200.000` chuẩn `config.json:13`); tách Mua UFO khỏi tự Trang bị.
+- **`PACK_61 + PACK_69` (`M4-11`, `M3-10/11` — `ExplorationActivitiesController.cs`, `PlayerProfileController.cs`, `SettingsPopupController.cs`):** Nạp `tip_action.txt` qua `GetActivityTip(id)`; Hồ sơ hiển thị Bang & tỉ lệ thắng thật; Giftcode phân biệt rỗng/sai/đã dùng và không in lộ mã.
+- **Verified:** Bổ sung Test #27 (`UfoStatPoints_Cap200k_And_ActivityTipLoaded`) → **59/59 EditMode Tests PASS (`1.61s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 7 Verified (`99ff7c7`)
 - **`PACK_29` (`M6-05` — `PlayerEconomy.cs`, `CampaignPanelController.cs`):** Hợp nhất `SweepTickets` vào kho chung Bomb nguyên tử `id 15` (`BoomBa_ConsumeQty_15`, tự chuyển 1 lần từ key cũ) và ẩn nút càn quét `x10` khi ải giới hạn lượt ngày `< 10` (ải Super `times_atk = 3`).
 - **`PACK_35 + PACK_36` (`M4-04/05/06` — `ShopAndSellPanelController.cs`):** Lọc bỏ vật phẩm `priceType == 0` (`NotSale`), giữ đúng giá gốc `item_consume.txt` (không đội giá `id 15/18` lên 10); thêm `LookupSellGold(type, rank)` tra đúng bảng `thanhly.json` theo `(type, rank)` thật.
 - **`PACK_41 + PACK_67` (`M3-12/13` — `RoomBossExplorationController.cs`):** Hiển thị đúng quái, vàng, EXP và `drop_item` từng ải từ `MonsterSpawner.GetStageData(stageId)`; thêm `FormatClearTime(seconds)` chuẩn `MM:SS` (`82s → 01:22`).

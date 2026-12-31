@@ -190,15 +190,17 @@ namespace BoomBa.UI
                 {
                     var hpBar = CreateSliced("Hp", cardGo.transform, labelSymbolSprite, new Vector2(-72f, -58f), new Vector2(123f, 29f), Color.white);
                     CreateImg("HpIco", hpBar.transform, hpIconSprite, new Vector2(-54f, 0f), new Vector2(40f, 39f), Color.white, true);
-                    CreateTxt("HpVal", hpBar.transform, u.EffectiveHp(lv).ToString(), new Vector2(12f, 0f), new Vector2(82f, 24f), 17, Color.white, TextAnchor.MiddleCenter, true);
+                    int hp = u.EffectiveHp(lv) + UfoManager.GetUfoBonusHpPoints(u.id);
+                    CreateTxt("HpVal", hpBar.transform, hp.ToString(), new Vector2(12f, 0f), new Vector2(82f, 24f), 17, Color.white, TextAnchor.MiddleCenter, true);
 
                     var atkBar = CreateSliced("Atk", cardGo.transform, labelSymbolSprite, new Vector2(72f, -58f), new Vector2(123f, 29f), Color.white);
                     CreateImg("AtkIco", atkBar.transform, atkIconSprite, new Vector2(-54f, 0f), new Vector2(40f, 39f), Color.white, true);
-                    CreateTxt("AtkVal", atkBar.transform, u.EffectiveAtk(lv).ToString(), new Vector2(12f, 0f), new Vector2(82f, 24f), 17, Color.white, TextAnchor.MiddleCenter, true);
+                    int atk = u.EffectiveAtk(lv) + UfoManager.GetUfoBonusAtkPoints(u.id);
+                    CreateTxt("AtkVal", atkBar.transform, atk.ToString(), new Vector2(12f, 0f), new Vector2(82f, 24f), 17, Color.white, TextAnchor.MiddleCenter, true);
 
                     var infoGo = CreateBtn("Button_Info", cardGo.transform, infoSymbolSprite, "", new Vector2(122f, -14f), new Vector2(36f, 37f), 14, Color.white, false);
                     string uName = u.name;
-                    string uDesc = $"{u.des}\nHiệu ứng: {u.effect} (+{u.EffectiveHp(lv)} HP, +{u.EffectiveAtk(lv)} ATK)";
+                    string uDesc = $"{u.des}\nHiệu ứng: {u.effect} (+{hp} HP, +{atk} ATK)";
                     infoGo.onClick.AddListener(() => equipPanel?.OnSkillInfoRequested?.Invoke(uName, uDesc, ico));
                 }
                 else
@@ -212,7 +214,7 @@ namespace BoomBa.UI
                         if (PlayerEconomy.TrySpendGem(price))
                         {
                             UfoManager.SetUfoOwned(capturedId, true);
-                            UfoManager.SelectedUfoId = capturedId;
+                            // Buying unlocks the UFO; equipping remains an explicit player action.
                             equipPanel?.Lobby?.RefreshAll();
                             equipPanel?.RefreshView();
                         }
@@ -258,8 +260,8 @@ namespace BoomBa.UI
                 var rt = popupUfoExpFill.rectTransform;
                 rt.anchorMax = new Vector2(isMax ? 1f : Mathf.Clamp01((float)exp / Mathf.Max(1, req)), 1f);
             }
-            if (popupUfoHpTxt != null) popupUfoHpTxt.text = u.EffectiveHp(lv).ToString();
-            if (popupUfoAtkTxt != null) popupUfoAtkTxt.text = u.EffectiveAtk(lv).ToString();
+            if (popupUfoHpTxt != null) popupUfoHpTxt.text = (u.EffectiveHp(lv) + UfoManager.GetUfoBonusHpPoints(_editingUfoId)).ToString();
+            if (popupUfoAtkTxt != null) popupUfoAtkTxt.text = (u.EffectiveAtk(lv) + UfoManager.GetUfoBonusAtkPoints(_editingUfoId)).ToString();
 
             if (popupUfoSpine != null && ufoSkeletons != null && _editingUfoId >= 1 && _editingUfoId <= ufoSkeletons.Length)
                 ApplySpine(popupUfoSpine, ufoSkeletons[_editingUfoId - 1], "Idle");

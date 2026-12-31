@@ -29,6 +29,9 @@ namespace BoomBa.Core
         private const string KeyUfoLvPrefix = "BoomBa_UfoLv_";
         private const string KeyUfoExpPrefix = "BoomBa_UfoExp_";
         public const int MaxUfoLevel = 30;
+        public const int MaxUfoStatPoints = 200000;
+        private const string KeyUfoHpPointsPrefix = "BoomBa_UfoHpPts_";
+        private const string KeyUfoAtkPointsPrefix = "BoomBa_UfoAtkPts_";
         private const string KeyBattleSlotPrefix = "BoomBa_BattleItemSlot_";
         private const string KeyConsumeQtyPrefix = "BoomBa_ConsumeQty_";
 
@@ -75,6 +78,21 @@ namespace BoomBa.Core
 
         public static bool IsUfoOwned(int id) => PlayerPrefs.GetInt(KeyUfoOwnedPrefix + id, id <= 2 ? 1 : 0) == 1;
         public static void SetUfoOwned(int id, bool owned) { PlayerPrefs.SetInt(KeyUfoOwnedPrefix + id, owned ? 1 : 0); PlayerPrefs.Save(); }
+
+        public static int GetUfoBonusHpPoints(int ufoId) => Mathf.Clamp(PlayerPrefs.GetInt(KeyUfoHpPointsPrefix + ufoId, 0), 0, MaxUfoStatPoints);
+        public static int GetUfoBonusAtkPoints(int ufoId) => Mathf.Clamp(PlayerPrefs.GetInt(KeyUfoAtkPointsPrefix + ufoId, 0), 0, MaxUfoStatPoints);
+
+        public static bool TryAddUfoStatPoints(int ufoId, bool isHp, int points)
+        {
+            if (points <= 0) return false;
+            string key = (isHp ? KeyUfoHpPointsPrefix : KeyUfoAtkPointsPrefix) + ufoId;
+            int current = Mathf.Clamp(PlayerPrefs.GetInt(key, 0), 0, MaxUfoStatPoints);
+            if (current >= MaxUfoStatPoints) return false;
+            int next = (int)Math.Min(MaxUfoStatPoints, (long)current + points);
+            PlayerPrefs.SetInt(key, next);
+            PlayerPrefs.Save();
+            return true;
+        }
 
         public static int GetUfoLevel(int id) => Mathf.Max(1, PlayerPrefs.GetInt(KeyUfoLvPrefix + id, 1));
         public static int GetUfoExp(int id) => Mathf.Max(0, PlayerPrefs.GetInt(KeyUfoExpPrefix + id, 25));
@@ -156,7 +174,7 @@ namespace BoomBa.Core
             int id = SelectedUfoId;
             if (id <= 0 || !IsUfoOwned(id)) return 0;
             var u = GetUfoById(id);
-            return u != null ? u.EffectiveHp(GetUfoLevel(id)) : 0;
+            return u != null ? u.EffectiveHp(GetUfoLevel(id)) + GetUfoBonusHpPoints(id) : 0;
         }
 
         public static int GetTotalBonusAtk()
@@ -164,7 +182,7 @@ namespace BoomBa.Core
             int id = SelectedUfoId;
             if (id <= 0 || !IsUfoOwned(id)) return 0;
             var u = GetUfoById(id);
-            return u != null ? u.EffectiveAtk(GetUfoLevel(id)) : 0;
+            return u != null ? u.EffectiveAtk(GetUfoLevel(id)) + GetUfoBonusAtkPoints(id) : 0;
         }
 
         // Battle 2-slot Consumable Equip (PopupChooseEquip) — ORIG_02 defaults: 18 (Bình cứu hỏa), 39 (Lá chắn)

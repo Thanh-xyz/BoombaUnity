@@ -69,6 +69,7 @@ namespace BoomBa.Bomb
         private bool TryPlaceBombInternal(UnitStats owner, Vector2Int cell, bool ignoreMaxBombsCap)
         {
             if (owner == null || !owner.IsAlive || bombPrefab == null || !GameManager.CanRunGameplay) return false;
+            if (owner.isZombie || (GameSessionConfig.SelectedMode == 3 && owner.teamId != 0)) return false;
             var grid = GridManager.Instance;
             if (grid == null || !grid.IsInBounds(cell)) return false;
             if (!grid.IsWalkable(cell, ignoreBombs: true)) return false;

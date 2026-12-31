@@ -671,6 +671,38 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void UfoStatPoints_Cap200k_And_ActivityTipLoaded()
+        {
+            string[] keys = { "BoomBa_UfoHpPts_1", "BoomBa_UfoAtkPts_1" };
+            bool[] had = new bool[keys.Length];
+            int[] old = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_UfoHpPts_1", 199990);
+                PlayerPrefs.SetInt("BoomBa_UfoAtkPts_1", 0);
+                PlayerPrefs.Save();
+                Assert.IsTrue(UfoManager.TryAddUfoStatPoints(1, true, 50));
+                Assert.AreEqual(UfoManager.MaxUfoStatPoints, UfoManager.GetUfoBonusHpPoints(1));
+                Assert.IsFalse(UfoManager.TryAddUfoStatPoints(1, true, 10)); // already at cap
+                Assert.IsTrue(UfoManager.TryAddUfoStatPoints(1, false, 100));
+                Assert.AreEqual(100, UfoManager.GetUfoBonusAtkPoints(1));
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(keys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+
+            // PACK_61: tip_action.txt loaded for activity IDs
+            Assert.IsFalse(string.IsNullOrEmpty(ExplorationActivitiesController.GetActivityTip(1)));
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

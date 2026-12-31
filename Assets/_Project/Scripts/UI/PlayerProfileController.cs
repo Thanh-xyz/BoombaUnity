@@ -115,8 +115,8 @@ namespace BoomBa.UI
                 string pName = string.IsNullOrEmpty(GameSessionConfig.PlayerName) ? "BoomerVN" : GameSessionConfig.PlayerName;
                 int avaId = GameSessionConfig.SelectedAvatarIconId;
                 var rank = RankSystem.GetCurrentRank();
-                string clanName = PlayerPrefs.GetInt("BoomBa_Clan_Has", 0) == 1
-                    ? PlayerPrefs.GetString("BoomBa_Clan_Name", "Chưa có")
+                string clanName = ClanManager.HasClan
+                    ? ClanManager.ClanName
                     : "Chưa có";
 
                 ApplyAvatar(avaId);
@@ -145,9 +145,10 @@ namespace BoomBa.UI
                 if (playerIdText != null) playerIdText.text = $"ID: {100000 + f.id}";
                 if (levelText != null) levelText.text = $"Lv.{f.level}";
                 if (expText != null) expText.text = "—";
-                if (expFillImage != null) expFillImage.fillAmount = 0.65f;
+                if (expFillImage != null) expFillImage.fillAmount = Mathf.Clamp01(RankSystem.WinRatePercent / 100f);
 
-                ApplyRankInfo(rk.id, rk.name, f.trophy, 15 + (f.id % 20), f.id % 5, "Hỏa Long Bang");
+                string clanName = ClanManager.HasClan ? ClanManager.ClanName : "Chưa có";
+                ApplyRankInfo(rk.id, rk.name, f.trophy, Mathf.RoundToInt(RankSystem.WinRatePercent), f.id % 5, clanName);
                 ApplyHeroSpine(ResolveHeroAvatarId((f.id % 7) + 1));
 
                 if (changeAvatarButton != null) changeAvatarButton.interactable = false;

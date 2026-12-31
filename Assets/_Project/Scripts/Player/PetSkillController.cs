@@ -108,8 +108,9 @@ namespace BoomBa.Player
 
         public bool TryActivateSkill()
         {
+            if (_ownerStats != null && (_ownerStats.isZombie || (GameSessionConfig.SelectedMode == 3 && _ownerStats.teamId != 0))) return false;
             if (!IsReady || _currentPet == null) return false;
-            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) return false;
+            if (!GameManager.CanRunGameplay) return false;
 
             Vector3 petPos = petFollower != null ? petFollower.transform.position : transform.position;
             int petLv = _ownerStats.isPlayer ? PlayerEconomy.GetPetLevel(_currentPet.id) : 1;
@@ -118,7 +119,7 @@ namespace BoomBa.Player
             switch (_currentPet.id)
             {
                 case 1: // Cánh cụt — Tinh mắt (Radar + Max Range 30s, CD 30s)
-                    _ownerStats.ApplyRadarMaxRange(_currentPet.skillDuration > 0f ? _currentPet.skillDuration : 30f);
+                    _ownerStats.ApplyRadarMaxRange(30f);
                     for (int i = 0; i < UnitStats.AllUnits.Count; i++)
                     {
                         UnitStats teammate = UnitStats.AllUnits[i];
@@ -132,7 +133,7 @@ namespace BoomBa.Player
                     return true;
 
                 case 2: // Rùa Ú Nu — Check Hàng (Max Bombs 10s, CD 30s)
-                    _ownerStats.ApplyTempMaxBombs(_currentPet.skillDuration > 0f ? _currentPet.skillDuration : 10f);
+                    _ownerStats.ApplyTempMaxBombs(10f);
                     for (int i = 0; i < UnitStats.AllUnits.Count; i++)
                     {
                         UnitStats teammate = UnitStats.AllUnits[i];

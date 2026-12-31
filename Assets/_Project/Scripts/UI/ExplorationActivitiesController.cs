@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using BoomBa.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +8,49 @@ namespace BoomBa.UI
 {
     public class ExplorationActivitiesController : MonoBehaviour
     {
+        [Serializable]
+        private class ActivityTipData
+        {
+            public int id;
+            public string name;
+            public string desc;
+        }
+
+        [Serializable]
+        private class ActivityTipList
+        {
+            public ActivityTipData[] tip_action;
+        }
+
+        private static ActivityTipList _activityTips;
+        private static bool _activityTipsLoaded;
+
+        public static string GetActivityTip(int tipId)
+        {
+            if (!_activityTipsLoaded)
+            {
+                _activityTipsLoaded = true;
+                try
+                {
+                    string path = BoomBaAssetPaths.ResolveAssetPath("Database", "tip_action.txt");
+                    if (File.Exists(path))
+                        _activityTips = JsonUtility.FromJson<ActivityTipList>(File.ReadAllText(path));
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning($"Could not load activity tips: {exception.Message}");
+                }
+            }
+
+            if (_activityTips?.tip_action == null) return string.Empty;
+            for (int i = 0; i < _activityTips.tip_action.Length; i++)
+            {
+                ActivityTipData tip = _activityTips.tip_action[i];
+                if (tip != null && tip.id == tipId) return tip.desc ?? string.Empty;
+            }
+            return string.Empty;
+        }
+
         public LobbySceneController lobby;
 
         [Header("Activity Hub")]
@@ -51,6 +96,17 @@ namespace BoomBa.UI
 
         private static string HuntKey => $"BoomBa_HuntAttempts_{System.DateTime.Now:yyyyMMdd}";
         private static string MatKey => $"BoomBa_MatAttempts_{System.DateTime.Now:yyyyMMdd}";
+
+        public static bool TryConsumeActivityAttempt(int activityType)
+        {
+            string key = activityType == 1 ? HuntKey : activityType == 2 ? MatKey : null;
+            if (key == null) return false;
+            int remaining = PlayerPrefs.GetInt(key, 3);
+            if (remaining <= 0) return false;
+            PlayerPrefs.SetInt(key, remaining - 1);
+            PlayerPrefs.Save();
+            return true;
+        }
 
         private int HuntingAttempts
         {
@@ -172,12 +228,11 @@ namespace BoomBa.UI
         public bool StartHuntingActivity(int lv)
         {
             lobby?.PlayClick();
-            if (HuntingAttempts <= 0)
+            if (!TryConsumeActivityAttempt(1))
             {
                 if (huntingStatusTxt != null) huntingStatusTxt.text = "Hết lượt Đi Săn! Bấm dấu (+) để mua thêm lượt.";
                 return false;
             }
-            HuntingAttempts--;
             GameSessionConfig.SelectedActivityType = 1;
             GameSessionConfig.SelectedActivityLevel = Mathf.Clamp(lv, 1, 5);
             GameSessionConfig.SelectedCampaignStageId = 0;
@@ -224,7 +279,7 @@ namespace BoomBa.UI
                 {
                     lobby?.PlayClick();
                     if (lobby?.equipPanel != null)
-                        lobby.equipPanel.OnSkillInfoRequested?.Invoke("Hiệu ứng Độc địa hình", $"Ải Tinh Thạch cấp {lv} gây {toxLbl} sát thương độc theo thời gian.", iconToxicSprite);
+                        lobby.equipPanel.OnSkillInfoRequested?.Invoke("Tinh Thạch", GetActivityTip(3), iconToxicSprite);
                 });
 
                 var joinBtn = CreateBtn("Button_Revice", row.transform, btnType12Sprite, "Tham gia", new Vector2(288f, 0f), new Vector2(190f, 60f), 20, Color.white, true);
@@ -235,12 +290,11 @@ namespace BoomBa.UI
         public bool StartMaterialActivity(int lv)
         {
             lobby?.PlayClick();
-            if (MaterialAttempts <= 0)
+            if (!TryConsumeActivityAttempt(2))
             {
                 if (materialStatusTxt != null) materialStatusTxt.text = "Hết lượt Đảo Tinh Thạch! Bấm (+) để mua thêm.";
                 return false;
             }
-            MaterialAttempts--;
             GameSessionConfig.SelectedActivityType = 2;
             GameSessionConfig.SelectedActivityLevel = Mathf.Clamp(lv, 1, 5);
             GameSessionConfig.SelectedCampaignStageId = 0;

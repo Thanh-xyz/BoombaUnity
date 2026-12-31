@@ -118,24 +118,29 @@ namespace BoomBa.UI
         public bool RedeemGiftcode(string rawCode)
         {
             string code = (rawCode ?? "").Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(code))
+            {
+                SetFeedback("Vui lòng nhập mã quà tặng!", new Color(1f, 0.7f, 0.25f, 1f));
+                return false;
+            }
             if (code == "BOOMBA2026")
             {
                 string key = KeyGiftcodePrefix + code;
                 if (PlayerPrefs.GetInt(key, 0) == 1)
                 {
-                    SetFeedback("Mã Giftcode BOOMBA2026 đã được sử dụng!", new Color(1f, 0.45f, 0.35f, 1f));
+                    SetFeedback("Bạn đã sử dụng mã quà tặng này rồi!", new Color(1f, 0.45f, 0.35f, 1f));
                     return false;
                 }
-                PlayerPrefs.SetInt(key, 1);
-                PlayerPrefs.Save();
                 PlayerEconomy.AddGold(50000);
                 PlayerEconomy.AddGem(200);
+                PlayerPrefs.SetInt(key, 1);
+                PlayerPrefs.Save();
                 _lobby?.PlaySfxClip(getGoldClip);
                 _lobby?.RefreshAll();
                 SetFeedback("Đổi mã thành công! +50,000 Gold & +200 Gem!", Color.green);
                 return true;
             }
-            SetFeedback("Mã Giftcode không hợp lệ! (Thử: BOOMBA2026)", new Color(1f, 0.45f, 0.35f, 1f));
+            SetFeedback("Mã quà tặng không hợp lệ!", new Color(1f, 0.45f, 0.35f, 1f));
             return false;
         }
 
