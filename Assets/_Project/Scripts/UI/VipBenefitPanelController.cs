@@ -125,27 +125,108 @@ namespace BoomBa.UI
             }
         }
 
-        public bool ClaimVipGift(int vipLevel)
+        public static bool TryClaimVipPackage(int vipLevel, out string summary)
         {
+            summary = string.Empty;
             EnsureLoaded();
-            if (vipLevel < 1) return false;
-            if (GetCurrentVipLevel() < vipLevel) return false;
+            if (vipLevel < 1 || _vipList == null || GetCurrentVipLevel() < vipLevel) return false;
             if (PlayerPrefs.GetInt(KeyVipClaimedPrefix + vipLevel, 0) == 1) return false;
 
-            int goldGift = 50000 * vipLevel;
+            VipBenefitEntry entry = null;
             for (int i = 0; i < _vipList.Count; i++)
             {
-                if (_vipList[i].vip == vipLevel && _vipList[i].gift != null && _vipList[i].gift.Length >= 2 && _vipList[i].gift[0] == 1)
-                    goldGift = _vipList[i].gift[1];
+                if (_vipList[i].vip == vipLevel) { entry = _vipList[i]; break; }
+            }
+            if (entry == null || entry.gift == null || entry.gift.Length == 0) return false;
+
+            // Authentic APK RewardModel stream encoding:
+            // type 1 (Gold) & type 2 (Gem) use 2 ints: [type, amount]
+            // all item/hero/bomb/pet/material/fruit/frag types use 3 ints: [type, id, qty]
+            var received = new List<string>();
+            int idx = 0;
+            while (idx < entry.gift.Length)
+            {
+                int type = entry.gift[idx];
+                if (type == 1 || type == 2)
+                {
+                    if (idx + 1 >= entry.gift.Length) break;
+                    int amount = entry.gift[idx + 1];
+                    idx += 2;
+                    if (amount <= 0) continue;
+                    if (type == 1)
+                    {
+                        PlayerEconomy.AddGold(amount);
+                        received.Add($"{amount:N0} Vàng");
+                    }
+                    else
+                    {
+                        PlayerEconomy.AddGem(amount);
+                        received.Add($"{amount:N0} Gem");
+                    }
+                }
+                else
+                {
+                    if (idx + 2 >= entry.gift.Length) break;
+                    int id = entry.gift[idx + 1];
+                    int qty = entry.gift[idx + 2];
+                    idx += 3;
+                    if (qty <= 0) continue;
+                    switch (type)
+                    {
+                        case 3:
+                            AddInventoryQuantity($"BoomBa_ConsumeQty_{id}", qty);
+                            received.Add($"Vật phẩm #{id} x{qty:N0}");
+                            break;
+                        case 4:
+                            PlayerPrefs.SetInt($"BoomBa_SkinOwned_{id}", 1);
+                            received.Add($"Trang phục #{id}");
+                            break;
+                        case 7:
+                            PlayerPrefs.SetInt($"BoomBa_BombOwned_{id}", 1);
+                            received.Add($"Bom #{id}");
+                            break;
+                        case 8:
+                            AddInventoryQuantity($"BoomBa_MatQty_{id}", qty);
+                            received.Add($"Nguyên liệu #{id} x{qty:N0}");
+                            break;
+                        case 9:
+                            AddInventoryQuantity($"BoomBa_FruitQty_{id}", qty);
+                            received.Add($"Trái cây #{id} x{qty:N0}");
+                            break;
+                        case 10:
+                            AddInventoryQuantity($"BoomBa_PetFrag_{id}", qty);
+                            received.Add($"Mảnh Pet #{id} x{qty:N0}");
+                            break;
+                        case 17:
+                            PlayerPrefs.SetInt($"BoomBa_HeroOwned_{id}", 1);
+                            received.Add($"Tướng #{id}");
+                            break;
+                        default:
+                            break;
+                    }
+                }
             }
 
-            PlayerEconomy.AddGold(goldGift);
+            summary = received.Count > 0 ? string.Join(", ", received) : "Không có quà";
             PlayerPrefs.SetInt(KeyVipClaimedPrefix + vipLevel, 1);
             PlayerPrefs.Save();
+            return true;
+        }
 
+        private static void AddInventoryQuantity(string key, int amount)
+        {
+            int current = Mathf.Max(0, PlayerPrefs.GetInt(key, 0));
+            PlayerPrefs.SetInt(key, (int)Math.Min(int.MaxValue, (long)current + Math.Max(0, amount)));
+        }
+
+        public bool ClaimVipGift(int vipLevel)
+        {
+            if (!TryClaimVipPackage(vipLevel, out string summary)) return false;
+
+            if (statusText != null) statusText.text = $"Đã nhận quà VIP {vipLevel}: {summary}";
             _lobby?.PlaySfxClip(getGoldClip);
             _lobby?.RefreshAll();
-            RefreshView();
+            // Keep the reward summary visible as claim feedback.
             return true;
         }
     }

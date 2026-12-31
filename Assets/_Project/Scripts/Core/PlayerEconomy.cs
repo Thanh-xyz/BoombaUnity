@@ -37,8 +37,10 @@ namespace BoomBa.Core
         private const string KeyDailyClaimed = "BoomBa_DailyClaimed";
         private const string KeyLastDailyDate = "BoomBa_LastDailyDate";
         private const string KeyStamina = "BoomBa_Stamina";
+        private const string KeyStaminaLastRegenUtc = "BoomBa_StaminaLastRegenUtc";
         private const string KeySweepTickets = "BoomBa_SweepTickets";
         public const int MaxStamina = 30;
+        public const int StaminaRegenIntervalSeconds = 900;
 
         [Serializable] private class BombCostWrapper { public UpgradeBombCostEntry[] items; }
         [Serializable] private class DailyWrapper { public DailyRewardEntry[] items; }
@@ -237,16 +239,89 @@ namespace BoomBa.Core
 
         public static int Stamina
         {
-            get { EnsureInitialized(); return Mathf.Clamp(PlayerPrefs.GetInt(KeyStamina, MaxStamina), 0, MaxStamina); }
+            get { EnsureInitialized(); RefreshStaminaRegen(); return Mathf.Clamp(PlayerPrefs.GetInt(KeyStamina, MaxStamina), 0, MaxStamina); }
             private set { PlayerPrefs.SetInt(KeyStamina, Mathf.Clamp(value, 0, MaxStamina)); PlayerPrefs.Save(); }
+        }
+
+        private static long GetUtcNowSeconds()
+        {
+            return (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Ticks / TimeSpan.TicksPerSecond;
+        }
+
+        private static long GetLastStaminaRegenUtc()
+        {
+            return long.TryParse(PlayerPrefs.GetString(KeyStaminaLastRegenUtc, "0"), out long value) ? value : 0;
+        }
+
+        private static void SetLastStaminaRegenUtc(long value)
+        {
+            PlayerPrefs.SetString(KeyStaminaLastRegenUtc, Math.Max(0L, value).ToString());
+        }
+
+        public static void RefreshStaminaRegen(long? nowUtcOverride = null)
+        {
+            EnsureInitialized();
+            long nowUtc = nowUtcOverride ?? GetUtcNowSeconds();
+            int curStamina = Mathf.Clamp(PlayerPrefs.GetInt(KeyStamina, MaxStamina), 0, MaxStamina);
+            long lastUtc = GetLastStaminaRegenUtc();
+            if (curStamina >= MaxStamina)
+            {
+                if (lastUtc != 0) SetLastStaminaRegenUtc(0);
+                return;
+            }
+            if (lastUtc <= 0)
+            {
+                SetLastStaminaRegenUtc(nowUtc);
+                PlayerPrefs.Save();
+                return;
+            }
+
+            long elapsed = nowUtc - lastUtc;
+            if (elapsed < StaminaRegenIntervalSeconds) return;
+            int ticks = (int)Math.Min(MaxStamina - curStamina, elapsed / StaminaRegenIntervalSeconds);
+            if (ticks <= 0) return;
+            int newStamina = Mathf.Clamp(curStamina + ticks, 0, MaxStamina);
+            PlayerPrefs.SetInt(KeyStamina, newStamina);
+            if (newStamina >= MaxStamina)
+                SetLastStaminaRegenUtc(0);
+            else
+                SetLastStaminaRegenUtc(lastUtc + (long)ticks * StaminaRegenIntervalSeconds);
+            PlayerPrefs.Save();
+        }
+
+        public static int GetSecondsUntilNextStamina(long? nowUtcOverride = null)
+        {
+            RefreshStaminaRegen(nowUtcOverride);
+            int curStamina = Mathf.Clamp(PlayerPrefs.GetInt(KeyStamina, MaxStamina), 0, MaxStamina);
+            if (curStamina >= MaxStamina) return 0;
+            long nowUtc = nowUtcOverride ?? GetUtcNowSeconds();
+            long lastUtc = GetLastStaminaRegenUtc();
+            if (lastUtc <= 0) return StaminaRegenIntervalSeconds;
+            long remaining = StaminaRegenIntervalSeconds - (nowUtc - lastUtc);
+            return (int)Math.Max(0, Math.Min(StaminaRegenIntervalSeconds, remaining));
         }
 
         public static bool TrySpendStamina(int cost)
         {
             EnsureInitialized();
+            RefreshStaminaRegen();
             if (cost <= 0) return true;
-            if (Stamina < cost) return false;
-            Stamina -= cost;
+            int current = Stamina;
+            if (current < cost) return false;
+            Stamina = current - cost;
+            if (current >= MaxStamina && current - cost < MaxStamina && GetLastStaminaRegenUtc() <= 0)
+                SetLastStaminaRegenUtc(GetUtcNowSeconds());
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        public static bool TryUseStaminaPotion(int count = 1)
+        {
+            if (count <= 0 || Stamina >= MaxStamina || UfoManager.GetItemQty(8) < count) return false;
+            if (!UfoManager.TryConsumeItem(8, count)) return false;
+            AddStamina((int)Math.Min(int.MaxValue, (long)count * 20));
+            if (Stamina >= MaxStamina) SetLastStaminaRegenUtc(0);
+            PlayerPrefs.Save();
             return true;
         }
 

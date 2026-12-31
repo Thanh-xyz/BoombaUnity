@@ -1,9 +1,12 @@
-# Worker Status — Boom Bá Online (Offline Continuous Orchestration)
+# Worker Status — Boom Bá Online (Offline Micro-Batch Continuous Execution)
 
-Cập nhật lần cuối: 2026-12-30 (Loop 14 Completed — **34/34 Bugs Fixed, 18 EditMode Tests, 0 Open P0/P1**)
+Cập nhật lần cuối: 2026-12-31 (Micro-Batch 2 In Progress — P1 Context Isolation & ChooseEquip `PACK_07..12`)
 
-| Worker | Model / Key | Vai trò | Task gần nhất (Loop 14) | Kết quả xác minh thực tế | Trạng thái |
+| Worker | Model / Key | Vai trò | Task hiện tại (Micro-Batch 2) | Phạm vi file độc lập | Trạng thái |
 |---|---|---|---|---|---|
-| **13** | `worker13/gpt-6.3-astra` | Bug Hunter & Test Engineer | `T-1401`: Viết thêm 4 EditMode NUnit tests (#15–18) | **DONE** (`BoomBaRegressionTests.cs` + `LOOP14_W13_TESTS.md`) | `Idle (Ready)` |
-| **14** | `worker14/gpt-6.3-astra` | Core Infra Auditor | `T-1402`: Audit `Login`, `AudioManager`, `SceneLoadingOverlay`, `PlayerEconomy` | **DONE** (`LOOP14_W14_CORE_INFRA_AUDIT.md`) → Đã sửa `BUG-035..037` | `Idle (Ready)` |
-| **15** | `worker15/gpt-6.3-astra` | Original Game QA | `T-1403`: QA `UfoAndChooseEquip`, `FirstRecharge`, `QuickMenu` | **DONE** (`LOOP14_W15_COSMETIC_EVENT_QA.md`) → **CLEAN** | `Idle (Ready)` |
+| **13** | `worker13/gpt-6.3-astra` | Battle Core Engineer | `PACK_07` (`M6-07`, `M2-06`): Chống Restart Boss Thế Giới bỏ qua trừ lượt/reset dmg + đồng bộ hiển thị thưởng thư | `Core/WorldBossManager.cs`, `Core/GameManager.cs` | `Running` |
+| **14** | `worker14/gpt-6.3-astra` | Battle/Campaign Flow Engineer | `PACK_08 + PACK_09` (`M3-17`, `M3-18`, `M3-20`): Dọn cờ WarClan/Arena khi thoát giữa trận + đồng bộ cờ Super Boss | `UI/BattleHUD.cs`, `UI/RoomBossExplorationController.cs`, `UI/CampaignPanelController.cs` | `Running` |
+| **15** | `worker15/gpt-6.3-astra` | Room & Equip UI Engineer | `PACK_10 + PACK_12` (`M3-05`, `M3-06`): Khởi tạo `PopupChooseEquip` an toàn lần đầu từ Đội/Boss + lọc đúng item `38–47` | `UI/UfoAndChooseEquipController.cs`, `UI/RoomTeamPanelController.cs` | `Running` |
+
+## Tổng kết Micro-Batch 1 (VERIFIED — `53/53 EditMode Tests PASS`)
+- Đóng **2 P0 Blockers (`M6-01`, `M6-02`)** & **`M4-15` VIP full rewards** (`PACK_01..06`).

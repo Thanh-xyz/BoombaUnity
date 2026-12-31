@@ -371,21 +371,164 @@ namespace BoomBa.Editor.Tests
         [Test]
         public void PetFollower_EvolutionRequires5Stars_NotLevel30()
         {
-            const string key = "BoomBa_PetStar_4";
-            bool hadKey = PlayerPrefs.HasKey(key);
-            int oldValue = PlayerPrefs.GetInt(key, 0);
+            const string starKey = "BoomBa_PetStar_4";
+            const string evoKey = "BoomBa_PetEvolved_4";
+            bool hadStar = PlayerPrefs.HasKey(starKey);
+            int oldStar = PlayerPrefs.GetInt(starKey, 0);
+            bool hadEvo = PlayerPrefs.HasKey(evoKey);
+            int oldEvo = PlayerPrefs.GetInt(evoKey, 0);
             try
             {
-                PlayerPrefs.SetInt(key, 1);
+                PlayerPrefs.SetInt(starKey, 1);
+                PlayerPrefs.SetInt(evoKey, 0);
                 Assert.AreEqual(4, PetFollower.ResolveActivePetVisualId(4, 30));
 
-                PlayerPrefs.SetInt(key, 5);
+                // 5 stars alone does NOT transform until evolved with Omega stones
+                PlayerPrefs.SetInt(starKey, 5);
+                Assert.AreEqual(4, PetFollower.ResolveActivePetVisualId(4, 1));
+
+                PlayerPrefs.SetInt(evoKey, 1);
                 Assert.AreEqual(400, PetFollower.ResolveActivePetVisualId(4, 1));
             }
             finally
             {
-                if (hadKey) PlayerPrefs.SetInt(key, oldValue);
-                else PlayerPrefs.DeleteKey(key);
+                if (hadStar) PlayerPrefs.SetInt(starKey, oldStar);
+                else PlayerPrefs.DeleteKey(starKey);
+                if (hadEvo) PlayerPrefs.SetInt(evoKey, oldEvo);
+                else PlayerPrefs.DeleteKey(evoKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void PlayerEconomy_StaminaRegen900s_And_StaminaPotion8()
+        {
+            string[] intKeys = { "BoomBa_Stamina", "BoomBa_ConsumeQty_8" };
+            bool[] hadInt = new bool[intKeys.Length];
+            int[] oldInt = new int[intKeys.Length];
+            for (int i = 0; i < intKeys.Length; i++) { hadInt[i] = PlayerPrefs.HasKey(intKeys[i]); oldInt[i] = PlayerPrefs.GetInt(intKeys[i], 0); }
+            const string tsKey = "BoomBa_StaminaLastRegenUtc";
+            bool hadTs = PlayerPrefs.HasKey(tsKey);
+            string oldTs = PlayerPrefs.GetString(tsKey, "");
+            try
+            {
+                long t0 = 1_700_000_000L;
+                PlayerPrefs.SetInt("BoomBa_Stamina", 28);
+                PlayerPrefs.SetString(tsKey, t0.ToString());
+                PlayerPrefs.Save();
+
+                PlayerEconomy.RefreshStaminaRegen(t0 + 899);
+                Assert.AreEqual(28, PlayerPrefs.GetInt("BoomBa_Stamina"));
+
+                PlayerEconomy.RefreshStaminaRegen(t0 + 900);
+                Assert.AreEqual(29, PlayerPrefs.GetInt("BoomBa_Stamina"));
+
+                // Reload at same timestamp must NOT double-grant
+                PlayerEconomy.RefreshStaminaRegen(t0 + 900);
+                Assert.AreEqual(29, PlayerPrefs.GetInt("BoomBa_Stamina"));
+
+                // Stamina Potion (id 8): +20 stamina, consumes 1 potion (reset regen timestamp to now so real clock doesn't refill first)
+                long nowUtc = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                PlayerPrefs.SetInt("BoomBa_Stamina", 5);
+                PlayerPrefs.SetString(tsKey, nowUtc.ToString());
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_8", 1);
+                PlayerPrefs.Save();
+                Assert.IsTrue(PlayerEconomy.TryUseStaminaPotion(1));
+                Assert.AreEqual(25, PlayerPrefs.GetInt("BoomBa_Stamina"));
+                Assert.AreEqual(0, UfoManager.GetItemQty(8));
+                Assert.IsFalse(PlayerEconomy.TryUseStaminaPotion(1)); // out of potions
+            }
+            finally
+            {
+                for (int i = 0; i < intKeys.Length; i++)
+                {
+                    if (hadInt[i]) PlayerPrefs.SetInt(intKeys[i], oldInt[i]);
+                    else PlayerPrefs.DeleteKey(intKeys[i]);
+                }
+                if (hadTs) PlayerPrefs.SetString(tsKey, oldTs);
+                else PlayerPrefs.DeleteKey(tsKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void PetStar_UsesFragments_And_EvolutionUses200Omega()
+        {
+            string[] keys = { "BoomBa_PetStar_4", "BoomBa_PetFrag_4", "BoomBa_PetEvolved_4", "BoomBa_ConsumeQty_28" };
+            bool[] had = new bool[keys.Length];
+            int[] old = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_PetStar_4", 1);
+                PlayerPrefs.SetInt("BoomBa_PetFrag_4", 99);
+                PlayerPrefs.SetInt("BoomBa_PetEvolved_4", 0);
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_28", 200);
+                PlayerPrefs.Save();
+
+                Assert.IsFalse(EquipPanelController.TryUpgradePetStar(4)); // 99 < 100
+                PlayerPrefs.SetInt("BoomBa_PetFrag_4", 100);
+                Assert.IsTrue(EquipPanelController.TryUpgradePetStar(4));
+                Assert.AreEqual(2, EquipPanelController.GetPetStar(4));
+                Assert.AreEqual(0, EquipPanelController.GetPetFragments(4));
+                Assert.AreEqual(200, PlayerPrefs.GetInt("BoomBa_ConsumeQty_28")); // star-up did NOT touch Omega
+
+                // Cannot evolve at 4 stars
+                PlayerPrefs.SetInt("BoomBa_PetStar_4", 4);
+                Assert.IsFalse(EquipSubPopupsController.TryEvolvePet(4));
+
+                // Cannot evolve at 5 stars with 199 Omega
+                PlayerPrefs.SetInt("BoomBa_PetStar_4", 5);
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_28", 199);
+                Assert.IsFalse(EquipSubPopupsController.TryEvolvePet(4));
+
+                // Evolves cleanly at 5 stars with 200 Omega
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_28", 200);
+                Assert.IsTrue(EquipSubPopupsController.TryEvolvePet(4));
+                Assert.IsTrue(EquipPanelController.IsPetEvolved(4));
+                Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_28"));
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(keys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void VipBenefit_ClaimVip2_GrantsFullGoldPetFragAndBomb()
+        {
+            string[] keys = { "BoomBa_TotalGemSpent", "BoomBa_VipClaimed_2", "BoomBa_Gold", "BoomBa_PetFrag_5", "BoomBa_BombOwned_28", "BoomBa_ConsumeQty_8" };
+            bool[] had = new bool[keys.Length];
+            int[] old = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_TotalGemSpent", 10000);
+                PlayerPrefs.SetInt("BoomBa_VipClaimed_2", 0);
+                PlayerPrefs.SetInt("BoomBa_Gold", 1000);
+                PlayerPrefs.SetInt("BoomBa_PetFrag_5", 10);
+                PlayerPrefs.SetInt("BoomBa_BombOwned_28", 0);
+                PlayerPrefs.Save();
+
+                Assert.IsTrue(VipBenefitPanelController.TryClaimVipPackage(2, out string summary));
+                Assert.IsFalse(string.IsNullOrEmpty(summary));
+                Assert.AreEqual(151000, PlayerEconomy.Gold); // +150,000 Gold from vip_benefit.txt VIP 2
+                Assert.AreEqual(30, EquipPanelController.GetPetFragments(5)); // +20 Pet 5 fragments
+                Assert.AreEqual(1, PlayerPrefs.GetInt("BoomBa_BombOwned_28", 0)); // Bomb 28 unlocked
+                Assert.IsFalse(VipBenefitPanelController.TryClaimVipPackage(2, out _)); // idempotent
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(keys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
                 PlayerPrefs.Save();
             }
         }

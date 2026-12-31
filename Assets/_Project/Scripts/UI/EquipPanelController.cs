@@ -463,6 +463,20 @@ namespace BoomBa.UI
         public static void SetPetStar(int petId, int star) { PlayerPrefs.SetInt($"BoomBa_PetStar_{petId}", Mathf.Clamp(star, 1, 5)); PlayerPrefs.Save(); }
         public static int GetPetFragments(int petId) => PlayerPrefs.GetInt($"BoomBa_PetFrag_{petId}", IsPetOwned(petId) ? 35 : 20);
         public static void SetPetFragments(int petId, int frag) { PlayerPrefs.SetInt($"BoomBa_PetFrag_{petId}", Mathf.Max(0, frag)); PlayerPrefs.Save(); }
+        public static int GetRequiredFragmentsForNextStar(int currentStar) => (Mathf.Clamp(currentStar, 1, 5) + 1) * 50;
+        public static bool IsPetEvolved(int petId) => PlayerPrefs.GetInt($"BoomBa_PetEvolved_{petId}", 0) == 1;
+        public static void SetPetEvolved(int petId, bool evolved) { PlayerPrefs.SetInt($"BoomBa_PetEvolved_{petId}", evolved ? 1 : 0); PlayerPrefs.Save(); }
+        public static bool TryUpgradePetStar(int petId)
+        {
+            int star = GetPetStar(petId);
+            if (star >= 5) return false;
+            int fragments = GetPetFragments(petId);
+            int required = GetRequiredFragmentsForNextStar(star);
+            if (fragments < required) return false;
+            SetPetFragments(petId, fragments - required);
+            SetPetStar(petId, star + 1);
+            return true;
+        }
 
         public static bool IsSkinOwned(int skinId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_SkinOwned_{skinId}", skinId <= 2 ? 1 : 0) == 1;
         public static void SetSkinOwned(int skinId, bool owned) { PlayerPrefs.SetInt($"BoomBa_SkinOwned_{skinId}", owned ? 1 : 0); PlayerPrefs.Save(); }
@@ -813,9 +827,11 @@ namespace BoomBa.UI
                             if (OnPetStarUpgradeRequested != null) OnPetStarUpgradeRequested.Invoke(petId);
                             else
                             {
-                                SetPetStar(petId, star + 1);
-                                _lobby.RefreshAll();
-                                RefreshView();
+                                if (TryUpgradePetStar(petId))
+                                {
+                                    _lobby.RefreshAll();
+                                    RefreshView();
+                                }
                             }
                         });
                     }

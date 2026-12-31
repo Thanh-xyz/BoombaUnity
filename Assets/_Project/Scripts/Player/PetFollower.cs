@@ -41,7 +41,7 @@ namespace BoomBa.Player
         {
             // Authentic APK pet.txt: evolutionStar = [5] (evolves at 5 stars, NOT level 30)
             int star = PlayerPrefs.GetInt($"BoomBa_PetStar_{basePetId}", 1);
-            if (star < 5) return basePetId;
+            if (star < 5 || PlayerPrefs.GetInt($"BoomBa_PetEvolved_{basePetId}", 0) != 1) return basePetId;
             return basePetId switch
             {
                 3 => 300,   // Mái Mơ tiến hóa (lstFly)

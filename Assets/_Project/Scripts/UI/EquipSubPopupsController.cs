@@ -320,10 +320,10 @@ namespace BoomBa.UI
         private void RefreshUpgradePetView()
         {
             int star = EquipPanelController.GetPetStar(_activePetId);
-            int reqStar = Mathf.Min(5, star + 1);
-            int ownedMega = PlayerPrefs.GetInt("BoomBa_GemMega", 10);
-            int reqMega = star * 2;
-            int bonusPct = reqStar * 15;
+            var petDb = BoomBa.Data.HeroDatabaseLoader.GetPetById(_activePetId);
+            bool hasEvolution = petDb != null && petDb.evolutionAvatar != null && petDb.evolutionAvatar.Length > 0;
+            bool isEvolved = EquipPanelController.IsPetEvolved(_activePetId);
+            bool canEvolve = star >= 5 && hasEvolution && !isEvolved;
 
             Sprite petIcon = null;
             if (equipPanel?.Lobby?.petCatalog != null)
@@ -333,8 +333,7 @@ namespace BoomBa.UI
             }
 
             Sprite evolvedIcon = petIcon;
-            var petDb = BoomBa.Data.HeroDatabaseLoader.GetPetById(_activePetId);
-            if (petDb != null && petDb.evolutionAvatar != null && petDb.evolutionAvatar.Length > 0 && equipPanel?.fullRoster != null)
+            if (hasEvolution && equipPanel?.fullRoster != null)
             {
                 var evoSp = equipPanel.fullRoster.GetPetIcon(petDb.evolutionAvatar[0]);
                 if (evoSp != null) evolvedIcon = evoSp;
@@ -345,11 +344,32 @@ namespace BoomBa.UI
             if (petLv1Border != null && rankBorderSprites != null && rankBorderSprites.Length > 0)
                 petLv1Border.sprite = rankBorderSprites[Mathf.Clamp(star - 1, 0, rankBorderSprites.Length - 1)];
             if (petLv2Border != null && rankBorderSprites != null && rankBorderSprites.Length > 0)
-                petLv2Border.sprite = rankBorderSprites[Mathf.Clamp(reqStar - 1, 0, rankBorderSprites.Length - 1)];
+                petLv2Border.sprite = rankBorderSprites[Mathf.Clamp(star - 1, 0, rankBorderSprites.Length - 1)];
 
-            if (petStarReqTxt != null) petStarReqTxt.text = $"{star} / {reqStar}";
-            if (petMegaReqTxt != null) petMegaReqTxt.text = $"{ownedMega} / {reqMega}";
-            if (petBonusStatTxt != null) petBonusStatTxt.text = $"Tăng thêm +{bonusPct}% máu và tấn công của thú cưng";
+            if (star < 5)
+            {
+                int fragments = EquipPanelController.GetPetFragments(_activePetId);
+                int required = EquipPanelController.GetRequiredFragmentsForNextStar(star);
+                if (petStarReqTxt != null) petStarReqTxt.text = $"Nâng Sao: {fragments} / {required} Mảnh Pet";
+                if (petMegaReqTxt != null) petMegaReqTxt.text = string.Empty;
+                if (petBonusStatTxt != null) petBonusStatTxt.text = $"{star}★ → {star + 1}★";
+                if (petEvolveBtn != null) petEvolveBtn.interactable = fragments >= required;
+            }
+            else if (canEvolve)
+            {
+                int ownedOmega = PlayerPrefs.GetInt("BoomBa_ConsumeQty_28", 0);
+                if (petStarReqTxt != null) petStarReqTxt.text = "Tiến Hóa";
+                if (petMegaReqTxt != null) petMegaReqTxt.text = $"Đá Omega: {ownedOmega} / 200";
+                if (petBonusStatTxt != null) petBonusStatTxt.text = "Tiến hóa thú cưng";
+                if (petEvolveBtn != null) petEvolveBtn.interactable = ownedOmega >= 200;
+            }
+            else
+            {
+                if (petStarReqTxt != null) petStarReqTxt.text = "Đã đạt cấp tối đa";
+                if (petMegaReqTxt != null) petMegaReqTxt.text = string.Empty;
+                if (petBonusStatTxt != null) petBonusStatTxt.text = string.Empty;
+                if (petEvolveBtn != null) petEvolveBtn.interactable = false;
+            }
 
             PlaySpineAnim(effUppetSpine, "Idle", true);
             if (levelUpVfxSpine != null) levelUpVfxSpine.gameObject.SetActive(false);
@@ -358,23 +378,33 @@ namespace BoomBa.UI
         private void OnEvolvePetConfirmed()
         {
             equipPanel?.Lobby?.PlayClick();
-            int star = EquipPanelController.GetPetStar(_activePetId);
-            int ownedMega = PlayerPrefs.GetInt("BoomBa_GemMega", 10);
-            int reqMega = star * 2;
-            if (ownedMega >= reqMega && star < 5)
+            if (EquipPanelController.GetPetStar(_activePetId) < 5)
             {
-                PlayerPrefs.SetInt("BoomBa_GemMega", ownedMega - reqMega);
-                PlayerPrefs.Save();
-                EquipPanelController.SetPetStar(_activePetId, star + 1);
-                RefreshUpgradePetView();
-                if (levelUpVfxSpine != null)
-                {
-                    levelUpVfxSpine.gameObject.SetActive(true);
-                    PlaySpineAnim(levelUpVfxSpine, null, false);
-                }
-                equipPanel?.Lobby?.RefreshAll();
-                equipPanel?.RefreshView();
+                if (!EquipPanelController.TryUpgradePetStar(_activePetId)) return;
             }
+            else if (!TryEvolvePet(_activePetId)) return;
+
+            RefreshUpgradePetView();
+            if (levelUpVfxSpine != null)
+            {
+                levelUpVfxSpine.gameObject.SetActive(true);
+                PlaySpineAnim(levelUpVfxSpine, null, false);
+            }
+            equipPanel?.Lobby?.RefreshAll();
+            equipPanel?.RefreshView();
+        }
+
+        public static bool TryEvolvePet(int petId)
+        {
+            if (EquipPanelController.GetPetStar(petId) < 5 || EquipPanelController.IsPetEvolved(petId)) return false;
+            var petDb = BoomBa.Data.HeroDatabaseLoader.GetPetById(petId);
+            if (petDb == null || petDb.evolutionAvatar == null || petDb.evolutionAvatar.Length == 0) return false;
+            int ownedOmega = PlayerPrefs.GetInt("BoomBa_ConsumeQty_28", 0);
+            if (ownedOmega < 200) return false;
+            PlayerPrefs.SetInt("BoomBa_ConsumeQty_28", ownedOmega - 200);
+            EquipPanelController.SetPetEvolved(petId, true);
+            PlayerPrefs.Save();
+            return true;
         }
 
         private static void PlaySpineAnim(SkeletonGraphic sg, string preferred, bool loop)

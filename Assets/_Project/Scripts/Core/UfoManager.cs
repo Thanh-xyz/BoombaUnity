@@ -116,9 +116,30 @@ namespace BoomBa.Core
 
         public static void AddConsumeItemQty(int itemId, int delta)
         {
-            int next = Mathf.Max(0, GetConsumeItemQty(itemId) + delta);
+            long sum = (long)GetConsumeItemQty(itemId) + delta;
+            int next = (int)Math.Max(0L, Math.Min(int.MaxValue, sum));
             PlayerPrefs.SetInt(KeyConsumeQtyPrefix + itemId, next);
             PlayerPrefs.Save();
+        }
+
+        public static int GetItemQty(int itemId) => GetConsumeItemQty(itemId);
+
+        public static void AddItem(int itemId, int amount)
+        {
+            if (amount <= 0) return;
+            int current = GetConsumeItemQty(itemId);
+            PlayerPrefs.SetInt(KeyConsumeQtyPrefix + itemId, (int)Math.Min(int.MaxValue, (long)current + amount));
+            PlayerPrefs.Save();
+        }
+
+        public static bool TryConsumeItem(int itemId, int amount)
+        {
+            if (amount <= 0) return false;
+            int current = GetConsumeItemQty(itemId);
+            if (current < amount) return false;
+            PlayerPrefs.SetInt(KeyConsumeQtyPrefix + itemId, current - amount);
+            PlayerPrefs.Save();
+            return true;
         }
 
         public static bool TryConsumeItem(int itemId)
