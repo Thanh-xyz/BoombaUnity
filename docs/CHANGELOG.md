@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 4 Verified (`PACK_22+27`, `PACK_30`, `PACK_37+44` P1 Economy & Navigation — **55/55 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 5 Verified (`PACK_43`, `PACK_23+25`, `PACK_71` — **56/56 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_43` (`M4-10` — `SlotMachinePanelController.cs`):** Nạp bảng trả thưởng thật từ `slot_machine.txt` (`EvaluatePayMultiplier`, xử lý đúng key `"unit-win"` & `"pay-table"`, wildcard `-1`, đếm Kim cương ID 10 trên mọi trục: `3×2 → ×500`, `3×10 → ×10`, `2×10 → ×5`, `1×10 → ×2`) — Unit Test #24 bắt trúng và đã sửa lỗi quên replace `"unit-win"` ngay trước khi commit!
+- **`PACK_23 + PACK_25` (`M4-01`, `M6-04`, `M5-14` — `PetFoodPanelController.cs`):** Nâng trần Pet lên `Lv.50` dùng `long` (`ExpPetUpLevelLong`) chống tràn `Int32` ở cấp 47+, thêm phân trang `_fruitPage` (`NextFruitPage`) truy cập đủ 7 quả hợp lệ, bỏ chữ kỹ thuật `(pet.food)` & lời nhắc nút `HỦY` không tồn tại.
+- **`PACK_71` (`M5-01` — `BombManager.cs`, `BlastEffect.cs`):** Thêm `BombManager.ResolveExplosivePrefabId(type)` chuẩn APK `[1, 5, 6, 7, 1, 8]` cho `type 0..5` (sửa Bom 1 `type 5` hiển thị đúng hệ Thủy đặc biệt `8`).
+- **Verified:** Bổ sung Test #24 (`SlotMachine_Paytable_And_BombElement_And_PetFoodLv50`) → **56/56 EditMode Tests PASS (`1.24s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 4 Verified (`db92c36`)
 - **`PACK_22 + PACK_27` (`M4-01`, `M4-14` — `PlayerEconomy.cs`, `GadgetManager.cs`):** Đặt trần cấp chuẩn `config.json` (User 70, Hero 70, Bom 150, Gadget 500 — chặn nâng không trừ vàng khi đạt trần); giải mã đủ quà Điểm danh 7 ngày (`login_7_days.json`: trang phục `4` & `25`, vật phẩm `3 ×20`, nguyên liệu `4 ×20`).
 - **`PACK_30` (`M6-06` — `CraftPanelController.cs`, `GameManager.cs`):** Thêm `CraftPanelController.AddMatQty(tier, delta)` giữ đúng mặc định 9 cho bậc 1 (không còn thắng đầu `+3` biến `9 → 3`).
 - **`PACK_37 + PACK_44` (`M4-02`, `M4-12` — `ClanManager.cs`, `QuickMenuPopupController.cs`):** Thành lập bang yêu cầu chuẩn `Lv.10` & `2,000 Gem` (`config.json`); `QuickMenu` điều hướng chính xác 15 mã chức năng tới đúng tab Trang phục / Pet / Lò tinh luyện / Hoạt động / Sự kiện.

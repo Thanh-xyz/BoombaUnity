@@ -591,6 +591,30 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void SlotMachine_Paytable_And_BombElement_And_PetFoodLv50()
+        {
+            // PACK_43: slot_machine.txt authentic paytable
+            Assert.AreEqual(500, SlotMachinePanelController.EvaluatePayMultiplier(2, 2, 2));
+            Assert.AreEqual(10, SlotMachinePanelController.EvaluatePayMultiplier(10, 10, 10));
+            Assert.AreEqual(5, SlotMachinePanelController.EvaluatePayMultiplier(10, 10, 1));
+            Assert.AreEqual(2, SlotMachinePanelController.EvaluatePayMultiplier(10, 1, 3));
+
+            // PACK_71: Bomb explosion element table [1, 5, 6, 7, 1, 8]
+            Assert.AreEqual(1, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(0));
+            Assert.AreEqual(5, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(1));
+            Assert.AreEqual(6, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(2));
+            Assert.AreEqual(7, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(3));
+            Assert.AreEqual(1, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(4));
+            Assert.AreEqual(8, BoomBa.Bomb.BombManager.ResolveExplosivePrefabId(5));
+
+            // PACK_23: Pet Lv.50 long EXP prevents Int32 overflow at Lv.47+
+            Assert.Greater(PetFoodPanelController.ExpPetUpLevelLong(47), (long)int.MaxValue);
+            PetFoodPanelController.SimulateLevelAfterFeed(50, 0, 50000, out int outLv, out int outExp);
+            Assert.AreEqual(50, outLv);
+            Assert.AreEqual(0, outExp);
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

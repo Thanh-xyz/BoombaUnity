@@ -22,7 +22,7 @@ namespace BoomBa.UI
     {
         private const string KeyFruitQtyPrefix = "BoomBa_FruitQty_";
         private const string KeyPetExpPrefix = "BoomBa_PetExp_";
-        private const int MaxPetLevel = 30;
+        public const int MaxPetLevel = 50;
 
         [Serializable] private class FruitWrapper { public PetFruitEntry[] items; }
 
@@ -50,8 +50,18 @@ namespace BoomBa.UI
         private readonly List<PetFruitEntry> _whitelisted = new List<PetFruitEntry>();
         private readonly Dictionary<int, int> _pendingUsed = new Dictionary<int, int>();
         private int _pendingExp;
+        private int _fruitPage;
 
         public int PendingExp => _pendingExp;
+        public int FruitPage => _fruitPage;
+
+        public void NextFruitPage()
+        {
+            int slots = (fruitButtons != null && fruitButtons.Length > 0) ? fruitButtons.Length : 4;
+            int totalPages = Mathf.Max(1, Mathf.CeilToInt((float)_whitelisted.Count / slots));
+            _fruitPage = (_fruitPage + 1) % totalPages;
+            RefreshView();
+        }
 
         private static void EnsureFruitsLoaded()
         {
@@ -115,13 +125,13 @@ namespace BoomBa.UI
             SimulateLevelAfterFeed(curLv, curExp, _pendingExp, out int simLv, out int simExp);
 
             string pName = petDb != null ? petDb.name : $"Pet {petId}";
-            int req = PlayerEconomy.ExpPetUpLevel(simLv + 1);
+            long req = ExpPetUpLevelLong(simLv + 1);
             if (petInfoText != null)
-                petInfoText.text = $"THÚ CƯNG: {pName}  |  Lv.{curLv} → Lv.{simLv} (Max {MaxPetLevel})  |  EXP: {simExp}/{req}";
+                petInfoText.text = $"THÚ CƯNG: {pName}  |  Lv.{curLv} → Lv.{simLv} (Max {MaxPetLevel})  |  EXP: {simExp:N0}/{req:N0}";
             if (petNameBadgeText != null) petNameBadgeText.text = pName;
             if (petLevelBadgeText != null) petLevelBadgeText.text = simLv.ToString();
-            if (expFillImage != null) expFillImage.fillAmount = Mathf.Clamp01((float)simExp / Mathf.Max(1, req));
-            if (expValueText != null) expValueText.text = _pendingExp > 0 ? $"{simExp}/{req} (+{_pendingExp})" : $"{simExp}/{req}";
+            if (expFillImage != null) expFillImage.fillAmount = Mathf.Clamp01((float)((double)simExp / Math.Max(1L, req)));
+            if (expValueText != null) expValueText.text = _pendingExp > 0 ? $"{simExp:N0}/{req:N0} (+{_pendingExp:N0})" : $"{simExp:N0}/{req:N0}";
             float starMult = 1f + (EquipPanelController.GetPetStar(petId) - 1) * 0.15f;
             if (hpValueText != null) hpValueText.text = Mathf.RoundToInt((petDb != null ? petDb.hp + (simLv - 1) * petDb.sHp : 45) * starMult).ToString();
             if (atkValueText != null) atkValueText.text = Mathf.RoundToInt((petDb != null ? petDb.atk + (simLv - 1) * petDb.sAtk : 55) * starMult).ToString();
@@ -133,39 +143,46 @@ namespace BoomBa.UI
 
             if (fruitButtons != null)
             {
-                for (int i = 0; i < fruitButtons.Length; i++)
+                int slots = fruitButtons.Length;
+                int totalPages = Mathf.Max(1, Mathf.CeilToInt((float)_whitelisted.Count / Mathf.Max(1, slots)));
+                _fruitPage = Mathf.Clamp(_fruitPage, 0, totalPages - 1);
+                int startIdx = _fruitPage * slots;
+                for (int i = 0; i < slots; i++)
                 {
                     if (fruitButtons[i] == null) continue;
-                    bool active = i < _whitelisted.Count;
+                    int listIdx = startIdx + i;
+                    bool active = listIdx < _whitelisted.Count;
                     fruitButtons[i].gameObject.SetActive(active);
                     if (!active) continue;
 
-                    var f = _whitelisted[i];
+                    var f = _whitelisted[listIdx];
                     _pendingUsed.TryGetValue(f.id, out int used);
                     int remaining = Mathf.Max(0, GetFruitQty(f.id) - used);
                     if (fruitLabels != null && i < fruitLabels.Length && fruitLabels[i] != null)
-                        fruitLabels[i].text = $"{f.name.Trim()}\n+{f.exp} EXP\nCòn: {remaining}";
+                        fruitLabels[i].text = $"{f.name.Trim()}\n+{f.exp:N0} EXP\nCòn: {remaining}";
                 }
             }
 
             if (pendingSummaryText != null)
                 pendingSummaryText.text = _pendingExp > 0
-                    ? $"Đang cho ăn: +{_pendingExp:N0} EXP (Nhấn XÁC NHẬN để lưu, HỦY để hoàn trả trái cây)"
-                    : "Chọn trái cây hợp khẩu vị (pet.food) để cho Pet ăn!";
+                    ? $"Đang cho ăn: +{_pendingExp:N0} EXP (Nhấn XÁC NHẬN để lưu, đóng cửa sổ để hủy)"
+                    : "Chọn trái cây yêu thích để cho Pet ăn!";
         }
 
         private int _pendingPetId;
 
         public bool QueueFeedFruitAtSlot(int slotIdx)
         {
-            if (slotIdx < 0 || slotIdx >= _whitelisted.Count) return false;
+            int slots = (fruitButtons != null && fruitButtons.Length > 0) ? fruitButtons.Length : 4;
+            int listIdx = _fruitPage * slots + slotIdx;
+            if (slotIdx < 0 || listIdx < 0 || listIdx >= _whitelisted.Count) return false;
             int petId = GameSessionConfig.SelectedPetId;
             if (_pendingExp > 0 && _pendingPetId != petId)
             {
                 _pendingUsed.Clear();
                 _pendingExp = 0;
             }
-            var f = _whitelisted[slotIdx];
+            var f = _whitelisted[listIdx];
             _pendingUsed.TryGetValue(f.id, out int used);
             if (GetFruitQty(f.id) - used <= 0) return false;
 
@@ -221,17 +238,26 @@ namespace BoomBa.UI
             RefreshView();
         }
 
+        public static long ExpPetUpLevelLong(int nextLvl)
+        {
+            int exp = Mathf.Clamp(nextLvl - 1, 0, 60);
+            double val = 500.0 * Math.Pow(1.4, exp);
+            return val >= long.MaxValue ? long.MaxValue : (long)Math.Round(val);
+        }
+
         public static void SimulateLevelAfterFeed(int startLv, int startExp, int addExp, out int outLv, out int outExp)
         {
             outLv = Mathf.Clamp(startLv, 1, MaxPetLevel);
-            outExp = Mathf.Max(0, startExp + addExp);
-            // Strictly cap level < 30 inside while loop per spec!
-            while (outLv < MaxPetLevel && outExp >= PlayerEconomy.ExpPetUpLevel(outLv + 1))
+            long curExp = Math.Max(0L, (long)startExp + Math.Max(0, addExp));
+            while (outLv < MaxPetLevel)
             {
-                outExp -= PlayerEconomy.ExpPetUpLevel(outLv + 1);
+                long req = ExpPetUpLevelLong(outLv + 1);
+                if (req <= 0 || curExp < req) break;
+                curExp -= req;
                 outLv++;
             }
-            if (outLv >= MaxPetLevel) outExp = 0;
+            if (outLv >= MaxPetLevel) curExp = 0;
+            outExp = (int)Math.Min(int.MaxValue, Math.Max(0L, curExp));
         }
     }
 }

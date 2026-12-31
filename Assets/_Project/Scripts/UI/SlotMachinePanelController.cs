@@ -24,6 +24,15 @@ namespace BoomBa.UI
             "Pika Long", "UFO", "Số 7", "Chanh vàng", "BAR x3", "BAR x2", "BAR", "Pha lê", "Dưa xanh", "Kim cương"
         };
 
+        [Serializable]
+        private class SlotMachineData { public SlotSymbol[] data; public PayEntry[] payTable; }
+        [Serializable]
+        private class SlotSymbol { public int id; public string name; }
+        [Serializable]
+        private class PayEntry { public int[] groups; public int unitWin; }
+        private static readonly Dictionary<int, int> PayMultipliers = new Dictionary<int, int>();
+        private static bool _payTableLoaded;
+
         [Header("UI")]
         public Text jackpotText;
         public Text[] reelTexts; // 3 reels
@@ -56,6 +65,96 @@ namespace BoomBa.UI
         private int _currentBet = MinBet;
         private bool _isSpinning;
         private readonly List<string> _symbols = new List<string>(DefaultSymbols);
+
+        private void Awake()
+        {
+            LoadSlotMachineData();
+        }
+
+        private void LoadSlotMachineData()
+        {
+            try
+            {
+                string path = BoomBaAssetPaths.ResolveAssetPath("Database", "slot_machine.txt");
+                if (!File.Exists(path)) return;
+                SlotMachineData data = JsonUtility.FromJson<SlotMachineData>(File.ReadAllText(path).Replace("\"pay-table\"", "\"payTable\"").Replace("\"unit-win\"", "\"unitWin\""));
+                if (data == null) return;
+                if (data.data != null && data.data.Length > 0)
+                {
+                    var loadedSymbols = new List<string>();
+                    Array.Sort(data.data, (a, b) => a.id.CompareTo(b.id));
+                    foreach (SlotSymbol symbol in data.data)
+                        if (symbol != null && !string.IsNullOrEmpty(symbol.name)) loadedSymbols.Add(symbol.name.Replace("\\n", "\n"));
+                    if (loadedSymbols.Count > 0) { _symbols.Clear(); _symbols.AddRange(loadedSymbols); }
+                }
+                if (!_payTableLoaded && data.payTable != null)
+                    foreach (PayEntry entry in data.payTable)
+                        if (entry != null && entry.groups != null && entry.groups.Length >= 1 && entry.groups.Length <= 3)
+                            PayMultipliers[EncodeGroups(entry.groups)] = Mathf.Max(0, entry.unitWin);
+                _payTableLoaded = true;
+            }
+            catch (IOException) { }
+            catch (ArgumentException) { }
+        }
+
+        private static int EncodeGroups(int[] groups)
+        {
+            int encoded = groups.Length;
+            for (int i = 0; i < groups.Length; i++) encoded = encoded * 11 + groups[i];
+            return encoded;
+        }
+
+        public static int EvaluatePayMultiplier(int s0, int s1, int s2)
+        {
+            if (! _payTableLoaded) LoadStaticPayTable();
+            int[] spins = { s0, s1, s2 };
+            int best = 0;
+            EvaluateWildcards(spins, 0, ref best);
+            return best;
+        }
+
+        private static void LoadStaticPayTable()
+        {
+            _payTableLoaded = true;
+            try
+            {
+                string path = BoomBaAssetPaths.ResolveAssetPath("Database", "slot_machine.txt");
+                if (!File.Exists(path)) return;
+                SlotMachineData data = JsonUtility.FromJson<SlotMachineData>(File.ReadAllText(path).Replace("\"pay-table\"", "\"payTable\"").Replace("\"unit-win\"", "\"unitWin\""));
+                if (data?.payTable == null) return;
+                foreach (PayEntry entry in data.payTable)
+                    if (entry?.groups != null && entry.groups.Length >= 1 && entry.groups.Length <= 3)
+                        PayMultipliers[EncodeGroups(entry.groups)] = Mathf.Max(0, entry.unitWin);
+            }
+            catch (IOException) { }
+            catch (ArgumentException) { }
+        }
+
+        private static void EvaluateWildcards(int[] spins, int index, ref int best)
+        {
+            if (index == spins.Length)
+            {
+                for (int count = 3; count >= 1; count--)
+                {
+                    int id = spins[0];
+                    if (count == 3 && spins[1] == id && spins[2] == id && PayMultipliers.TryGetValue(EncodeGroups(new[] { id, id, id }), out int triple))
+                { best = Math.Max(best, triple); return; }
+                int tenCount = (spins[0] == 10 ? 1 : 0) + (spins[1] == 10 ? 1 : 0) + (spins[2] == 10 ? 1 : 0);
+                if (count == 2 && tenCount >= 2 && PayMultipliers.TryGetValue(EncodeGroups(new[] { 10, 10 }), out int pair))
+                { best = Math.Max(best, pair); return; }
+                if (count == 1 && tenCount >= 1 && PayMultipliers.TryGetValue(EncodeGroups(new[] { 10 }), out int single))
+                { best = Math.Max(best, single); return; }
+                }
+                return;
+            }
+            if (spins[index] != -1) { EvaluateWildcards(spins, index + 1, ref best); return; }
+            for (int id = 1; id <= 10; id++)
+            {
+                spins[index] = id;
+                EvaluateWildcards(spins, index + 1, ref best);
+            }
+            spins[index] = -1;
+        }
 
         public int CurrentBet => _currentBet;
         public bool IsSpinning => _isSpinning;
@@ -183,19 +282,11 @@ namespace BoomBa.UI
                 yield return null;
             }
 
-            // Evaluate win using float counter (avoids RoundToInt == 0 bug)
-            float gemWinFloat = 0f;
-            if (finalIdx[0] == finalIdx[1] && finalIdx[1] == finalIdx[2])
-            {
-                gemWinFloat = (finalIdx[0] == 0) ? JackpotPool : (_currentBet * 5f);
-                if (finalIdx[0] == 0) JackpotPool = 5000;
-            }
-            else if (finalIdx[0] == finalIdx[1] || finalIdx[1] == finalIdx[2] || finalIdx[0] == finalIdx[2])
-            {
-                gemWinFloat = _currentBet * 1.5f;
-            }
-
-            int gemWin = Mathf.CeilToInt(gemWinFloat);
+            int[] payIds = { finalIdx[0] + 1, finalIdx[1] + 1, finalIdx[2] + 1 };
+            int multiplier = EvaluatePayMultiplier(payIds[0], payIds[1], payIds[2]);
+            bool jackpot = payIds[0] == 2 && payIds[1] == 2 && payIds[2] == 2;
+            int gemWin = jackpot ? JackpotPool : _currentBet * multiplier;
+            if (jackpot) JackpotPool = 5000;
             if (winText != null) winText.text = gemWin.ToString("N0");
             if (gemWin > 0)
             {

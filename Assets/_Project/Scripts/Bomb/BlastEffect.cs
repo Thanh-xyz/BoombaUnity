@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BoomBa.Core;
 using BoomBa.Grid;
 using BoomBa.Player;
 using Spine.Unity;
@@ -28,6 +29,8 @@ namespace BoomBa.Bomb
         private Vector3 _targetScale;
         private bool _usingSpine;
         private HashSet<object> _sharedHitSet;
+        private GridManager _dangerGrid;
+        private readonly Vector2Int[] _dangerCell = new Vector2Int[1];
 
         public void Initialize(Vector2Int cell, Sprite sprite, int damage, SkeletonDataAsset spineVfx = null, int atkElement = 0, bool hitMonsters = true, UnitStats immuneUnit = null, int immuneTeamId = -1, float angleZ = 0f, HashSet<object> sharedHitSet = null, bool dealDamage = true)
         {
@@ -97,6 +100,12 @@ namespace BoomBa.Bomb
                 transform.localScale = _targetScale * 0.2f;
             }
 
+            if (_dealDamage && GridManager.Instance != null)
+            {
+                _dangerGrid = GridManager.Instance;
+                _dangerCell[0] = _cell;
+                _dangerGrid.AddDangerCells(_dangerCell);
+            }
             CheckUnitHits();
         }
 
@@ -107,6 +116,10 @@ namespace BoomBa.Bomb
             if (_elapsed <= activeDamageDuration)
             {
                 CheckUnitHits();
+            }
+            else
+            {
+                ReleaseDanger();
             }
 
             if (!_usingSpine)
@@ -145,7 +158,7 @@ namespace BoomBa.Bomb
 
         private void CheckUnitHits()
         {
-            if (!_dealDamage) return;
+            if (!_dealDamage || !GameManager.CanResolveHazards) return;
             var grid = GridManager.Instance;
             if (grid == null) return;
 
@@ -178,5 +191,13 @@ namespace BoomBa.Bomb
                 }
             }
         }
+
+        private void ReleaseDanger()
+        {
+            if (_dangerGrid != null) _dangerGrid.RemoveDangerCells(_dangerCell);
+            _dangerGrid = null;
+        }
+
+        private void OnDestroy() => ReleaseDanger();
     }
 }

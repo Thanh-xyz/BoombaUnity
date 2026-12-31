@@ -49,6 +49,12 @@ namespace BoomBa.Bomb
             return _activeCountByOwner.TryGetValue(owner, out int count) ? count : 0;
         }
 
+        public float GetFuseTime(UnitStats owner)
+        {
+            BombData data = owner != null && owner.equippedBomb != null ? owner.equippedBomb : defaultBombData;
+            return data != null && data.fuseTime > 0.2f ? data.fuseTime : 3f;
+        }
+
         public bool TryPlaceBomb(UnitStats owner, Vector2Int cell)
         {
             return TryPlaceBombInternal(owner, cell, ignoreMaxBombsCap: false);
@@ -62,7 +68,7 @@ namespace BoomBa.Bomb
 
         private bool TryPlaceBombInternal(UnitStats owner, Vector2Int cell, bool ignoreMaxBombsCap)
         {
-            if (owner == null || !owner.IsAlive || bombPrefab == null) return false;
+            if (owner == null || !owner.IsAlive || bombPrefab == null || !GameManager.CanRunGameplay) return false;
             var grid = GridManager.Instance;
             if (grid == null || !grid.IsInBounds(cell)) return false;
             if (!grid.IsWalkable(cell, ignoreBombs: true)) return false;
@@ -115,12 +121,38 @@ namespace BoomBa.Bomb
             }
         }
 
-        private SkeletonDataAsset PickExplosionVfx(int atkElement)
+        public static int ResolveExplosivePrefabId(int bombType)
         {
-            if (atkElement >= 1 && elementExplosionVfx != null && elementExplosionVfx.Length > 0)
+            switch (bombType)
             {
-                int idx = (atkElement - 1) % elementExplosionVfx.Length;
-                if (elementExplosionVfx[idx] != null) return elementExplosionVfx[idx];
+                case 0: return 1; // Classic / Water
+                case 1: return 5; // Metal
+                case 2: return 6; // Wood
+                case 3: return 7; // Earth
+                case 4: return 1; // Classic / Water
+                case 5: return 8; // Special Water
+                default: return 1;
+            }
+        }
+
+        private SkeletonDataAsset PickExplosionVfx(int bombType)
+        {
+            if (elementExplosionVfx != null && elementExplosionVfx.Length > 0)
+            {
+                int prefabId = ResolveExplosivePrefabId(bombType);
+                // Existing inspector/setup order is [Water, Metal, Wood, Earth].
+                // New five-entry arrays may append the special Water prefab (ID 8).
+                int idx;
+                switch (prefabId)
+                {
+                    case 5: idx = 1; break;
+                    case 6: idx = 2; break;
+                    case 7: idx = 3; break;
+                    case 8: idx = elementExplosionVfx.Length > 4 ? 4 : 0; break;
+                    default: idx = 0; break;
+                }
+                if (idx < elementExplosionVfx.Length && elementExplosionVfx[idx] != null)
+                    return elementExplosionVfx[idx];
             }
             if (defaultExplosionVfx != null) return defaultExplosionVfx;
             if (elementExplosionVfx != null && elementExplosionVfx.Length > 0)
