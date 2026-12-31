@@ -120,10 +120,14 @@ namespace BoomBa.UI
             switch (funcId)
             {
                 case 1:
-                case 2:
-                case 4:
-                case 5:
-                    _lobby.OpenCampaignPanel();
+                case 2: // Săn vàng
+                    OpenActivityHub(1);
+                    break;
+                case 4: // Thám hiểm
+                    OpenActivityHub(0);
+                    break;
+                case 5: // Đảo Tinh Thạch
+                    OpenActivityHub(2);
                     break;
                 case 3:
                     if (_lobby.firstRechargePanel != null) _lobby.OpenFirstRechargePanel();
@@ -139,12 +143,21 @@ namespace BoomBa.UI
                     _lobby.OpenLuckySpinPanel();
                     break;
                 case 9:
-                case 11:
-                case 14:
                     _lobby.OpenEquipPanel();
+                    if (_lobby.equipPanel != null)
+                        _lobby.equipPanel.SwitchTab(EquipPanelController.EquipTab.Skin);
                     break;
                 case 10:
-                    _lobby.OpenPetFoodPanel();
+                case 11:
+                    _lobby.OpenEquipPanel();
+                    if (_lobby.equipPanel != null)
+                        _lobby.equipPanel.SwitchTab(EquipPanelController.EquipTab.Pet);
+                    break;
+                case 14:
+                    _lobby.OpenUpgradePanel();
+                    break;
+                case 16: // Sự kiện
+                    _lobby.OpenEventPanel();
                     break;
                 case 12:
                 case 13:
@@ -158,6 +171,29 @@ namespace BoomBa.UI
                     _lobby.CloseAllSubPanels();
                     break;
             }
+        }
+
+        private void OpenActivityHub(int activityType)
+        {
+            var activities = FindFirstObjectByType<ExplorationActivitiesController>(FindObjectsInactive.Include);
+            if (activities == null)
+            {
+                _lobby.OpenCampaignPanel();
+                return;
+            }
+
+            _lobby.CloseAllSubPanels();
+            if (activityType == 1 && activities.popupHunting != null)
+            {
+                activities.OpenHunting();
+                return;
+            }
+            if (activityType == 2 && activities.popupMaterialAction != null)
+            {
+                activities.OpenMaterialAction();
+                return;
+            }
+            activities.OpenActivityHub();
         }
 
         private Text CreateText(string name, Transform parent, string txt, Vector2 pos, Vector2 size, int fontSize, Color col, TextAnchor align)

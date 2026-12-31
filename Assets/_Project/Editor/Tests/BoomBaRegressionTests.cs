@@ -543,6 +543,54 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void EconomyCaps_And_MaterialDefault_And_ClanRequirements()
+        {
+            string[] intKeys = { "BoomBa_Gold", "BoomBa_Gem", "BoomBa_UserLevel", "BoomBa_BombLv_1", "BoomBa_HeroLv_1", "BoomBa_MatQty_1", "BoomBa_Clan_Has" };
+            bool[] had = new bool[intKeys.Length];
+            int[] old = new int[intKeys.Length];
+            for (int i = 0; i < intKeys.Length; i++) { had[i] = PlayerPrefs.HasKey(intKeys[i]); old[i] = PlayerPrefs.GetInt(intKeys[i], 0); }
+            try
+            {
+                // PACK_22: Caps at Hero 70 & Bomb 150 must reject without spending Gold
+                PlayerPrefs.SetInt("BoomBa_Gold", 5_000_000);
+                PlayerPrefs.SetInt("BoomBa_HeroLv_1", PlayerEconomy.MaxHeroLevel);
+                PlayerPrefs.SetInt("BoomBa_BombLv_1", PlayerEconomy.MaxBombLevel);
+                PlayerPrefs.Save();
+                Assert.IsFalse(PlayerEconomy.TryUpgradeHero(1, out _, out _));
+                Assert.IsFalse(PlayerEconomy.TryUpgradeBomb(1, out _, out _));
+                Assert.AreEqual(5_000_000, PlayerEconomy.Gold);
+
+                // PACK_30: MatQty_1 uninitialized starts at 9, +3 must be 12 (never 3!)
+                PlayerPrefs.DeleteKey("BoomBa_MatQty_1");
+                CraftPanelController.AddMatQty(1, 3);
+                Assert.AreEqual(12, CraftPanelController.GetMatQty(1));
+
+                // PACK_37: Clan creation requires Lv.10 and 2,000 Gem
+                PlayerPrefs.SetInt("BoomBa_Clan_Has", 0);
+                PlayerPrefs.SetInt("BoomBa_UserLevel", 9);
+                PlayerPrefs.SetInt("BoomBa_Gem", 2500);
+                PlayerPrefs.Save();
+                Assert.IsFalse(ClanManager.TryCreateClan("TestClan", "Slogan", 0, out _));
+                Assert.AreEqual(2500, PlayerEconomy.Gem);
+
+                PlayerPrefs.SetInt("BoomBa_UserLevel", 10);
+                PlayerPrefs.SetInt("BoomBa_Gem", 1999);
+                PlayerPrefs.Save();
+                Assert.IsFalse(ClanManager.TryCreateClan("TestClan", "Slogan", 0, out _));
+                Assert.AreEqual(1999, PlayerEconomy.Gem);
+            }
+            finally
+            {
+                for (int i = 0; i < intKeys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(intKeys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(intKeys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

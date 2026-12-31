@@ -32,6 +32,7 @@ namespace BoomBa.Core
     {
         private const string KeySlotPrefix = "BoomBa_GadgetSlot_";
         private const string KeyLvPrefix = "BoomBa_GadgetLv_";
+        public const int MaxGadgetLevel = 500;
 
         [Serializable] private class GadgetWrapper { public GadgetDbEntry[] items; }
         [Serializable] private class UnlockWrapper { public UnlockGadgetEntry[] items; }
@@ -153,6 +154,12 @@ namespace BoomBa.Core
         public static bool TryUpgradeGadget(int gadgetId, out int newLevel, out int cost)
         {
             int cur = GetGadgetLevel(gadgetId);
+            if (cur >= MaxGadgetLevel)
+            {
+                newLevel = cur;
+                cost = 0;
+                return false;
+            }
             newLevel = cur + 1;
             cost = GetUpgradeCost(gadgetId);
             if (!PlayerEconomy.TrySpendGold(cost)) { newLevel = cur; return false; }

@@ -39,6 +39,9 @@ namespace BoomBa.Core
         private const string KeyStamina = "BoomBa_Stamina";
         private const string KeyStaminaLastRegenUtc = "BoomBa_StaminaLastRegenUtc";
         private const string KeySweepTickets = "BoomBa_SweepTickets";
+        public const int MaxUserLevel = 70;
+        public const int MaxBombLevel = 150;
+        public const int MaxHeroLevel = 70;
         public const int MaxStamina = 30;
         public const int StaminaRegenIntervalSeconds = 900;
 
@@ -69,10 +72,15 @@ namespace BoomBa.Core
             int lv = Mathf.Max(1, PlayerPrefs.GetInt(KeyUserLevel, 1));
             int exp = Mathf.Max(0, PlayerPrefs.GetInt(KeyUserExp, 0));
             bool changed = false;
-            while (exp >= ExpUserUpLevel(lv))
+            while (lv < MaxUserLevel && exp >= ExpUserUpLevel(lv))
             {
                 exp -= ExpUserUpLevel(lv);
                 lv++;
+                changed = true;
+            }
+            if (lv > MaxUserLevel)
+            {
+                lv = MaxUserLevel;
                 changed = true;
             }
             if (changed)
@@ -214,7 +222,7 @@ namespace BoomBa.Core
             long exp = (long)UserExp + amount;
             int lv = UserLevel;
             bool leveledUp = false;
-            while (lv < 99 && exp >= ExpUserUpLevel(lv))
+            while (lv < MaxUserLevel && exp >= ExpUserUpLevel(lv))
             {
                 exp -= ExpUserUpLevel(lv);
                 lv++;
@@ -228,6 +236,12 @@ namespace BoomBa.Core
         public static bool TryUpgradeHero(int heroId, out int newLevel, out int cost)
         {
             int cur = GetHeroLevel(heroId);
+            if (cur >= MaxHeroLevel)
+            {
+                newLevel = cur;
+                cost = 0;
+                return false;
+            }
             newLevel = cur + 1;
             cost = GetHeroUpgradeCost(newLevel);
             if (!TrySpendGold(cost)) { newLevel = cur; return false; }
@@ -355,6 +369,12 @@ namespace BoomBa.Core
         public static bool TryUpgradeBomb(int bombId, out int newLevel, out int cost)
         {
             int cur = GetBombLevel(bombId);
+            if (cur >= MaxBombLevel)
+            {
+                newLevel = cur;
+                cost = 0;
+                return false;
+            }
             newLevel = cur + 1;
             cost = GetBombUpgradeCost(newLevel);
             if (!TrySpendGold(cost)) { newLevel = cur; return false; }
@@ -426,15 +446,53 @@ namespace BoomBa.Core
 
             var entry = _dailyRewards[dayIndex];
             desc = entry.desc;
-            if (entry.bonus != null && entry.bonus.Length >= 2 && entry.bonus[0] == 1)
-                goldReward = entry.bonus[1];
-            else
+            int[] bonus = entry.bonus;
+            if (bonus == null)
+            {
                 goldReward = 50000;
+                AddGold(goldReward);
+            }
+            else
+            {
+                int i = 0;
+                while (i < bonus.Length)
+                {
+                    int type = bonus[i++];
+                    if (type == 1 || type == 2)
+                    {
+                        if (i >= bonus.Length) break;
+                        int amount = Mathf.Max(0, bonus[i++]);
+                        if (type == 1)
+                        {
+                            goldReward += amount;
+                            AddGold(amount);
+                        }
+                        else
+                        {
+                            gemReward += amount;
+                            AddGem(amount);
+                        }
+                        continue;
+                    }
 
-            if (dayIndex >= 3) gemReward = 50;
-
-            AddGold(goldReward);
-            if (gemReward > 0) AddGem(gemReward);
+                    if (type != 3 && type != 4 && type != 7 && type != 8 && type != 9 && type != 10)
+                        break;
+                    if (i + 1 >= bonus.Length) break;
+                    int id = bonus[i++];
+                    int qty = Mathf.Max(0, bonus[i++]);
+                    if (type == 4)
+                    {
+                        if (id > 0) PlayerPrefs.SetInt("BoomBa_SkinOwned_" + id, 1);
+                    }
+                    else if (type == 3 || type == 8)
+                    {
+                        string prefix = type == 3 ? "BoomBa_ConsumeQty_" : "BoomBa_MatQty_";
+                        string key = prefix + id;
+                        long total = (long)PlayerPrefs.GetInt(key, 0) + qty;
+                        PlayerPrefs.SetInt(key, (int)Math.Min(int.MaxValue, total));
+                    }
+                }
+            }
 
             PlayerPrefs.SetInt(KeyDailyClaimed, DailyClaimedCount + 1);
             PlayerPrefs.SetString(KeyLastDailyDate, DateTime.Now.ToString("yyyy-MM-dd"));

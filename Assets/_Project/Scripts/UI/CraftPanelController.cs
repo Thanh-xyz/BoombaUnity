@@ -58,6 +58,13 @@ namespace BoomBa.UI
         public static int GetMatQty(int tier) => PlayerPrefs.GetInt(KeyMatPrefix + tier, tier == 1 ? 9 : 0);
         private static void SetMatQty(int tier, int qty) { PlayerPrefs.SetInt(KeyMatPrefix + tier, Mathf.Max(0, qty)); PlayerPrefs.Save(); }
 
+        public static void AddMatQty(int tier, int delta)
+        {
+            long sum = (long)GetMatQty(tier) + delta;
+            int next = sum > int.MaxValue ? int.MaxValue : sum < int.MinValue ? int.MinValue : (int)sum;
+            SetMatQty(tier, next);
+        }
+
         public void Initialize(LobbySceneController lobby)
         {
             _lobby = lobby;

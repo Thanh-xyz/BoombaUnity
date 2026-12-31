@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 3 Verified (`PACK_14`, `PACK_15`, `PACK_16 + PACK_20` P1 Battle Mechanics — **54/54 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 4 Verified (`PACK_22+27`, `PACK_30`, `PACK_37+44` P1 Economy & Navigation — **55/55 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_22 + PACK_27` (`M4-01`, `M4-14` — `PlayerEconomy.cs`, `GadgetManager.cs`):** Đặt trần cấp chuẩn `config.json` (User 70, Hero 70, Bom 150, Gadget 500 — chặn nâng không trừ vàng khi đạt trần); giải mã đủ quà Điểm danh 7 ngày (`login_7_days.json`: trang phục `4` & `25`, vật phẩm `3 ×20`, nguyên liệu `4 ×20`).
+- **`PACK_30` (`M6-06` — `CraftPanelController.cs`, `GameManager.cs`):** Thêm `CraftPanelController.AddMatQty(tier, delta)` giữ đúng mặc định 9 cho bậc 1 (không còn thắng đầu `+3` biến `9 → 3`).
+- **`PACK_37 + PACK_44` (`M4-02`, `M4-12` — `ClanManager.cs`, `QuickMenuPopupController.cs`):** Thành lập bang yêu cầu chuẩn `Lv.10` & `2,000 Gem` (`config.json`); `QuickMenu` điều hướng chính xác 15 mã chức năng tới đúng tab Trang phục / Pet / Lò tinh luyện / Hoạt động / Sự kiện.
+- **Verified:** Bổ sung Test #23 (`EconomyCaps_And_MaterialDefault_And_ClanRequirements`) → **55/55 EditMode Tests PASS (`1.36s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 3 Verified (`16c960f`)
 - **`PACK_14` (`M1-01` — `GridManager.cs`, `GameManager.cs`):** Lưu `GridManager.CurrentMapTime` từ `map.time` JSON; thêm `GameManager.ResolveMatchDuration(mapTime, campStage, mode)` ưu tiên `map.time > 0` (`60s` cho `map_3002..3004`), Boss Thế Giới `60s`, Zombie `120s`, mặc định `180s` và đồng bộ `TotalDuration` (mẫu số tính sao) + `TimeRemaining`.
 - **`PACK_15` (`M1-02` — `SettingsPopupController.cs`, `VirtualJoystick.cs`):** Mặc định `JoyStick3 = 1` chuẩn APK, hỗ trợ xoay/chọn đủ 4 chế độ `0..3` (D-Pad, Joy Move động nửa trái màn hình, Joy Fix 1, Joy Fix 2).
 - **`PACK_16 + PACK_20` (`M1-08`, `M1-13` — `PlayerController.cs`):** Khóa phím debug `F1–F7` / `Shift+1–6` trong `#if UNITY_EDITOR && BOOMBA_DEBUG_HOTKEYS` (không thể reset HP/hồi chiêu trong trận thường); băng chuyền không đẩy người chơi khi ô có bom và không cộng lực ngang khi đi vuông góc.

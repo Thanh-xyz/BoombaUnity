@@ -501,9 +501,7 @@ namespace BoomBa.Core
                 if (result == MatchState.Win)
                 {
                     int tier = Mathf.Clamp((actLv + 1) / 2, 1, 3);
-                    string matKey = $"BoomBa_MatQty_{tier}";
-                    PlayerPrefs.SetInt(matKey, PlayerPrefs.GetInt(matKey, 0) + 3);
-                    PlayerPrefs.Save();
+                    BoomBa.UI.CraftPanelController.AddMatQty(tier, 3);
                 }
             }
             else if ((campStage >= 1 && campStage <= 70) || (campStage >= 1001 && campStage <= 1070))

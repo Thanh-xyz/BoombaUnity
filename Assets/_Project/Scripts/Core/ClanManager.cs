@@ -49,7 +49,8 @@ namespace BoomBa.Core
 
     public static class ClanManager
     {
-        public const int CostGemCreateClan = 500;
+        public const int CreateClanCostGem = 2000;
+        public const int CreateClanMinLevel = 10;
         public const int MaxClanLevel = 40;
         public const int TotalWarGates = 11;
 
@@ -209,13 +210,18 @@ namespace BoomBa.Core
         {
             error = "";
             if (HasClan) { error = "Bạn đã ở trong một Bang hội!"; return false; }
+            if (PlayerEconomy.UserLevel < CreateClanMinLevel)
+            {
+                error = "Cần đạt cấp 10 để thành lập Bang hội!";
+                return false;
+            }
             string cleanName = (name ?? "").Trim();
             string cleanSlogan = (slogan ?? "").Trim();
             if (cleanName.Length < 2) { error = "Tên Bang phải có ít nhất 2 ký tự!"; return false; }
             if (string.IsNullOrEmpty(cleanSlogan)) { error = "Vui lòng nhập khẩu hiệu Bang!"; return false; }
-            if (!PlayerEconomy.TrySpendGem(CostGemCreateClan))
+            if (!PlayerEconomy.TrySpendGem(CreateClanCostGem))
             {
-                error = $"Cần {CostGemCreateClan} Kim cương để thành lập Bang!";
+                error = $"Cần {CreateClanCostGem:N0} Kim cương để thành lập Bang!";
                 return false;
             }
 
