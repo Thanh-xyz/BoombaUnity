@@ -813,6 +813,33 @@ namespace BoomBa.Player
                     FloatingText.Spawn(transform.position, "Khiên!", Color.cyan);
                     break;
 
+                case PowerUpType.VioletMonster:
+                    ApplyChaotic(5f);
+                    AudioManager.Instance?.PlayAlert();
+                    FloatingText.Spawn(transform.position, "Yểm bùa (Đảo phím)!", new Color(0.82f, 0.42f, 1f, 1f));
+                    break;
+
+                case PowerUpType.BlueMonster:
+                    ApplyAutoBomb(5f);
+                    AudioManager.Instance?.PlayAlert();
+                    FloatingText.Spawn(transform.position, "Yểm bùa (Tự đặt bom)!", new Color(0.35f, 0.72f, 1f, 1f));
+                    break;
+
+                case PowerUpType.RedMonster:
+                    if (_savedSpeedBeforeInvis >= 0f) _savedSpeedBeforeInvis = MaxSpeedUnits;
+                    MoveSpeed = MaxSpeedUnits;
+                    CanPushBomb = true;
+                    AudioManager.Instance?.PlayPowerUp();
+                    FloatingText.Spawn(transform.position, "Spd Max + Đá bom!", new Color(1f, 0.42f, 0.25f, 1f));
+                    break;
+
+                case PowerUpType.ResetSkill:
+                    GetComponent<HeroSkillController>()?.ResetCooldown();
+                    GetComponent<PetSkillController>()?.ResetCooldown();
+                    AudioManager.Instance?.PlayPowerUp();
+                    FloatingText.Spawn(transform.position, "Hồi chiêu!", new Color(0.45f, 1f, 0.55f, 1f));
+                    break;
+
                 case PowerUpType.PushBomb:
                     CanPushBomb = true;
                     AudioManager.Instance?.PlayItemCollect();

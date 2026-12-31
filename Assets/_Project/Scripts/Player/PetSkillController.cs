@@ -43,6 +43,7 @@ namespace BoomBa.Player
 
         public PetData CurrentPet => _currentPet;
         public float CooldownRemaining => _cooldownRemaining;
+        public void ResetCooldown() => _cooldownRemaining = 0f;
 
         public const float BuffaloSlowDuration = 2.0f;
         public const int BuffaloSlowRadius = 3;

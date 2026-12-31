@@ -807,12 +807,77 @@ namespace BoomBa.Grid
             return true;
         }
 
+        public const float ApkStandardBrickDropChance = 0.30f;
+        private List<PowerUpData> _runtimePowerUpPool;
+
+        private List<PowerUpData> GetWeightedPowerUpPool()
+        {
+            if (_runtimePowerUpPool != null) return _runtimePowerUpPool;
+            _runtimePowerUpPool = new List<PowerUpData>();
+            var existingTypes = new HashSet<PowerUpType>();
+            if (powerUpTable != null)
+            {
+                for (int i = 0; i < powerUpTable.Length; i++)
+                {
+                    var p = powerUpTable[i];
+                    if (p == null || PowerUpData.GetApkDropWeight(p.type) <= 0f) continue;
+                    _runtimePowerUpPool.Add(p);
+                    existingTypes.Add(p.type);
+                }
+            }
+
+            // Ensure authentic APK Item_10, Item_11, Item_12, Item_41 exist in the brick drop pool
+            AddRuntimeApkPowerUpIfMissing(existingTypes, PowerUpType.VioletMonster, "Yểm bùa (Đảo phím)", "BattleItems/Item_10");
+            AddRuntimeApkPowerUpIfMissing(existingTypes, PowerUpType.BlueMonster, "Yểm bùa (Tự đặt bom)", "BattleItems/Item_11");
+            AddRuntimeApkPowerUpIfMissing(existingTypes, PowerUpType.RedMonster, "Spd Max + Đá bom", "BattleItems/Item_12");
+            AddRuntimeApkPowerUpIfMissing(existingTypes, PowerUpType.ResetSkill, "Hồi chiêu", "BattleItems/Item_41");
+            return _runtimePowerUpPool;
+        }
+
+        private void AddRuntimeApkPowerUpIfMissing(HashSet<PowerUpType> existingTypes, PowerUpType type, string displayName, string spriteResPath)
+        {
+            if (existingTypes.Contains(type)) return;
+            var data = ScriptableObject.CreateInstance<PowerUpData>();
+            data.type = type;
+            data.displayName = displayName;
+            data.amount = 1f;
+            data.iconSprite = Resources.Load<Sprite>(spriteResPath);
+            _runtimePowerUpPool.Add(data);
+            existingTypes.Add(type);
+        }
+
+        public static PowerUpData RollWeightedPowerUp(IList<PowerUpData> pool, float roll01)
+        {
+            if (pool == null || pool.Count == 0) return null;
+            float totalWeight = 0f;
+            for (int i = 0; i < pool.Count; i++)
+                if (pool[i] != null) totalWeight += Mathf.Max(0f, PowerUpData.GetApkDropWeight(pool[i].type));
+            if (totalWeight <= 0f) return null;
+
+            float cursor = Mathf.Clamp01(roll01) * totalWeight;
+            float acc = 0f;
+            PowerUpData lastValid = null;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                if (pool[i] == null) continue;
+                float w = Mathf.Max(0f, PowerUpData.GetApkDropWeight(pool[i].type));
+                if (w <= 0f) continue;
+                lastValid = pool[i];
+                acc += w;
+                if (cursor <= acc) return pool[i];
+            }
+            return lastValid;
+        }
+
         private void TrySpawnPowerUp(Vector2Int cell)
         {
-            if (powerUpPrefab == null || powerUpTable == null || powerUpTable.Length == 0) return;
-            if (Random.value > powerUpDropChance) return;
+            if (powerUpPrefab == null) return;
+            // Authentic BoomBa brick drop rate ~30% (clamps overly generous 0.42 scene default)
+            float dropChance = Mathf.Min(powerUpDropChance, ApkStandardBrickDropChance);
+            if (Random.value > dropChance) return;
 
-            PowerUpData chosen = powerUpTable[Random.Range(0, powerUpTable.Length)];
+            var pool = GetWeightedPowerUpPool();
+            PowerUpData chosen = RollWeightedPowerUp(pool, Random.value);
             if (chosen == null) return;
 
             var pickup = Instantiate(powerUpPrefab, GridToWorld(cell), Quaternion.identity);

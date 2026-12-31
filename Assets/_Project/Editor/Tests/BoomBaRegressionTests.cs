@@ -1426,6 +1426,55 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void BattleItemDropWeights_And_ApkSpecialItems()
+        {
+            // Core items (+1 Bomb/Fire/Speed) dominate drop table (>=60%); Heal is excluded from brick drops
+            float coreWeight = PowerUpData.GetApkDropWeight(PowerUpType.ExtraBomb)
+                + PowerUpData.GetApkDropWeight(PowerUpType.ExtraFire)
+                + PowerUpData.GetApkDropWeight(PowerUpType.ExtraSpeed);
+            float rareMaxWeight = PowerUpData.GetApkDropWeight(PowerUpType.MaxPower)
+                + PowerUpData.GetApkDropWeight(PowerUpType.MaxSpeed)
+                + PowerUpData.GetApkDropWeight(PowerUpType.MaxBomb)
+                + PowerUpData.GetApkDropWeight(PowerUpType.RedMonster)
+                + PowerUpData.GetApkDropWeight(PowerUpType.Superman);
+            Assert.GreaterOrEqual(coreWeight, 60f);
+            Assert.LessOrEqual(rareMaxWeight, 12f);
+            Assert.AreEqual(0f, PowerUpData.GetApkDropWeight(PowerUpType.Heal));
+
+            // ApplyPowerUp handles APK Item_10 (Violet), Item_11 (Blue), Item_12 (Red), Item_41 (ResetSkill)
+            var go = new GameObject("ApkItemsTest");
+            try
+            {
+                var stats = go.AddComponent<UnitStats>();
+                stats.InitFromData();
+
+                var violet = ScriptableObject.CreateInstance<PowerUpData>();
+                violet.type = PowerUpType.VioletMonster;
+                stats.ApplyPowerUp(violet);
+                Assert.IsTrue(stats.IsChaotic);
+
+                var blue = ScriptableObject.CreateInstance<PowerUpData>();
+                blue.type = PowerUpType.BlueMonster;
+                stats.ApplyPowerUp(blue);
+                Assert.IsTrue(stats.IsAutoBomb);
+
+                var red = ScriptableObject.CreateInstance<PowerUpData>();
+                red.type = PowerUpType.RedMonster;
+                stats.ApplyPowerUp(red);
+                Assert.IsTrue(stats.CanPushBomb);
+                Assert.AreEqual(stats.MaxSpeedUnits, stats.MoveSpeed, 0.01f);
+
+                Object.DestroyImmediate(violet);
+                Object.DestroyImmediate(blue);
+                Object.DestroyImmediate(red);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
