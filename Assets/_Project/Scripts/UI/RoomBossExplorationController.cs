@@ -319,7 +319,7 @@ namespace BoomBa.UI
                 btn.onClick.AddListener(() =>
                 {
                     lobby?.PlayClick();
-                    ShowToolTopBoss($"Quái #{capId} — Hệ {capElem}");
+                    ShowToolTopBoss($"Quái #{capId} — Hệ {capElem}\nTương khắc: Kim › Mộc › Thổ › Thủy › Hỏa › Kim (+25% sát thương)");
                     OnElementTableRequested?.Invoke();
                 });
             }

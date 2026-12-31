@@ -368,6 +368,61 @@ namespace BoomBa.UI
                     }
                 }
             }
+
+            // PACK_68: Room UFO preview via UfoManager.ResolveRoomPreviewUfoId() (hidden when 0)
+            if (parent != null)
+            {
+                var ufoTf = parent.Find("PlayerUfoSpine");
+                int activeUfoId = UfoManager.ResolveRoomPreviewUfoId();
+                if (activeUfoId <= 0)
+                {
+                    if (ufoTf != null) ufoTf.gameObject.SetActive(false);
+                }
+                else
+                {
+                    var ufoCtrl = FindFirstObjectByType<UfoAndChooseEquipController>(FindObjectsInactive.Include);
+                    SkeletonDataAsset ufoAsset = (ufoCtrl != null && ufoCtrl.ufoSkeletons != null && activeUfoId >= 1 && activeUfoId <= ufoCtrl.ufoSkeletons.Length)
+                        ? ufoCtrl.ufoSkeletons[activeUfoId - 1]
+                        : null;
+                    if (ufoAsset != null)
+                    {
+                        SkeletonGraphic ufoGraphic;
+                        if (ufoTf == null)
+                        {
+                            var uGo = new GameObject("PlayerUfoSpine");
+                            uGo.transform.SetParent(parent, false);
+                            var rt = uGo.AddComponent<RectTransform>();
+                            rt.anchoredPosition = heroPos + new Vector2(0f, 118f);
+                            rt.sizeDelta = new Vector2(150f, 150f);
+                            rt.localScale = new Vector3(0.6f, 0.6f, 1f);
+                            ufoGraphic = uGo.AddComponent<SkeletonGraphic>();
+                            ufoGraphic.raycastTarget = false;
+                        }
+                        else
+                        {
+                            ufoGraphic = ufoTf.GetComponent<SkeletonGraphic>();
+                        }
+                        if (ufoGraphic != null)
+                        {
+                            ufoGraphic.gameObject.SetActive(true);
+                            ufoGraphic.startingAnimation = null;
+                            ufoGraphic.skeletonDataAsset = ufoAsset;
+                            if (spineUiMaterial != null) ufoGraphic.material = spineUiMaterial;
+                            ufoGraphic.Initialize(true);
+                            if (ufoGraphic.AnimationState != null && ufoGraphic.SkeletonData != null)
+                            {
+                                string anim = ufoGraphic.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
+                                    (ufoGraphic.SkeletonData.Animations.Count > 0 ? ufoGraphic.SkeletonData.Animations.Items[0].Name : "");
+                                if (!string.IsNullOrEmpty(anim)) ufoGraphic.AnimationState.SetAnimation(0, anim, true);
+                            }
+                        }
+                    }
+                    else if (ufoTf != null)
+                    {
+                        ufoTf.gameObject.SetActive(false);
+                    }
+                }
+            }
         }
 
         private static void HighlightBtn(Button btn, bool active)

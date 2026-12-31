@@ -193,6 +193,8 @@ namespace BoomBa.UI
                 friendsButton.onClick.AddListener(OpenFriendsPanel);
             if (profileAvatarButton != null)
                 profileAvatarButton.onClick.AddListener(OpenMyProfile);
+
+            EnsureLevelModeLobbyButton();
             if (eventButton != null)
                 eventButton.onClick.AddListener(OpenEventPanel);
             if (firstRechargeButton != null)
@@ -391,6 +393,7 @@ namespace BoomBa.UI
             if (eventPanel != null) eventPanel.gameObject.SetActive(false);
             if (firstRechargePanel != null) firstRechargePanel.gameObject.SetActive(false);
             if (quickMenuPanel != null) quickMenuPanel.gameObject.SetActive(false);
+            if (_levelModePanel != null) _levelModePanel.gameObject.SetActive(false);
             if (extraMenuDrawer != null) extraMenuDrawer.SetActive(false);
             var actCtrl = FindFirstObjectByType<ExplorationActivitiesController>(FindObjectsInactive.Include);
             if (actCtrl != null)
@@ -642,6 +645,60 @@ namespace BoomBa.UI
                 gadgetPanel.gameObject.SetActive(true);
                 gadgetPanel.RefreshView();
             }
+        }
+
+        private LevelModePanelController _levelModePanel;
+
+        private void EnsureLevelModeLobbyButton()
+        {
+            if (campaignButton == null) return;
+            var parent = campaignButton.transform.parent;
+            if (parent == null || parent.Find("Button_LevelMode100") != null) return;
+
+            var btnGo = new GameObject("Button_LevelMode100");
+            btnGo.transform.SetParent(parent, false);
+            var rt = btnGo.AddComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(18f, -152f);
+            rt.sizeDelta = new Vector2(128f, 44f);
+            var img = btnGo.AddComponent<Image>();
+            img.color = new Color(0.16f, 0.56f, 0.36f, 0.96f);
+            var btn = btnGo.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(OpenLevelModePanel);
+
+            var tGo = new GameObject("Label");
+            tGo.transform.SetParent(btnGo.transform, false);
+            var trt = tGo.AddComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+            var txt = tGo.AddComponent<Text>();
+            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            txt.fontSize = 16;
+            txt.fontStyle = FontStyle.Bold;
+            txt.alignment = TextAnchor.MiddleCenter;
+            txt.color = Color.white;
+            txt.text = "100 MÀN";
+        }
+
+        public void OpenLevelModePanel()
+        {
+            PlayClick();
+            CloseAllSubPanels();
+            if (_levelModePanel == null)
+            {
+                var canvas = GetComponentInParent<Canvas>() ?? FindFirstObjectByType<Canvas>();
+                if (canvas == null) return;
+                var go = new GameObject("LevelModePanel", typeof(RectTransform));
+                go.transform.SetParent(canvas.transform, false);
+                _levelModePanel = go.AddComponent<LevelModePanelController>();
+                _levelModePanel.Initialize(this);
+            }
+            SetMainMenuVisible(false);
+            _levelModePanel.gameObject.SetActive(true);
+            _levelModePanel.transform.SetAsLastSibling();
+            _levelModePanel.RefreshView();
         }
 
         public void OpenPetFoodPanel() => OpenPetFoodPanel(-1);

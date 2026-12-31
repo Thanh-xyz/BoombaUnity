@@ -179,6 +179,7 @@ namespace BoomBa.Battle
             if (_stats == null || slotIdx < 0 || slotIdx >= SlotCount) return false;
 
             if (!GameManager.CanRunGameplay) return false;
+            if (_stats.isZombie) return false;
 
             int itemId = _itemIds[slotIdx];
             if (!IsValidBattleItemId(itemId) || _charges[slotIdx] <= 0 || _cooldowns[slotIdx] > 0f) return false;
@@ -186,8 +187,9 @@ namespace BoomBa.Battle
             var effect = GetEffectForItem(itemId);
             if (effect == BattleConsumableEffect.SelfRescueNeedle)
             {
-                // 18: Bình cứu hỏa — usable while burning to rescue immediately
-                if (!_stats.IsBurning) return false;
+                // 18: Bình cứu hỏa — usable once per match while burning, disabled in Zombie mode
+                if (!_stats.IsBurning || _usedRevivalThisMatch || GameSessionConfig.SelectedMode == 3) return false;
+                _usedRevivalThisMatch = true;
                 _stats.Rescue();
                 if (vfxFireExtinguisher != null)
                     SpineCharacterController.SpawnSpineVfx(vfxFireExtinguisher, transform.position, "animation", transform, 1.0f, 1.2f);

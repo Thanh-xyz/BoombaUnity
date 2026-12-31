@@ -294,21 +294,30 @@ namespace BoomBa.UI
             equipPanel?.Lobby?.PlayClick();
             if (_pendingExp > 0)
             {
-                int lv = UfoManager.GetUfoLevel(_editingUfoId);
-                if (lv >= UfoManager.MaxUfoLevel)
+                int hpAdd = _pendingExp / 2;
+                int atkAdd = _pendingExp - hpAdd;
+                int curTotal = UfoManager.GetUfoBonusHpPoints(_editingUfoId) + UfoManager.GetUfoBonusAtkPoints(_editingUfoId);
+                if (curTotal >= UfoManager.MaxUfoStatPoints)
                 {
+                    if (popupUfoExpDeltaTxt != null)
+                        popupUfoExpDeltaTxt.text = $"Đã đạt trần {UfoManager.MaxUfoStatPoints:N0} điểm UFO!";
                     _pendingExp = 0;
                     RefreshPopupUfoView();
                     return;
                 }
-                int goldCost = _pendingExp * 40;
+                int allowed = Mathf.Min(_pendingExp, UfoManager.MaxUfoStatPoints - curTotal);
+                int goldCost = allowed * 40;
                 if (!PlayerEconomy.TrySpendGold(goldCost))
                 {
                     if (popupUfoExpDeltaTxt != null)
                         popupUfoExpDeltaTxt.text = $"Thiếu Vàng! Cần {goldCost:N0}";
                     return;
                 }
-                UfoManager.AddUfoExp(_editingUfoId, _pendingExp);
+                int hpPart = allowed / 2;
+                int atkPart = allowed - hpPart;
+                if (hpPart > 0) UfoManager.TryAddUfoStatPoints(_editingUfoId, true, hpPart);
+                if (atkPart > 0) UfoManager.TryAddUfoStatPoints(_editingUfoId, false, atkPart);
+                UfoManager.AddUfoExp(_editingUfoId, allowed);
                 _pendingExp = 0;
             }
             CloseAll();

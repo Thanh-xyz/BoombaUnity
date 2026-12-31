@@ -467,9 +467,12 @@ namespace BoomBa.UI
         {
             AudioManager.Instance?.PlayButtonClick();
             GameSessionConfig.SelectedWarClanGateId = 0;
+            GameSessionConfig.IsWarClanSuperMode = false;
             GameSessionConfig.SelectedActivityType = 0;
             GameSessionConfig.IsArenaMatch = false;
             GameSessionConfig.SelectedCampaignStageId = 0;
+            GameSessionConfig.SelectedLevelModeId = 0;
+            GameSessionConfig.MatchedOpponentHeroId = 0;
             Time.timeScale = 1f;
             SceneLoadingOverlay.LoadScene(GameSessionConfig.LobbySceneName);
         }

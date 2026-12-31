@@ -107,8 +107,14 @@ namespace BoomBa.Monster
 
         private void Start()
         {
+            int levelModeId = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedLevelModeId : 0;
             int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
-            if (campStage == 200)
+            int warGateId = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedWarClanGateId : 0;
+            if (levelModeId > 0)
+            {
+                SpawnLevelModeWave(levelModeId);
+            }
+            else if (campStage == 200)
             {
                 var validCells = GetValidSpawnCells();
                 if (validCells.Count > 0)
@@ -122,6 +128,10 @@ namespace BoomBa.Monster
             {
                 SpawnStageFromMapTxt(campStage);
             }
+            else if (warGateId > 0)
+            {
+                SpawnWarClanGateWave(warGateId, GameSessionConfig.IsWarClanSuperMode);
+            }
             else if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedActivityType == 1)
             {
                 SpawnHuntingWave(GameSessionConfig.SelectedActivityLevel);
@@ -134,6 +144,40 @@ namespace BoomBa.Monster
             {
                 SpawnTestWave(testMonsterCount);
             }
+        }
+
+        public int SpawnLevelModeWave(int levelId)
+        {
+            var validCells = GetValidSpawnCells();
+            if (validCells.Count == 0 || monsterSkeletons == null || monsterSkeletons.Length == 0) return 0;
+            int[] ids = LevelModeManager.GetStarterMonsterIds(levelId);
+            int hpBase = 160 + Mathf.Max(0, levelId - 1) * 18;
+            int atkBase = 12 + Mathf.Max(0, levelId - 1);
+            int spawned = 0;
+            for (int i = 0; i < ids.Length && validCells.Count > 0; i++)
+            {
+                int mId = Mathf.Clamp(ids[i], 1, monsterSkeletons.Length);
+                if (SpawnNormalInternal(mId, PopRandomCell(validCells), hpBase, atkBase) != null)
+                    spawned++;
+            }
+            return spawned;
+        }
+
+        public int SpawnWarClanGateWave(int gateId, bool isSuper)
+        {
+            var validCells = GetValidSpawnCells();
+            if (validCells.Count == 0 || monsterSkeletons == null || monsterSkeletons.Length == 0) return 0;
+            GetWarClanGateFormation(gateId, isSuper, out int[] ids, out float hpScale);
+            int spawned = 0;
+            for (int i = 0; i < ids.Length && validCells.Count > 0; i++)
+            {
+                int mId = Mathf.Clamp(ids[i], 1, monsterSkeletons.Length);
+                int hp = Mathf.RoundToInt(320f * hpScale);
+                int atk = Mathf.RoundToInt(18f * hpScale);
+                if (SpawnNormalInternal(mId, PopRandomCell(validCells), hp, atk) != null)
+                    spawned++;
+            }
+            return spawned;
         }
 
         private void Update()

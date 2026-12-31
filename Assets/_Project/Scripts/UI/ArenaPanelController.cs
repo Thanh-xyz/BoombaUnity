@@ -98,6 +98,88 @@ namespace BoomBa.UI
                 startArenaButton.onClick.AddListener(OnClickStartArena);
 
             if (ruleTooltipGo != null) ruleTooltipGo.SetActive(false);
+            EnsureBracketHistoryButton();
+        }
+
+        private GameObject _historyModalGo;
+        private Text _historyModalBodyText;
+
+        private void EnsureBracketHistoryButton()
+        {
+            if (transform.Find("Button_BracketHistory") != null) return;
+            var btnGo = new GameObject("Button_BracketHistory");
+            btnGo.transform.SetParent(transform, false);
+            var rt = btnGo.AddComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-24f, -86f);
+            rt.sizeDelta = new Vector2(148f, 42f);
+            var img = btnGo.AddComponent<Image>();
+            img.color = new Color(0.18f, 0.45f, 0.78f, 0.95f);
+            var btn = btnGo.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(OpenBracketHistoryModal);
+
+            var tGo = new GameObject("Label");
+            tGo.transform.SetParent(btnGo.transform, false);
+            var trt = tGo.AddComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+            var txt = tGo.AddComponent<Text>();
+            txt.font = _font; txt.fontSize = 15; txt.alignment = TextAnchor.MiddleCenter;
+            txt.color = Color.white; txt.text = "Lịch sử (30 ô)";
+        }
+
+        public void OpenBracketHistoryModal()
+        {
+            _lobby?.PlayClick();
+            if (_historyModalGo == null)
+            {
+                _historyModalGo = new GameObject("PopupHistoryArena_30Slots");
+                _historyModalGo.transform.SetParent(transform, false);
+                var rt = _historyModalGo.AddComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.12f, 0.12f); rt.anchorMax = new Vector2(0.88f, 0.88f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                var bg = _historyModalGo.AddComponent<Image>();
+                bg.color = new Color(0.08f, 0.11f, 0.18f, 0.96f);
+
+                var closeGo = new GameObject("CloseBtn");
+                closeGo.transform.SetParent(_historyModalGo.transform, false);
+                var crt = closeGo.AddComponent<RectTransform>();
+                crt.anchorMin = crt.anchorMax = new Vector2(1f, 1f); crt.pivot = new Vector2(1f, 1f);
+                crt.anchoredPosition = new Vector2(-10f, -10f); crt.sizeDelta = new Vector2(88f, 36f);
+                var cImg = closeGo.AddComponent<Image>(); cImg.color = new Color(0.8f, 0.25f, 0.25f, 1f);
+                var cBtn = closeGo.AddComponent<Button>(); cBtn.targetGraphic = cImg;
+                cBtn.onClick.AddListener(() => { _lobby?.PlayClick(); _historyModalGo.SetActive(false); });
+                var ctGo = new GameObject("Txt"); ctGo.transform.SetParent(closeGo.transform, false);
+                var ctrt = ctGo.AddComponent<RectTransform>(); ctrt.anchorMin = Vector2.zero; ctrt.anchorMax = Vector2.one;
+                ctrt.offsetMin = Vector2.zero; ctrt.offsetMax = Vector2.zero;
+                var cTxt = ctGo.AddComponent<Text>(); cTxt.font = _font; cTxt.fontSize = 15; cTxt.alignment = TextAnchor.MiddleCenter;
+                cTxt.color = Color.white; cTxt.text = "Đóng";
+
+                var bodyGo = new GameObject("BodyText");
+                bodyGo.transform.SetParent(_historyModalGo.transform, false);
+                var brt = bodyGo.AddComponent<RectTransform>();
+                brt.anchorMin = new Vector2(0.04f, 0.05f); brt.anchorMax = new Vector2(0.96f, 0.86f);
+                brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
+                _historyModalBodyText = bodyGo.AddComponent<Text>();
+                _historyModalBodyText.font = _font; _historyModalBodyText.fontSize = 15;
+                _historyModalBodyText.alignment = TextAnchor.UpperLeft; _historyModalBodyText.color = Color.white;
+            }
+
+            // Read-only view of persisted 30-slot bracket history — NEVER re-rolls current opponent
+            string[] slots = ArenaTournamentManager.GetBracketHistorySlots();
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("LỊCH SỬ CÂY ĐẤU ĐẤU TRƯỜNG (30 Ô):");
+            for (int i = 0; i < slots.Length; i++)
+            {
+                string val = string.IsNullOrEmpty(slots[i]) ? "(Trống)" : slots[i];
+                sb.Append($"[{i + 1:00}] {val}");
+                sb.Append((i % 3 == 2) ? "\n" : "   |   ");
+            }
+            if (_historyModalBodyText != null) _historyModalBodyText.text = sb.ToString();
+            _historyModalGo.SetActive(true);
+            _historyModalGo.transform.SetAsLastSibling();
         }
 
         private void Update()

@@ -40,6 +40,15 @@ namespace BoomBa.Player
         public int MaxRangeCap { get; private set; } = 7;
         public float MaxSpeedUnits { get; private set; } = 7.1f;
 
+        public void ApplyLevelModeOverride(int baseHp, int baseBombs, int baseRange)
+        {
+            MaxHp = Mathf.Max(1, baseHp);
+            CurrentHp = MaxHp;
+            MaxBombs = Mathf.Clamp(baseBombs, 1, MaxBombsCap);
+            BombRange = Mathf.Clamp(baseRange, 1, MaxRangeCap);
+            OnStatsChanged?.Invoke(this);
+        }
+
         [Header("Buffs & Statuses (P04)")]
         public bool isShielded;
         [Range(0f, 0.99f)] public float ShieldReduction = 0f; // Trẩu Tre skill = 0.95f

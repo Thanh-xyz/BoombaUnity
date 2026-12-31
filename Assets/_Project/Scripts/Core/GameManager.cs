@@ -144,11 +144,21 @@ namespace BoomBa.Core
             TimeRemaining = TotalDuration;
 
             if (playerStats != null)
+            {
                 playerStats.OnDied += HandleUnitDied;
+                // PACK_47: Authentic APK GameOfflineScene rules for 100-Level Mode (500 HP, 1 bomb, range 1)
+                if (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedLevelModeId > 0)
+                {
+                    playerStats.ApplyLevelModeOverride(
+                        LevelModeManager.LevelPlayerBaseHp,
+                        LevelModeManager.LevelPlayerBaseBombs,
+                        LevelModeManager.LevelPlayerBaseRange);
+                }
+            }
 
-            // LOGIC_01 / DUNGEON_01: Disable enemy PvP bot in pure PvE Campaign / Boss / WorldBoss / Activities
+            // LOGIC_01 / DUNGEON_01: Disable enemy PvP bot in pure PvE Campaign / Boss / WorldBoss / Activities / LevelMode
             bool isPurePve = GameSessionConfig.UseSessionInBattle &&
-                             (GameSessionConfig.SelectedCampaignStageId > 0 || GameSessionConfig.SelectedMode == 1 || GameSessionConfig.SelectedActivityType > 0);
+                             (GameSessionConfig.SelectedCampaignStageId > 0 || GameSessionConfig.SelectedLevelModeId > 0 || GameSessionConfig.SelectedMode == 1 || GameSessionConfig.SelectedActivityType > 0);
             if (isPurePve && botStats != null)
             {
                 botStats.OnDied -= HandleUnitDied;

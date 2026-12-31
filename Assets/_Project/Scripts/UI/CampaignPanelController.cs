@@ -254,10 +254,31 @@ namespace BoomBa.UI
             int rewardExp = times * perExp;
             PlayerEconomy.AddGold(rewardGold);
             PlayerEconomy.AddUserExp(rewardExp);
+
+            // PACK_26: QuickSweep rolls & grants real stage drop_item fruits identical to manual clears
+            var allDroppedFruits = new System.Collections.Generic.List<int>();
+            for (int t = 0; t < times; t++)
+            {
+                var dropped = GameManager.RollStageFruitDrops(stData, UnityEngine.Random.value);
+                if (dropped == null) continue;
+                for (int d = 0; d < dropped.Count; d++)
+                {
+                    int fid = dropped[d];
+                    string fruitKey = "BoomBa_FruitQty_" + fid;
+                    PlayerPrefs.SetInt(fruitKey, PlayerPrefs.GetInt(fruitKey, 10) + 1);
+                    allDroppedFruits.Add(fid);
+                }
+            }
+            if (allDroppedFruits.Count > 0) PlayerPrefs.Save();
+            string fruitSummary = GameManager.FormatFruitDropSummary(allDroppedFruits);
+
             _lobby?.RefreshAll();
             RefreshView();
             if (gateFeedbackText != null)
-                gateFeedbackText.text = $"Càn quét x{times} Ải {_selectedStageId} thành công! +{rewardGold:N0} Gold, +{rewardExp} EXP";
+            {
+                string extra = !string.IsNullOrEmpty(fruitSummary) ? $"  •  Rơi: {fruitSummary}" : "";
+                gateFeedbackText.text = $"Càn quét x{times} Ải {_selectedStageId} thành công! +{rewardGold:N0} Gold, +{rewardExp} EXP{extra}";
+            }
             return true;
         }
 

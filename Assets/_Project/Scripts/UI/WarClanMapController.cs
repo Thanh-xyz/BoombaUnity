@@ -66,7 +66,13 @@ namespace BoomBa.UI
             if (statisticalButton != null) statisticalButton.onClick.AddListener(() =>
             {
                 _lobby?.PlayClick();
-                if (toastText != null) toastText.text = $"Tổng điểm Bang Chiến: {ClanManager.GetTotalWarClanPoints():N0} đ  •  Huy hiệu Bang: {ClanManager.ClanMedals:N0}";
+                ClanManager.GetWarClanPersonalStats(out int battles, out int wins, out int pts);
+                var hist = ClanManager.GetWarClanHistory();
+                string recent = hist.Count > 0
+                    ? $" | Gần nhất: Cổng #{hist[hist.Count - 1].gateId} ({(hist[hist.Count - 1].won ? "Thắng" : "Thua")} +{hist[hist.Count - 1].points}đ)"
+                    : " | Chưa có trận bang chiến";
+                if (toastText != null)
+                    toastText.text = $"Cá nhân: {wins}/{battles} thắng ({pts:N0}đ) • Tổng Bang: {ClanManager.GetTotalWarClanPoints():N0}đ • Huy hiệu: {ClanManager.ClanMedals:N0}{recent}";
             });
 
             if (gateButtons != null)
@@ -88,6 +94,7 @@ namespace BoomBa.UI
         {
             _lobby?.PlayClick();
             _isSuperMode = super;
+            SetSuperDecorTheme(super);
             RefreshView();
         }
 
@@ -134,7 +141,7 @@ namespace BoomBa.UI
 
             if (gateDetailDescText != null)
                 gateDetailDescText.text = _isSuperMode
-                    ? $"Chiếm giữ Lãnh thổ #{_selectedGateId} (Cao Cấp) để nhận thưởng x1.5 Gold, +50 điểm lãnh thổ & +20 Huy hiệu Bang mỗi trận thắng!"
+                    ? $"Chiếm giữ Lãnh thổ #{_selectedGateId} (Cao Cấp) để tích lũy +50 điểm lãnh thổ, +150 EXP Bang & +3,000 Gold khi thắng!"
                     : $"Chiến đấu bảo vệ Lãnh thổ #{_selectedGateId} để tích lũy +50 điểm lãnh thổ, +150 EXP Bang & +3,000 Gold khi thắng!";
 
             var standings = ClanManager.GetGateStandings(_selectedGateId, out int myRank);
