@@ -1241,6 +1241,41 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch17_BuffaloSlow_StageSpawn_WaterBlast_WarClanWave_And_SuddenDeath()
+        {
+            // PACK_17: Buffalo slow aura lasts 2s, hits radius <= 3 (not 4), stronger at star 4+
+            Assert.AreEqual(2.0f, PetSkillController.BuffaloSlowDuration, 0.001f);
+            Assert.IsTrue(PetSkillController.IsWithinBuffaloSlowRange(3));
+            Assert.IsFalse(PetSkillController.IsWithinBuffaloSlowRange(4));
+            Assert.Less(PetSkillController.GetBuffaloSlowFactor(4), PetSkillController.GetBuffaloSlowFactor(1));
+
+            // PACK_18: Stage spawn count strictly matches data_monster.Length (never invents 6)
+            var st1 = MonsterSpawner.GetStageData(1);
+            if (st1 != null && st1.data_monster != null)
+                Assert.AreEqual(st1.data_monster.Length, MonsterSpawner.ResolveStageSpawnCount(st1));
+            Assert.AreEqual(0, MonsterSpawner.ResolveStageSpawnCount(null));
+
+            // PACK_19: Blast rays pass through Water, only HardWall blocks
+            Assert.IsFalse(BoomBa.Grid.GridManager.BlocksExplosion(BoomBa.Grid.CellType.Water));
+            Assert.IsTrue(BoomBa.Grid.GridManager.BlocksExplosion(BoomBa.Grid.CellType.HardWall));
+
+            // PACK_57 & PACK_76: WarClan Normal vs Super formations + special monsters 13 & 21 only
+            MonsterSpawner.GetWarClanGateFormation(2, false, out int[] normIds, out float normScale);
+            MonsterSpawner.GetWarClanGateFormation(2, true, out int[] supIds, out float supScale);
+            Assert.Greater(supScale, normScale);
+            Assert.Greater(supIds.Length, normIds.Length);
+            Assert.IsTrue(MonsterSpawner.IsCrabSpecialMonster(13));
+            Assert.IsFalse(MonsterSpawner.IsCrabSpecialMonster(14));
+            Assert.IsTrue(MonsterSpawner.IsShieldGuardMonster(21));
+            Assert.IsFalse(MonsterSpawner.IsShieldGuardMonster(20));
+
+            // PACK_63: SuddenDeath drop duration 0.3s and disabled in Zombie mode
+            Assert.AreEqual(0.3f, BoomBa.Grid.GridManager.FallingBlockDropDuration, 0.001f);
+            Assert.IsFalse(BoomBa.Grid.GridManager.ShouldEnableSuddenDeath(3, 0));
+            Assert.IsTrue(BoomBa.Grid.GridManager.ShouldEnableSuddenDeath(0, 0));
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

@@ -1,6 +1,14 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 16 Verified (`PACK_21`, `PACK_28`, `PACK_33`, `PACK_34` — **67/67 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 17 Verified (`PACK_17`, `PACK_18`, `PACK_19`, `PACK_57`, `PACK_63`, `PACK_76` — **68/68 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_17` (`M1-05` — `PetSkillController.cs`):** Chuẩn hóa thông số vòng giảm tốc Trâu Chọi (`BuffaloSlowDuration = 2.0f`, `BuffaloSlowRadius = 3` không chạm ô 4, `GetBuffaloSlowFactor(star)` phân bậc sao).
+- **`PACK_18` (`M1-06` — `MonsterSpawner.cs`):** Thêm `ResolveStageSpawnCount(stage)` đếm đúng theo `data_monster.Length` (không tự sinh 6 quái).
+- **`PACK_19` (`M1-07` — `GridManager.cs`):** Sửa `BlocksExplosion(CellType)` chỉ chặn `HardWall`, cho tia nổ xuyên qua ô `Water` chuẩn game gốc.
+- **`PACK_57 + PACK_76` (`M3-14`, `M5-07` — `MonsterSpawner.cs`):** Tách đội hình Chiến Bang Thường vs Super (`GetWarClanGateFormation`) và cô lập pha đặc biệt cho đúng quái ID `13` (Cua `IsCrabSpecialMonster`) và `21` (`IsShieldGuardMonster`).
+- **`PACK_63` (`M1-11` — `GridManager.cs`):** Hằng nhịp khối rơi SuddenDeath `0.3f` (`FallingBlockDropDuration`) và `ShouldEnableSuddenDeath(...)` chặn kích hoạt trong mode Zombie.
+- **Verified:** Bổ sung Test #36 (`MicroBatch17_BuffaloSlow_StageSpawn_WaterBlast_WarClanWave_And_SuddenDeath`) → **68/68 EditMode Tests PASS (`1.38s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 16 Verified (`6cf2a3d`)
 - **`PACK_21` (`M4-03` — `EquipPanelController.cs`):** Bổ sung `SetBombOwned(...)` và cặp kiểm tra quyền sở hữu chặt `IsHeroOwnedStrict(...)` / `IsBombOwnedStrict(...)` (giữ mặc định Hero `1, 3` và Bom `1`, không làm mất món đã sở hữu).
 - **`PACK_28` (`M4-15` — `VipBenefitPanelController.cs`):** Mở rộng bộ giải mã gói quà VIP hỗ trợ đầy đủ cả `type 5` (Pet), `type 6` (UFO), `type 11` (Mảnh trang phục), `type 13` (EXP Tướng) bên cạnh `1/2/3/4/7/8/9/10/17`, chống nhận lặp.
 - **`PACK_33` (`M4-08` — `PlayerEconomy.cs`):** Thêm `GetHeroExp(heroId)` và `AddHeroExp(heroId, amount)` cộng EXP riêng từng Tướng, giữ EXP dư khi lên cấp và dừng sạch tại `MaxHeroLevel = 70`.

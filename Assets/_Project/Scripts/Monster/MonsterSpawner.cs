@@ -71,6 +71,31 @@ namespace BoomBa.Monster
             return _stages;
         }
 
+        public static int ResolveStageSpawnCount(StageDbEntry stage)
+        {
+            if (stage == null || stage.data_monster == null) return 0;
+            return stage.data_monster.Length;
+        }
+
+        public static void GetWarClanGateFormation(int gateId, bool isSuper, out int[] monsterIds, out float hpScale)
+        {
+            int g = Mathf.Clamp(gateId, 1, 11);
+            int baseId = 1 + ((g - 1) * 2) % 20;
+            if (isSuper)
+            {
+                monsterIds = new[] { baseId, baseId + 1, 13, 21 };
+                hpScale = 1.6f + g * 0.08f;
+            }
+            else
+            {
+                monsterIds = new[] { baseId, baseId + 1, baseId + 2 };
+                hpScale = 1.0f + g * 0.05f;
+            }
+        }
+
+        public static bool IsCrabSpecialMonster(int monsterId) => monsterId == 13;
+        public static bool IsShieldGuardMonster(int monsterId) => monsterId == 21;
+
         public static StageDbEntry GetStageData(int stageId)
         {
             var list = LoadCampaignStages();

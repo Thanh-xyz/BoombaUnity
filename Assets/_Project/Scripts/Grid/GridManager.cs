@@ -765,7 +765,16 @@ namespace BoomBa.Grid
 
         public static bool BlocksExplosion(CellType ct)
         {
-            return ct == CellType.HardWall || ct == CellType.Water;
+            // PACK_19: Only HardWall blocks blast rays; Water tiles let explosions pass through!
+            return ct == CellType.HardWall;
+        }
+
+        public const float FallingBlockDropDuration = 0.3f;
+
+        public static bool ShouldEnableSuddenDeath(int selectedMode, int campStage)
+        {
+            // PACK_63: SuddenDeath falling blocks never activate in Zombie mode
+            return !(campStage == 0 && selectedMode == 3);
         }
 
         public bool IsWalkable(Vector2Int cell, bool ignoreBombs = false, Vector2Int? allowedBombCell = null)

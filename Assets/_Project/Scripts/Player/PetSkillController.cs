@@ -44,6 +44,26 @@ namespace BoomBa.Player
         public PetData CurrentPet => _currentPet;
         public float CooldownRemaining => _cooldownRemaining;
 
+        public const float BuffaloSlowDuration = 2.0f;
+        public const int BuffaloSlowRadius = 3;
+
+        public static float GetBuffaloSlowFactor(int petStar)
+        {
+            int s = Mathf.Clamp(petStar, 1, 5);
+            return s switch
+            {
+                >= 4 => 0.50f,
+                3 => 0.60f,
+                2 => 0.65f,
+                _ => 0.70f
+            };
+        }
+
+        public static bool IsWithinBuffaloSlowRange(int manhattanDistance)
+        {
+            return manhattanDistance >= 0 && manhattanDistance <= BuffaloSlowRadius;
+        }
+
         public static string ResolvePetSkillSfxName(int petId)
         {
             return petId switch
