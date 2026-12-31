@@ -73,11 +73,11 @@ namespace BoomBa.Player
             if (visualAnimator == null)
                 visualAnimator = GetComponentInChildren<CharacterVisualAnimator>();
 
-            _rb.bodyType = RigidbodyType2D.Dynamic;
+            _rb.bodyType = RigidbodyType2D.Kinematic;
+            _rb.useFullKinematicContacts = true;
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
             _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-            _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             _rb.linearDamping = 0f;
         }
 
@@ -435,102 +435,214 @@ namespace BoomBa.Player
             {
                 if (conveyorVel.sqrMagnitude < 0.001f)
                 {
+                    // Authentic BoomBa idle alignment: settle cleanly onto current tile center (never stop straddling 2 tiles)
                     Vector2 target = grid.GridToWorld(currentCell);
                     Vector2 diff = target - pos;
                     float dist = diff.magnitude;
-                    if (dist > 0.03f && dist < 0.65f)
-                        _rb.linearVelocity = (diff / dist) * Mathf.Min(_stats.MoveSpeed, dist / Time.fixedDeltaTime);
-                    else if (dist <= 0.03f)
+                    float snapStep = Mathf.Max(2.5f, _stats.MoveSpeed * 1.15f) * Time.fixedDeltaTime;
+                    if (dist > 0.005f && dist < 0.65f * grid.cellSize)
                     {
-                        _rb.position = target;
-                        _rb.linearVelocity = Vector2.zero;
+                        Vector2 nextPos = dist <= snapStep ? target : pos + (diff / dist) * snapStep;
+                        _rb.MovePosition(nextPos);
+                        PushAnimatorVelocity(diff.normalized * _stats.MoveSpeed);
+                        return;
                     }
-                    else
-                        _rb.linearVelocity = Vector2.zero;
+                    else if (dist <= 0.005f && dist > 0f)
+                    {
+                        _rb.MovePosition(target);
+                    }
+                    PushAnimatorVelocity(Vector2.zero);
+                    return;
                 }
                 else
-                    _rb.linearVelocity = conveyorVel;
-                PushAnimatorVelocity(Vector2.zero);
-                return;
+                {
+                    Vector2Int convDir = new Vector2Int(
+                        Mathf.Abs(conveyorDirection.x) >= Mathf.Abs(conveyorDirection.y) ? (conveyorDirection.x > 0 ? 1 : -1) : 0,
+                        Mathf.Abs(conveyorDirection.y) > Mathf.Abs(conveyorDirection.x) ? (conveyorDirection.y > 0 ? 1 : -1) : 0);
+                    Vector2 nextPos = pos;
+                    ApkGridMove(grid, ref nextPos, convDir, 2.4f * Time.fixedDeltaTime);
+                    _rb.MovePosition(nextPos);
+                    PushAnimatorVelocity(Vector2.zero);
+                    return;
+                }
             }
 
             float effectiveSpeed = _stats.MoveSpeed * _stats.SpeedMultiplier * terrainSpeedMult;
-            Vector2 desiredVel = ComputeCardinalVelocity(grid, pos, currentCell, _rawInput, effectiveSpeed, out bool canAdvance);
-            if (!canAdvance && _secondaryInput.sqrMagnitude > 0.01f)
+            float moveDist = effectiveSpeed * Time.fixedDeltaTime;
+            Vector2Int primaryDir = ToCardinalDir(_rawInput);
+
+            Vector2 newPos = pos;
+            float moved = ApkGridMove(grid, ref newPos, primaryDir, moveDist);
+            Vector2 animDir = new Vector2(primaryDir.x, primaryDir.y);
+
+            if (moved < 0.0005f && _secondaryInput.sqrMagnitude > 0.01f)
             {
-                desiredVel = ComputeCardinalVelocity(grid, pos, currentCell, _secondaryInput, effectiveSpeed, out _);
+                Vector2Int secDir = ToCardinalDir(_secondaryInput);
+                float movedSec = ApkGridMove(grid, ref newPos, secDir, moveDist);
+                if (movedSec >= 0.0005f)
+                {
+                    moved = movedSec;
+                    animDir = new Vector2(secDir.x, secDir.y);
+                    _facingDir = secDir;
+                }
             }
 
-            _rb.linearVelocity = desiredVel + conveyorVel;
-            PushAnimatorVelocity(desiredVel);
+            if (conveyorVel.sqrMagnitude > 0.001f)
+            {
+                Vector2Int convDir = ToCardinalDir(conveyorDirection);
+                ApkGridMove(grid, ref newPos, convDir, 2.4f * Time.fixedDeltaTime);
+            }
+
+            _rb.MovePosition(newPos);
+            PushAnimatorVelocity(animDir * effectiveSpeed);
         }
 
         private Vector2 ComputeCardinalVelocity(
             GridManager grid, Vector2 pos, Vector2Int currentCell,
             Vector2 inputDir, float effectiveSpeed, out bool canAdvance)
         {
-            Vector2 desiredVel = inputDir * effectiveSpeed;
-            Vector2 cellCenter = grid.GridToWorld(currentCell);
-            canAdvance = false;
+            float dt = Mathf.Max(0.001f, Time.fixedDeltaTime);
+            Vector2 nextPos = pos;
+            float moved = ApkGridMove(grid, ref nextPos, ToCardinalDir(inputDir), effectiveSpeed * dt);
+            canAdvance = moved > 0.0001f;
+            return (nextPos - pos) / dt;
+        }
 
-            if (Mathf.Abs(inputDir.x) > 0.01f)
+        private static Vector2Int ToCardinalDir(Vector2 v)
+        {
+            if (Mathf.Abs(v.x) >= Mathf.Abs(v.y))
+                return v.x >= 0f ? Vector2Int.right : Vector2Int.left;
+            return v.y >= 0f ? Vector2Int.up : Vector2Int.down;
+        }
+
+        /// <summary>
+        /// 1:1 port of authentic APK GameState.move() + moveToSquare() (BoomConfig.squareEdge=0.55, DistanceToMove=0.40).
+        /// Keeps player strictly on grid rails, consumes leftover distance across corners in the same frame,
+        /// and slides smoothly around wall/bomb corners without Physics2D collider snagging.
+        /// </summary>
+        private float ApkGridMove(GridManager grid, ref Vector2 pos, Vector2Int dir, float distance)
+        {
+            if (distance <= 0f || dir == Vector2Int.zero) return 0f;
+
+            Vector2 startPos = pos;
+            float cellEdge = Mathf.Max(0.01f, grid.cellSize);
+            // Authentic APK ratio: BoomConfig.DistanceToMove (0.40) / BoomConfig.squareEdge (0.55) ~= 0.7273
+            float cornerAssistMaxDist = cellEdge * (0.40f / 0.55f);
+
+            Vector2Int curCell = grid.WorldToGrid(pos);
+            Vector2 curCenter = grid.GridToWorld(curCell);
+            Vector2Int frontCell = curCell + dir;
+
+            // Nearest diagonal square ahead (APK getOppSquare)
+            Vector2Int diagA = curCell + new Vector2Int(dir.x == 0 ? 1 : dir.x, dir.y == 0 ? 1 : dir.y);
+            Vector2Int diagB = curCell + new Vector2Int(dir.x == 0 ? -1 : dir.x, dir.y == 0 ? -1 : dir.y);
+            Vector2Int oppCell = Vector2.Distance(pos, grid.GridToWorld(diagA)) < Vector2.Distance(pos, grid.GridToWorld(diagB)) ? diagA : diagB;
+
+            bool frontWalkable = grid.IsWalkable(frontCell, false, _standingOnBombCell);
+            bool oppWalkable = grid.IsWalkable(oppCell, false, _standingOnBombCell);
+
+            // Case 1: Open lane ahead — advance directly and gently pull onto rail center
+            if (frontWalkable && oppWalkable)
             {
-                int dirX = inputDir.x > 0 ? 1 : -1;
-                float offsetY = pos.y - cellCenter.y;
-                Vector2Int frontCell = currentCell + new Vector2Int(dirX, 0);
-
-                if (grid.IsWalkable(frontCell, false, _standingOnBombCell))
+                if (dir.x != 0)
                 {
-                    canAdvance = true;
-                    // Crossing a tile seam flips the nearest-cell offset to nearly
-                    // half a tile. Keep centering in the open lane across that seam.
-                    if (Mathf.Abs(offsetY) > 0.02f)
-                    {
-                        float slideY = -Mathf.Sign(offsetY) * Mathf.Min(Mathf.Abs(offsetY) / Time.fixedDeltaTime, _stats.MoveSpeed * cornerSlideStrength);
-                        desiredVel.y = slideY;
-                    }
+                    pos.x += dir.x * distance;
+                    float offY = curCenter.y - pos.y;
+                    if (Mathf.Abs(offY) > 0.001f)
+                        pos.y += Mathf.Sign(offY) * Mathf.Min(Mathf.Abs(offY), distance * 0.85f);
                 }
-                else if (Mathf.Abs(offsetY) > 0.05f && Mathf.Abs(offsetY) <= cornerSlideThreshold)
+                else
                 {
-                    int sideDirY = offsetY > 0 ? 1 : -1;
-                    Vector2Int sideCell = currentCell + new Vector2Int(0, sideDirY);
-                    Vector2Int diagCell = currentCell + new Vector2Int(dirX, sideDirY);
-                    if (grid.IsWalkable(sideCell, false, _standingOnBombCell) && grid.IsWalkable(diagCell, false, _standingOnBombCell))
-                    {
-                        canAdvance = true;
-                        desiredVel = new Vector2(0f, sideDirY * _stats.MoveSpeed * cornerSlideStrength);
-                    }
+                    pos.y += dir.y * distance;
+                    float offX = curCenter.x - pos.x;
+                    if (Mathf.Abs(offX) > 0.001f)
+                        pos.x += Mathf.Sign(offX) * Mathf.Min(Mathf.Abs(offX), distance * 0.85f);
                 }
+                return Vector2.Distance(startPos, pos);
             }
-            else if (Mathf.Abs(inputDir.y) > 0.01f)
+
+            // Case 2: Front cell is walkable, but player is off-rail (diagonal blocked) -> align to rail first, then advance with leftover distance!
+            if (frontWalkable)
             {
-                int dirY = inputDir.y > 0 ? 1 : -1;
-                float offsetX = pos.x - cellCenter.x;
-                Vector2Int frontCell = currentCell + new Vector2Int(0, dirY);
-
-                if (grid.IsWalkable(frontCell, false, _standingOnBombCell))
+                float rem = distance;
+                if (dir.x != 0)
                 {
-                    canAdvance = true;
-                    if (Mathf.Abs(offsetX) > 0.02f)
+                    float offY = curCenter.y - pos.y;
+                    if (Mathf.Abs(offY) > 0.001f)
                     {
-                        float slideX = -Mathf.Sign(offsetX) * Mathf.Min(Mathf.Abs(offsetX) / Time.fixedDeltaTime, _stats.MoveSpeed * cornerSlideStrength);
-                        desiredVel.x = slideX;
+                        float stepY = Mathf.Min(Mathf.Abs(offY), rem);
+                        pos.y += Mathf.Sign(offY) * stepY;
+                        rem -= stepY;
                     }
+                    if (rem > 0f) pos.x += dir.x * rem;
                 }
-                else if (Mathf.Abs(offsetX) > 0.05f && Mathf.Abs(offsetX) <= cornerSlideThreshold)
+                else
                 {
-                    int sideDirX = offsetX > 0 ? 1 : -1;
-                    Vector2Int sideCell = currentCell + new Vector2Int(sideDirX, 0);
-                    Vector2Int diagCell = currentCell + new Vector2Int(sideDirX, dirY);
-                    if (grid.IsWalkable(sideCell, false, _standingOnBombCell) && grid.IsWalkable(diagCell, false, _standingOnBombCell))
+                    float offX = curCenter.x - pos.x;
+                    if (Mathf.Abs(offX) > 0.001f)
                     {
-                        canAdvance = true;
-                        desiredVel = new Vector2(sideDirX * _stats.MoveSpeed * cornerSlideStrength, 0f);
+                        float stepX = Mathf.Min(Mathf.Abs(offX), rem);
+                        pos.x += Mathf.Sign(offX) * stepX;
+                        rem -= stepX;
                     }
+                    if (rem > 0f) pos.y += dir.y * rem;
                 }
+                return Vector2.Distance(startPos, pos);
             }
 
-            return desiredVel;
+            // Case 3: Front cell is blocked -> check authentic APK corner-slide into nearest open side lane
+            Vector2Int sideA = curCell + (dir.x == 0 ? Vector2Int.right : Vector2Int.up);
+            Vector2Int sideB = curCell + (dir.x == 0 ? Vector2Int.left : Vector2Int.down);
+            Vector2 sideACenter = grid.GridToWorld(sideA);
+            Vector2 sideBCenter = grid.GridToWorld(sideB);
+            float distA = Vector2.Distance(pos, sideACenter);
+            float distB = Vector2.Distance(pos, sideBCenter);
+
+            Vector2Int nearSide = distA < distB ? sideA : sideB;
+            Vector2 nearSideCenter = distA < distB ? sideACenter : sideBCenter;
+            float distToNearSide = Mathf.Min(distA, distB);
+            Vector2Int nextAfterSide = nearSide + dir;
+
+            bool canCornerSlide = distToNearSide <= cornerAssistMaxDist
+                && grid.IsWalkable(nearSide, false, _standingOnBombCell)
+                && grid.IsWalkable(nextAfterSide, false, _standingOnBombCell);
+
+            if (canCornerSlide)
+            {
+                float rem = distance;
+                if (dir.x != 0)
+                {
+                    float offY = nearSideCenter.y - pos.y;
+                    float stepY = Mathf.Min(Mathf.Abs(offY), rem);
+                    pos.y += Mathf.Sign(offY) * stepY;
+                    rem -= stepY;
+                    if (rem > 0f) pos.x += dir.x * rem;
+                }
+                else
+                {
+                    float offX = nearSideCenter.x - pos.x;
+                    float stepX = Mathf.Min(Mathf.Abs(offX), rem);
+                    pos.x += Mathf.Sign(offX) * stepX;
+                    rem -= stepX;
+                    if (rem > 0f) pos.y += dir.y * rem;
+                }
+                return Vector2.Distance(startPos, pos);
+            }
+
+            // Blocked straight ahead: advance cleanly up to current tile center (never clip into wall/bomb)
+            if (dir.x != 0)
+            {
+                float toCenter = curCenter.x - pos.x;
+                if (toCenter * dir.x > 0.001f)
+                    pos.x += dir.x * Mathf.Min(Mathf.Abs(toCenter), distance);
+            }
+            else
+            {
+                float toCenter = curCenter.y - pos.y;
+                if (toCenter * dir.y > 0.001f)
+                    pos.y += dir.y * Mathf.Min(Mathf.Abs(toCenter), distance);
+            }
+            return Vector2.Distance(startPos, pos);
         }
 
         public void TryPlaceBomb() => TryPlaceBombInternal();
