@@ -18,6 +18,7 @@ namespace BoomBa.Core
         public int atk;
         public int sAtk;
         public int price;
+        public int rank = 1;
         public int GetTotalHp(int lv = 1) => hp + Mathf.Max(0, (lv - 1) * sHp);
         public int GetTotalAtk(int lv = 1) => atk + Mathf.Max(0, (lv - 1) * sAtk);
     }

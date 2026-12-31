@@ -93,8 +93,9 @@ namespace BoomBa.Monster
             }
         }
 
-        public static bool IsCrabSpecialMonster(int monsterId) => monsterId == 13;
-        public static bool IsShieldGuardMonster(int monsterId) => monsterId == 21;
+        // Authentic APK: Monster_13.prefab uses Protect_dark (Shield), Monster_21.prefab uses sound_Atk=crab_attack
+        public static bool IsShieldGuardMonster(int monsterId) => monsterId == 13;
+        public static bool IsCrabSpecialMonster(int monsterId) => monsterId == 21;
 
         public static StageDbEntry GetStageData(int stageId)
         {

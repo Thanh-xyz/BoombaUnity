@@ -97,9 +97,22 @@ namespace BoomBa.UI
             PlayerEconomy.AddUserExp(wonExp);
 
             PlayOpenFeedback();
-            SetResult($"Mở Rương Vàng x{count} ({(isFree ? "Miễn phí" : $"-{cost:N0}G")}): +{wonGold:N0} Gold & +{wonExp} EXP!", Color.yellow);
+            string finalMsg = $"Mở Rương Vàng x{count} ({(isFree ? "Miễn phí" : $"-{cost:N0}G")}): +{wonGold:N0} Gold & +{wonExp} EXP!";
+            SetResult(finalMsg, Color.yellow);
+            if (count > 1 && isActiveAndEnabled)
+                StartCoroutine(StaggerRevealRoutine(count, finalMsg, Color.yellow));
             _lobby?.RefreshAll();
             return true;
+        }
+
+        private System.Collections.IEnumerator StaggerRevealRoutine(int count, string finalMsg, Color c)
+        {
+            for (int i = 1; i <= count; i++)
+            {
+                SetResult($"Đang mở thẻ {i}/{count}...", c);
+                yield return new WaitForSeconds(CardRevealStaggerSeconds);
+            }
+            SetResult(finalMsg, c);
         }
 
         public bool OpenGemBox(int count)

@@ -878,10 +878,11 @@ namespace BoomBa.Editor.Tests
                 PlayerPrefs.Save();
             }
 
-            // PACK_62: Intro countdown 5s for Zombie, 3s otherwise; low-HP alert only on real damage drop
-            Assert.AreEqual(5f, GameManager.ResolveIntroCountdownDuration(3, 0), 0.01f);
+            // PACK_62: Intro countdown 5s for Team (mode 2), 3s otherwise (APK GameScene.cs:170-176); low-HP alert only on real damage drop
+            Assert.AreEqual(5f, GameManager.ResolveIntroCountdownDuration(2, 0), 0.01f);
+            Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(3, 0), 0.01f);
             Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(0, 0), 0.01f);
-            Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(3, 10), 0.01f);
+            Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(2, 10), 0.01f);
             Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(-1, 20, 100)); // initial sync must NOT trigger
             Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(20, 20, 100)); // unchanged HP must NOT trigger
             Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(20, 25, 100)); // heal must NOT trigger
@@ -895,11 +896,17 @@ namespace BoomBa.Editor.Tests
             // PACK_56+58: WarClan history & personal stats sum accurately from local storage
             string keyHas = "BoomBa_Clan_Has";
             string keyHist = "BoomBa_WarClanHistoryJson";
-            string keyGate1 = "BoomBa_WarGatePts_1";
+            string keyGate1 = "BoomBa_Clan_WarGatePts_1";
+            string keyClanExp = "BoomBa_Clan_Exp";
+            string keyClanLv = "BoomBa_Clan_Level";
+            string keyClanMedals = "BoomBa_Clan_Medals";
             string keyGold = "BoomBa_Gold";
             bool hadHas = PlayerPrefs.HasKey(keyHas); int oldHas = PlayerPrefs.GetInt(keyHas, 0);
             bool hadHist = PlayerPrefs.HasKey(keyHist); string oldHist = PlayerPrefs.GetString(keyHist, "");
             bool hadGate1 = PlayerPrefs.HasKey(keyGate1); int oldGate1 = PlayerPrefs.GetInt(keyGate1, 0);
+            bool hadClanExp = PlayerPrefs.HasKey(keyClanExp); int oldClanExp = PlayerPrefs.GetInt(keyClanExp, 0);
+            bool hadClanLv = PlayerPrefs.HasKey(keyClanLv); int oldClanLv = PlayerPrefs.GetInt(keyClanLv, 1);
+            bool hadClanMedals = PlayerPrefs.HasKey(keyClanMedals); int oldClanMedals = PlayerPrefs.GetInt(keyClanMedals, 0);
             bool hadGold = PlayerPrefs.HasKey(keyGold); int oldGold = PlayerPrefs.GetInt(keyGold, 100000);
             try
             {
@@ -924,6 +931,9 @@ namespace BoomBa.Editor.Tests
                 if (hadHas) PlayerPrefs.SetInt(keyHas, oldHas); else PlayerPrefs.DeleteKey(keyHas);
                 if (hadHist) PlayerPrefs.SetString(keyHist, oldHist); else PlayerPrefs.DeleteKey(keyHist);
                 if (hadGate1) PlayerPrefs.SetInt(keyGate1, oldGate1); else PlayerPrefs.DeleteKey(keyGate1);
+                if (hadClanExp) PlayerPrefs.SetInt(keyClanExp, oldClanExp); else PlayerPrefs.DeleteKey(keyClanExp);
+                if (hadClanLv) PlayerPrefs.SetInt(keyClanLv, oldClanLv); else PlayerPrefs.DeleteKey(keyClanLv);
+                if (hadClanMedals) PlayerPrefs.SetInt(keyClanMedals, oldClanMedals); else PlayerPrefs.DeleteKey(keyClanMedals);
                 if (hadGold) PlayerPrefs.SetInt(keyGold, oldGold); else PlayerPrefs.DeleteKey(keyGold);
                 PlayerPrefs.Save();
             }
@@ -977,7 +987,8 @@ namespace BoomBa.Editor.Tests
             string[] keys = {
                 "BoomBa_LevelMode_Stamina", "BoomBa_LevelMode_StaminaUtc",
                 "BoomBa_LevelMode_HighestUnlocked", "BoomBa_LevelMode_Stars_1",
-                "BoomBa_LevelMode_Score_1", "BoomBa_LevelMode_Stars_100", "BoomBa_Gem"
+                "BoomBa_LevelMode_Score_1", "BoomBa_LevelMode_Stars_100",
+                "BoomBa_LevelMode_Score_100", "BoomBa_Gem", "BoomBa_TotalGemSpent"
             };
             bool[] had = new bool[keys.Length];
             string[] oldStr = new string[keys.Length];
@@ -1038,7 +1049,7 @@ namespace BoomBa.Editor.Tests
         [Test]
         public void MicroBatch14_Tutorial_GiftBoxes_LevelTransfer_And_LoginValidation()
         {
-            // PACK_64+65: Login character creation rejects unselected hero (0) or empty name
+            // PACK_65: Login character creation rejects unselected hero (0) or empty name
             Assert.IsFalse(LoginSceneController.ValidateCharacterCreation(0, "Boomer", out _, out string errHero));
             Assert.IsFalse(string.IsNullOrEmpty(errHero));
             Assert.IsFalse(LoginSceneController.ValidateCharacterCreation(1, "   ", out _, out string errName));
@@ -1070,17 +1081,20 @@ namespace BoomBa.Editor.Tests
                 PlayerPrefs.Save();
             }
 
-            // PACK_51: Level transfer (19/20) & Gift box (7/25/26/27/37) validate target & preserve inventory on cancel
-            string[] keys = { "BoomBa_ConsumeQty_19", "BoomBa_ConsumeQty_7", "BoomBa_HeroLv_1", "BoomBa_HeroLv_2", "BoomBa_PetFrag_1" };
+            // PACK_51: Authentic APK ItemConsumeModel — item 19 transfers Bomb level, item 20 transfers Gadget level; Gift box (7/25/26/27/37)
+            string[] keys = { "BoomBa_ConsumeQty_19", "BoomBa_ConsumeQty_20", "BoomBa_ConsumeQty_7", "BoomBa_BombLv_1", "BoomBa_BombLv_2", "BoomBa_GadgetLv_1", "BoomBa_GadgetLv_2", "BoomBa_PetFrag_1" };
             bool[] had = new bool[keys.Length];
             int[] old = new int[keys.Length];
             for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
             try
             {
                 PlayerPrefs.SetInt("BoomBa_ConsumeQty_19", 1);
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_20", 1);
                 PlayerPrefs.SetInt("BoomBa_ConsumeQty_7", 1);
-                PlayerPrefs.SetInt("BoomBa_HeroLv_1", 12);
-                PlayerPrefs.SetInt("BoomBa_HeroLv_2", 1);
+                PlayerPrefs.SetInt("BoomBa_BombLv_1", 12);
+                PlayerPrefs.SetInt("BoomBa_BombLv_2", 1);
+                PlayerPrefs.SetInt("BoomBa_GadgetLv_1", 15);
+                PlayerPrefs.SetInt("BoomBa_GadgetLv_2", 1);
                 PlayerPrefs.Save();
 
                 // Invalid / cancelled gift box preserves inventory
@@ -1093,11 +1107,17 @@ namespace BoomBa.Editor.Tests
                 Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_7", 0));
                 Assert.AreEqual(fragBefore + 10, PlayerPrefs.GetInt("BoomBa_PetFrag_1", 0));
 
-                // Hero level transfer 1 -> 2
-                Assert.IsTrue(ShopAndSellPanelController.TryTransferHeroLevel(1, 2, out _));
+                // Item 19 transfers Bomb level 1 -> 2
+                Assert.IsTrue(ShopAndSellPanelController.TryTransferBombLevel(1, 2, out _));
                 Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_19", 0));
-                Assert.AreEqual(12, PlayerEconomy.GetHeroLevel(2));
-                Assert.AreEqual(1, PlayerEconomy.GetHeroLevel(1));
+                Assert.AreEqual(12, PlayerEconomy.GetBombLevel(2));
+                Assert.AreEqual(1, PlayerEconomy.GetBombLevel(1));
+
+                // Item 20 transfers Gadget level 1 -> 2
+                Assert.IsTrue(ShopAndSellPanelController.TryTransferGadgetLevel(1, 2, out _));
+                Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_20", 0));
+                Assert.AreEqual(15, GadgetManager.GetGadgetLevel(2));
+                Assert.AreEqual(1, GadgetManager.GetGadgetLevel(1));
             }
             finally
             {
@@ -1259,15 +1279,15 @@ namespace BoomBa.Editor.Tests
             Assert.IsFalse(BoomBa.Grid.GridManager.BlocksExplosion(BoomBa.Grid.CellType.Water));
             Assert.IsTrue(BoomBa.Grid.GridManager.BlocksExplosion(BoomBa.Grid.CellType.HardWall));
 
-            // PACK_57 & PACK_76: WarClan Normal vs Super formations + special monsters 13 & 21 only
+            // PACK_57 & PACK_76: WarClan Normal vs Super formations + APK special monsters (13 = Shield, 21 = Crab)
             MonsterSpawner.GetWarClanGateFormation(2, false, out int[] normIds, out float normScale);
             MonsterSpawner.GetWarClanGateFormation(2, true, out int[] supIds, out float supScale);
             Assert.Greater(supScale, normScale);
             Assert.Greater(supIds.Length, normIds.Length);
-            Assert.IsTrue(MonsterSpawner.IsCrabSpecialMonster(13));
-            Assert.IsFalse(MonsterSpawner.IsCrabSpecialMonster(14));
-            Assert.IsTrue(MonsterSpawner.IsShieldGuardMonster(21));
-            Assert.IsFalse(MonsterSpawner.IsShieldGuardMonster(20));
+            Assert.IsTrue(MonsterSpawner.IsShieldGuardMonster(13));
+            Assert.IsFalse(MonsterSpawner.IsShieldGuardMonster(14));
+            Assert.IsTrue(MonsterSpawner.IsCrabSpecialMonster(21));
+            Assert.IsFalse(MonsterSpawner.IsCrabSpecialMonster(20));
 
             // PACK_63: SuddenDeath drop duration 0.3s and disabled in Zombie mode
             Assert.AreEqual(0.3f, BoomBa.Grid.GridManager.FallingBlockDropDuration, 0.001f);
@@ -1324,6 +1344,84 @@ namespace BoomBa.Editor.Tests
             finally
             {
                 Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void ClosureBatch_B00_To_B09_CriticalFixes()
+        {
+            string[] keys = {
+                EquipPanelController.KeyDevUnlockAll,
+                "BoomBa_PetStar_1", "BoomBa_PetFrag_1",
+                "BoomBa_BombLv_1", "BoomBa_Gold",
+                "BoomBa_PetExpLong_1", "BoomBa_PetExp_1",
+                "BoomBa_VipClaimed_4", "BoomBa_GadgetOwned_2", "BoomBa_GadgetLv_2", "BoomBa_TotalGemSpent"
+            };
+            bool[] had = new bool[keys.Length];
+            int[] oldInt = new int[keys.Length];
+            string[] oldStr = new string[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                had[i] = PlayerPrefs.HasKey(keys[i]);
+                if (keys[i].Contains("Long")) oldStr[i] = PlayerPrefs.GetString(keys[i], "");
+                else oldInt[i] = PlayerPrefs.GetInt(keys[i], 0);
+            }
+            try
+            {
+                // PACK_21: Dev toggle defaults to false and blocks unowned items
+                PlayerPrefs.DeleteKey(EquipPanelController.KeyDevUnlockAll);
+                Assert.IsFalse(EquipPanelController.UnlockAllForTesting);
+                Assert.IsFalse(EquipPanelController.IsBombOwned(68));
+                EquipPanelController.UnlockAllForTesting = true;
+                Assert.IsTrue(EquipPanelController.IsBombOwned(68));
+                EquipPanelController.UnlockAllForTesting = false;
+                Assert.IsFalse(EquipPanelController.IsBombOwned(68));
+
+                // PACK_03: Pet star upgrades past 5 up to config cap 20
+                EquipPanelController.SetPetStar(1, 5);
+                EquipPanelController.SetPetFragments(1, 5000);
+                Assert.IsTrue(EquipPanelController.TryUpgradePetStar(1));
+                Assert.AreEqual(6, EquipPanelController.GetPetStar(1));
+                EquipPanelController.SetPetStar(1, 19);
+                Assert.IsTrue(EquipPanelController.TryUpgradePetStar(1));
+                Assert.AreEqual(20, EquipPanelController.GetPetStar(1));
+                Assert.IsFalse(EquipPanelController.TryUpgradePetStar(1));
+
+                // PACK_22: TryUpgradeBombWithChance blocks at MaxBombLevel (150) without spending Gold
+                PlayerPrefs.SetInt("BoomBa_BombLv_1", PlayerEconomy.MaxBombLevel);
+                PlayerPrefs.SetInt("BoomBa_Gold", 500000);
+                PlayerPrefs.Save();
+                Assert.IsFalse(PlayerEconomy.TryUpgradeBombWithChance(1, 100, out bool upg150, out int lv150, out int cost150));
+                Assert.IsFalse(upg150);
+                Assert.AreEqual(PlayerEconomy.MaxBombLevel, lv150);
+                Assert.AreEqual(0, cost150);
+                Assert.AreEqual(500000, PlayerEconomy.Gold);
+
+                // PACK_23: Long EXP handles Lv.46 -> Lv.47 (> int.MaxValue) without overflow
+                long req47 = PetFoodPanelController.ExpPetUpLevelLong(47);
+                Assert.Greater(req47, (long)int.MaxValue);
+                PetFoodPanelController.SimulateLevelAfterFeed(46, req47 - 100L, 150L, out int simLv, out long simExp);
+                Assert.AreEqual(47, simLv);
+                Assert.AreEqual(50L, simExp);
+
+                // PACK_28: VIP4 real reward [20, 2, 1] grants Gadget #2 ownership
+                PlayerPrefs.DeleteKey("BoomBa_VipClaimed_4");
+                PlayerPrefs.DeleteKey("BoomBa_GadgetOwned_2");
+                PlayerPrefs.SetInt("BoomBa_TotalGemSpent", 999999);
+                PlayerPrefs.Save();
+                Assert.IsTrue(VipBenefitPanelController.TryClaimVipPackage(4, out string vip4Summary));
+                Assert.AreEqual(1, PlayerPrefs.GetInt("BoomBa_GadgetOwned_2", 0));
+                Assert.IsFalse(string.IsNullOrEmpty(vip4Summary));
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (!had[i]) PlayerPrefs.DeleteKey(keys[i]);
+                    else if (keys[i].Contains("Long")) PlayerPrefs.SetString(keys[i], oldStr[i]);
+                    else PlayerPrefs.SetInt(keys[i], oldInt[i]);
+                }
+                PlayerPrefs.Save();
             }
         }
 

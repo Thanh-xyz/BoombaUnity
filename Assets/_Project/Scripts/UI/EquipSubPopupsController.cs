@@ -244,26 +244,32 @@ namespace BoomBa.UI
             RefreshUpgradeAvatarView();
         }
 
-        public const int MaxSkinLevel = 10;
+        public const int MaxSkinLevel = CosmeticBonusManager.MaxCosmeticLevel;
+
+        private SetAvatarEntry FindAvatarEntry(int skinId)
+        {
+            var skins = CosmeticBonusManager.GetAllSkins();
+            for (int i = 0; i < skins.Count; i++)
+                if (skins[i].id == skinId) return skins[i];
+            return skins.Count > 0 ? skins[0] : null;
+        }
 
         private void RefreshUpgradeAvatarView()
         {
-            var skins = CosmeticBonusManager.GetAllSkins();
-            SetAvatarEntry entry = null;
-            for (int i = 0; i < skins.Count; i++)
-                if (skins[i].id == _activeAvatarSkinId) { entry = skins[i]; break; }
-            if (entry == null && skins.Count > 0) entry = skins[0];
+            var entry = FindAvatarEntry(_activeAvatarSkinId);
             if (entry == null) return;
 
-            int lv = EquipPanelController.GetSkinLevel(entry.id);
+            int lv = CosmeticBonusManager.GetCosmeticLevel(entry.id);
             bool isMax = lv >= MaxSkinLevel;
-            int price = 5000 + lv * 2500;
+            int rank = Mathf.Clamp(entry.rank > 0 ? entry.rank : 1, 1, 5);
+            int fragCost = CosmeticBonusManager.GetCosmeticUpgradeFragmentCost(rank, lv);
+            int fragHave = CosmeticBonusManager.GetCosmeticFragments(entry.id);
             int pct = 100; // Matches BombConstant.PercentAvatarUpLevel (100%)
 
             if (avatarNameTxt != null) avatarNameTxt.text = entry.name;
             if (avatarCurrLvlTxt != null) avatarCurrLvlTxt.text = lv.ToString();
             if (avatarNextLvlTxt != null) avatarNextLvlTxt.text = isMax ? "MAX" : (lv + 1).ToString();
-            if (avatarPriceTxt != null) avatarPriceTxt.text = isMax ? "MAX" : price.ToString("N0");
+            if (avatarPriceTxt != null) avatarPriceTxt.text = isMax ? "MAX" : $"{fragHave}/{fragCost} Mảnh";
             if (avatarPercentTxt != null) avatarPercentTxt.text = $"{pct} %";
 
             if (avatarIconImg != null)
@@ -281,13 +287,13 @@ namespace BoomBa.UI
 
         private void OnUpgradeAvatarConfirmed()
         {
-            int lv = EquipPanelController.GetSkinLevel(_activeAvatarSkinId);
-            if (lv >= MaxSkinLevel) return;
-            int price = 5000 + lv * 2500;
-            if (PlayerEconomy.TrySpendGold(price))
+            var entry = FindAvatarEntry(_activeAvatarSkinId);
+            if (entry == null) return;
+            int rank = Mathf.Clamp(entry.rank > 0 ? entry.rank : 1, 1, 5);
+            if (CosmeticBonusManager.TryUpgradeCosmeticWithFragments(entry.id, rank, out int newLv, out _))
             {
                 equipPanel?.Lobby?.PlayClick();
-                EquipPanelController.SetSkinLevel(_activeAvatarSkinId, lv + 1);
+                EquipPanelController.SetSkinLevel(entry.id, newLv);
                 RefreshUpgradeAvatarView();
                 equipPanel?.Lobby?.RefreshAll();
                 equipPanel?.RefreshView();

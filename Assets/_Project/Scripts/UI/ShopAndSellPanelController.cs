@@ -152,41 +152,13 @@ namespace BoomBa.UI
             return true;
         }
 
-        public static bool TryTransferHeroLevel(int fromHeroId, int toHeroId, out string message)
+        // Authentic APK ItemConsumeModel.cs:17-19: item 19 = TRANS_LEVEL_BOMB, item 20 = TRANS_LEVEL_GADGET
+        public static bool TryTransferBombLevel(int fromBombId, int toBombId, out string message)
         {
             const int transferItemId = 19;
             if (GetItemQty(transferItemId) <= 0)
             {
-                message = "Không đủ Thẻ Chuyển Cấp Nhân Vật (id 19)!";
-                return false;
-            }
-            if (fromHeroId <= 0 || toHeroId <= 0 || fromHeroId == toHeroId ||
-                HeroDatabaseLoader.GetHeroById(fromHeroId) == null || HeroDatabaseLoader.GetHeroById(toHeroId) == null)
-            {
-                message = "Nhân vật đích không hợp lệ!";
-                return false;
-            }
-            int fromLv = PlayerEconomy.GetHeroLevel(fromHeroId);
-            int toLv = PlayerEconomy.GetHeroLevel(toHeroId);
-            if (fromLv <= toLv)
-            {
-                message = "Cấp nhân vật nguồn phải cao hơn nhân vật đích!";
-                return false;
-            }
-            SetItemQty(transferItemId, GetItemQty(transferItemId) - 1);
-            PlayerPrefs.SetInt("BoomBa_HeroLv_" + toHeroId, fromLv);
-            PlayerPrefs.SetInt("BoomBa_HeroLv_" + fromHeroId, 1);
-            PlayerPrefs.Save();
-            message = $"Đã chuyển Lv.{fromLv} từ Hero #{fromHeroId} sang Hero #{toHeroId}!";
-            return true;
-        }
-
-        public static bool TryTransferBombLevel(int fromBombId, int toBombId, out string message)
-        {
-            const int transferItemId = 20;
-            if (GetItemQty(transferItemId) <= 0)
-            {
-                message = "Không đủ Thẻ Chuyển Cấp Bom (id 20)!";
+                message = "Không đủ Thẻ Chuyển Cấp Bom (id 19)!";
                 return false;
             }
             if (fromBombId <= 0 || toBombId <= 0 || fromBombId == toBombId ||
@@ -207,6 +179,35 @@ namespace BoomBa.UI
             PlayerPrefs.SetInt("BoomBa_BombLv_" + fromBombId, 1);
             PlayerPrefs.Save();
             message = $"Đã chuyển Lv.{fromLv} từ Bom #{fromBombId} sang Bom #{toBombId}!";
+            return true;
+        }
+
+        public static bool TryTransferGadgetLevel(int fromGadgetId, int toGadgetId, out string message)
+        {
+            const int transferItemId = 20;
+            if (GetItemQty(transferItemId) <= 0)
+            {
+                message = "Không đủ Thẻ Chuyển Cấp Thiết Bị (id 20)!";
+                return false;
+            }
+            if (fromGadgetId <= 0 || toGadgetId <= 0 || fromGadgetId == toGadgetId ||
+                GadgetManager.GetGadgetDb(fromGadgetId) == null || GadgetManager.GetGadgetDb(toGadgetId) == null)
+            {
+                message = "Thiết bị đích không hợp lệ!";
+                return false;
+            }
+            int fromLv = GadgetManager.GetGadgetLevel(fromGadgetId);
+            int toLv = GadgetManager.GetGadgetLevel(toGadgetId);
+            if (fromLv <= toLv)
+            {
+                message = "Cấp Thiết bị nguồn phải cao hơn Thiết bị đích!";
+                return false;
+            }
+            SetItemQty(transferItemId, GetItemQty(transferItemId) - 1);
+            PlayerPrefs.SetInt("BoomBa_GadgetLv_" + toGadgetId, fromLv);
+            PlayerPrefs.SetInt("BoomBa_GadgetLv_" + fromGadgetId, 1);
+            PlayerPrefs.Save();
+            message = $"Đã chuyển Lv.{fromLv} từ Thiết bị #{fromGadgetId} sang Thiết bị #{toGadgetId}!";
             return true;
         }
 
@@ -243,17 +244,36 @@ namespace BoomBa.UI
                 return true;
             }
 
-            if (boxItemId == 25 || boxItemId == 26 || boxItemId == 37)
+            if (boxItemId == 25 || boxItemId == 37)
             {
-                if (GameDatabaseLoader.GetBombById(chosenTargetId) == null && HeroDatabaseLoader.GetHeroById(chosenTargetId) == null)
+                var skins = CosmeticBonusManager.GetAllSkins();
+                bool exists = false;
+                for (int i = 0; i < skins.Count; i++)
+                    if (skins[i].id == chosenTargetId) { exists = true; break; }
+                if (!exists)
                 {
-                    message = "Mục tiêu quà không tồn tại trong dữ liệu gốc!";
+                    message = "Trang phục không tồn tại trong dữ liệu gốc!";
                     return false;
                 }
                 SetItemQty(boxItemId, GetItemQty(boxItemId) - 1);
-                PlayerEconomy.AddGold(10000);
+                string cKey = $"BoomBa_CosmeticFrag_{chosenTargetId}";
+                PlayerPrefs.SetInt(cKey, PlayerPrefs.GetInt(cKey, 0) + 10);
                 PlayerPrefs.Save();
-                message = $"Đã mở hộp #{boxItemId} thành công!";
+                message = $"Đã nhận +10 Mảnh Trang phục #{chosenTargetId}!";
+                return true;
+            }
+
+            if (boxItemId == 26)
+            {
+                if (GameDatabaseLoader.GetBombById(chosenTargetId) == null)
+                {
+                    message = "Bom không tồn tại trong dữ liệu gốc!";
+                    return false;
+                }
+                SetItemQty(boxItemId, GetItemQty(boxItemId) - 1);
+                EquipPanelController.SetBombOwned(chosenTargetId, true);
+                PlayerPrefs.Save();
+                message = $"Đã nhận Bom #{chosenTargetId}!";
                 return true;
             }
 
@@ -773,27 +793,36 @@ namespace BoomBa.UI
             }
         }
 
+        private void ShowShopFeedback(string msg)
+        {
+            if (statusText != null) statusText.text = msg;
+            else if (bottomRefreshLabel != null) bottomRefreshLabel.text = msg;
+        }
+
         private void PopulateSellCards()
         {
             int shown = 0;
-            for (int i = 0; i < _consumeItems.Count; i++)
+
+            // Authentic APK thanhly.json: reward types 8 (Material), 9 (Fruit), 10 (PetFrag), 11 (CosmeticFrag)
+            // 1. Materials (rewardType = 8, IDs 1..25)
+            for (int matId = 1; matId <= 25; matId++)
             {
-                var item = _consumeItems[i];
-                int owned = GetItemQty(item.id);
+                int owned = PlayerPrefs.GetInt($"BoomBa_MatQty_{matId}", 0);
                 if (owned <= 0) continue;
-                int sellGold = LookupSellGold(item.id, item.rank);
+                int rank = ((matId - 1) % 5) + 1;
+                int sellGold = LookupSellGold(8, rank);
                 if (sellGold <= 0) continue;
                 shown++;
-                Sprite ico = GetConsumeSprite(item.id);
-                int capId = item.id;
-                string capName = item.name;
-                CreateShopItemCard(capName, ico, item.rank, owned, sellGold, true, true, () =>
+                int capId = matId;
+                string capName = $"Nguyên liệu #{matId} (Bậc {rank})";
+                CreateShopItemCard(capName, null, rank, owned, sellGold, true, true, () =>
                 {
-                    int curOwned = GetItemQty(capId);
+                    int curOwned = PlayerPrefs.GetInt($"BoomBa_MatQty_{capId}", 0);
                     if (curOwned <= 0) return;
-                    OpenTradeModal(true, capId, capName, $"Thanh lý {capName} nhận {sellGold:N0} Gold mỗi món.", ico, sellGold, true, curOwned, qty =>
+                    OpenTradeModal(true, capId, capName, $"Thanh lý {capName} nhận {sellGold:N0} Gold mỗi món.", null, sellGold, true, curOwned, qty =>
                     {
-                        SetItemQty(capId, curOwned - qty);
+                        PlayerPrefs.SetInt($"BoomBa_MatQty_{capId}", Mathf.Max(0, curOwned - qty));
+                        PlayerPrefs.Save();
                         PlayerEconomy.AddGold(sellGold * qty);
                         _lobby?.PlaySfxClip(cashClip);
                         _lobby?.RefreshAll();
@@ -801,8 +830,36 @@ namespace BoomBa.UI
                     });
                 });
             }
-            if (shown == 0 && bottomRefreshLabel != null)
-                bottomRefreshLabel.text = "Túi đồ trống — Mua vật phẩm ở Cửa hàng để thanh lý.";
+
+            // 2. Pet Fruits (rewardType = 9, IDs 1..47)
+            for (int fruitId = 1; fruitId <= 47; fruitId++)
+            {
+                int owned = PetFoodPanelController.GetFruitQty(fruitId);
+                if (owned <= 0) continue;
+                int rank = Mathf.Clamp(((fruitId - 1) / 10) + 1, 1, 5);
+                int sellGold = LookupSellGold(9, rank);
+                if (sellGold <= 0) continue;
+                shown++;
+                int capId = fruitId;
+                string capName = PetFoodPanelController.GetFruitName(fruitId);
+                CreateShopItemCard(capName, null, rank, owned, sellGold, true, true, () =>
+                {
+                    int curOwned = PetFoodPanelController.GetFruitQty(capId);
+                    if (curOwned <= 0) return;
+                    OpenTradeModal(true, capId, capName, $"Thanh lý {capName} nhận {sellGold:N0} Gold mỗi món.", null, sellGold, true, curOwned, qty =>
+                    {
+                        PlayerPrefs.SetInt($"BoomBa_FruitQty_{capId}", Mathf.Max(0, curOwned - qty));
+                        PlayerPrefs.Save();
+                        PlayerEconomy.AddGold(sellGold * qty);
+                        _lobby?.PlaySfxClip(cashClip);
+                        _lobby?.RefreshAll();
+                        RefreshView();
+                    });
+                });
+            }
+
+            if (shown == 0)
+                ShowShopFeedback("Túi đồ trống — Chưa có vật phẩm thanh lý.");
         }
 
         private void CreateShopItemCard(string itemName, Sprite icon, int rank, int badgeVal, int price, bool isGold, bool isSell, Action onClick)

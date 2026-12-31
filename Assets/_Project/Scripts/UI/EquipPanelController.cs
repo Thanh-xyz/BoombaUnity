@@ -453,23 +453,32 @@ namespace BoomBa.UI
         }
 
         // ==================== OWNERSHIP & PROGRESSION HELPERS ====================
-        public static bool UnlockAllForTesting = true;
-        public static bool IsHeroOwned(int heroId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_HeroOwned_{heroId}", heroId <= 4 ? 1 : 0) == 1;
+        public const string KeyDevUnlockAll = "BoomBa_DevUnlockAll";
+        public const int MaxPetStar = 20; // Authentic APK config.json star_pet_max = 20
+
+        // Dev-only toggle (default FALSE for authentic APK ownership parity)
+        public static bool UnlockAllForTesting
+        {
+            get => PlayerPrefs.GetInt(KeyDevUnlockAll, 0) == 1;
+            set { PlayerPrefs.SetInt(KeyDevUnlockAll, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        public static bool IsHeroOwned(int heroId) => UnlockAllForTesting || IsHeroOwnedStrict(heroId);
         public static void SetHeroOwned(int heroId, bool owned) { PlayerPrefs.SetInt($"BoomBa_HeroOwned_{heroId}", owned ? 1 : 0); PlayerPrefs.Save(); }
 
-        public static bool IsPetOwned(int petId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_PetOwned_{petId}", petId <= 6 ? 1 : 0) == 1;
+        public static bool IsPetOwned(int petId) => UnlockAllForTesting || (petId > 0 && (petId == 1 || PlayerPrefs.GetInt($"BoomBa_PetOwned_{petId}", 0) == 1));
         public static void SetPetOwned(int petId, bool owned) { PlayerPrefs.SetInt($"BoomBa_PetOwned_{petId}", owned ? 1 : 0); PlayerPrefs.Save(); }
-        public static int GetPetStar(int petId) => Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_PetStar_{petId}", 1));
-        public static void SetPetStar(int petId, int star) { PlayerPrefs.SetInt($"BoomBa_PetStar_{petId}", Mathf.Clamp(star, 1, 5)); PlayerPrefs.Save(); }
-        public static int GetPetFragments(int petId) => PlayerPrefs.GetInt($"BoomBa_PetFrag_{petId}", IsPetOwned(petId) ? 35 : 20);
+        public static int GetPetStar(int petId) => Mathf.Clamp(PlayerPrefs.GetInt($"BoomBa_PetStar_{petId}", 1), 1, MaxPetStar);
+        public static void SetPetStar(int petId, int star) { PlayerPrefs.SetInt($"BoomBa_PetStar_{petId}", Mathf.Clamp(star, 1, MaxPetStar)); PlayerPrefs.Save(); }
+        public static int GetPetFragments(int petId) => PlayerPrefs.GetInt($"BoomBa_PetFrag_{petId}", 0);
         public static void SetPetFragments(int petId, int frag) { PlayerPrefs.SetInt($"BoomBa_PetFrag_{petId}", Mathf.Max(0, frag)); PlayerPrefs.Save(); }
-        public static int GetRequiredFragmentsForNextStar(int currentStar) => (Mathf.Clamp(currentStar, 1, 5) + 1) * 50;
+        public static int GetRequiredFragmentsForNextStar(int currentStar) => (Mathf.Clamp(currentStar, 1, MaxPetStar - 1) + 1) * 50;
         public static bool IsPetEvolved(int petId) => PlayerPrefs.GetInt($"BoomBa_PetEvolved_{petId}", 0) == 1;
         public static void SetPetEvolved(int petId, bool evolved) { PlayerPrefs.SetInt($"BoomBa_PetEvolved_{petId}", evolved ? 1 : 0); PlayerPrefs.Save(); }
         public static bool TryUpgradePetStar(int petId)
         {
             int star = GetPetStar(petId);
-            if (star >= 5) return false;
+            if (star >= MaxPetStar) return false;
             int fragments = GetPetFragments(petId);
             int required = GetRequiredFragmentsForNextStar(star);
             if (fragments < required) return false;
@@ -478,12 +487,12 @@ namespace BoomBa.UI
             return true;
         }
 
-        public static bool IsSkinOwned(int skinId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_SkinOwned_{skinId}", skinId <= 2 ? 1 : 0) == 1;
+        public static bool IsSkinOwned(int skinId) => UnlockAllForTesting || (skinId > 0 && PlayerPrefs.GetInt($"BoomBa_SkinOwned_{skinId}", 0) == 1);
         public static void SetSkinOwned(int skinId, bool owned) { PlayerPrefs.SetInt($"BoomBa_SkinOwned_{skinId}", owned ? 1 : 0); PlayerPrefs.Save(); }
         public static int GetSkinLevel(int skinId) => Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_SkinLv_{skinId}", 1));
         public static void SetSkinLevel(int skinId, int lv) { PlayerPrefs.SetInt($"BoomBa_SkinLv_{skinId}", Mathf.Max(1, lv)); PlayerPrefs.Save(); }
 
-        public static bool IsSymbolOwned(int symId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_SymbolOwned_{symId}", symId <= 6 ? 1 : 0) == 1;
+        public static bool IsSymbolOwned(int symId) => UnlockAllForTesting || (symId > 0 && (symId == 1 || PlayerPrefs.GetInt($"BoomBa_SymbolOwned_{symId}", 0) == 1));
         public static void SetSymbolOwned(int symId, bool owned) { PlayerPrefs.SetInt($"BoomBa_SymbolOwned_{symId}", owned ? 1 : 0); PlayerPrefs.Save(); }
 
         // ==================== TAB 1: ItemHero (YAML 340x250 → 326x240 2-col) ====================
@@ -611,7 +620,7 @@ namespace BoomBa.UI
         }
 
         // ==================== TAB 2: ItemBoom (All 67 Bombs from bomb.txt, Owned/Unowned + Live Spine) ====================
-        public static bool IsBombOwned(int bombId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", bombId <= 25 ? 1 : 0) == 1;
+        public static bool IsBombOwned(int bombId) => UnlockAllForTesting || IsBombOwnedStrict(bombId);
         public static void SetBombOwned(int bombId, bool owned) { if (bombId <= 0) return; PlayerPrefs.SetInt($"BoomBa_BombOwned_{bombId}", owned ? 1 : 0); PlayerPrefs.Save(); }
         public static bool IsHeroOwnedStrict(int heroId) => heroId > 0 && (heroId == 1 || heroId == 3 || PlayerPrefs.GetInt($"BoomBa_HeroOwned_{heroId}", 0) == 1);
         public static bool IsBombOwnedStrict(int bombId) => bombId > 0 && (bombId == 1 || PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", 0) == 1);
@@ -748,9 +757,9 @@ namespace BoomBa.UI
                 int lv = PlayerEconomy.GetPetLevel(petId);
                 int star = GetPetStar(petId);
                 int frags = GetPetFragments(petId);
-                int fragNeed = owned ? (star + 1) * 50 : 50;
-                int expMax = PlayerEconomy.ExpPetUpLevel(lv + 1);
-                int expCur = Mathf.Clamp(PlayerPrefs.GetInt($"BoomBa_PetExp_{petId}", 0), 0, expMax);
+                int fragNeed = owned ? GetRequiredFragmentsForNextStar(star) : 50;
+                long expMax = PetFoodPanelController.ExpPetUpLevelLong(lv + 1);
+                long expCur = System.Math.Min(expMax, System.Math.Max(0L, PetFoodPanelController.GetPetExpLong(petId)));
                 bool selected = owned && (GameSessionConfig.SelectedPetId == petId);
                 bool isSpecial = _petSpecialMode.TryGetValue(petId, out bool spMode) && spMode;
 
@@ -765,16 +774,13 @@ namespace BoomBa.UI
                 var card = CreateCardRoot($"ItemPet_{petId}", new Vector2(0f, y), new Vector2(cardW, cardH), outerSp, Color.white);
                 CreateSlicedImg("Inner", card.transform, innerSp, Vector2.zero, new Vector2(cardW - 10f, cardH - 10f), Color.white).raycastTarget = false;
 
-                if (owned)
+                card.GetComponent<Button>().onClick.AddListener(() =>
                 {
-                    card.GetComponent<Button>().onClick.AddListener(() =>
-                    {
-                        _lobby.PlayClick();
-                        GameSessionConfig.SelectedPetId = petId;
-                        _lobby.RefreshAll();
-                        RefreshView();
-                    });
-                }
+                    _lobby.PlayClick();
+                    SelectPetForPreview(petId);
+                    _lobby.PreviewPetInLobby(petId);
+                    RefreshView();
+                });
 
                 // Rank Banner (rank_pet_1..5) + NamePet (17pt white) — authentic APK ItemPet.prefab
                 int rankIdx = Mathf.Clamp((petId - 1) % 5, 0, (rankPetSprites != null && rankPetSprites.Length > 0) ? rankPetSprites.Length - 1 : 0);
@@ -810,12 +816,12 @@ namespace BoomBa.UI
                         var lvBar = CreateSlicedImg("LevelBar", card.transform, barSp, new Vector2(46f, 44f), new Vector2(336f, 30f), Color.white);
                         var lvBadge = CreateImg("LvlIco", lvBar.transform, bgrLvl2Sprite ?? levelStarBadgeSprite, new Vector2(-156f, 0f), new Vector2(45f, 44f), Color.white, true);
                         CreateTxt("LvTxt", lvBadge.transform, lv.ToString(), Vector2.zero, new Vector2(36f, 24f), 18, new Color(0.192f, 0.184f, 0.184f, 1f), TextAnchor.MiddleCenter, false);
-                        CreateProgressBar(lvBar.transform, new Vector2(-8f, 0f), new Vector2(228f, 16f), (float)expCur / Mathf.Max(1, expMax), $"{expCur}/{expMax}", 13);
+                        CreateProgressBar(lvBar.transform, new Vector2(-8f, 0f), new Vector2(228f, 16f), (float)((double)expCur / System.Math.Max(1L, expMax)), $"{expCur:N0}/{expMax:N0}", 13);
                         var upLvBtn = CreateSpriteButton("Button_UpgradeLv", card.transform, btnUpgradeSprite ?? cardCreamSprite, new Vector2(246f, 44f), new Vector2(48f, 48f), Color.white);
                         upLvBtn.onClick.AddListener(() =>
                         {
-                            GameSessionConfig.SelectedPetId = petId;
-                            _lobby.OpenPetFoodPanel();
+                            SelectPetForPreview(petId);
+                            _lobby.OpenPetFoodPanel(petId);
                         });
 
                         // Star bar + icon_star + FragBgr + Button_Upgrade (→ ToolTipUpgradePet)
@@ -924,6 +930,19 @@ namespace BoomBa.UI
                     {
                         _lobby.PlayClick();
                         UnequipPet();
+                        _lobby.RefreshAll();
+                        RefreshView();
+                    });
+                }
+                else if (owned)
+                {
+                    var useBtn = CreateSpriteButton("Button_UsePet", card.transform, btnJoinSprite ?? cardCreamSprite, new Vector2(246f, 88f), new Vector2(96f, 36f), new Color(0.28f, 0.72f, 0.36f, 1f));
+                    CreateTxt("UseTxt", useBtn.transform, "Dùng", Vector2.zero, new Vector2(88f, 26f), 15, Color.white, TextAnchor.MiddleCenter, true);
+                    useBtn.onClick.AddListener(() =>
+                    {
+                        _lobby.PlayClick();
+                        SelectPetForPreview(petId);
+                        GameSessionConfig.SelectedPetId = petId;
                         _lobby.RefreshAll();
                         RefreshView();
                     });

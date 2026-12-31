@@ -195,7 +195,8 @@ namespace BoomBa.Core
 
         public static float ResolveIntroCountdownDuration(int selectedMode, int campStage)
         {
-            if (campStage == 0 && selectedMode == 3) return 5f;
+            // Authentic APK GameScene.cs:170-176: TEAM (mode 2) = 5s, all other modes = 3s
+            if (campStage == 0 && selectedMode == 2) return 5f;
             return 3f;
         }
 

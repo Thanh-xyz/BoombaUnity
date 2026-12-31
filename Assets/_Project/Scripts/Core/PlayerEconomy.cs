@@ -43,6 +43,7 @@ namespace BoomBa.Core
         public const int MaxUserLevel = 70;
         public const int MaxBombLevel = 150;
         public const int MaxHeroLevel = 70;
+        public const int MaxPetLevel = 50;
         public const int MaxStamina = 30;
         public const int StaminaRegenIntervalSeconds = 900;
 
@@ -441,6 +442,11 @@ namespace BoomBa.Core
             upgraded = false;
             int cur = GetBombLevel(bombId);
             newLevel = cur;
+            if (cur >= MaxBombLevel)
+            {
+                cost = 0;
+                return false;
+            }
             cost = GetBombUpgradeCost(cur + 1);
             if (!TrySpendGold(cost)) return false;
 
@@ -458,6 +464,12 @@ namespace BoomBa.Core
         public static bool TryUpgradePet(int petId, out int newLevel, out int cost)
         {
             int cur = GetPetLevel(petId);
+            if (cur >= MaxPetLevel)
+            {
+                newLevel = cur;
+                cost = 0;
+                return false;
+            }
             newLevel = cur + 1;
             cost = GetPetUpgradeCost(newLevel);
             if (!TrySpendGold(cost)) { newLevel = cur; return false; }

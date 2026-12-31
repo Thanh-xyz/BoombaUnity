@@ -568,13 +568,16 @@ namespace BoomBa.UI
 
             if (playerController.petSkill != null)
             {
-                float pRem = playerController.petSkill.CooldownRemaining;
+                bool hasPet = playerController.petSkill.CurrentPet != null;
+                float pRem = hasPet ? playerController.petSkill.CooldownRemaining : 0f;
                 float pTot = Mathf.Max(0.01f, playerController.petSkill.CooldownTotal);
+                if (petSkillButton != null)
+                    petSkillButton.interactable = hasPet && pRem <= 0.05f;
                 if (petSkillCooldownOverlay != null)
-                    petSkillCooldownOverlay.fillAmount = Mathf.Clamp01(pRem / pTot);
+                    petSkillCooldownOverlay.fillAmount = hasPet ? Mathf.Clamp01(pRem / pTot) : 1f;
                 if (petSkillCooldownText != null)
                 {
-                    if (pRem > 0.05f)
+                    if (hasPet && pRem > 0.05f)
                     {
                         petSkillCooldownText.gameObject.SetActive(true);
                         petSkillCooldownText.text = $"{Mathf.CeilToInt(pRem)}s";
@@ -584,6 +587,10 @@ namespace BoomBa.UI
                         petSkillCooldownText.gameObject.SetActive(false);
                     }
                 }
+            }
+            else if (petSkillButton != null)
+            {
+                petSkillButton.interactable = false;
             }
         }
 

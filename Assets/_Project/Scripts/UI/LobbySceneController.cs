@@ -644,7 +644,9 @@ namespace BoomBa.UI
             }
         }
 
-        public void OpenPetFoodPanel()
+        public void OpenPetFoodPanel() => OpenPetFoodPanel(-1);
+
+        public void OpenPetFoodPanel(int targetPetId)
         {
             PlayClick();
             CloseAllSubPanels();
@@ -652,7 +654,8 @@ namespace BoomBa.UI
             {
                 SetMainMenuVisible(false);
                 petFoodPanel.gameObject.SetActive(true);
-                petFoodPanel.RefreshView();
+                if (targetPetId >= 0) petFoodPanel.OpenForPet(targetPetId);
+                else petFoodPanel.OpenForPet(-1);
             }
         }
 
@@ -902,53 +905,89 @@ namespace BoomBa.UI
             {
                 string hName = heroDb != null ? heroDb.name : $"Hero {heroId}";
                 string bName = bombDb != null ? bombDb.name : $"Bom {bombId}";
-                string peName = petDb != null ? petDb.name : $"Pet {petId}";
-                selectedSummaryText.text = $"Tướng: {hName} (Lv.{heroLv})  •  Bom: {bName} (Lv.{bombLv})  •  Pet: {peName} (Lv.{petLv})  •  Map #{mapId} ({modeLabel})";
+                string peLabel = petId > 0
+                    ? $"{(petDb != null ? petDb.name : $"Pet {petId}")} (Lv.{petLv})"
+                    : "Không có";
+                selectedSummaryText.text = $"Tướng: {hName} (Lv.{heroLv})  •  Bom: {bName} (Lv.{bombLv})  •  Pet: {peLabel}  •  Map #{mapId} ({modeLabel})";
             }
 
             RefreshSpinePreview(heroId, bombId, petId);
         }
 
-        private void RefreshSpinePreview(int heroId, int bombId, int petId)
+        public void PreviewPetInLobby(int petId)
         {
+            ApplyPetSpinePreview(petId);
+        }
+
+        private void ApplyPetSpinePreview(int petId)
+        {
+            if (petPreviewSpine == null) return;
+            if (petId <= 0 || petCatalog == null || petId > petCatalog.Length)
+            {
+                petPreviewSpine.gameObject.SetActive(false);
+                return;
+            }
+
             int petLv = PlayerEconomy.GetPetLevel(petId);
             int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
+            SkeletonDataAsset pSkel = (equipPanel != null && equipPanel.fullRoster != null)
+                ? equipPanel.fullRoster.GetPetSkeleton(targetPetId)
+                : null;
+            if (pSkel == null && petCatalog[petId - 1] != null)
+                pSkel = petCatalog[petId - 1].skeletonDataAsset;
 
+            if (pSkel == null)
+            {
+                petPreviewSpine.gameObject.SetActive(false);
+                return;
+            }
+
+            petPreviewSpine.gameObject.SetActive(true);
+            petPreviewSpine.AnimationName = null; // Prevent Spine Initialize(true) from replaying stale anim name on new skeleton
+            petPreviewSpine.skeletonDataAsset = pSkel;
+            petPreviewSpine.pmaVertexColors = false;
+            petPreviewSpine.loop = true;
+            petPreviewSpine.Initialize(true);
+            if (petPreviewSpine.skeleton != null && petPreviewSpine.skeleton.Data != null)
+            {
+                var data = petPreviewSpine.skeleton.Data;
+                string pAnim = data.FindAnimation("Idle_Down_Pet") != null
+                    ? "Idle_Down_Pet"
+                    : (data.FindAnimation("Idle_Down") != null
+                        ? "Idle_Down"
+                        : (data.FindAnimation("Idle") != null
+                            ? "Idle"
+                            : (data.Animations.Count > 0 ? data.Animations.Items[0].Name : null)));
+                if (!string.IsNullOrEmpty(pAnim))
+                    petPreviewSpine.AnimationName = pAnim;
+            }
+        }
+
+        private void RefreshSpinePreview(int heroId, int bombId, int petId)
+        {
             // Hero preview — authentic APK: Hero always stands on its feet (Idle_Down) in Lobby
             if (heroPreviewSpine != null && heroCatalog != null && heroId >= 1 && heroId <= heroCatalog.Length)
             {
                 var hData = heroCatalog[heroId - 1];
                 if (hData != null && hData.skeletonDataAsset != null)
                 {
+                    heroPreviewSpine.AnimationName = null;
                     heroPreviewSpine.skeletonDataAsset = hData.skeletonDataAsset;
                     heroPreviewSpine.pmaVertexColors = false;
                     heroPreviewSpine.loop = true;
                     heroPreviewSpine.Initialize(true);
-                    heroPreviewSpine.AnimationName = "Idle_Down";
+                    if (heroPreviewSpine.skeleton != null && heroPreviewSpine.skeleton.Data != null)
+                    {
+                        var data = heroPreviewSpine.skeleton.Data;
+                        string hAnim = data.FindAnimation("Idle_Down") != null ? "Idle_Down" :
+                            (data.FindAnimation("Idle") != null ? "Idle" : (data.Animations.Count > 0 ? data.Animations.Items[0].Name : null));
+                        if (!string.IsNullOrEmpty(hAnim)) heroPreviewSpine.AnimationName = hAnim;
+                    }
                 }
             }
 
-            // Pet preview — authentic APK: Pet stands beside Hero in its own slot (Idle_Down)
-            if (petPreviewSpine != null && petCatalog != null && petId >= 1 && petId <= petCatalog.Length)
-            {
-                SkeletonDataAsset pSkel = (equipPanel != null && equipPanel.fullRoster != null)
-                    ? equipPanel.fullRoster.GetPetSkeleton(targetPetId)
-                    : null;
-                if (pSkel == null && petCatalog[petId - 1] != null)
-                    pSkel = petCatalog[petId - 1].skeletonDataAsset;
-
-                if (pSkel != null)
-                {
-                    petPreviewSpine.skeletonDataAsset = pSkel;
-                    petPreviewSpine.pmaVertexColors = false;
-                    petPreviewSpine.loop = true;
-                    petPreviewSpine.Initialize(true);
-                    string pAnim = petPreviewSpine.skeleton.Data.FindAnimation("Idle_Down_Pet") != null
-                        ? "Idle_Down_Pet"
-                        : (petPreviewSpine.skeleton.Data.FindAnimation("Idle_Down") != null ? "Idle_Down" : "Idle");
-                    petPreviewSpine.AnimationName = pAnim;
-                }
-            }
+            // Pet preview — authentic APK: Pet stands beside Hero in its own slot (hidden when Pet 0)
+            ApplyPetSpinePreview(petId);
 
             // Bomb preview
             if (bombPreviewSpine != null && bombSkeletons != null && bombId >= 1 && bombId <= bombSkeletons.Length)
@@ -956,11 +995,18 @@ namespace BoomBa.UI
                 var bSkel = bombSkeletons[bombId - 1];
                 if (bSkel != null)
                 {
+                    bombPreviewSpine.AnimationName = null;
                     bombPreviewSpine.skeletonDataAsset = bSkel;
                     bombPreviewSpine.pmaVertexColors = false;
                     bombPreviewSpine.loop = true;
                     bombPreviewSpine.Initialize(true);
-                    bombPreviewSpine.AnimationName = "Idle";
+                    if (bombPreviewSpine.skeleton != null && bombPreviewSpine.skeleton.Data != null)
+                    {
+                        var data = bombPreviewSpine.skeleton.Data;
+                        string bAnim = data.FindAnimation("Idle") != null ? "Idle" :
+                            (data.Animations.Count > 0 ? data.Animations.Items[0].Name : null);
+                        if (!string.IsNullOrEmpty(bAnim)) bombPreviewSpine.AnimationName = bAnim;
+                    }
                 }
             }
         }

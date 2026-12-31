@@ -26,6 +26,7 @@ namespace BoomBa.UI
 
         private void OnDisable()
         {
+            ClearSelectedMaterials();
             StopForgeEffect();
         }
 
@@ -288,6 +289,37 @@ namespace BoomBa.UI
             }
         }
 
+        private readonly System.Collections.Generic.Dictionary<int, int> _selectedMaterials = new System.Collections.Generic.Dictionary<int, int>();
+
+        private static int GetMaterialUnitPoints(int matId)
+        {
+            int rank = ((Mathf.Max(1, matId) - 1) % 5) + 1;
+            return rank * 20;
+        }
+
+        public int GetSelectedMaterialTotalPoints()
+        {
+            int sum = 0;
+            foreach (var kv in _selectedMaterials)
+                if (kv.Value > 0) sum += kv.Value * GetMaterialUnitPoints(kv.Key);
+            return sum;
+        }
+
+        public void ToggleSelectMaterial(int matId)
+        {
+            if (matId <= 0) return;
+            int stock = PlayerPrefs.GetInt($"BoomBa_MatQty_{matId}", 0);
+            _selectedMaterials.TryGetValue(matId, out int cur);
+            if (cur < stock && cur < 5) _selectedMaterials[matId] = cur + 1;
+            else _selectedMaterials.Remove(matId);
+            RefreshView();
+        }
+
+        public void ClearSelectedMaterials()
+        {
+            _selectedMaterials.Clear();
+        }
+
         private void PopulateMaterialGrid()
         {
             if (rightMaterialContent == null) return;
@@ -296,8 +328,16 @@ namespace BoomBa.UI
 
             for (int i = 0; i < 6; i++)
             {
+                int matId = i + 1;
+                int stock = PlayerPrefs.GetInt($"BoomBa_MatQty_{matId}", matId == 1 ? 9 : 0);
+                _selectedMaterials.TryGetValue(matId, out int picked);
+                int remaining = Mathf.Max(0, stock - picked);
                 Sprite ico = (materialIconSprites != null && i < materialIconSprites.Length) ? materialIconSprites[i] : null;
-                CreateForgeSlot(rightMaterialContent, ico, (i % 5) + 1, 12 + i * 3, false, null);
+                CreateForgeSlot(rightMaterialContent, ico, (i % 5) + 1, remaining, picked > 0, () =>
+                {
+                    _lobby?.PlayClick();
+                    ToggleSelectMaterial(matId);
+                });
             }
         }
 
@@ -344,51 +384,81 @@ namespace BoomBa.UI
 
         public bool OnUpgradeClicked()
         {
-            bool paid = false;
-            bool upgraded = false;
-            int newLv = 1, cost = 0;
+            if (!TryBeginForgeEffect()) return false;
+            try
+            {
+                bool paid = false;
+                bool upgraded = false;
+                int newLv = 1, cost = 0;
 
-            if (_target == UpgradeTarget.Hero)
-            {
-                paid = upgraded = PlayerEconomy.TryUpgradeHero(GameSessionConfig.SelectedHeroId, out newLv, out cost);
-            }
-            else if (_target == UpgradeTarget.Bomb)
-            {
-                bool useCharm = _useLuckyCharm && GetLuckyCharmQty() > 0;
-                int chance = CalculateForgeSuccessRate(85, 100, useCharm);
-                paid = PlayerEconomy.TryUpgradeBombWithChance(GameSessionConfig.SelectedBombId, chance, out upgraded, out newLv, out cost);
-                if (paid && useCharm)
+                if (_target == UpgradeTarget.Hero)
                 {
-                    UfoManager.TryConsumeItem(5, 1);
-                    if (GetLuckyCharmQty() <= 0) _useLuckyCharm = false;
+                    paid = upgraded = PlayerEconomy.TryUpgradeHero(GameSessionConfig.SelectedHeroId, out newLv, out cost);
                 }
-            }
-            else if (_target == UpgradeTarget.Pet)
-            {
-                paid = upgraded = PlayerEconomy.TryUpgradePet(GameSessionConfig.SelectedPetId, out newLv, out cost);
-            }
-            else if (_target == UpgradeTarget.Gadget)
-            {
-                paid = upgraded = GadgetManager.TryUpgradeGadget(_selectedGadgetId, out newLv, out cost);
-            }
+                else if (_target == UpgradeTarget.Bomb)
+                {
+                    int bombId = GameSessionConfig.SelectedBombId;
+                    int curLv = PlayerEconomy.GetBombLevel(bombId);
+                    if (curLv >= PlayerEconomy.MaxBombLevel)
+                    {
+                        if (feedbackText != null) { feedbackText.color = Color.yellow; feedbackText.text = $"Bom đã đạt cấp tối đa (Lv.{PlayerEconomy.MaxBombLevel})!"; }
+                        return false;
+                    }
+                    bool useCharm = _useLuckyCharm && GetLuckyCharmQty() > 0;
+                    int matPoints = GetSelectedMaterialTotalPoints();
+                    int reqPoints = Mathf.Max(20, 40 + curLv * 10);
+                    int chance = matPoints > 0
+                        ? CalculateForgeSuccessRate(matPoints, reqPoints, useCharm)
+                        : CalculateForgeSuccessRate(0, reqPoints, useCharm);
+                    paid = PlayerEconomy.TryUpgradeBombWithChance(bombId, chance, out upgraded, out newLv, out cost);
+                    if (paid)
+                    {
+                        foreach (var kv in _selectedMaterials)
+                        {
+                            if (kv.Value <= 0) continue;
+                            int stock = PlayerPrefs.GetInt($"BoomBa_MatQty_{kv.Key}", 0);
+                            PlayerPrefs.SetInt($"BoomBa_MatQty_{kv.Key}", Mathf.Max(0, stock - kv.Value));
+                        }
+                        _selectedMaterials.Clear();
+                        if (useCharm)
+                        {
+                            UfoManager.TryConsumeItem(5, 1);
+                            if (GetLuckyCharmQty() <= 0) _useLuckyCharm = false;
+                        }
+                        PlayerPrefs.Save();
+                    }
+                }
+                else if (_target == UpgradeTarget.Pet)
+                {
+                    paid = upgraded = PlayerEconomy.TryUpgradePet(GameSessionConfig.SelectedPetId, out newLv, out cost);
+                }
+                else if (_target == UpgradeTarget.Gadget)
+                {
+                    paid = upgraded = GadgetManager.TryUpgradeGadget(_selectedGadgetId, out newLv, out cost);
+                }
 
-            if (paid && upgraded)
-            {
-                _lobby?.PlaySfxClip(levelUpClip);
-                if (feedbackText != null) { feedbackText.color = Color.green; feedbackText.text = $"Nâng cấp thành công lên Lv.{newLv}!"; }
-                _lobby?.RefreshAll();
-                RefreshView();
-                return true;
-            }
-            if (paid && !upgraded)
-            {
-                if (feedbackText != null) { feedbackText.color = new Color(1f, 0.35f, 0.35f, 1f); feedbackText.text = $"Nâng cấp thất bại! (Đã dùng {cost:N0} Gold)"; }
-                _lobby?.RefreshAll();
-                RefreshView();
+                if (paid && upgraded)
+                {
+                    _lobby?.PlaySfxClip(levelUpClip);
+                    if (feedbackText != null) { feedbackText.color = Color.green; feedbackText.text = $"Nâng cấp thành công lên Lv.{newLv}!"; }
+                    _lobby?.RefreshAll();
+                    RefreshView();
+                    return true;
+                }
+                if (paid && !upgraded)
+                {
+                    if (feedbackText != null) { feedbackText.color = new Color(1f, 0.35f, 0.35f, 1f); feedbackText.text = $"Nâng cấp thất bại! (Đã dùng {cost:N0} Gold)"; }
+                    _lobby?.RefreshAll();
+                    RefreshView();
+                    return false;
+                }
+                if (feedbackText != null) { feedbackText.color = new Color(1f, 0.4f, 0.4f, 1f); feedbackText.text = $"Không đủ Gold (cần {cost:N0})!"; }
                 return false;
             }
-            if (feedbackText != null) { feedbackText.color = new Color(1f, 0.4f, 0.4f, 1f); feedbackText.text = $"Không đủ Gold (cần {cost:N0})!"; }
-            return false;
+            finally
+            {
+                StopForgeEffect();
+            }
         }
     }
 }

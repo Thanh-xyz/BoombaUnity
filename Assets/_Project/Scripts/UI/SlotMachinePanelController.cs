@@ -159,11 +159,34 @@ namespace BoomBa.UI
         public int CurrentBet => _currentBet;
         public bool IsSpinning => _isSpinning;
 
+        private AudioSource _spinLoopSource;
+
+        private void StopSpinLoopAudio()
+        {
+            if (_spinLoopSource != null && _spinLoopSource.isPlaying)
+                _spinLoopSource.Stop();
+            _lobby?.StopSfx();
+        }
+
+        private void StartSpinLoopAudio()
+        {
+            if (spinClip == null) return;
+            if (_spinLoopSource == null)
+            {
+                _spinLoopSource = gameObject.AddComponent<AudioSource>();
+                _spinLoopSource.playOnAwake = false;
+                _spinLoopSource.loop = true;
+            }
+            _spinLoopSource.clip = spinClip;
+            _spinLoopSource.loop = true;
+            _spinLoopSource.Play();
+        }
+
         private void OnDisable()
         {
             StopAllCoroutines();
             _isSpinning = false;
-            _lobby?.StopSfx();
+            StopSpinLoopAudio();
         }
         public int JackpotPool
         {
@@ -250,7 +273,7 @@ namespace BoomBa.UI
         private IEnumerator SpinReelsRoutine()
         {
             _isSpinning = true;
-            _lobby?.PlaySfxClip(spinClip);
+            StartSpinLoopAudio();
             if (resultText != null) resultText.text = "Đang quay 3 cuộn...";
 
             int[] finalIdx =
@@ -289,9 +312,12 @@ namespace BoomBa.UI
                 yield return null;
             }
 
+            StopSpinLoopAudio();
+
             int[] payIds = { finalIdx[0] + 1, finalIdx[1] + 1, finalIdx[2] + 1 };
             int multiplier = EvaluatePayMultiplier(payIds[0], payIds[1], payIds[2]);
-            bool jackpot = payIds[0] == 2 && payIds[1] == 2 && payIds[2] == 2;
+            // Authentic APK slot_machine.txt: triple1 is jackpot sentinel (-1), triple2 pays bet * 500
+            bool jackpot = payIds[0] == 1 && payIds[1] == 1 && payIds[2] == 1;
             int gemWin = jackpot ? JackpotPool : _currentBet * multiplier;
             if (jackpot) JackpotPool = 5000;
             if (winText != null) winText.text = gemWin.ToString("N0");

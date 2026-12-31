@@ -308,31 +308,44 @@ namespace BoomBa.UI
 
             if (playerPetSpine != null)
             {
-                int petId = Mathf.Clamp(GameSessionConfig.SelectedPetId, 1, 11);
-                int petLv = PlayerEconomy.GetPetLevel(petId);
-                int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
-
-                var petAsset = rosterCatalog.GetPetSkeleton(targetPetId) ?? rosterCatalog.GetPetSkeleton(petId);
-                if (petAsset != null)
+                int petId = GameSessionConfig.SelectedPetId;
+                if (petId <= 0)
                 {
-                    playerPetSpine.gameObject.SetActive(true);
-                    playerPetSpine.skeletonDataAsset = petAsset;
-                    if (spineUiMaterial != null) playerPetSpine.material = spineUiMaterial;
-                    playerPetSpine.Initialize(true);
-                    if (playerPetSpine.AnimationState != null && playerPetSpine.SkeletonData != null)
-                    {
-                        string anim = playerPetSpine.SkeletonData.FindAnimation("Idle_Down_Pet") != null ? "Idle_Down_Pet" :
-                            (playerPetSpine.SkeletonData.FindAnimation("Idle_Down") != null ? "Idle_Down" :
-                            (playerPetSpine.SkeletonData.Animations.Count > 0 ? playerPetSpine.SkeletonData.Animations.Items[0].Name : ""));
-                        if (!string.IsNullOrEmpty(anim)) playerPetSpine.AnimationState.SetAnimation(0, anim, true);
-                    }
+                    playerPetSpine.gameObject.SetActive(false);
+                }
+                else
+                {
+                    petId = Mathf.Clamp(petId, 1, 11);
+                    int petLv = PlayerEconomy.GetPetLevel(petId);
+                    int targetPetId = BoomBa.Player.PetFollower.ResolveActivePetVisualId(petId, petLv);
 
-                    // Authentic APK CanvasAvatarUI: Pet stands beside Hero in its own slot in RoomTeamScene
-                    var petRt = playerPetSpine.GetComponent<RectTransform>();
-                    if (petRt != null)
+                    var petAsset = rosterCatalog.GetPetSkeleton(targetPetId) ?? rosterCatalog.GetPetSkeleton(petId);
+                    if (petAsset != null)
                     {
-                        petRt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
-                        petRt.localScale = new Vector3(0.65f, 0.65f, 1f);
+                        playerPetSpine.gameObject.SetActive(true);
+                        playerPetSpine.startingAnimation = null;
+                        playerPetSpine.skeletonDataAsset = petAsset;
+                        if (spineUiMaterial != null) playerPetSpine.material = spineUiMaterial;
+                        playerPetSpine.Initialize(true);
+                        if (playerPetSpine.AnimationState != null && playerPetSpine.SkeletonData != null)
+                        {
+                            string anim = playerPetSpine.SkeletonData.FindAnimation("Idle_Down_Pet") != null ? "Idle_Down_Pet" :
+                                (playerPetSpine.SkeletonData.FindAnimation("Idle_Down") != null ? "Idle_Down" :
+                                (playerPetSpine.SkeletonData.Animations.Count > 0 ? playerPetSpine.SkeletonData.Animations.Items[0].Name : ""));
+                            if (!string.IsNullOrEmpty(anim)) playerPetSpine.AnimationState.SetAnimation(0, anim, true);
+                        }
+
+                        // Authentic APK CanvasAvatarUI: Pet stands beside Hero in its own slot in RoomTeamScene
+                        var petRt = playerPetSpine.GetComponent<RectTransform>();
+                        if (petRt != null)
+                        {
+                            petRt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
+                            petRt.localScale = new Vector3(0.65f, 0.65f, 1f);
+                        }
+                    }
+                    else
+                    {
+                        playerPetSpine.gameObject.SetActive(false);
                     }
                 }
             }

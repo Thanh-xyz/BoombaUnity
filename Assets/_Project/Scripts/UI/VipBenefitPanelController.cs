@@ -140,14 +140,16 @@ namespace BoomBa.UI
             if (entry == null || entry.gift == null || entry.gift.Length == 0) return false;
 
             // Authentic APK RewardModel stream encoding:
-            // type 1 (Gold) & type 2 (Gem) use 2 ints: [type, amount]
-            // all item/hero/bomb/pet/material/fruit/frag types use 3 ints: [type, id, qty]
+            // 2-int currency/scalar types: 1=Gold, 2=Gem, 5=Trophy, 6=UserEXP -> [type, amount]
+            // 3-int item/unit types: 3=Consume, 4=Skin, 7=Bomb, 8=Material, 9=Fruit, 10=PetFrag,
+            //   11=CosmeticFrag, 12=Pet, 13=HeroExp, 17=Hero, 20=Gadget, 26=UFO -> [type, id, qty]
             var received = new List<string>();
+            bool hasUnsupportedReward = false;
             int idx = 0;
             while (idx < entry.gift.Length)
             {
                 int type = entry.gift[idx];
-                if (type == 1 || type == 2)
+                if (type == 1 || type == 2 || type == 5 || type == 6)
                 {
                     if (idx + 1 >= entry.gift.Length) break;
                     int amount = entry.gift[idx + 1];
@@ -158,10 +160,20 @@ namespace BoomBa.UI
                         PlayerEconomy.AddGold(amount);
                         received.Add($"{amount:N0} Vàng");
                     }
-                    else
+                    else if (type == 2)
                     {
                         PlayerEconomy.AddGem(amount);
                         received.Add($"{amount:N0} Gem");
+                    }
+                    else if (type == 5)
+                    {
+                        PlayerPrefs.SetInt("BoomBa_Trophies", Mathf.Max(0, PlayerPrefs.GetInt("BoomBa_Trophies", 0) + amount));
+                        received.Add($"{amount:N0} Cúp");
+                    }
+                    else
+                    {
+                        PlayerEconomy.AddUserExp(amount);
+                        received.Add($"{amount:N0} EXP");
                     }
                 }
                 else
@@ -180,14 +192,6 @@ namespace BoomBa.UI
                         case 4:
                             PlayerPrefs.SetInt($"BoomBa_SkinOwned_{id}", 1);
                             received.Add($"Trang phục #{id}");
-                            break;
-                        case 5:
-                            PlayerPrefs.SetInt($"BoomBa_PetOwned_{id}", 1);
-                            received.Add($"Thú cưng #{id}");
-                            break;
-                        case 6:
-                            PlayerPrefs.SetInt($"BoomBa_UfoOwned_{id}", 1);
-                            received.Add($"UFO #{id}");
                             break;
                         case 7:
                             PlayerPrefs.SetInt($"BoomBa_BombOwned_{id}", 1);
@@ -209,6 +213,10 @@ namespace BoomBa.UI
                             AddInventoryQuantity($"BoomBa_CosmeticFrag_{id}", qty);
                             received.Add($"Mảnh Trang phục #{id} x{qty:N0}");
                             break;
+                        case 12:
+                            PlayerPrefs.SetInt($"BoomBa_PetOwned_{id}", 1);
+                            received.Add($"Thú cưng #{id}");
+                            break;
                         case 13:
                             PlayerEconomy.AddHeroExp(id, qty);
                             received.Add($"EXP Tướng #{id} +{qty:N0}");
@@ -217,16 +225,36 @@ namespace BoomBa.UI
                             PlayerPrefs.SetInt($"BoomBa_HeroOwned_{id}", 1);
                             received.Add($"Tướng #{id}");
                             break;
+                        case 20:
+                            PlayerPrefs.SetInt($"BoomBa_GadgetOwned_{id}", 1);
+                            if (GadgetManager.GetGadgetLevel(id) <= 0)
+                                PlayerPrefs.SetInt($"BoomBa_GadgetLv_{id}", 1);
+                            received.Add($"Thiết bị #{id}");
+                            break;
+                        case 26:
+                            PlayerPrefs.SetInt($"BoomBa_UfoOwned_{id}", 1);
+                            received.Add($"UFO #{id}");
+                            break;
                         default:
+                            hasUnsupportedReward = true;
                             break;
                     }
                 }
             }
 
+            if (hasUnsupportedReward && received.Count == 0)
+            {
+                summary = "Quà VIP chưa được hỗ trợ";
+                return false;
+            }
+
             summary = received.Count > 0 ? string.Join(", ", received) : "Không có quà";
-            PlayerPrefs.SetInt(KeyVipClaimedPrefix + vipLevel, 1);
+            if (!hasUnsupportedReward)
+            {
+                PlayerPrefs.SetInt(KeyVipClaimedPrefix + vipLevel, 1);
+            }
             PlayerPrefs.Save();
-            return true;
+            return !hasUnsupportedReward;
         }
 
         private static void AddInventoryQuantity(string key, int amount)

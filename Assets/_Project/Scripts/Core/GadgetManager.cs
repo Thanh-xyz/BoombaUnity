@@ -41,6 +41,14 @@ namespace BoomBa.Core
         private static readonly List<GadgetDbEntry> _gadgets = new List<GadgetDbEntry>();
         private static readonly int[] _unlockLevels = { 1, 5, 10, 20, 30, 40 };
 
+        public static GadgetDbEntry GetGadgetDb(int id)
+        {
+            EnsureLoaded();
+            for (int i = 0; i < _gadgets.Count; i++)
+                if (_gadgets[i].id == id) return _gadgets[i];
+            return null;
+        }
+
         public static void EnsureLoaded()
         {
             if (_loaded) return;
