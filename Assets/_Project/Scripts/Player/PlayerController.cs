@@ -111,15 +111,19 @@ namespace BoomBa.Player
                 _skillCooldownRemaining = Mathf.Max(0f, _skillCooldownRemaining - Time.deltaTime);
             }
 
-            // Quick hotkeys in Play Mode: F1..F6 switch Hero 1..6, Shift+1..6 switch Pet 1..6
-            HandleQuickSwitchHotkeys();
-
-            if (GameManager.Instance != null && GameManager.Instance.IsCountdownActive)
+            if (!GameManager.CanRunGameplay)
             {
                 _rawInput = Vector2.zero;
+                _secondaryInput = Vector2.zero;
+                _bombBufferTimer = 0f;
                 PushAnimatorVelocity(Vector2.zero);
                 return;
             }
+
+#if UNITY_EDITOR && BOOMBA_DEBUG_HOTKEYS
+            // Debug-only: F1..F7 switch Hero, Shift+1..6 switch Pet.
+            HandleQuickSwitchHotkeys();
+#endif
 
             if (consumables != null)
             {
@@ -274,6 +278,7 @@ namespace BoomBa.Player
 
         private void HandleQuickSwitchHotkeys()
         {
+#if UNITY_EDITOR && BOOMBA_DEBUG_HOTKEYS
             if (heroSkill != null)
             {
                 for (int i = 0; i < 7; i++)
@@ -290,6 +295,7 @@ namespace BoomBa.Player
                         petSkill.SwitchPetById(i + 1);
                 }
             }
+#endif
         }
 
         private void UpdateHelpLabel(bool show)
@@ -322,7 +328,7 @@ namespace BoomBa.Player
 
         private void FixedUpdate()
         {
-            if (!_stats.IsAlive || _stats.IsBurning || _stats.IsJumping || _stats.IsFrozen || (GameManager.Instance != null && (GameManager.Instance.State != MatchState.Playing || GameManager.Instance.IsCountdownActive)))
+            if (!_stats.IsAlive || _stats.IsBurning || _stats.IsJumping || _stats.IsFrozen || !GameManager.CanRunGameplay)
             {
                 _rb.linearVelocity = Vector2.zero;
                 return;
@@ -411,7 +417,19 @@ namespace BoomBa.Player
                 if (frontBomb != null) frontBomb.PushInDirection(pushDir);
             }
 
-            Vector2 conveyorVel = grid.GetConveyorDirection(currentCell) * 2.4f;
+            Vector2 conveyorDirection = grid.GetConveyorDirection(currentCell);
+            if (BombManager.Instance != null && grid.HasBombAt(currentCell))
+                conveyorDirection = Vector2.zero;
+
+            // A perpendicular input should not inherit the belt's sideways force.
+            if (_rawInput.sqrMagnitude > 0.001f
+                && conveyorDirection.sqrMagnitude > 0.001f
+                && Mathf.Abs(Vector2.Dot(_rawInput, conveyorDirection)) < 0.001f)
+            {
+                conveyorDirection = Vector2.zero;
+            }
+
+            Vector2 conveyorVel = conveyorDirection * 2.4f;
 
             if (_rawInput.sqrMagnitude < 0.001f)
             {
@@ -464,7 +482,9 @@ namespace BoomBa.Player
                 if (grid.IsWalkable(frontCell, false, _standingOnBombCell))
                 {
                     canAdvance = true;
-                    if (Mathf.Abs(offsetY) > 0.02f && Mathf.Abs(offsetY) <= cornerSlideThreshold)
+                    // Crossing a tile seam flips the nearest-cell offset to nearly
+                    // half a tile. Keep centering in the open lane across that seam.
+                    if (Mathf.Abs(offsetY) > 0.02f)
                     {
                         float slideY = -Mathf.Sign(offsetY) * Mathf.Min(Mathf.Abs(offsetY) / Time.fixedDeltaTime, _stats.MoveSpeed * cornerSlideStrength);
                         desiredVel.y = slideY;
@@ -491,7 +511,7 @@ namespace BoomBa.Player
                 if (grid.IsWalkable(frontCell, false, _standingOnBombCell))
                 {
                     canAdvance = true;
-                    if (Mathf.Abs(offsetX) > 0.02f && Mathf.Abs(offsetX) <= cornerSlideThreshold)
+                    if (Mathf.Abs(offsetX) > 0.02f)
                     {
                         float slideX = -Mathf.Sign(offsetX) * Mathf.Min(Mathf.Abs(offsetX) / Time.fixedDeltaTime, _stats.MoveSpeed * cornerSlideStrength);
                         desiredVel.x = slideX;
@@ -517,8 +537,7 @@ namespace BoomBa.Player
 
         private bool TryPlaceBombInternal()
         {
-            if (!_stats.IsAlive || _stats.IsJumping) return false;
-            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) return false;
+            if (!_stats.IsAlive || _stats.IsJumping || _stats.IsFrozen || !GameManager.CanRunGameplay) return false;
             if (GridManager.Instance == null || BombManager.Instance == null) return false;
 
             Vector2Int cell = GridManager.Instance.WorldToGrid(_rb.position);
@@ -542,12 +561,13 @@ namespace BoomBa.Player
 
         public void TryActivateJumpSkill()
         {
+            if (!GameManager.CanRunGameplay) return;
             if (heroSkill != null)
             {
                 heroSkill.TryActivateSkill();
                 return;
             }
-            if (ExecuteJumpSkill())
+            if (_skillCooldownRemaining <= 0f && ExecuteJumpSkill())
                 _skillCooldownRemaining = _skillCooldownTotal;
         }
 
@@ -558,7 +578,7 @@ namespace BoomBa.Player
 
         public bool ExecuteDashSkill(int maxTiles, float duration)
         {
-            if (_stats.IsJumping || !_stats.IsAlive) return false;
+            if (_stats.IsJumping || !_stats.IsAlive || _stats.IsFrozen || !GameManager.CanRunGameplay) return false;
             var grid = GridManager.Instance;
             if (grid == null) return false;
 
@@ -601,8 +621,7 @@ namespace BoomBa.Player
 
         public bool ExecuteJumpSkill()
         {
-            if (_stats.IsJumping || !_stats.IsAlive) return false;
-            if (GameManager.Instance != null && GameManager.Instance.State != MatchState.Playing) return false;
+            if (_stats.IsJumping || !_stats.IsAlive || _stats.IsFrozen || !GameManager.CanRunGameplay) return false;
             var grid = GridManager.Instance;
             if (grid == null) return false;
 

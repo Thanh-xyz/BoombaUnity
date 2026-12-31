@@ -69,14 +69,24 @@ namespace BoomBa.Core
                 return;
             }
             Instance = this;
-            TotalDuration = (GameSessionConfig.UseSessionInBattle && GameSessionConfig.SelectedCampaignStageId == 200)
-                ? 60f
-                : matchDurationSeconds;
+            TotalDuration = ResolveMatchDuration(0,
+                GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0,
+                GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedMode : 0);
             TimeRemaining = TotalDuration;
         }
 
         private void Start()
         {
+            // GridManager loads the selected JSON map in Awake, so resolve the final timer here.
+            int mapTime = BoomBa.Grid.GridManager.Instance != null
+                ? BoomBa.Grid.GridManager.Instance.CurrentMapTime
+                : 0;
+            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            int selectedMode = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedMode : 0;
+            matchDurationSeconds = ResolveMatchDuration(mapTime, campStage, selectedMode);
+            TotalDuration = matchDurationSeconds;
+            TimeRemaining = TotalDuration;
+
             if (playerStats != null)
                 playerStats.OnDied += HandleUnitDied;
 
@@ -402,6 +412,14 @@ namespace BoomBa.Core
             if (ratio >= 0.60f) return 3;
             if (ratio >= 0.30f) return 2;
             return 1;
+        }
+
+        public static float ResolveMatchDuration(int mapTimeSeconds, int campStageId, int selectedMode)
+        {
+            if (mapTimeSeconds > 0) return mapTimeSeconds;
+            if (campStageId == 200) return 60f;
+            if (selectedMode == 3) return 120f;
+            return 180f;
         }
 
         public static int ComputeMaterialPoisonDamage(int maxHp, int level)

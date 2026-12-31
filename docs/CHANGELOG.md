@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 2 Verified (`PACK_07..12` P1 Context Isolation & ChooseEquip — **53/53 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 3 Verified (`PACK_14`, `PACK_15`, `PACK_16 + PACK_20` P1 Battle Mechanics — **54/54 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_14` (`M1-01` — `GridManager.cs`, `GameManager.cs`):** Lưu `GridManager.CurrentMapTime` từ `map.time` JSON; thêm `GameManager.ResolveMatchDuration(mapTime, campStage, mode)` ưu tiên `map.time > 0` (`60s` cho `map_3002..3004`), Boss Thế Giới `60s`, Zombie `120s`, mặc định `180s` và đồng bộ `TotalDuration` (mẫu số tính sao) + `TimeRemaining`.
+- **`PACK_15` (`M1-02` — `SettingsPopupController.cs`, `VirtualJoystick.cs`):** Mặc định `JoyStick3 = 1` chuẩn APK, hỗ trợ xoay/chọn đủ 4 chế độ `0..3` (D-Pad, Joy Move động nửa trái màn hình, Joy Fix 1, Joy Fix 2).
+- **`PACK_16 + PACK_20` (`M1-08`, `M1-13` — `PlayerController.cs`):** Khóa phím debug `F1–F7` / `Shift+1–6` trong `#if UNITY_EDITOR && BOOMBA_DEBUG_HOTKEYS` (không thể reset HP/hồi chiêu trong trận thường); băng chuyền không đẩy người chơi khi ô có bom và không cộng lực ngang khi đi vuông góc.
+- **Verified:** Bổ sung Test #22 (`GameManager_ResolveMatchDuration_MatchesApkRules`) → **54/54 EditMode Tests PASS (`1.39s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 2 Verified (`90ce2aa`)
 - **`PACK_07` (`M6-07`, `M2-06` — `WorldBossManager.cs`, `GameManager.cs`):** Chặn Restart Boss Thế Giới (ải 200) khi hết lượt, tự trừ lượt & gọi `ResetCurrentMatchDamage()` trước khi reload; đồng bộ cả `LastRewardGold` & `LastRewardGem` từ thưởng gửi thư lên HUD (không cộng lặp ví).
 - **`PACK_08 + PACK_09` (`M3-17`, `M3-18`, `M3-20` — `BattleHUD.cs`, `RoomBossExplorationController.cs`, `CampaignPanelController.cs`):** `BattleHUD.ReturnToLobby()` dọn sạch ngữ cảnh `SelectedWarClanGateId`, `SelectedActivityType`, `IsArenaMatch`, `SelectedCampaignStageId` khi thoát giữa trận; đồng bộ cờ Super/Thường cục bộ với `GameSessionConfig.IsSuperBossMode` mỗi khi mở phòng Boss.
 - **`PACK_10 + PACK_12` (`M3-05`, `M3-06` — `UfoAndChooseEquipController.cs`, `RoomTeamPanelController.cs`):** Thêm `EnsureInitialized()` idempotent trong `OpenChooseEquip()` để lần mở đầu từ Phòng Đội/Boss hoạt động chuẩn nút Close/Backdrop; lọc lưới ChooseEquip chỉ cho ID `38..47` (bỏ Bình cứu hỏa `18`), chống trùng 2 ô, dùng tên chuẩn `GetAuthenticItemName()`.

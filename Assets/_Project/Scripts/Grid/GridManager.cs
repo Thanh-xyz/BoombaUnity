@@ -99,12 +99,14 @@ namespace BoomBa.Grid
         private CellType[,] _cells;
         private GameObject[,] _obstacleObjects;
         private readonly Dictionary<Vector2Int, Bomb.Bomb> _activeBombs = new Dictionary<Vector2Int, Bomb.Bomb>();
+        private readonly Dictionary<Vector2Int, Bomb.Bomb> _bombLandingReservations = new Dictionary<Vector2Int, Bomb.Bomb>();
         private readonly Dictionary<Vector2Int, int> _dangerCounts = new Dictionary<Vector2Int, int>();
         private readonly List<PowerUpPickup> _activePickups = new List<PowerUpPickup>();
         private readonly List<Vector2Int> _spawnCells = new List<Vector2Int>();
         private readonly List<Vector2Int> _suddenDeathSpiral = new List<Vector2Int>();
         private int _suddenDeathIndex;
         public Vector2Int LastSuddenDeathCell { get; private set; }
+        public int TopologyVersion { get; private set; }
 
         private Transform _groundContainer;
         private Transform _obstacleContainer;
@@ -112,6 +114,7 @@ namespace BoomBa.Grid
 
         public string CurrentBackground { get; private set; } = "Grass";
         public float CurrentMatchTime { get; private set; } = 180f;
+        public int CurrentMapTime { get; private set; }
 
         private void Awake()
         {
@@ -162,6 +165,7 @@ namespace BoomBa.Grid
             width = data.row;
             height = data.col;
             CurrentBackground = string.IsNullOrEmpty(data.background) ? "Grass" : data.background;
+            CurrentMapTime = Mathf.RoundToInt(data.time);
             CurrentMatchTime = data.time > 0f ? data.time : 180f;
             _originOffset = new Vector2(-(width - 1) * 0.5f * cellSize, -(height - 1) * 0.5f * cellSize);
 
@@ -570,6 +574,8 @@ namespace BoomBa.Grid
 
         public void GenerateProceduralBoard()
         {
+            CurrentMapTime = 0;
+            CurrentMatchTime = 180f;
             _originOffset = new Vector2(-(width - 1) * 0.5f * cellSize, -(height - 1) * 0.5f * cellSize);
             ClearExistingBoard();
 
@@ -662,8 +668,10 @@ namespace BoomBa.Grid
                     DestroyImmediate(transform.GetChild(i).gameObject);
             }
             _activeBombs.Clear();
+            _bombLandingReservations.Clear();
             _dangerCounts.Clear();
             _activePickups.Clear();
+            TopologyVersion++;
         }
 
         private GameObject CreateColliderOnly(string objName, Vector3 worldPos, Transform parent)
@@ -764,7 +772,7 @@ namespace BoomBa.Grid
         {
             if (!IsInBounds(cell)) return false;
             if (!IsWalkableCellType(_cells[cell.x, cell.y])) return false;
-            if (!ignoreBombs && _activeBombs.ContainsKey(cell))
+            if (!ignoreBombs && HasBombAt(cell))
             {
                 if (allowedBombCell.HasValue && allowedBombCell.Value == cell)
                     return true;
@@ -779,6 +787,7 @@ namespace BoomBa.Grid
             if (_cells[cell.x, cell.y] != CellType.SoftObstacle) return false;
 
             _cells[cell.x, cell.y] = CellType.Empty;
+            TopologyVersion++;
             if (_obstacleObjects[cell.x, cell.y] != null)
             {
                 Destroy(_obstacleObjects[cell.x, cell.y]);
@@ -805,7 +814,29 @@ namespace BoomBa.Grid
         public void UnregisterPickup(PowerUpPickup pickup) => _activePickups.Remove(pickup);
         public IReadOnlyList<PowerUpPickup> GetActivePickups() => _activePickups;
 
-        public void RegisterBomb(Vector2Int cell, Bomb.Bomb bomb) => _activeBombs[cell] = bomb;
+        public bool RegisterBomb(Vector2Int cell, Bomb.Bomb bomb)
+        {
+            if (bomb == null || !IsInBounds(cell)) return false;
+            if (_activeBombs.TryGetValue(cell, out var existing) && existing != null && existing != bomb) return false;
+            if (_bombLandingReservations.TryGetValue(cell, out var reserved) && reserved != null && reserved != bomb) return false;
+            _activeBombs[cell] = bomb;
+            return true;
+        }
+
+        public bool TryReserveBombLanding(Vector2Int cell, Bomb.Bomb bomb)
+        {
+            if (bomb == null || !IsWalkable(cell, ignoreBombs: true)) return false;
+            if (_activeBombs.TryGetValue(cell, out var existing) && existing != null && existing != bomb) return false;
+            if (_bombLandingReservations.TryGetValue(cell, out var reserved) && reserved != null && reserved != bomb) return false;
+            _bombLandingReservations[cell] = bomb;
+            return true;
+        }
+
+        public void ReleaseBombLanding(Vector2Int cell, Bomb.Bomb bomb)
+        {
+            if (_bombLandingReservations.TryGetValue(cell, out var reserved) && reserved == bomb)
+                _bombLandingReservations.Remove(cell);
+        }
 
         public void UnregisterBomb(Vector2Int cell, Bomb.Bomb bomb)
         {
@@ -813,7 +844,7 @@ namespace BoomBa.Grid
                 _activeBombs.Remove(cell);
         }
 
-        public bool HasBombAt(Vector2Int cell) => _activeBombs.ContainsKey(cell);
+        public bool HasBombAt(Vector2Int cell) => _activeBombs.ContainsKey(cell) || _bombLandingReservations.ContainsKey(cell);
 
         public Bomb.Bomb GetBombAt(Vector2Int cell)
         {
@@ -924,9 +955,10 @@ namespace BoomBa.Grid
             }
             if (_activeBombs.TryGetValue(cell, out var b) && b != null)
             {
-                _activeBombs.Remove(cell);
-                Destroy(b.gameObject);
+                b.DisarmWithoutExploding();
             }
+            if (_bombLandingReservations.TryGetValue(cell, out var airborneBomb) && airborneBomb != null)
+                airborneBomb.DisarmWithoutExploding();
             Vector3 worldPos = GridToWorld(cell);
             for (int i = _activePickups.Count - 1; i >= 0; i--)
             {
@@ -939,6 +971,7 @@ namespace BoomBa.Grid
             }
 
             _cells[cell.x, cell.y] = CellType.HardWall;
+            TopologyVersion++;
             LastSuddenDeathCell = cell;
 
             var blockGo = new GameObject($"SuddenDeathBlock_{cell.x}_{cell.y}");
@@ -949,6 +982,8 @@ namespace BoomBa.Grid
             sr.color = new Color(0.353f, 0.165f, 0.165f, 1f); // #5A2A2A
             sr.sortingLayerName = "Characters";
             sr.sortingOrder = Mathf.RoundToInt(-worldPos.y * 100f) + 5;
+            var box = blockGo.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(cellSize * 0.90f, cellSize * 0.90f);
             if (_obstacleObjects != null) _obstacleObjects[cell.x, cell.y] = blockGo;
 
             // Crush any unit or monster standing on the cell

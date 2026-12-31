@@ -63,7 +63,7 @@ namespace BoomBa.UI
             bool musicOn = PlayerPrefs.GetInt("Music", 1) == 1;
             bool sfxOn = PlayerPrefs.GetInt("SFX", 1) == 1;
             bool nameOn = PlayerPrefs.GetInt("DisplayName", 1) == 1;
-            int joy = PlayerPrefs.GetInt("JoyStick3", 0);
+            int joy = Mathf.Clamp(PlayerPrefs.GetInt("JoyStick3", 1), 0, 3);
 
             if (musicToggleButton != null)
             {
@@ -99,7 +99,7 @@ namespace BoomBa.UI
 
         private void CycleJoystickMode()
         {
-            int next = (PlayerPrefs.GetInt("JoyStick3", 0) + 1) % 2;
+            int next = (PlayerPrefs.GetInt("JoyStick3", 1) + 1) % 4;
             PlayerPrefs.SetInt("JoyStick3", next);
             PlayerPrefs.Save();
             _lobby?.PlayClick();

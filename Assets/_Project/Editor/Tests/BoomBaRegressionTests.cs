@@ -534,6 +534,15 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void GameManager_ResolveMatchDuration_MatchesApkRules()
+        {
+            Assert.AreEqual(60f, GameManager.ResolveMatchDuration(60, 0, 0));   // map_3002..3004 time=60
+            Assert.AreEqual(60f, GameManager.ResolveMatchDuration(0, 200, 0));  // World Boss stage 200
+            Assert.AreEqual(120f, GameManager.ResolveMatchDuration(0, 0, 3));   // Zombie mode default 120s
+            Assert.AreEqual(180f, GameManager.ResolveMatchDuration(0, 1, 1));   // Normal Campaign / PvP default 180s
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
