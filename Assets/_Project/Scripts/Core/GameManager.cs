@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using BoomBa.Monster;
 using BoomBa.Player;
 using UnityEngine;
@@ -17,6 +18,20 @@ namespace BoomBa.Core
 
     public class GameManager : MonoBehaviour
     {
+        public static List<int> RollStageFruitDrops(BoomBa.Monster.StageDbEntry stage, float roll01)
+        {
+            var fruitIds = new List<int>();
+            if (stage == null || stage.drop_item == null) return fruitIds;
+
+            for (int i = 0; i < stage.drop_item.Length; i++)
+            {
+                var item = stage.drop_item[i];
+                if (item != null && item.type == 9 && roll01 * 100f < item.percent)
+                    fruitIds.Add(item.id);
+            }
+            return fruitIds;
+        }
+
         public static GameManager Instance { get; private set; }
 
         // Keyboard, HUD, skills and AI must observe the same match gate.
@@ -507,13 +522,21 @@ namespace BoomBa.Core
             else if ((campStage >= 1 && campStage <= 70) || (campStage >= 1001 && campStage <= 1070))
             {
                 var stData = MonsterSpawner.GetStageData(campStage);
-                float superRewardMult = (GameSessionConfig.IsSuperBossMode || campStage >= 1001) ? 1.5f : 1f;
                 int baseGold = (result == MatchState.Win) ? (stData != null && stData.gold > 0 ? stData.gold : 1000) : 200;
                 int baseExp = (result == MatchState.Win) ? (stData != null && stData.exp > 0 ? stData.exp : 100) : 30;
-                LastRewardGold = Mathf.RoundToInt(baseGold * superRewardMult);
-                LastRewardExp = Mathf.RoundToInt(baseExp * superRewardMult);
+                LastRewardGold = baseGold;
+                LastRewardExp = baseExp;
                 if (result == MatchState.Win)
+                {
                     GameSessionConfig.SetStageStars(campStage, StarCount);
+                    List<int> fruitDrops = RollStageFruitDrops(stData, UnityEngine.Random.value);
+                    for (int i = 0; i < fruitDrops.Count; i++)
+                    {
+                        string fruitKey = "BoomBa_FruitQty_" + fruitDrops[i];
+                        PlayerPrefs.SetInt(fruitKey, PlayerPrefs.GetInt(fruitKey, 10) + 1);
+                    }
+                    if (fruitDrops.Count > 0) PlayerPrefs.Save();
+                }
             }
             else
             {

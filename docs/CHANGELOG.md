@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 5 Verified (`PACK_43`, `PACK_23+25`, `PACK_71` — **56/56 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 6 Verified (`PACK_11`, `PACK_26`, `PACK_31+32` — **57/57 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_11` (`M1-04` — `BattleConsumableController.cs`, `BattleHUD.cs`):** Bình cứu hỏa (`id 18`) dùng trực tiếp từ kho `BoomBa_ConsumeQty_18` khi bị nhốt bóng (1 lần/trận, cấm Zombie, độc lập Q/E); nút Bom trên HUD tự đổi thành `"CỨU HỎA"` màu xanh ngọc khi đang bị nhốt bóng và đủ bình.
+- **`PACK_26` (`M4-13` — `MonsterSpawner.cs`, `GameManager.cs`):** Parse mảng `drop_item` (`type=9` Trái cây Pet, `percent=70`) cho 54 ải Super trong `map.txt`, thêm `GameManager.RollStageFruitDrops` cộng thật vào `BoomBa_FruitQty_{id}` và bỏ phép nhân lặp `×1.5` trên vàng/EXP ải Super.
+- **`PACK_31 + PACK_32` (`M4-07`, `M6-05` — `UpgradePanelController.cs`):** Hợp nhất Đá may mắn `id 5` về kho chung `BoomBa_ConsumeQty_5` (tự chuyển đổi 1 lần từ `BoomBa_LuckyCharmQty` cũ) và thêm `CalculateForgeSuccessRate(pts, req, charm)` chuẩn APK (`round(pts/req*100) + 30%`).
+- **Verified:** Bổ sung Test #25 (`SuperCampaignDrops_And_ForgeSuccessRate_MatchApk`) → **57/57 EditMode Tests PASS (`0.52s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 5 Verified (`644f2e5`)
 - **`PACK_43` (`M4-10` — `SlotMachinePanelController.cs`):** Nạp bảng trả thưởng thật từ `slot_machine.txt` (`EvaluatePayMultiplier`, xử lý đúng key `"unit-win"` & `"pay-table"`, wildcard `-1`, đếm Kim cương ID 10 trên mọi trục: `3×2 → ×500`, `3×10 → ×10`, `2×10 → ×5`, `1×10 → ×2`) — Unit Test #24 bắt trúng và đã sửa lỗi quên replace `"unit-win"` ngay trước khi commit!
 - **`PACK_23 + PACK_25` (`M4-01`, `M6-04`, `M5-14` — `PetFoodPanelController.cs`):** Nâng trần Pet lên `Lv.50` dùng `long` (`ExpPetUpLevelLong`) chống tràn `Int32` ở cấp 47+, thêm phân trang `_fruitPage` (`NextFruitPage`) truy cập đủ 7 quả hợp lệ, bỏ chữ kỹ thuật `(pet.food)` & lời nhắc nút `HỦY` không tồn tại.
 - **`PACK_71` (`M5-01` — `BombManager.cs`, `BlastEffect.cs`):** Thêm `BombManager.ResolveExplosivePrefabId(type)` chuẩn APK `[1, 5, 6, 7, 1, 8]` cho `type 0..5` (sửa Bom 1 `type 5` hiển thị đúng hệ Thủy đặc biệt `8`).

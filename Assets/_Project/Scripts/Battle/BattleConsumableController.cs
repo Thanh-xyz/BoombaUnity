@@ -39,6 +39,7 @@ namespace BoomBa.Battle
 
         private UnitStats _stats;
         private PlayerController _playerController;
+        private bool _usedRevivalThisMatch;
         private readonly int[] _itemIds = new int[SlotCount];
         private readonly int[] _charges = new int[SlotCount];
         private readonly float[] _cooldowns = new float[SlotCount];
@@ -86,6 +87,27 @@ namespace BoomBa.Battle
                     return true;
             }
             return false;
+        }
+
+        public bool CanUseSelfRescueNeedle()
+        {
+            if (_stats == null) _stats = GetComponent<UnitStats>();
+            return _stats != null && _stats.IsBurning && !_usedRevivalThisMatch &&
+                   GameSessionConfig.SelectedMode != 3 && UfoManager.GetItemQty(18) > 0;
+        }
+
+        public bool TryUseSelfRescueNeedle()
+        {
+            if (!GameManager.CanRunGameplay || !CanUseSelfRescueNeedle()) return false;
+            if (!UfoManager.TryConsumeItem(18, 1)) return false;
+
+            _usedRevivalThisMatch = true;
+            _stats.Rescue();
+            if (vfxFireExtinguisher != null)
+                SpineCharacterController.SpawnSpineVfx(vfxFireExtinguisher, transform.position, "animation", transform, 1.0f, 1.2f);
+            FloatingText.Spawn(transform.position, "BÌNH CỨU HỎA!", Color.cyan);
+            BattleHUD.Instance?.PushKillFeed("Đã dùng Bình cứu hỏa!");
+            return true;
         }
 
         public static bool IsValidBattleItemId(int itemId)

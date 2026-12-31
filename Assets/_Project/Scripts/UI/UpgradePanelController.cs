@@ -115,8 +115,39 @@ namespace BoomBa.UI
             RefreshLegacyView();
         }
 
-        public static int GetLuckyCharmQty() => PlayerPrefs.GetInt("BoomBa_LuckyCharmQty", 5);
-        public static void SetLuckyCharmQty(int qty) { PlayerPrefs.SetInt("BoomBa_LuckyCharmQty", Mathf.Max(0, qty)); PlayerPrefs.Save(); }
+        public static int CalculateForgeSuccessRate(int materialPoints, int requirePoint, bool useLuckyCharm)
+        {
+            int basePct = requirePoint > 0 ? Mathf.RoundToInt((float)materialPoints / requirePoint * 100f) : 100;
+            return Mathf.Clamp(basePct + (useLuckyCharm ? 30 : 0), 0, 100);
+        }
+
+        private static void MigrateLuckyCharmInventory()
+        {
+            const string legacyKey = "BoomBa_LuckyCharmQty";
+            const string sharedKey = "BoomBa_ConsumeQty_5";
+            if (!PlayerPrefs.HasKey(sharedKey) && PlayerPrefs.HasKey(legacyKey))
+            {
+                int legacyQty = Mathf.Max(0, PlayerPrefs.GetInt(legacyKey, 0));
+                if (legacyQty > 0) UfoManager.AddItem(5, legacyQty);
+            }
+            if (PlayerPrefs.HasKey(legacyKey))
+            {
+                PlayerPrefs.DeleteKey(legacyKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        public static int GetLuckyCharmQty()
+        {
+            MigrateLuckyCharmInventory();
+            return UfoManager.GetItemQty(5);
+        }
+
+        public static void SetLuckyCharmQty(int qty)
+        {
+            MigrateLuckyCharmInventory();
+            UfoManager.SetConsumeItemQty(5, Mathf.Max(0, qty));
+        }
 
         private void RefreshExactForgeView()
         {
@@ -134,7 +165,7 @@ namespace BoomBa.UI
 
             int curLv;
             int cost;
-            int chance = _useLuckyCharm ? 100 : 85;
+            int chance = CalculateForgeSuccessRate(85, 100, _useLuckyCharm);
 
             if (!isGadget)
             {
@@ -183,7 +214,7 @@ namespace BoomBa.UI
                 goldCostValueText.color = PlayerEconomy.Gold >= cost ? Color.white : new Color(1f, 0.4f, 0.4f, 1f);
             }
             if (luckyCharmLabel != null)
-                luckyCharmLabel.text = _useLuckyCharm ? $"Bùa (+15%) [{charms}]" : $"Bùa may mắn [{charms}]";
+                luckyCharmLabel.text = _useLuckyCharm ? $"Bùa (+30%) [{charms}]" : $"Bùa may mắn [{charms}]";
             if (materialQtyTexts != null)
             {
                 for (int i = 0; i < materialQtyTexts.Length; i++)
@@ -304,13 +335,12 @@ namespace BoomBa.UI
             }
             else if (_target == UpgradeTarget.Bomb)
             {
-                int charms = GetLuckyCharmQty();
-                bool useCharm = _useLuckyCharm && charms > 0;
-                int chance = useCharm ? 100 : 85;
+                bool useCharm = _useLuckyCharm && GetLuckyCharmQty() > 0;
+                int chance = CalculateForgeSuccessRate(85, 100, useCharm);
                 paid = PlayerEconomy.TryUpgradeBombWithChance(GameSessionConfig.SelectedBombId, chance, out upgraded, out newLv, out cost);
                 if (paid && useCharm)
                 {
-                    SetLuckyCharmQty(charms - 1);
+                    UfoManager.TryConsumeItem(5, 1);
                     if (GetLuckyCharmQty() <= 0) _useLuckyCharm = false;
                 }
             }

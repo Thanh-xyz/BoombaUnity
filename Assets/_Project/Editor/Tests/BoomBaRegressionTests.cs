@@ -615,6 +615,25 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void SuperCampaignDrops_And_ForgeSuccessRate_MatchApk()
+        {
+            // PACK_26: Super stage 1003 has type=9 fruit drop (percent=70)
+            var st1003 = BoomBa.Monster.MonsterSpawner.GetStageData(1003);
+            Assert.IsNotNull(st1003);
+            Assert.IsNotNull(st1003.drop_item);
+            Assert.Greater(st1003.drop_item.Length, 0);
+            var hitDrops = GameManager.RollStageFruitDrops(st1003, 0.50f);
+            Assert.Greater(hitDrops.Count, 0);
+            var missDrops = GameManager.RollStageFruitDrops(st1003, 0.95f);
+            Assert.AreEqual(0, missDrops.Count);
+
+            // PACK_31+32: Forge success rate formula round(pts/req*100) + 30 if Lucky Charm
+            Assert.AreEqual(50, UpgradePanelController.CalculateForgeSuccessRate(5, 10, false));
+            Assert.AreEqual(80, UpgradePanelController.CalculateForgeSuccessRate(5, 10, true));
+            Assert.AreEqual(100, UpgradePanelController.CalculateForgeSuccessRate(10, 10, true));
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

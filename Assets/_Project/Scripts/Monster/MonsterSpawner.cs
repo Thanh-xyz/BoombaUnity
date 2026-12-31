@@ -11,7 +11,7 @@ using UnityEngine;
 namespace BoomBa.Monster
 {
     [Serializable]
-    public class GateBossStageJson
+    public class StageDbEntry
     {
         public int id;
         public int gold;
@@ -20,6 +20,15 @@ namespace BoomBa.Monster
         public int times_atk = -1;
         public string name;
         public GateBossMonsterJson[] data_monster;
+        public StageDropItemEntry[] drop_item;
+    }
+
+    [Serializable]
+    public class StageDropItemEntry
+    {
+        public int type;
+        public int id;
+        public int percent;
     }
 
     [Serializable]
@@ -33,7 +42,7 @@ namespace BoomBa.Monster
     public class MonsterSpawner : MonoBehaviour
     {
         [Serializable]
-        private class MapTxtWrapper { public GateBossStageJson[] gate_boss; }
+        private class MapTxtWrapper { public StageDbEntry[] gate_boss; }
 
         [Header("28 Verified Spine 3.4.02 Monsters (monster/1..28)")]
         public SkeletonDataAsset[] monsterSkeletons;
@@ -41,12 +50,12 @@ namespace BoomBa.Monster
         public bool spawnTestMonsters = false;
         public int testMonsterCount = 3;
 
-        private static List<GateBossStageJson> _stages;
+        private static List<StageDbEntry> _stages;
 
-        public static IReadOnlyList<GateBossStageJson> LoadCampaignStages()
+        public static IReadOnlyList<StageDbEntry> LoadCampaignStages()
         {
             if (_stages != null) return _stages;
-            _stages = new List<GateBossStageJson>();
+            _stages = new List<StageDbEntry>();
             string path = BoomBa.Core.BoomBaAssetPaths.ResolveAssetPath("Database", "map.txt");
             if (!File.Exists(path)) return _stages;
             try
@@ -62,7 +71,7 @@ namespace BoomBa.Monster
             return _stages;
         }
 
-        public static GateBossStageJson GetStageData(int stageId)
+        public static StageDbEntry GetStageData(int stageId)
         {
             var list = LoadCampaignStages();
             for (int i = 0; i < list.Count; i++)

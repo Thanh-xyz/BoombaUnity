@@ -94,6 +94,11 @@ namespace BoomBa.UI
         private GameObject _activeEndVfx;
 
         private bool _isPaused;
+        private Text _bombButtonLabel;
+        private string _bombButtonOriginalText;
+        private Color _bombButtonOriginalColor;
+        private Color _bombLabelOriginalColor;
+        private bool _bombButtonOriginalsCaptured;
         private float _chatToastTimer;
         private float _killFeedTimer;
         private static readonly string[] QuickChats =
@@ -114,11 +119,12 @@ namespace BoomBa.UI
         {
             if (bombButton != null && playerController != null)
             {
-                bombButton.onClick.AddListener(() =>
-                {
-                    AudioManager.Instance?.PlayButtonClick();
-                    playerController.TryPlaceBomb();
-                });
+                _bombButtonLabel = bombButton.GetComponentInChildren<Text>();
+                if (_bombButtonLabel != null) _bombButtonOriginalText = _bombButtonLabel.text;
+                if (bombButton.targetGraphic != null) _bombButtonOriginalColor = bombButton.targetGraphic.color;
+                if (_bombButtonLabel != null) _bombLabelOriginalColor = _bombButtonLabel.color;
+                _bombButtonOriginalsCaptured = true;
+                bombButton.onClick.AddListener(OnClickBomb);
             }
 
             if (skillButton != null && playerController != null)
@@ -296,6 +302,7 @@ namespace BoomBa.UI
             UpdateSkillCooldown();
             UpdateBossHpBar();
             UpdateConsumableSlots();
+            UpdateBombButtonRescueState();
 
             if (_chatToastTimer > 0f)
             {
@@ -312,6 +319,33 @@ namespace BoomBa.UI
                 else
                     UpdateKillFeedPosition();
             }
+        }
+
+        private void OnClickBomb()
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            UnitStats localPlayer = playerStats != null ? playerStats : playerController != null ? playerController.GetComponent<UnitStats>() : null;
+            if (localPlayer != null && localPlayer.IsBurning && consumables != null && consumables.CanUseSelfRescueNeedle())
+            {
+                consumables.TryUseSelfRescueNeedle();
+                return;
+            }
+            playerController?.TryPlaceBomb();
+        }
+
+        private void UpdateBombButtonRescueState()
+        {
+            if (bombButton == null || !_bombButtonOriginalsCaptured) return;
+            UnitStats localPlayer = playerStats != null ? playerStats : playerController != null ? playerController.GetComponent<UnitStats>() : null;
+            bool rescueAvailable = localPlayer != null && localPlayer.IsBurning &&
+                                   consumables != null && consumables.CanUseSelfRescueNeedle();
+            if (_bombButtonLabel != null)
+            {
+                _bombButtonLabel.text = rescueAvailable ? "CỨU HỎA" : _bombButtonOriginalText;
+                _bombButtonLabel.color = rescueAvailable ? new Color(0.35f, 1f, 0.85f, 1f) : _bombLabelOriginalColor;
+            }
+            if (bombButton.targetGraphic != null)
+                bombButton.targetGraphic.color = rescueAvailable ? new Color(0.1f, 0.72f, 0.62f, 1f) : _bombButtonOriginalColor;
         }
 
         private float _killFeedBaseY = -72f;
