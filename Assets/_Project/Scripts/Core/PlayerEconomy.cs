@@ -166,6 +166,34 @@ namespace BoomBa.Core
         public static int ExpPetUpLevel(int nextLvl) => Mathf.RoundToInt(500f * Mathf.Pow(1.4f, Mathf.Max(0, nextLvl - 1)));
 
         public static int GetHeroLevel(int heroId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyHeroLvPrefix + heroId, 1)); }
+        public static int GetHeroExp(int heroId) { EnsureInitialized(); return Mathf.Max(0, PlayerPrefs.GetInt($"BoomBa_HeroExp_{heroId}", 0)); }
+
+        public static bool AddHeroExp(int heroId, int amount)
+        {
+            if (heroId <= 0 || amount <= 0) return false;
+            EnsureInitialized();
+            int lv = GetHeroLevel(heroId);
+            if (lv >= MaxHeroLevel)
+            {
+                PlayerPrefs.SetInt($"BoomBa_HeroExp_{heroId}", 0);
+                PlayerPrefs.Save();
+                return false;
+            }
+            long exp = (long)GetHeroExp(heroId) + amount;
+            bool leveledUp = false;
+            while (lv < MaxHeroLevel && exp >= ExpHeroUpLevel(lv))
+            {
+                exp -= ExpHeroUpLevel(lv);
+                lv++;
+                leveledUp = true;
+            }
+            if (lv >= MaxHeroLevel) exp = 0;
+            PlayerPrefs.SetInt(KeyHeroLvPrefix + heroId, lv);
+            PlayerPrefs.SetInt($"BoomBa_HeroExp_{heroId}", (int)Math.Min(int.MaxValue, Math.Max(0L, exp)));
+            PlayerPrefs.Save();
+            return leveledUp;
+        }
+
         public static int GetBombLevel(int bombId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyBombLvPrefix + bombId, 1)); }
         public static int GetPetLevel(int petId) { EnsureInitialized(); return Mathf.Max(1, PlayerPrefs.GetInt(KeyPetLvPrefix + petId, 1)); }
 

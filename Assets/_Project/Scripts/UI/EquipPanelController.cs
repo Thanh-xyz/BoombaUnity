@@ -612,6 +612,9 @@ namespace BoomBa.UI
 
         // ==================== TAB 2: ItemBoom (All 67 Bombs from bomb.txt, Owned/Unowned + Live Spine) ====================
         public static bool IsBombOwned(int bombId) => UnlockAllForTesting || PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", bombId <= 25 ? 1 : 0) == 1;
+        public static void SetBombOwned(int bombId, bool owned) { if (bombId <= 0) return; PlayerPrefs.SetInt($"BoomBa_BombOwned_{bombId}", owned ? 1 : 0); PlayerPrefs.Save(); }
+        public static bool IsHeroOwnedStrict(int heroId) => heroId > 0 && (heroId == 1 || heroId == 3 || PlayerPrefs.GetInt($"BoomBa_HeroOwned_{heroId}", 0) == 1);
+        public static bool IsBombOwnedStrict(int bombId) => bombId > 0 && (bombId == 1 || PlayerPrefs.GetInt($"BoomBa_BombOwned_{bombId}", 0) == 1);
 
         private void BuildBombCards()
         {

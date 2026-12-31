@@ -1146,6 +1146,101 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch16_Ownership_VipAllTypes_HeroExp_And_CosmeticFragments()
+        {
+            // PACK_21: Starter ownership defaults + persistent grants
+            string keyHero5 = "BoomBa_HeroOwned_5";
+            string keyBomb28 = "BoomBa_BombOwned_28";
+            bool hadH5 = PlayerPrefs.HasKey(keyHero5); int oldH5 = PlayerPrefs.GetInt(keyHero5, 0);
+            bool hadB28 = PlayerPrefs.HasKey(keyBomb28); int oldB28 = PlayerPrefs.GetInt(keyBomb28, 0);
+            try
+            {
+                PlayerPrefs.DeleteKey(keyHero5);
+                PlayerPrefs.DeleteKey(keyBomb28);
+                Assert.IsTrue(EquipPanelController.IsHeroOwnedStrict(1));
+                Assert.IsTrue(EquipPanelController.IsHeroOwnedStrict(3));
+                Assert.IsFalse(EquipPanelController.IsHeroOwnedStrict(5));
+                EquipPanelController.SetHeroOwned(5, true);
+                Assert.IsTrue(EquipPanelController.IsHeroOwnedStrict(5));
+                Assert.IsTrue(EquipPanelController.IsBombOwnedStrict(1));
+                Assert.IsFalse(EquipPanelController.IsBombOwnedStrict(28));
+                EquipPanelController.SetBombOwned(28, true);
+                Assert.IsTrue(EquipPanelController.IsBombOwnedStrict(28));
+            }
+            finally
+            {
+                if (hadH5) PlayerPrefs.SetInt(keyHero5, oldH5); else PlayerPrefs.DeleteKey(keyHero5);
+                if (hadB28) PlayerPrefs.SetInt(keyBomb28, oldB28); else PlayerPrefs.DeleteKey(keyBomb28);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_33: Hero-specific EXP only changes target hero, keeps remainder, stops at Lv.70
+            string[] hKeys = { "BoomBa_HeroLv_2", "BoomBa_HeroExp_2", "BoomBa_HeroLv_4", "BoomBa_HeroExp_4" };
+            bool[] hadH = new bool[hKeys.Length]; int[] oldH = new int[hKeys.Length];
+            for (int i = 0; i < hKeys.Length; i++) { hadH[i] = PlayerPrefs.HasKey(hKeys[i]); oldH[i] = PlayerPrefs.GetInt(hKeys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_HeroLv_2", 1);
+                PlayerPrefs.SetInt("BoomBa_HeroExp_2", 0);
+                PlayerPrefs.SetInt("BoomBa_HeroLv_4", 1);
+                PlayerPrefs.SetInt("BoomBa_HeroExp_4", 0);
+                PlayerPrefs.Save();
+
+                int req1 = PlayerEconomy.ExpHeroUpLevel(1);
+                Assert.IsTrue(PlayerEconomy.AddHeroExp(2, req1 + 17));
+                Assert.AreEqual(2, PlayerEconomy.GetHeroLevel(2));
+                Assert.AreEqual(17, PlayerEconomy.GetHeroExp(2));
+                Assert.AreEqual(1, PlayerEconomy.GetHeroLevel(4)); // other hero untouched
+                Assert.AreEqual(0, PlayerEconomy.GetHeroExp(4));
+
+                // Cap at 70
+                PlayerPrefs.SetInt("BoomBa_HeroLv_2", PlayerEconomy.MaxHeroLevel);
+                PlayerPrefs.Save();
+                Assert.IsFalse(PlayerEconomy.AddHeroExp(2, 999999));
+                Assert.AreEqual(PlayerEconomy.MaxHeroLevel, PlayerEconomy.GetHeroLevel(2));
+            }
+            finally
+            {
+                for (int i = 0; i < hKeys.Length; i++)
+                {
+                    if (hadH[i]) PlayerPrefs.SetInt(hKeys[i], oldH[i]); else PlayerPrefs.DeleteKey(hKeys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+
+            // PACK_34: Cosmetic fragment upgrade rejects when short by 1, upgrades cleanly on milestone 19->20
+            string keyCLv = "BoomBa_CosmeticLv_99";
+            string keyCFrag = "BoomBa_CosmeticFrag_99";
+            bool hadCLv = PlayerPrefs.HasKey(keyCLv); int oldCLv = PlayerPrefs.GetInt(keyCLv, 1);
+            bool hadCFrag = PlayerPrefs.HasKey(keyCFrag); int oldCFrag = PlayerPrefs.GetInt(keyCFrag, 0);
+            try
+            {
+                int costR1 = CosmeticBonusManager.GetCosmeticUpgradeFragmentCost(1, 1);
+                int costR3 = CosmeticBonusManager.GetCosmeticUpgradeFragmentCost(3, 1);
+                Assert.Greater(costR3, costR1);
+
+                int cost19 = CosmeticBonusManager.GetCosmeticUpgradeFragmentCost(2, 19);
+                PlayerPrefs.SetInt(keyCLv, 19);
+                PlayerPrefs.SetInt(keyCFrag, cost19 - 1);
+                PlayerPrefs.Save();
+                Assert.IsFalse(CosmeticBonusManager.TryUpgradeCosmeticWithFragments(99, 2, out _, out _));
+                Assert.AreEqual(cost19 - 1, CosmeticBonusManager.GetCosmeticFragments(99));
+
+                PlayerPrefs.SetInt(keyCFrag, cost19);
+                PlayerPrefs.Save();
+                Assert.IsTrue(CosmeticBonusManager.TryUpgradeCosmeticWithFragments(99, 2, out int newLv, out _));
+                Assert.AreEqual(20, newLv);
+                Assert.AreEqual(0, CosmeticBonusManager.GetCosmeticFragments(99));
+            }
+            finally
+            {
+                if (hadCLv) PlayerPrefs.SetInt(keyCLv, oldCLv); else PlayerPrefs.DeleteKey(keyCLv);
+                if (hadCFrag) PlayerPrefs.SetInt(keyCFrag, oldCFrag); else PlayerPrefs.DeleteKey(keyCFrag);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

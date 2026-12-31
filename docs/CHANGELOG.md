@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 15 Verified (`PACK_75`, `PACK_79`, `PACK_80`, `PACK_81` — **66/66 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 16 Verified (`PACK_21`, `PACK_28`, `PACK_33`, `PACK_34` — **67/67 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_21` (`M4-03` — `EquipPanelController.cs`):** Bổ sung `SetBombOwned(...)` và cặp kiểm tra quyền sở hữu chặt `IsHeroOwnedStrict(...)` / `IsBombOwnedStrict(...)` (giữ mặc định Hero `1, 3` và Bom `1`, không làm mất món đã sở hữu).
+- **`PACK_28` (`M4-15` — `VipBenefitPanelController.cs`):** Mở rộng bộ giải mã gói quà VIP hỗ trợ đầy đủ cả `type 5` (Pet), `type 6` (UFO), `type 11` (Mảnh trang phục), `type 13` (EXP Tướng) bên cạnh `1/2/3/4/7/8/9/10/17`, chống nhận lặp.
+- **`PACK_33` (`M4-08` — `PlayerEconomy.cs`):** Thêm `GetHeroExp(heroId)` và `AddHeroExp(heroId, amount)` cộng EXP riêng từng Tướng, giữ EXP dư khi lên cấp và dừng sạch tại `MaxHeroLevel = 70`.
+- **`PACK_34` (`M4-09` — `CosmeticBonusManager.cs`):** Thêm `GetCosmeticUpgradeFragmentCost(rank, level)` (phân bậc rank + mốc đột phá `19→20`) và `TryUpgradeCosmeticWithFragments(...)` chặn nâng khi thiếu dù chỉ 1 mảnh.
+- **Verified:** Bổ sung Test #35 (`MicroBatch16_Ownership_VipAllTypes_HeroExp_And_CosmeticFragments`) → **67/67 EditMode Tests PASS (`1.37s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 15 Verified (`e5eefea`)
 - **`PACK_75` (`M5-06` — `PetSkillController.cs`):** Chuẩn hóa bảng tên âm kỹ năng Pet chuẩn APK (`ResolvePetSkillSfxName(petId)` cho ID `3..11`, trả rỗng khi `petId == 0`).
 - **`PACK_79` (`M5-10` — `LuckyBoxPanelController.cs`):** Thêm hằng nhịp mở thẻ `CardRevealStaggerSeconds = 0.5f` và `ComputeTotalRevealDuration(cardCount)` khớp chuẩn APK.
 - **`PACK_80` (`M5-11` — `SlotMachinePanelController.cs`, `LobbySceneController.cs`):** Thêm `LobbySceneController.StopSfx()` và `SlotMachinePanelController.OnDisable()` dừng sạch coroutine & âm quay máy khi đóng bảng.

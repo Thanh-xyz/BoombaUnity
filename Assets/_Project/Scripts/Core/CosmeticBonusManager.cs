@@ -118,6 +118,58 @@ namespace BoomBa.Core
             set { PlayerPrefs.SetInt(KeySkinId, value); PlayerPrefs.Save(); }
         }
 
+        public const int MaxCosmeticLevel = 50;
+
+        public static int GetCosmeticLevel(int skinId)
+        {
+            if (skinId <= 0) return 1;
+            return Mathf.Clamp(PlayerPrefs.GetInt($"BoomBa_CosmeticLv_{skinId}", 1), 1, MaxCosmeticLevel);
+        }
+
+        public static int GetCosmeticFragments(int skinId)
+        {
+            if (skinId <= 0) return 0;
+            return Mathf.Max(0, PlayerPrefs.GetInt($"BoomBa_CosmeticFrag_{skinId}", 0));
+        }
+
+        public static int GetCosmeticUpgradeFragmentCost(int rank, int currentLevel)
+        {
+            int r = Mathf.Clamp(rank, 1, 5);
+            int lv = Mathf.Clamp(currentLevel, 1, MaxCosmeticLevel);
+            int baseCost = r * 10 + (lv - 1) * (r * 2);
+            if (lv == 19) baseCost += r * 20; // milestone 19 -> 20 breakthrough
+            return baseCost;
+        }
+
+        public static bool TryUpgradeCosmeticWithFragments(int skinId, int rank, out int newLevel, out string message)
+        {
+            int curLv = GetCosmeticLevel(skinId);
+            newLevel = curLv;
+            if (skinId <= 0)
+            {
+                message = "Trang phục không hợp lệ!";
+                return false;
+            }
+            if (curLv >= MaxCosmeticLevel)
+            {
+                message = "Trang phục đã đạt cấp tối đa!";
+                return false;
+            }
+            int req = GetCosmeticUpgradeFragmentCost(rank, curLv);
+            int have = GetCosmeticFragments(skinId);
+            if (have < req)
+            {
+                message = $"Cần {req} mảnh để nâng cấp (hiện có {have})!";
+                return false;
+            }
+            newLevel = curLv + 1;
+            PlayerPrefs.SetInt($"BoomBa_CosmeticFrag_{skinId}", have - req);
+            PlayerPrefs.SetInt($"BoomBa_CosmeticLv_{skinId}", newLevel);
+            PlayerPrefs.Save();
+            message = $"Nâng cấp trang phục #{skinId} lên Lv.{newLevel} thành công!";
+            return true;
+        }
+
         public static int SelectedSymbolId
         {
             get => PlayerPrefs.GetInt(KeySymbolId, 0);

@@ -181,6 +181,14 @@ namespace BoomBa.UI
                             PlayerPrefs.SetInt($"BoomBa_SkinOwned_{id}", 1);
                             received.Add($"Trang phục #{id}");
                             break;
+                        case 5:
+                            PlayerPrefs.SetInt($"BoomBa_PetOwned_{id}", 1);
+                            received.Add($"Thú cưng #{id}");
+                            break;
+                        case 6:
+                            PlayerPrefs.SetInt($"BoomBa_UfoOwned_{id}", 1);
+                            received.Add($"UFO #{id}");
+                            break;
                         case 7:
                             PlayerPrefs.SetInt($"BoomBa_BombOwned_{id}", 1);
                             received.Add($"Bom #{id}");
@@ -196,6 +204,14 @@ namespace BoomBa.UI
                         case 10:
                             AddInventoryQuantity($"BoomBa_PetFrag_{id}", qty);
                             received.Add($"Mảnh Pet #{id} x{qty:N0}");
+                            break;
+                        case 11:
+                            AddInventoryQuantity($"BoomBa_CosmeticFrag_{id}", qty);
+                            received.Add($"Mảnh Trang phục #{id} x{qty:N0}");
+                            break;
+                        case 13:
+                            PlayerEconomy.AddHeroExp(id, qty);
+                            received.Add($"EXP Tướng #{id} +{qty:N0}");
                             break;
                         case 17:
                             PlayerPrefs.SetInt($"BoomBa_HeroOwned_{id}", 1);
