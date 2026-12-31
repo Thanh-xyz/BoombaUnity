@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 1 Verified (`PACK_01..06` P0 Blockers CLOSED — **53/53 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 2 Verified (`PACK_07..12` P1 Context Isolation & ChooseEquip — **53/53 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_07` (`M6-07`, `M2-06` — `WorldBossManager.cs`, `GameManager.cs`):** Chặn Restart Boss Thế Giới (ải 200) khi hết lượt, tự trừ lượt & gọi `ResetCurrentMatchDamage()` trước khi reload; đồng bộ cả `LastRewardGold` & `LastRewardGem` từ thưởng gửi thư lên HUD (không cộng lặp ví).
+- **`PACK_08 + PACK_09` (`M3-17`, `M3-18`, `M3-20` — `BattleHUD.cs`, `RoomBossExplorationController.cs`, `CampaignPanelController.cs`):** `BattleHUD.ReturnToLobby()` dọn sạch ngữ cảnh `SelectedWarClanGateId`, `SelectedActivityType`, `IsArenaMatch`, `SelectedCampaignStageId` khi thoát giữa trận; đồng bộ cờ Super/Thường cục bộ với `GameSessionConfig.IsSuperBossMode` mỗi khi mở phòng Boss.
+- **`PACK_10 + PACK_12` (`M3-05`, `M3-06` — `UfoAndChooseEquipController.cs`, `RoomTeamPanelController.cs`):** Thêm `EnsureInitialized()` idempotent trong `OpenChooseEquip()` để lần mở đầu từ Phòng Đội/Boss hoạt động chuẩn nút Close/Backdrop; lọc lưới ChooseEquip chỉ cho ID `38..47` (bỏ Bình cứu hỏa `18`), chống trùng 2 ô, dùng tên chuẩn `GetAuthenticItemName()`.
+- **Verified:** **53/53 EditMode Tests PASS (`1.59s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 1 Verified (`a04e332`)
 - **`PACK_01 + PACK_02` (`M6-01` — `PlayerEconomy.cs`, `UfoManager.cs`):** Triển khai hồi thể lực tự động `+1 / 900s` chuẩn `config.json` (lưu `BoomBa_StaminaLastRegenUtc`, chống cộng lặp khi tải lại) + hàm `TryUseStaminaPotion(count)` tiêu thụ thuốc `id 8` (`BoomBa_ConsumeQty_8`) cộng `+20` thể lực; thêm overload `UfoManager.AddItem` / `TryConsumeItem` / `GetItemQty` an toàn.
 - **`PACK_03..05` (`M6-02` — `EquipPanelController.cs`, `EquipSubPopupsController.cs`, `PetFollower.cs`):** Tách rõ **Nâng sao Pet bằng Mảnh** (`(star+1)*50`, chặn nếu thiếu mảnh hoặc mất callback) và **Tiến hóa 5★ bằng 200 Đá Omega `id 28`** (`BoomBa_ConsumeQty_28`, lưu cờ `BoomBa_PetEvolved_{id}`); `PetFollower.ResolveActivePetVisualId` chỉ đổi hình `300/400/600/1100` khi đủ 5★ **và** đã tiến hóa.
 - **`PACK_06` (`M4-15` — `VipBenefitPanelController.cs`):** Giải mã đầy đủ stream quà biến độ dài trong `vip_benefit.txt` (`type 1/2` = 2 int `[type, amount]`, `type 3/4/7/8/9/10/17` = 3 int `[type, id, qty]`) — phát hiện và sửa bug `% 3 != 0` qua Unit Test #21; VIP 2 nay cộng đủ `150,000 Vàng`, `20 Mảnh Pet 5`, `Bom 28` và toàn bộ vật phẩm.

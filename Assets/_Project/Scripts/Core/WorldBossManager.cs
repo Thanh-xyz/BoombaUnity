@@ -24,6 +24,7 @@ namespace BoomBa.Core
         public static int CurrentSessionDamage { get; private set; }
 
         public static void ResetSessionDamage() => CurrentSessionDamage = 0;
+        public static void ResetCurrentMatchDamage() => CurrentSessionDamage = 0;
         public static void AddSessionDamage(int dmg)
         {
             if (dmg > 0) CurrentSessionDamage += dmg;
@@ -58,6 +59,8 @@ namespace BoomBa.Core
             PlayerPrefs.Save();
             return true;
         }
+
+        public static bool TryConsumeAttempt() => ConsumeAttempt();
 
         public static void AddAttempts(int amount)
         {

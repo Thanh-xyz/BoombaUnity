@@ -68,12 +68,13 @@ namespace BoomBa.UI
 
         private int _editingUfoId = 1;
         private int _pendingExp;
+        private bool _initialized;
 
         private void Awake()
         {
             if (equipPanel == null) equipPanel = GetComponent<EquipPanelController>();
             HookCallbacks();
-            WireButtons();
+            EnsureInitialized();
         }
 
         private void OnEnable()
@@ -101,6 +102,13 @@ namespace BoomBa.UI
 
             if (boomAllBackdropBtn != null) boomAllBackdropBtn.onClick.AddListener(CloseAll);
             if (boomAllCloseBtn != null) boomAllCloseBtn.onClick.AddListener(CloseAll);
+        }
+
+        private void EnsureInitialized()
+        {
+            if (_initialized) return;
+            WireButtons();
+            _initialized = true;
         }
 
         public void CloseAll()
@@ -310,6 +318,7 @@ namespace BoomBa.UI
         // ==================== 2. PopupChooseEquip (725x500) ====================
         public void OpenChooseEquip()
         {
+            EnsureInitialized();
             CloseAll();
             if (popupChooseEquip == null) return;
             if (popupChooseEquip.transform.parent != null && !popupChooseEquip.transform.parent.gameObject.activeInHierarchy)
@@ -340,6 +349,17 @@ namespace BoomBa.UI
             int s0 = UfoManager.GetBattleItemSlot(0);
             int s1 = UfoManager.GetBattleItemSlot(1);
 
+            if (!IsChooseEquipItemId(s0))
+            {
+                s0 = 0;
+                UfoManager.SetBattleItemSlot(0, 0);
+            }
+            if (!IsChooseEquipItemId(s1) || s1 == s0)
+            {
+                s1 = 0;
+                UfoManager.SetBattleItemSlot(1, 0);
+            }
+
             UpdateSlotIcon(slot1Icon, s0);
             UpdateSlotIcon(slot2Icon, s1);
 
@@ -360,6 +380,7 @@ namespace BoomBa.UI
             for (int i = 0; i < ids.Length; i++)
             {
                 int itemId = ids[i];
+                if (!IsChooseEquipItemId(itemId)) continue;
                 int qty = UfoManager.GetConsumeItemQty(itemId);
                 Sprite ico = GetAuthenticBattleItemSprite(itemId);
                 string itemName = BoomBa.Battle.BattleConsumableController.GetAuthenticItemName(itemId);
@@ -402,6 +423,7 @@ namespace BoomBa.UI
         private void OnChooseConsumeItem(int itemId)
         {
             equipPanel?.Lobby?.PlayClick();
+            if (!IsChooseEquipItemId(itemId)) return;
             int qty = UfoManager.GetConsumeItemQty(itemId);
             if (qty <= 0)
             {
@@ -418,18 +440,23 @@ namespace BoomBa.UI
             if (s0 == 0)
             {
                 UfoManager.SetBattleItemSlot(0, itemId);
-                if (chooseToastTxt != null) chooseToastTxt.text = $"Đã gắn vật phẩm #{itemId} vào Ô 1";
+                if (chooseToastTxt != null) chooseToastTxt.text = $"Đã gắn {BoomBa.Battle.BattleConsumableController.GetAuthenticItemName(itemId)} vào Ô 1";
             }
             else if (s1 == 0)
             {
                 UfoManager.SetBattleItemSlot(1, itemId);
-                if (chooseToastTxt != null) chooseToastTxt.text = $"Đã gắn vật phẩm #{itemId} vào Ô 2";
+                if (chooseToastTxt != null) chooseToastTxt.text = $"Đã gắn {BoomBa.Battle.BattleConsumableController.GetAuthenticItemName(itemId)} vào Ô 2";
             }
             else
             {
                 if (chooseToastTxt != null) chooseToastTxt.text = "Đã đủ 2 ô vật phẩm trận! Bấm vào ô để tháo.";
             }
             RefreshChooseEquipView();
+        }
+
+        private static bool IsChooseEquipItemId(int itemId)
+        {
+            return itemId >= 38 && itemId <= 47;
         }
 
         // ==================== 3. PopupBoomAll (780x460, 2-col 340x130) ====================

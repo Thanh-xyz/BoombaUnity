@@ -46,6 +46,27 @@ namespace BoomBa.UI
         private LobbySceneController _lobby;
         private int _currentIslandIndex = 0;
         private int _selectedStageId = 1;
+        private bool _isSuperMode;
+
+        private void OnEnable()
+        {
+            SyncSuperModeFromSession();
+        }
+
+        private void SyncSuperModeFromSession()
+        {
+            bool isSuper = GameSessionConfig.IsSuperBossMode;
+            if (_isSuperMode != isSuper)
+            {
+                int stageOffset = ((_selectedStageId - 1) % 10) + 1;
+                _isSuperMode = isSuper;
+                _selectedStageId = GetBaseStageId(_currentIslandIndex, _isSuperMode) + stageOffset;
+            }
+            else
+            {
+                _isSuperMode = isSuper;
+            }
+        }
 
         public static int GetBaseStageId(int islandIdx, bool isSuper)
         {
@@ -121,6 +142,7 @@ namespace BoomBa.UI
         public void OpenGatePopupForIsland(int islandIdx)
         {
             _lobby?.PlayClick();
+            SyncSuperModeFromSession();
             _currentIslandIndex = Mathf.Clamp(islandIdx, 0, 6);
             if (islandMapRoot != null) islandMapRoot.SetActive(false);
             if (gateBossPopupRoot != null) gateBossPopupRoot.SetActive(true);
@@ -241,7 +263,8 @@ namespace BoomBa.UI
 
         public void RefreshView()
         {
-            bool isSuper = GameSessionConfig.IsSuperBossMode;
+            SyncSuperModeFromSession();
+            bool isSuper = _isSuperMode;
             int baseId = GetBaseStageId(_currentIslandIndex, isSuper);
             if (headerStarsText != null)
             {

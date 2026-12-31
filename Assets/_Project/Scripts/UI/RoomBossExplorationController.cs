@@ -93,6 +93,7 @@ namespace BoomBa.UI
         private void OnEnable()
         {
             EnsureLoaded();
+            _isSuperMode = GameSessionConfig.IsSuperBossMode;
             ApplyModeVisuals();
             RefreshMonsterAvatars(0);
         }
@@ -184,6 +185,7 @@ namespace BoomBa.UI
 
         private void ApplyModeVisuals()
         {
+            _isSuperMode = GameSessionConfig.IsSuperBossMode;
             if (middleBackdropImage != null)
                 middleBackdropImage.sprite = _isSuperMode ? (superBackdropSprite ?? normalBackdropSprite) : normalBackdropSprite;
 

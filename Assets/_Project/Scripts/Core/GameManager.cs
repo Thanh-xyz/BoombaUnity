@@ -465,8 +465,9 @@ namespace BoomBa.Core
 
             if (campStage == 200)
             {
-                WorldBossManager.RecordBattleDamage(WorldBossManager.CurrentSessionDamage, out int wbGold, out _);
+                WorldBossManager.RecordBattleDamage(WorldBossManager.CurrentSessionDamage, out int wbGold, out int wbGem);
                 LastRewardGold = wbGold;
+                LastRewardGem = wbGem;
                 LastRewardExp = 120;
             }
             else if (actType == 1)
@@ -546,6 +547,13 @@ namespace BoomBa.Core
             {
                 int activity = GameSessionConfig.SelectedActivityType;
                 int stage = GameSessionConfig.SelectedCampaignStageId;
+                if (stage == 200 && !WorldBossManager.TryConsumeAttempt())
+                {
+                    RestartFailureReason = "Hết lượt Boss Thế Giới hôm nay!";
+                    return false;
+                }
+                if (stage == 200)
+                    WorldBossManager.ResetCurrentMatchDamage();
                 if (activity > 0 && !BoomBa.UI.ExplorationActivitiesController.TryConsumeActivityAttempt(activity))
                 {
                     RestartFailureReason = "Hết lượt hoạt động hôm nay!";

@@ -178,8 +178,7 @@ namespace BoomBa.UI
                 pauseRestartButton.onClick.AddListener(() =>
                 {
                     AudioManager.Instance?.PlayButtonClick();
-                    Time.timeScale = 1f;
-                    GameManager.Instance?.RestartMatch();
+                    TryRestartMatch();
                 });
             }
 
@@ -197,8 +196,7 @@ namespace BoomBa.UI
                 restartButton.onClick.AddListener(() =>
                 {
                     AudioManager.Instance?.PlayButtonClick();
-                    Time.timeScale = 1f;
-                    GameManager.Instance?.RestartMatch();
+                    TryRestartMatch();
                 });
             }
 
@@ -434,7 +432,10 @@ namespace BoomBa.UI
         public void ReturnToLobby()
         {
             AudioManager.Instance?.PlayButtonClick();
+            GameSessionConfig.SelectedWarClanGateId = 0;
             GameSessionConfig.SelectedActivityType = 0;
+            GameSessionConfig.IsArenaMatch = false;
+            GameSessionConfig.SelectedCampaignStageId = 0;
             Time.timeScale = 1f;
             SceneLoadingOverlay.LoadScene(GameSessionConfig.LobbySceneName);
         }
@@ -444,6 +445,19 @@ namespace BoomBa.UI
             _isPaused = paused;
             Time.timeScale = paused ? 0f : 1f;
             if (pausePanel != null) pausePanel.SetActive(paused);
+        }
+
+        private void TryRestartMatch()
+        {
+            var manager = GameManager.Instance;
+            if (manager == null || manager.RestartMatch()) return;
+            if (_isPaused && pauseRestartButton != null)
+            {
+                var label = pauseRestartButton.GetComponentInChildren<Text>();
+                if (label != null) label.text = manager.RestartFailureReason;
+            }
+            else if (endGameSubtitleText != null)
+                endGameSubtitleText.text = manager.RestartFailureReason;
         }
 
         private void ShowQuickChat()
@@ -753,11 +767,10 @@ namespace BoomBa.UI
         public void GoToNextCampaignStage(int nextStageId)
         {
             AudioManager.Instance?.PlayButtonClick();
-            int energyCost = CampaignPanelController.GetStageEnergyCost(nextStageId);
-            if (!PlayerEconomy.TrySpendStamina(energyCost))
+            if (!CampaignPanelController.TryPayStageEntry(nextStageId, out string failure))
             {
                 if (endGameSubtitleText != null)
-                    endGameSubtitleText.text = "Không đủ Thể lực để sang ải tiếp theo!";
+                    endGameSubtitleText.text = failure;
                 return;
             }
             GameSessionConfig.SelectedCampaignStageId = nextStageId;
