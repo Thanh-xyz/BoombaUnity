@@ -43,6 +43,23 @@ namespace BoomBa.Player
 
         public PetData CurrentPet => _currentPet;
         public float CooldownRemaining => _cooldownRemaining;
+
+        public static string ResolvePetSkillSfxName(int petId)
+        {
+            return petId switch
+            {
+                3 => "shield",
+                4 => "heal",
+                5 => "jump",
+                6 => "bomb_invisible",
+                7 => "anti_radar",
+                8 => "steal_shield",
+                9 => "popsicle_breaker",
+                10 => "radar",
+                11 => "jump_bomb",
+                _ => string.Empty
+            };
+        }
         public float CooldownTotal => _cooldownTotal;
         public bool IsReady => _cooldownRemaining <= 0f && _ownerStats != null && _ownerStats.IsAlive && !_ownerStats.IsFrozen;
 

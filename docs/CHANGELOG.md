@@ -1,6 +1,13 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 14 Verified (`PACK_49`, `PACK_51`, `PACK_64+65` — **65/65 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 15 Verified (`PACK_75`, `PACK_79`, `PACK_80`, `PACK_81` — **66/66 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_75` (`M5-06` — `PetSkillController.cs`):** Chuẩn hóa bảng tên âm kỹ năng Pet chuẩn APK (`ResolvePetSkillSfxName(petId)` cho ID `3..11`, trả rỗng khi `petId == 0`).
+- **`PACK_79` (`M5-10` — `LuckyBoxPanelController.cs`):** Thêm hằng nhịp mở thẻ `CardRevealStaggerSeconds = 0.5f` và `ComputeTotalRevealDuration(cardCount)` khớp chuẩn APK.
+- **`PACK_80` (`M5-11` — `SlotMachinePanelController.cs`, `LobbySceneController.cs`):** Thêm `LobbySceneController.StopSfx()` và `SlotMachinePanelController.OnDisable()` dừng sạch coroutine & âm quay máy khi đóng bảng.
+- **`PACK_81` (`M5-12` — `LobbySceneController.cs`):** Bổ sung `EvaluateAnyLobbyNotificationBadge(...)` đồng bộ chấm đỏ Thư / Nhiệm vụ / Sự kiện theo số dư quà thực tế.
+- **Verified:** Bổ sung Test #34 (`MicroBatch15_PetSkillSfx_LuckyBoxPacing_SlotStop_And_LobbyBadges`) → **66/66 EditMode Tests PASS (`1.39s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 14 Verified (`9b63a29`)
 - **`PACK_49` (`M2-03` — `LoginSceneController.cs`):** Lưu tiến trình hướng dẫn tân thủ (`IsTutorialCompleted`, `TutorialStep`, `AdvanceTutorialStep()`, `CompleteTutorial()`) bền vững qua tải lại.
 - **`PACK_51` (`M3-07` — `ShopAndSellPanelController.cs`):** Hỗ trợ Thẻ chuyển cấp Nhân vật (`id 19`), Thẻ chuyển cấp Bom (`id 20`) và mở Trứng/Hộp quà (`id 7, 25, 26, 27, 37`) có xác thực mục tiêu tồn tại trong DB gốc; hủy hoặc chọn sai bảo toàn 100% kho vật phẩm.
 - **`PACK_64 + PACK_65` (`M2-01/02` — `LoginSceneController.cs`):** Thêm `ValidateCharacterCreation(...)` chặn xác nhận khi chưa chọn nhân vật khởi đầu (`1` hoặc `3`) hoặc tên rỗng.

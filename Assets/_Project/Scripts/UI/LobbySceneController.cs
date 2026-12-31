@@ -736,6 +736,19 @@ namespace BoomBa.UI
             }
         }
 
+        public void StopSfx()
+        {
+            if (_sfxSource != null) _sfxSource.Stop();
+        }
+
+        public static bool EvaluateAnyLobbyNotificationBadge(out bool hasMail, out bool hasMission, out bool hasEvent)
+        {
+            hasMail = MailManager.UnreadCount > 0;
+            hasMission = MissionManager.HasClaimableMission;
+            hasEvent = EventAndQuickMenuManager.HasAnyClaimableEvent;
+            return hasMail || hasMission || hasEvent;
+        }
+
         public void PlaySfxClip(AudioClip clip)
         {
             if (clip != null && _sfxSource != null && PlayerPrefs.GetInt("SFX", 1) == 1)

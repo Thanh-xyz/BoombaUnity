@@ -13,6 +13,12 @@ namespace BoomBa.UI
         private const string KeyFreeGemTime = "BoomBa_FreeGemBoxUtc";
         private const double FreeGoldCooldownHours = 4.0;
         private const double FreeGemCooldownHours = 24.0;
+        public const float CardRevealStaggerSeconds = 0.5f;
+
+        public static float ComputeTotalRevealDuration(int cardCount)
+        {
+            return Mathf.Max(0, cardCount - 1) * CardRevealStaggerSeconds;
+        }
 
         [Header("Buttons")]
         public Button goldBox1Button;

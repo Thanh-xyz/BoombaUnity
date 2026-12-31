@@ -158,6 +158,13 @@ namespace BoomBa.UI
 
         public int CurrentBet => _currentBet;
         public bool IsSpinning => _isSpinning;
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            _isSpinning = false;
+            _lobby?.StopSfx();
+        }
         public int JackpotPool
         {
             get => PlayerPrefs.GetInt(KeyJackpot, 5000);

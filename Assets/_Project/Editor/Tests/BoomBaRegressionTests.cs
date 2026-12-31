@@ -1111,6 +1111,41 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch15_PetSkillSfx_LuckyBoxPacing_SlotStop_And_LobbyBadges()
+        {
+            // PACK_75: Authentic APK Pet skill SFX table (IDs 3..11, 0 -> empty)
+            Assert.AreEqual("", PetSkillController.ResolvePetSkillSfxName(0));
+            Assert.AreEqual("shield", PetSkillController.ResolvePetSkillSfxName(3));
+            Assert.AreEqual("heal", PetSkillController.ResolvePetSkillSfxName(4));
+            Assert.AreEqual("bomb_invisible", PetSkillController.ResolvePetSkillSfxName(6));
+            Assert.AreEqual("anti_radar", PetSkillController.ResolvePetSkillSfxName(7));
+            Assert.AreEqual("steal_shield", PetSkillController.ResolvePetSkillSfxName(8));
+            Assert.AreEqual("popsicle_breaker", PetSkillController.ResolvePetSkillSfxName(9));
+            Assert.AreEqual("radar", PetSkillController.ResolvePetSkillSfxName(10));
+
+            // PACK_79: LuckyBox 0.5s card reveal pacing
+            Assert.AreEqual(0f, LuckyBoxPanelController.ComputeTotalRevealDuration(1), 0.001f);
+            Assert.AreEqual(4.5f, LuckyBoxPanelController.ComputeTotalRevealDuration(10), 0.001f);
+
+            // PACK_80: SlotMachine OnDisable cleanly resets spinning state
+            var go = new GameObject("MB15_SlotDisableTest");
+            try
+            {
+                var slot = go.AddComponent<SlotMachinePanelController>();
+                go.SetActive(false);
+                Assert.IsFalse(slot.IsSpinning);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+
+            // PACK_81: Lobby notification badge evaluator runs cleanly without throwing
+            bool any = LobbySceneController.EvaluateAnyLobbyNotificationBadge(out bool hasMail, out bool hasMission, out bool hasEvent);
+            Assert.AreEqual(hasMail || hasMission || hasEvent, any);
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
