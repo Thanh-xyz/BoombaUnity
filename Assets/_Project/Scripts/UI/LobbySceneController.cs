@@ -193,8 +193,6 @@ namespace BoomBa.UI
                 friendsButton.onClick.AddListener(OpenFriendsPanel);
             if (profileAvatarButton != null)
                 profileAvatarButton.onClick.AddListener(OpenMyProfile);
-
-            EnsureLevelModeLobbyButton();
             if (eventButton != null)
                 eventButton.onClick.AddListener(OpenEventPanel);
             if (firstRechargeButton != null)
@@ -648,55 +646,6 @@ namespace BoomBa.UI
         }
 
         private LevelModePanelController _levelModePanel;
-
-        private void EnsureLevelModeLobbyButton()
-        {
-            if (campaignButton == null) return;
-            var parent = campaignButton.transform.parent;
-            if (parent == null || parent.Find("Button_LevelMode100") != null) return;
-
-            var btnGo = new GameObject("Button_LevelMode100", typeof(RectTransform));
-            btnGo.transform.SetParent(parent, false);
-            var rt = btnGo.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(18f, -148f);
-            rt.sizeDelta = new Vector2(78f, 84f);
-            var img = btnGo.AddComponent<Image>();
-            var iconSp = Resources.Load<Sprite>("LevelModeUI/icon_game");
-            if (iconSp != null)
-            {
-                img.sprite = iconSp;
-                img.preserveAspect = true;
-                img.color = Color.white;
-            }
-            else
-            {
-                img.color = new Color(0.16f, 0.56f, 0.36f, 0.96f);
-            }
-            var btn = btnGo.AddComponent<Button>();
-            btn.targetGraphic = img;
-            btn.onClick.AddListener(OpenLevelModePanel);
-
-            var tGo = new GameObject("Label", typeof(RectTransform));
-            tGo.transform.SetParent(btnGo.transform, false);
-            var trt = tGo.GetComponent<RectTransform>();
-            trt.anchorMin = new Vector2(0f, 0f); trt.anchorMax = new Vector2(1f, 0f);
-            trt.pivot = new Vector2(0.5f, 0f);
-            trt.anchoredPosition = new Vector2(0f, -6f);
-            trt.sizeDelta = new Vector2(20f, 24f);
-            var txt = tGo.AddComponent<Text>();
-            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            txt.fontSize = 14;
-            txt.fontStyle = FontStyle.Bold;
-            txt.alignment = TextAnchor.MiddleCenter;
-            txt.color = Color.white;
-            txt.text = "100 Màn";
-            txt.raycastTarget = false;
-            var ol = tGo.AddComponent<Outline>();
-            ol.effectColor = new Color(0f, 0f, 0f, 0.9f);
-            ol.effectDistance = new Vector2(1.2f, -1.2f);
-        }
 
         public void OpenLevelModePanel()
         {
