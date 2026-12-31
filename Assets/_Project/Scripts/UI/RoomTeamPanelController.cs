@@ -284,28 +284,122 @@ namespace BoomBa.UI
 
             if (playerPetSpine == null && parent != null)
             {
-                var petGo = new GameObject("PlayerPetSpine");
+                var petGo = new GameObject("PlayerPetSpine", typeof(RectTransform));
                 petGo.transform.SetParent(parent, false);
-                var rt = petGo.AddComponent<RectTransform>();
-                rt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
-                rt.sizeDelta = new Vector2(180f, 180f);
-                rt.localScale = new Vector3(0.65f, 0.65f, 1f);
+                var rt = petGo.GetComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(140f, 140f);
                 playerPetSpine = petGo.AddComponent<SkeletonGraphic>();
                 playerPetSpine.raycastTarget = false;
-                petGo.transform.SetSiblingIndex(Mathf.Max(0, playerHeroSpine.transform.GetSiblingIndex()));
             }
             if (playerBombSpine == null && parent != null)
             {
-                var bombGo = new GameObject("PlayerBombSpine");
+                var bombGo = new GameObject("PlayerBombSpine", typeof(RectTransform));
                 bombGo.transform.SetParent(parent, false);
-                var rt = bombGo.AddComponent<RectTransform>();
-                rt.anchoredPosition = heroPos + new Vector2(96f, -16f);
-                rt.sizeDelta = new Vector2(160f, 160f);
-                rt.localScale = new Vector3(0.70f, 0.70f, 1f);
+                var rt = bombGo.GetComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(110f, 110f);
                 playerBombSpine = bombGo.AddComponent<SkeletonGraphic>();
                 playerBombSpine.raycastTarget = false;
             }
 
+            // Authentic APK RoomTeamScene (reference images (1).jpeg):
+            // 1. UFO hoverboard sits centered underneath; hide grey rectangular Pedestal when UFO is shown
+            Vector2 baseCenter = new Vector2(0f, 0f);
+            bool hasActiveUfo = false;
+            if (parent != null)
+            {
+                var pedestalTf = parent.Find("Pedestal");
+                var ufoTf = parent.Find("PlayerUfoSpine");
+                int activeUfoId = UfoManager.ResolveRoomPreviewUfoId();
+                if (activeUfoId <= 0)
+                {
+                    if (ufoTf != null) ufoTf.gameObject.SetActive(false);
+                    if (pedestalTf != null) pedestalTf.gameObject.SetActive(true);
+                }
+                else
+                {
+                    var ufoCtrl = FindFirstObjectByType<UfoAndChooseEquipController>(FindObjectsInactive.Include);
+                    SkeletonDataAsset ufoAsset = (ufoCtrl != null && ufoCtrl.ufoSkeletons != null && activeUfoId >= 1 && activeUfoId <= ufoCtrl.ufoSkeletons.Length)
+                        ? ufoCtrl.ufoSkeletons[activeUfoId - 1]
+                        : null;
+                    if (ufoAsset != null)
+                    {
+                        SkeletonGraphic ufoGraphic;
+                        if (ufoTf == null)
+                        {
+                            var uGo = new GameObject("PlayerUfoSpine", typeof(RectTransform));
+                            uGo.transform.SetParent(parent, false);
+                            ufoGraphic = uGo.AddComponent<SkeletonGraphic>();
+                            ufoGraphic.raycastTarget = false;
+                        }
+                        else
+                        {
+                            ufoGraphic = ufoTf.GetComponent<SkeletonGraphic>();
+                        }
+                        if (ufoGraphic != null)
+                        {
+                            var rt = ufoGraphic.GetComponent<RectTransform>();
+                            rt.anchoredPosition = baseCenter + new Vector2(0f, -38f);
+                            rt.sizeDelta = new Vector2(210f, 150f);
+                            rt.localScale = new Vector3(0.92f, 0.92f, 1f);
+                            ufoGraphic.transform.SetSiblingIndex(0);
+
+                            ufoGraphic.gameObject.SetActive(true);
+                            ufoGraphic.startingAnimation = null;
+                            ufoGraphic.skeletonDataAsset = ufoAsset;
+                            if (spineUiMaterial != null) ufoGraphic.material = spineUiMaterial;
+                            ufoGraphic.Initialize(true);
+                            if (ufoGraphic.AnimationState != null && ufoGraphic.SkeletonData != null)
+                            {
+                                string anim = ufoGraphic.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
+                                    (ufoGraphic.SkeletonData.Animations.Count > 0 ? ufoGraphic.SkeletonData.Animations.Items[0].Name : "");
+                                if (!string.IsNullOrEmpty(anim)) ufoGraphic.AnimationState.SetAnimation(0, anim, true);
+                            }
+                            hasActiveUfo = true;
+                        }
+                    }
+                    else if (ufoTf != null)
+                    {
+                        ufoTf.gameObject.SetActive(false);
+                    }
+                    if (pedestalTf != null) pedestalTf.gameObject.SetActive(!hasActiveUfo);
+                }
+            }
+
+            // 2. Hero stands center-top on the UFO platform
+            if (heroRt != null)
+            {
+                heroRt.anchoredPosition = baseCenter + new Vector2(0f, 6f);
+                heroRt.localScale = new Vector3(0.85f, 0.85f, 1f);
+            }
+
+            // 3. Bomb stands on LEFT side of the UFO platform (exact APK CanvasAvatarUI)
+            if (playerBombSpine != null)
+            {
+                int bombId = Mathf.Clamp(GameSessionConfig.SelectedBombId, 1, 69);
+                var bombAsset = rosterCatalog.GetBombSkeleton(bombId);
+                if (bombAsset != null)
+                {
+                    playerBombSpine.gameObject.SetActive(true);
+                    playerBombSpine.startingAnimation = null;
+                    playerBombSpine.skeletonDataAsset = bombAsset;
+                    if (spineUiMaterial != null) playerBombSpine.material = spineUiMaterial;
+                    playerBombSpine.Initialize(true);
+                    if (playerBombSpine.AnimationState != null && playerBombSpine.SkeletonData != null)
+                    {
+                        string anim = playerBombSpine.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
+                            (playerBombSpine.SkeletonData.Animations.Count > 0 ? playerBombSpine.SkeletonData.Animations.Items[0].Name : "");
+                        if (!string.IsNullOrEmpty(anim)) playerBombSpine.AnimationState.SetAnimation(0, anim, true);
+                    }
+                    var bombRt = playerBombSpine.GetComponent<RectTransform>();
+                    if (bombRt != null)
+                    {
+                        bombRt.anchoredPosition = baseCenter + new Vector2(-62f, -4f);
+                        bombRt.localScale = new Vector3(0.55f, 0.55f, 1f);
+                    }
+                }
+            }
+
+            // 4. Pet stands on RIGHT side of the UFO platform (hidden when Pet 0)
             if (playerPetSpine != null)
             {
                 int petId = GameSessionConfig.SelectedPetId;
@@ -334,13 +428,11 @@ namespace BoomBa.UI
                                 (playerPetSpine.SkeletonData.Animations.Count > 0 ? playerPetSpine.SkeletonData.Animations.Items[0].Name : ""));
                             if (!string.IsNullOrEmpty(anim)) playerPetSpine.AnimationState.SetAnimation(0, anim, true);
                         }
-
-                        // Authentic APK CanvasAvatarUI: Pet stands beside Hero in its own slot in RoomTeamScene
                         var petRt = playerPetSpine.GetComponent<RectTransform>();
                         if (petRt != null)
                         {
-                            petRt.anchoredPosition = heroPos + new Vector2(-96f, -12f);
-                            petRt.localScale = new Vector3(0.65f, 0.65f, 1f);
+                            petRt.anchoredPosition = baseCenter + new Vector2(62f, -2f);
+                            petRt.localScale = new Vector3(0.55f, 0.55f, 1f);
                         }
                     }
                     else
@@ -350,88 +442,11 @@ namespace BoomBa.UI
                 }
             }
 
-            if (playerBombSpine != null)
-            {
-                int bombId = Mathf.Clamp(GameSessionConfig.SelectedBombId, 1, 69);
-                var bombAsset = rosterCatalog.GetBombSkeleton(bombId);
-                if (bombAsset != null)
-                {
-                    playerBombSpine.gameObject.SetActive(true);
-                    playerBombSpine.skeletonDataAsset = bombAsset;
-                    if (spineUiMaterial != null) playerBombSpine.material = spineUiMaterial;
-                    playerBombSpine.Initialize(true);
-                    if (playerBombSpine.AnimationState != null && playerBombSpine.SkeletonData != null)
-                    {
-                        string anim = playerBombSpine.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
-                            (playerBombSpine.SkeletonData.Animations.Count > 0 ? playerBombSpine.SkeletonData.Animations.Items[0].Name : "");
-                        if (!string.IsNullOrEmpty(anim)) playerBombSpine.AnimationState.SetAnimation(0, anim, true);
-                    }
-                }
-            }
-
-            // PACK_68: Authentic APK CanvasAvatarUI — UFO sits UNDER Hero's feet (drawn behind Hero), never above Hero's head!
-            bool hasActiveUfo = false;
+            // Ensure BossCrown stays in front of UFO bottom-center edge (matching APK reference)
             if (parent != null)
             {
-                var ufoTf = parent.Find("PlayerUfoSpine");
-                int activeUfoId = UfoManager.ResolveRoomPreviewUfoId();
-                if (activeUfoId <= 0)
-                {
-                    if (ufoTf != null) ufoTf.gameObject.SetActive(false);
-                }
-                else
-                {
-                    var ufoCtrl = FindFirstObjectByType<UfoAndChooseEquipController>(FindObjectsInactive.Include);
-                    SkeletonDataAsset ufoAsset = (ufoCtrl != null && ufoCtrl.ufoSkeletons != null && activeUfoId >= 1 && activeUfoId <= ufoCtrl.ufoSkeletons.Length)
-                        ? ufoCtrl.ufoSkeletons[activeUfoId - 1]
-                        : null;
-                    if (ufoAsset != null)
-                    {
-                        SkeletonGraphic ufoGraphic;
-                        if (ufoTf == null)
-                        {
-                            var uGo = new GameObject("PlayerUfoSpine", typeof(RectTransform));
-                            uGo.transform.SetParent(parent, false);
-                            ufoGraphic = uGo.AddComponent<SkeletonGraphic>();
-                            ufoGraphic.raycastTarget = false;
-                        }
-                        else
-                        {
-                            ufoGraphic = ufoTf.GetComponent<SkeletonGraphic>();
-                        }
-                        if (ufoGraphic != null)
-                        {
-                            var rt = ufoGraphic.GetComponent<RectTransform>();
-                            rt.anchoredPosition = heroPos + new Vector2(0f, -44f);
-                            rt.sizeDelta = new Vector2(160f, 120f);
-                            rt.localScale = new Vector3(0.72f, 0.72f, 1f);
-                            // Place UFO behind Hero so Hero stands on top of the hoverboard/UFO
-                            ufoGraphic.transform.SetSiblingIndex(Mathf.Max(0, playerHeroSpine.transform.GetSiblingIndex()));
-
-                            ufoGraphic.gameObject.SetActive(true);
-                            ufoGraphic.startingAnimation = null;
-                            ufoGraphic.skeletonDataAsset = ufoAsset;
-                            if (spineUiMaterial != null) ufoGraphic.material = spineUiMaterial;
-                            ufoGraphic.Initialize(true);
-                            if (ufoGraphic.AnimationState != null && ufoGraphic.SkeletonData != null)
-                            {
-                                string anim = ufoGraphic.SkeletonData.FindAnimation("Idle") != null ? "Idle" :
-                                    (ufoGraphic.SkeletonData.Animations.Count > 0 ? ufoGraphic.SkeletonData.Animations.Items[0].Name : "");
-                                if (!string.IsNullOrEmpty(anim)) ufoGraphic.AnimationState.SetAnimation(0, anim, true);
-                            }
-                            hasActiveUfo = true;
-                        }
-                    }
-                    else if (ufoTf != null)
-                    {
-                        ufoTf.gameObject.SetActive(false);
-                    }
-                }
-            }
-            if (heroRt != null)
-            {
-                // Slight lift when standing on UFO hoverboard
-                heroRt.anchoredPosition = new Vector2(heroPos.x, hasActiveUfo ? -2f : -10f);
+                var crownTf = parent.Find("BossCrown");
+                if (crownTf != null) crownTf.SetAsLastSibling();
             }
         }
 
