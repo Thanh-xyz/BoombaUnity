@@ -356,6 +356,51 @@ namespace BoomBa.Core
             return sum;
         }
 
+        [Serializable]
+        public class WarClanHistoryEntry
+        {
+            public int gateId;
+            public bool won;
+            public int points;
+            public string dateUtc;
+        }
+
+        [Serializable]
+        private class WarClanHistoryWrapper
+        {
+            public List<WarClanHistoryEntry> entries = new List<WarClanHistoryEntry>();
+        }
+
+        private const string KeyWarClanHistoryJson = "BoomBa_WarClanHistoryJson";
+
+        public static List<WarClanHistoryEntry> GetWarClanHistory()
+        {
+            string json = PlayerPrefs.GetString(KeyWarClanHistoryJson, "");
+            if (string.IsNullOrEmpty(json)) return new List<WarClanHistoryEntry>();
+            try
+            {
+                var w = JsonUtility.FromJson<WarClanHistoryWrapper>(json);
+                return w != null && w.entries != null ? w.entries : new List<WarClanHistoryEntry>();
+            }
+            catch
+            {
+                return new List<WarClanHistoryEntry>();
+            }
+        }
+
+        public static void GetWarClanPersonalStats(out int totalBattles, out int totalWins, out int totalPoints)
+        {
+            var hist = GetWarClanHistory();
+            totalBattles = hist.Count;
+            totalWins = 0;
+            totalPoints = 0;
+            for (int i = 0; i < hist.Count; i++)
+            {
+                if (hist[i].won) totalWins++;
+                totalPoints += Mathf.Max(0, hist[i].points);
+            }
+        }
+
         public static void RecordWarClanBattle(int gateId, bool won)
         {
             if (!HasClan) return;
@@ -367,6 +412,17 @@ namespace BoomBa.Core
             int medalGain = won ? 20 : 0;
 
             PlayerPrefs.SetInt(KeyWarGatePrefix + g, GetGatePoints(g) + ptsGain);
+
+            var hist = GetWarClanHistory();
+            hist.Add(new WarClanHistoryEntry
+            {
+                gateId = g,
+                won = won,
+                points = ptsGain,
+                dateUtc = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm")
+            });
+            if (hist.Count > 50) hist.RemoveRange(0, hist.Count - 50);
+            PlayerPrefs.SetString(KeyWarClanHistoryJson, JsonUtility.ToJson(new WarClanHistoryWrapper { entries = hist }));
             PlayerPrefs.Save();
 
             AddClanExp(expGain);

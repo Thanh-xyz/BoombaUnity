@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 11 Verified (`PACK_52`, `PACK_60`, `PACK_62` — **62/62 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 12 Verified (`PACK_56+58`, `PACK_70`, `PACK_83` — **63/63 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_56 + PACK_58` (`M3-14/15` — `ClanManager.cs`):** Lưu lịch sử từng trận Chiến Bang cục bộ (`BoomBa_WarClanHistoryJson`), cung cấp `GetWarClanHistory()` và `GetWarClanPersonalStats(battles, wins, totalPoints)` tính tổng điểm thật từ lịch sử (xử lý sạch trạng thái 0 trận).
+- **`PACK_70` (`M3-16/22` — `WorldBossManager.cs`):** Thống nhất nguồn thưởng mốc sát thương qua `GetRewardForDamage(...)` và `GetRewardTierDescriptions()` đảm bảo nhãn hiển thị khớp 100% biên nhận thực tế (không gắn hạng giả hay hệ số chưa triển khai).
+- **`PACK_83` (`M5-16` — `ShopAndSellPanelController.cs`):** Bổ sung `ValidateShopPurchase(...)` trả lý do tiếng Việt cụ thể cho 4 trường hợp từ chối (không mở bán, đã sở hữu, kho Phụ kiện đầy, không đủ Vàng/Gem) và không trừ tiền.
+- **Verified:** Bổ sung Test #31 (`MicroBatch12_WarClanHistory_WorldBossTiers_And_ShopValidation`) → **63/63 EditMode Tests PASS (`1.37s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 11 Verified (`b74ac88`)
 - **`PACK_52` (`M3-08` — `EquipPanelController.cs`):** Tách `PreviewedPetId` khỏi `SelectedPetId` (xem Pet không tự đổi Pet đang mang); thêm `UnequipPet()` và nút `"Tháo"` trực tiếp trên thẻ Pet đang trang bị.
 - **`PACK_60` (`M3-21` — `ArenaTournamentManager.cs`):** Bổ sung lịch sử nhánh đấu 30 ô lưu bền vững (`GetBracketHistorySlots()`, `RecordBracketSlot()`), tự ghi tiến trình loại/vô địch khi `RecordArenaMatchResult()`, đọc lịch sử không làm đổi vòng hiện tại.
 - **`PACK_62` (`M1-09`, `M1-10` — `GameManager.cs`, `BattleHUD.cs`):** Đếm ngược vào trận chuẩn APK (`ResolveIntroCountdownDuration`: `5s` cho Zombie mode 3, `3s` cho các mode khác); cảnh báo mất HP (`ShouldTriggerLowHpAlert` + `PlayAlert()`) chỉ kích hoạt khi thực sự giảm HP xuống `<= 30%`, không tự phát khi chỉ đồng bộ số ban đầu.

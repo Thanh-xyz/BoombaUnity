@@ -126,6 +126,32 @@ namespace BoomBa.UI
             return list;
         }
 
+        public static bool ValidateShopPurchase(bool alreadyOwned, bool isGadgetFull, bool isNotForSale, int cost, int currentBalance, bool isGold, out string reason)
+        {
+            if (isNotForSale)
+            {
+                reason = "Vật phẩm hiện không mở bán!";
+                return false;
+            }
+            if (alreadyOwned)
+            {
+                reason = "Bạn đã sở hữu vật phẩm này!";
+                return false;
+            }
+            if (isGadgetFull)
+            {
+                reason = "Kho Phụ kiện đã đầy!";
+                return false;
+            }
+            if (cost < 0 || currentBalance < cost)
+            {
+                reason = isGold ? "Không đủ Vàng!" : "Không đủ Kim cương!";
+                return false;
+            }
+            reason = string.Empty;
+            return true;
+        }
+
         public static bool TryUseInventoryItem(InventoryFilterTab category, int id, int requestedQty, out string message)
         {
             if (requestedQty <= 0)

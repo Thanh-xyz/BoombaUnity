@@ -890,6 +890,65 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch12_WarClanHistory_WorldBossTiers_And_ShopValidation()
+        {
+            // PACK_56+58: WarClan history & personal stats sum accurately from local storage
+            string keyHas = "BoomBa_Clan_Has";
+            string keyHist = "BoomBa_WarClanHistoryJson";
+            string keyGate1 = "BoomBa_WarGatePts_1";
+            string keyGold = "BoomBa_Gold";
+            bool hadHas = PlayerPrefs.HasKey(keyHas); int oldHas = PlayerPrefs.GetInt(keyHas, 0);
+            bool hadHist = PlayerPrefs.HasKey(keyHist); string oldHist = PlayerPrefs.GetString(keyHist, "");
+            bool hadGate1 = PlayerPrefs.HasKey(keyGate1); int oldGate1 = PlayerPrefs.GetInt(keyGate1, 0);
+            bool hadGold = PlayerPrefs.HasKey(keyGold); int oldGold = PlayerPrefs.GetInt(keyGold, 100000);
+            try
+            {
+                PlayerPrefs.SetInt(keyHas, 1);
+                PlayerPrefs.DeleteKey(keyHist);
+                PlayerPrefs.Save();
+
+                ClanManager.GetWarClanPersonalStats(out int b0, out int w0, out int p0);
+                Assert.AreEqual(0, b0);
+                Assert.AreEqual(0, w0);
+                Assert.AreEqual(0, p0);
+
+                ClanManager.RecordWarClanBattle(1, true);
+                ClanManager.RecordWarClanBattle(1, false);
+                ClanManager.GetWarClanPersonalStats(out int b2, out int w2, out int p2);
+                Assert.AreEqual(2, b2);
+                Assert.AreEqual(1, w2);
+                Assert.AreEqual(65, p2); // 50 + 15
+            }
+            finally
+            {
+                if (hadHas) PlayerPrefs.SetInt(keyHas, oldHas); else PlayerPrefs.DeleteKey(keyHas);
+                if (hadHist) PlayerPrefs.SetString(keyHist, oldHist); else PlayerPrefs.DeleteKey(keyHist);
+                if (hadGate1) PlayerPrefs.SetInt(keyGate1, oldGate1); else PlayerPrefs.DeleteKey(keyGate1);
+                if (hadGold) PlayerPrefs.SetInt(keyGold, oldGold); else PlayerPrefs.DeleteKey(keyGold);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_70: WorldBoss reward tier labels match actual payouts
+            WorldBossManager.GetRewardForDamage(3200, out int g3k, out int gem3k);
+            Assert.AreEqual(100000, g3k);
+            Assert.AreEqual(50, gem3k);
+            var tiers = WorldBossManager.GetRewardTierDescriptions();
+            Assert.AreEqual(4, tiers.Length);
+            Assert.IsTrue(tiers[0].Contains("100,000") && tiers[0].Contains("50"));
+
+            // PACK_83: Shop validation rejects owned / full / not-for-sale / insufficient funds with reasons
+            Assert.IsFalse(ShopAndSellPanelController.ValidateShopPurchase(true, false, false, 100, 1000, true, out string rOwned));
+            Assert.IsFalse(string.IsNullOrEmpty(rOwned));
+            Assert.IsFalse(ShopAndSellPanelController.ValidateShopPurchase(false, true, false, 100, 1000, true, out string rFull));
+            Assert.IsFalse(string.IsNullOrEmpty(rFull));
+            Assert.IsFalse(ShopAndSellPanelController.ValidateShopPurchase(false, false, true, 100, 1000, true, out string rNotSale));
+            Assert.IsFalse(string.IsNullOrEmpty(rNotSale));
+            Assert.IsFalse(ShopAndSellPanelController.ValidateShopPurchase(false, false, false, 500, 100, false, out string rPoor));
+            Assert.IsTrue(rPoor.Contains("Kim cương"));
+            Assert.IsTrue(ShopAndSellPanelController.ValidateShopPurchase(false, false, false, 500, 500, true, out _));
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

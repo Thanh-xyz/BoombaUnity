@@ -93,13 +93,29 @@ namespace BoomBa.Core
             };
         }
 
-        public static void RecordBattleDamage(int totalDamage, out int rewardGold, out int rewardGem)
+        public static void GetRewardForDamage(int totalDamage, out int rewardGold, out int rewardGem)
         {
             rewardGold = 5000;
             rewardGem = 0;
             if (totalDamage >= 3000) { rewardGold = 100000; rewardGem = 50; }
             else if (totalDamage >= 1500) { rewardGold = 40000; rewardGem = 20; }
             else if (totalDamage >= 500) { rewardGold = 15000; rewardGem = 5; }
+        }
+
+        public static string[] GetRewardTierDescriptions()
+        {
+            return new[]
+            {
+                "Mốc 3,000+ DMG: 100,000 Gold + 50 Gem",
+                "Mốc 1,500+ DMG: 40,000 Gold + 20 Gem",
+                "Mốc 500+ DMG: 15,000 Gold + 5 Gem",
+                "Mốc tham gia (<500 DMG): 5,000 Gold"
+            };
+        }
+
+        public static void RecordBattleDamage(int totalDamage, out int rewardGold, out int rewardGem)
+        {
+            GetRewardForDamage(totalDamage, out rewardGold, out rewardGem);
 
             if (totalDamage > BestDamage)
             {
