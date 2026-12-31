@@ -217,11 +217,16 @@ namespace BoomBa.Core
             return true;
         }
 
+        public static event Action<int, int> OnUserLevelUp;
+        public static int LastLevelUpOld { get; private set; }
+        public static int LastLevelUpNew { get; private set; }
+
         public static bool AddUserExp(int amount)
         {
             if (amount <= 0) return false;
+            int oldLv = UserLevel;
             long exp = (long)UserExp + amount;
-            int lv = UserLevel;
+            int lv = oldLv;
             bool leveledUp = false;
             while (lv < MaxUserLevel && exp >= ExpUserUpLevel(lv))
             {
@@ -231,6 +236,12 @@ namespace BoomBa.Core
             }
             UserLevel = lv;
             UserExp = (int)Math.Min(int.MaxValue, Math.Max(0L, exp));
+            if (leveledUp && lv > oldLv)
+            {
+                LastLevelUpOld = oldLv;
+                LastLevelUpNew = lv;
+                OnUserLevelUp?.Invoke(oldLv, lv);
+            }
             return leveledUp;
         }
 

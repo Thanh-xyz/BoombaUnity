@@ -31,6 +31,142 @@ namespace BoomBa.UI
     public class ShopAndSellPanelController : MonoBehaviour
     {
         public enum ShopCategory { Consume = 0, Bomb = 1, Hero = 2, Pet = 3, Gadget = 4, Sell = 5 }
+        public enum InventoryFilterTab { All = 0, Consumable = 1, PetFood = 2, Material = 3, Fragment = 4 }
+
+        public struct InventoryEntry
+        {
+            public InventoryFilterTab category;
+            public int id;
+            public string name;
+            public int quantity;
+            public bool usable;
+        }
+
+        public static List<InventoryEntry> CollectInventoryEntries(InventoryFilterTab filter)
+        {
+            EnsureLoaded();
+            var list = new List<InventoryEntry>();
+
+            if (filter == InventoryFilterTab.All || filter == InventoryFilterTab.Consumable)
+            {
+                if (_consumeItems != null)
+                {
+                    for (int i = 0; i < _consumeItems.Count; i++)
+                    {
+                        var item = _consumeItems[i];
+                        if (item == null) continue;
+                        int qty = GetItemQty(item.id);
+                        if (qty <= 0) continue;
+                        list.Add(new InventoryEntry
+                        {
+                            category = InventoryFilterTab.Consumable,
+                            id = item.id,
+                            name = string.IsNullOrWhiteSpace(item.name) ? $"Vật phẩm #{item.id}" : item.name.Trim(),
+                            quantity = qty,
+                            usable = item.id == 8
+                        });
+                    }
+                }
+            }
+
+            if (filter == InventoryFilterTab.All || filter == InventoryFilterTab.PetFood)
+            {
+                for (int fid = 1; fid <= 20; fid++)
+                {
+                    int qty = PlayerPrefs.GetInt("BoomBa_FruitQty_" + fid, 0);
+                    if (qty <= 0) continue;
+                    list.Add(new InventoryEntry
+                    {
+                        category = InventoryFilterTab.PetFood,
+                        id = fid,
+                        name = PetFoodPanelController.GetFruitName(fid),
+                        quantity = qty,
+                        usable = false
+                    });
+                }
+            }
+
+            if (filter == InventoryFilterTab.All || filter == InventoryFilterTab.Material)
+            {
+                string[] matNames = { "Khoáng sản Bạc", "Khoáng sản Vàng", "Khoáng sản Kim Cương" };
+                for (int tier = 1; tier <= 3; tier++)
+                {
+                    int qty = CraftPanelController.GetMatQty(tier);
+                    if (qty <= 0) continue;
+                    list.Add(new InventoryEntry
+                    {
+                        category = InventoryFilterTab.Material,
+                        id = tier,
+                        name = matNames[tier - 1],
+                        quantity = qty,
+                        usable = false
+                    });
+                }
+            }
+
+            if (filter == InventoryFilterTab.All || filter == InventoryFilterTab.Fragment)
+            {
+                for (int pid = 1; pid <= 11; pid++)
+                {
+                    int qty = PlayerPrefs.GetInt($"BoomBa_PetFrag_{pid}", 0);
+                    if (qty <= 0) continue;
+                    var pet = HeroDatabaseLoader.GetPetById(pid);
+                    string pName = pet != null && !string.IsNullOrWhiteSpace(pet.name) ? pet.name.Trim() : $"Pet #{pid}";
+                    list.Add(new InventoryEntry
+                    {
+                        category = InventoryFilterTab.Fragment,
+                        id = pid,
+                        name = $"Mảnh {pName}",
+                        quantity = qty,
+                        usable = false
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        public static bool TryUseInventoryItem(InventoryFilterTab category, int id, int requestedQty, out string message)
+        {
+            if (requestedQty <= 0)
+            {
+                message = "Số lượng sử dụng không hợp lệ!";
+                return false;
+            }
+
+            if (category == InventoryFilterTab.Consumable && id == 8)
+            {
+                int current = GetItemQty(id);
+                if (current <= 0)
+                {
+                    message = "Không đủ Bình Thể Lực!";
+                    return false;
+                }
+                int useCount = Mathf.Min(requestedQty, current);
+                int used = 0;
+                for (int i = 0; i < useCount; i++)
+                {
+                    if (!PlayerEconomy.TryUseStaminaPotion(1)) break;
+                    used++;
+                }
+                if (used <= 0)
+                {
+                    message = "Thể lực đã đầy hoặc không thể dùng Bình Thể Lực lúc này!";
+                    return false;
+                }
+                message = $"Đã dùng x{used} Bình Thể Lực (+{used * 20} Thể lực)!";
+                return true;
+            }
+
+            message = category switch
+            {
+                InventoryFilterTab.PetFood => "Vào mục Cho Pet Ăn để sử dụng trái cây!",
+                InventoryFilterTab.Material => "Vào Lò Chế Tạo để sử dụng khoáng sản!",
+                InventoryFilterTab.Fragment => "Vào Trang Bị → Thú Cưng để nâng sao!",
+                _ => "Vật phẩm này dùng trong trận đấu hoặc nâng cấp!"
+            };
+            return false;
+        }
 
         private const string KeyItemQtyPrefix = "BoomBa_ConsumeQty_";
 

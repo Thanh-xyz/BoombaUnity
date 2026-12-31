@@ -198,10 +198,38 @@ namespace BoomBa.UI
             popupChangeAvatarRoot.transform.SetAsLastSibling();
         }
 
+        public static bool IsAvatarUnlocked(int avatarId)
+        {
+            if (avatarId < 0) return false;
+            if (avatarId == 0 || avatarId == 1) return true;
+            if (PlayerPrefs.GetInt($"BoomBa_AvatarUnlocked_{avatarId}", 0) == 1) return true;
+            if (avatarId <= 7 && PlayerEconomy.GetHeroLevel(avatarId) > 1) return true;
+            return false;
+        }
+
+        public static void UnlockAvatar(int avatarId)
+        {
+            if (avatarId < 0) return;
+            PlayerPrefs.SetInt($"BoomBa_AvatarUnlocked_{avatarId}", 1);
+            PlayerPrefs.Save();
+        }
+
+        public static bool TrySelectAvatar(int avatarId, out string message)
+        {
+            if (!IsAvatarUnlocked(avatarId))
+            {
+                message = "Ảnh đại diện chưa mở khóa!";
+                return false;
+            }
+            SocialManager.SetAvatarIcon(avatarId);
+            message = "Đã đổi ảnh đại diện!";
+            return true;
+        }
+
         public void SelectAvatar(int avatarId)
         {
             _lobby?.PlayClick();
-            SocialManager.SetAvatarIcon(avatarId);
+            if (!TrySelectAvatar(avatarId, out _)) return;
             if (popupChangeAvatarRoot != null) popupChangeAvatarRoot.SetActive(false);
             RefreshView();
             _lobby?.RefreshAll();
@@ -245,13 +273,16 @@ namespace BoomBa.UI
             for (int i = 0; i < userAvatarSprites.Length; i++)
             {
                 int id = i;
+                bool unlocked = IsAvatarUnlocked(id);
                 var g = new GameObject($"Ava_{id}");
                 g.transform.SetParent(avatarGridContent, false);
                 var img = g.AddComponent<Image>();
                 img.sprite = userAvatarSprites[i];
                 img.preserveAspect = true;
+                img.color = unlocked ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.85f);
                 var btn = g.AddComponent<Button>();
                 btn.targetGraphic = img;
+                btn.interactable = unlocked;
                 btn.onClick.AddListener(() => SelectAvatar(id));
             }
         }

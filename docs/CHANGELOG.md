@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 9 Verified (`PACK_24`, `PACK_53+54`, `PACK_55+66` — **60/60 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 10 Verified (`PACK_50`, `PACK_59`, `PACK_40+42` — **61/61 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_50` (`M3-07` — `ShopAndSellPanelController.cs`):** Bổ sung `InventoryFilterTab` (5 bộ lọc: `All`, `Consumable`, `PetFood`, `Material`, `Fragment`), `CollectInventoryEntries(...)` đọc số dư thực từ PlayerPrefs và `TryUseInventoryItem(...)` hỗ trợ dùng trực tiếp Bình Thể Lực (`id 8`, `+20 TL`/bình) theo số lượng 1/10/Tất cả.
+- **`PACK_59` (`M3-19` — `PlayerEconomy.cs`, `LevelUpPopupController.cs`):** Thêm sự kiện `PlayerEconomy.OnUserLevelUp(oldLv, newLv)` phát đúng 1 lần khi tăng cấp; tạo `LevelUpPopupController` tự động phát `AudioManager.PlayLevelUp()` và hiển thị banner chúc mừng lên cấp (`0.3s` scale-in, `2.0s` giữ, `0.3s` fade-out) xuyên suốt Lobby & Battle.
+- **`PACK_40 + PACK_42` (`M3-09`, `M6-08` — `PlayerProfileController.cs`, `ExplorationActivitiesController.cs`):** Kiểm tra mở khóa ảnh đại diện (`IsAvatarUnlocked`, `TrySelectAvatar`, làm mờ & khóa ảnh chưa mở); khóa cấp độ từng tầng Hoạt động (`Lv.1/10/20/30/40`, `CanEnterActivityFloor`) **trước** khi trừ lượt ngày.
+- **Verified:** Bổ sung Test #29 (`MicroBatch10_Inventory_LevelUpEvent_AvatarLock_And_ActivityGate`) → **61/61 EditMode Tests PASS (`1.36s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 9 Verified (`5e614e9`)
 - **`PACK_24` (`M6-03` — `UnitStats.cs`, `EquipPanelController.cs`, `PetFoodPanelController.cs`):** Thống nhất công thức chỉ số Pet chuẩn APK `base + (lv - 1) * growth * (star + 1)` qua `UnitStats.ComputePetStats(...)` giữa Battle, Tab Trang bị và Popup Cho Pet Ăn.
 - **`PACK_53 + PACK_54` (`M3-08` — `GameSessionConfig.cs`, `PetFollower.cs`, `PetSkillController.cs`, `PetFoodPanelController.cs`):** Hỗ trợ tháo Pet (`SelectedPetId = 0`) an toàn qua tải lại: ẩn hoàn toàn visual & tắt `YSortRenderer` trên sân, khóa kỹ năng Pet, và xử lý sạch khi mở Cho Pet Ăn lúc chưa mang Pet.
 - **`PACK_55 + PACK_66` (`M2-05`, `M5-15` — `GameManager.cs`, `BattleHUD.cs`, `AudioManager.cs`):** Thêm `LastRewardItemsSummary` (`FormatMaterialDropSummary`, `FormatFruitDropSummary`) hiển thị chi tiết nguyên liệu/trái cây/thưởng thư trên Popup Kết thúc trận; `AudioManager.PlayClearStage()` dừng `bgmSource` sạch trước khi phát SFX thắng ải.

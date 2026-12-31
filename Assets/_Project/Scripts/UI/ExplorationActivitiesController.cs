@@ -97,6 +97,45 @@ namespace BoomBa.UI
         private static string HuntKey => $"BoomBa_HuntAttempts_{System.DateTime.Now:yyyyMMdd}";
         private static string MatKey => $"BoomBa_MatAttempts_{System.DateTime.Now:yyyyMMdd}";
 
+        public static int GetRequiredLevelForActivityFloor(int activityType, int floorLevel)
+        {
+            int clamped = Mathf.Clamp(floorLevel, 1, 5);
+            return clamped switch
+            {
+                1 => 1,
+                2 => 10,
+                3 => 20,
+                4 => 30,
+                _ => 40
+            };
+        }
+
+        public static int GetRemainingActivityAttempts(int activityType)
+        {
+            string key = activityType == 1 ? HuntKey : activityType == 2 ? MatKey : null;
+            if (key == null) return 0;
+            return Mathf.Max(0, PlayerPrefs.GetInt(key, 3));
+        }
+
+        public static bool CanEnterActivityFloor(int activityType, int floorLevel, int userLevel, out string reason)
+        {
+            int reqLv = GetRequiredLevelForActivityFloor(activityType, floorLevel);
+            if (userLevel < reqLv)
+            {
+                reason = $"Cần đạt Lv.{reqLv} để mở tầng {Mathf.Clamp(floorLevel, 1, 5)}!";
+                return false;
+            }
+            if (GetRemainingActivityAttempts(activityType) <= 0)
+            {
+                reason = activityType == 1
+                    ? "Hết lượt Đi Săn! Bấm dấu (+) để mua thêm lượt."
+                    : "Hết lượt Đảo Tinh Thạch! Bấm (+) để mua thêm.";
+                return false;
+            }
+            reason = string.Empty;
+            return true;
+        }
+
         public static bool TryConsumeActivityAttempt(int activityType)
         {
             string key = activityType == 1 ? HuntKey : activityType == 2 ? MatKey : null;
@@ -220,7 +259,10 @@ namespace BoomBa.UI
                 CreateImg("Border", rewBox.transform, roundBorder1Sprite, Vector2.zero, new Vector2(96f, 96f), Color.white, true);
                 CreateTxt("Amt", row.transform, rewardLabels[i], new Vector2(56f, 0f), new Vector2(90f, 34f), 22, Color.white, TextAnchor.MiddleLeft, true);
 
-                var joinBtn = CreateBtn("Button_Revice", row.transform, btnType12Sprite, "Tham gia", new Vector2(252f, 0f), new Vector2(190f, 60f), 20, Color.white, true);
+                int reqLv = GetRequiredLevelForActivityFloor(1, lv);
+                bool unlocked = PlayerEconomy.UserLevel >= reqLv;
+                string btnLabel = unlocked ? "Tham gia" : $"Cần Lv.{reqLv}";
+                var joinBtn = CreateBtn("Button_Revice", row.transform, btnType12Sprite, btnLabel, new Vector2(252f, 0f), new Vector2(190f, 60f), 20, unlocked ? Color.white : new Color(0.85f, 0.78f, 0.72f, 1f), true);
                 joinBtn.onClick.AddListener(() => StartHuntingActivity(lv));
             }
         }
@@ -228,6 +270,11 @@ namespace BoomBa.UI
         public bool StartHuntingActivity(int lv)
         {
             lobby?.PlayClick();
+            if (!CanEnterActivityFloor(1, lv, PlayerEconomy.UserLevel, out string reason))
+            {
+                if (huntingStatusTxt != null) huntingStatusTxt.text = reason;
+                return false;
+            }
             if (!TryConsumeActivityAttempt(1))
             {
                 if (huntingStatusTxt != null) huntingStatusTxt.text = "Hết lượt Đi Săn! Bấm dấu (+) để mua thêm lượt.";
@@ -282,7 +329,10 @@ namespace BoomBa.UI
                         lobby.equipPanel.OnSkillInfoRequested?.Invoke("Tinh Thạch", GetActivityTip(3), iconToxicSprite);
                 });
 
-                var joinBtn = CreateBtn("Button_Revice", row.transform, btnType12Sprite, "Tham gia", new Vector2(288f, 0f), new Vector2(190f, 60f), 20, Color.white, true);
+                int reqLv = GetRequiredLevelForActivityFloor(2, lv);
+                bool unlocked = PlayerEconomy.UserLevel >= reqLv;
+                string btnLabel = unlocked ? "Tham gia" : $"Cần Lv.{reqLv}";
+                var joinBtn = CreateBtn("Button_Revice", row.transform, btnType12Sprite, btnLabel, new Vector2(288f, 0f), new Vector2(190f, 60f), 20, unlocked ? Color.white : new Color(0.85f, 0.78f, 0.72f, 1f), true);
                 joinBtn.onClick.AddListener(() => StartMaterialActivity(lv));
             }
         }
@@ -290,6 +340,11 @@ namespace BoomBa.UI
         public bool StartMaterialActivity(int lv)
         {
             lobby?.PlayClick();
+            if (!CanEnterActivityFloor(2, lv, PlayerEconomy.UserLevel, out string reason))
+            {
+                if (materialStatusTxt != null) materialStatusTxt.text = reason;
+                return false;
+            }
             if (!TryConsumeActivityAttempt(2))
             {
                 if (materialStatusTxt != null) materialStatusTxt.text = "Hết lượt Đảo Tinh Thạch! Bấm (+) để mua thêm.";

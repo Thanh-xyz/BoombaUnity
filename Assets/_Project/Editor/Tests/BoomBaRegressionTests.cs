@@ -738,6 +738,106 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch10_Inventory_LevelUpEvent_AvatarLock_And_ActivityGate()
+        {
+            // PACK_50: Inventory filters + Stamina Potion (id 8) direct use
+            string keyPotion = "BoomBa_ConsumeQty_8";
+            string keyStamina = "BoomBa_Stamina";
+            string keyRegen = "BoomBa_StaminaLastRegenUtc";
+            bool hadPotion = PlayerPrefs.HasKey(keyPotion); int oldPotion = PlayerPrefs.GetInt(keyPotion, 0);
+            bool hadStamina = PlayerPrefs.HasKey(keyStamina); int oldStamina = PlayerPrefs.GetInt(keyStamina, 100);
+            bool hadRegen = PlayerPrefs.HasKey(keyRegen); string oldRegen = PlayerPrefs.GetString(keyRegen, "");
+            try
+            {
+                PlayerPrefs.SetInt(keyPotion, 2);
+                PlayerPrefs.SetInt(keyStamina, 5);
+                PlayerPrefs.SetString(keyRegen, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
+                PlayerPrefs.Save();
+
+                var consumables = ShopAndSellPanelController.CollectInventoryEntries(ShopAndSellPanelController.InventoryFilterTab.Consumable);
+                Assert.IsTrue(consumables.Exists(e => e.id == 8 && e.usable && e.quantity == 2));
+
+                bool used = ShopAndSellPanelController.TryUseInventoryItem(ShopAndSellPanelController.InventoryFilterTab.Consumable, 8, 1, out string msg);
+                Assert.IsTrue(used, msg);
+                Assert.AreEqual(25, PlayerEconomy.Stamina);
+                Assert.AreEqual(1, PlayerPrefs.GetInt(keyPotion, 0));
+            }
+            finally
+            {
+                if (hadPotion) PlayerPrefs.SetInt(keyPotion, oldPotion); else PlayerPrefs.DeleteKey(keyPotion);
+                if (hadStamina) PlayerPrefs.SetInt(keyStamina, oldStamina); else PlayerPrefs.DeleteKey(keyStamina);
+                if (hadRegen) PlayerPrefs.SetString(keyRegen, oldRegen); else PlayerPrefs.DeleteKey(keyRegen);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_59: PlayerEconomy.OnUserLevelUp fires cleanly once on AddUserExp level up
+            string keyLv = "BoomBa_UserLevel";
+            string keyExp = "BoomBa_UserExp";
+            bool hadLv = PlayerPrefs.HasKey(keyLv); int oldLv = PlayerPrefs.GetInt(keyLv, 1);
+            bool hadExp = PlayerPrefs.HasKey(keyExp); int oldExp = PlayerPrefs.GetInt(keyExp, 0);
+            int firedCount = 0;
+            int firedOld = 0, firedNew = 0;
+            System.Action<int, int> handler = (o, n) => { firedCount++; firedOld = o; firedNew = n; };
+            PlayerEconomy.OnUserLevelUp += handler;
+            try
+            {
+                PlayerPrefs.SetInt(keyLv, 1);
+                PlayerPrefs.SetInt(keyExp, 0);
+                PlayerPrefs.Save();
+                int req = PlayerEconomy.ExpUserUpLevel(1);
+                Assert.IsTrue(PlayerEconomy.AddUserExp(req + 5));
+                Assert.AreEqual(1, firedCount);
+                Assert.AreEqual(1, firedOld);
+                Assert.AreEqual(2, firedNew);
+            }
+            finally
+            {
+                PlayerEconomy.OnUserLevelUp -= handler;
+                if (hadLv) PlayerPrefs.SetInt(keyLv, oldLv); else PlayerPrefs.DeleteKey(keyLv);
+                if (hadExp) PlayerPrefs.SetInt(keyExp, oldExp); else PlayerPrefs.DeleteKey(keyExp);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_40: Avatar unlock check blocks locked avatar without mutating selection
+            int oldAva = GameSessionConfig.SelectedAvatarIconId;
+            string keyLockAva = "BoomBa_AvatarUnlocked_25";
+            bool hadLockAva = PlayerPrefs.HasKey(keyLockAva); int oldLockAva = PlayerPrefs.GetInt(keyLockAva, 0);
+            try
+            {
+                PlayerPrefs.DeleteKey(keyLockAva);
+                Assert.IsTrue(PlayerProfileController.IsAvatarUnlocked(0));
+                Assert.IsTrue(PlayerProfileController.IsAvatarUnlocked(1));
+                Assert.IsFalse(PlayerProfileController.IsAvatarUnlocked(25));
+                Assert.IsFalse(PlayerProfileController.TrySelectAvatar(25, out _));
+                Assert.AreEqual(oldAva, GameSessionConfig.SelectedAvatarIconId);
+            }
+            finally
+            {
+                if (hadLockAva) PlayerPrefs.SetInt(keyLockAva, oldLockAva); else PlayerPrefs.DeleteKey(keyLockAva);
+                SocialManager.SetAvatarIcon(oldAva);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_42: Activity floor level gate blocks locked floor BEFORE deducting attempts
+            string huntKey = $"BoomBa_HuntAttempts_{System.DateTime.Now:yyyyMMdd}";
+            bool hadHunt = PlayerPrefs.HasKey(huntKey); int oldHunt = PlayerPrefs.GetInt(huntKey, 3);
+            try
+            {
+                PlayerPrefs.SetInt(huntKey, 3);
+                PlayerPrefs.Save();
+                Assert.IsFalse(ExplorationActivitiesController.CanEnterActivityFloor(1, 3, 5, out string reason));
+                Assert.IsTrue(reason.Contains("Lv.20"), reason);
+                Assert.AreEqual(3, ExplorationActivitiesController.GetRemainingActivityAttempts(1));
+                Assert.IsTrue(ExplorationActivitiesController.CanEnterActivityFloor(1, 1, 1, out _));
+            }
+            finally
+            {
+                if (hadHunt) PlayerPrefs.SetInt(huntKey, oldHunt); else PlayerPrefs.DeleteKey(huntKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");
