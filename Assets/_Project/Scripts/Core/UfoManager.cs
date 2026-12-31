@@ -76,6 +76,13 @@ namespace BoomBa.Core
             set { PlayerPrefs.SetInt(KeySelectedUfo, value); PlayerPrefs.Save(); }
         }
 
+        public static int ResolveRoomPreviewUfoId()
+        {
+            int id = SelectedUfoId;
+            if (id <= 0) return 0;
+            return IsUfoOwned(id) ? id : 0;
+        }
+
         public static bool IsUfoOwned(int id) => PlayerPrefs.GetInt(KeyUfoOwnedPrefix + id, id <= 2 ? 1 : 0) == 1;
         public static void SetUfoOwned(int id, bool owned) { PlayerPrefs.SetInt(KeyUfoOwnedPrefix + id, owned ? 1 : 0); PlayerPrefs.Save(); }
 

@@ -164,6 +164,21 @@ namespace BoomBa.Core
         public void PlayPopsicleBreaker() => PlaySfx(popsicleBreakerClip);
         public void PlayLens() => PlaySfx(lensClip);
 
+        public static string ResolveHeroSkillSfxName(int effectId)
+        {
+            return effectId switch
+            {
+                1 => "cuuthuong",
+                2 => "lens",
+                _ => string.Empty
+            };
+        }
+
+        public static string ResolveTrapIdleAnim(int trapType)
+        {
+            return (trapType == 1 || trapType == 2) ? "Idle" : string.Empty;
+        }
+
         public void PlayWin()
         {
             if (bgmSource != null) bgmSource.Stop();

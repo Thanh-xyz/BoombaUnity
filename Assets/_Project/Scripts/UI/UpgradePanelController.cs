@@ -10,6 +10,25 @@ namespace BoomBa.UI
     {
         public enum UpgradeTarget { Hero = 0, Bomb = 1, Pet = 2, Gadget = 3 }
 
+        public bool IsForgeEffectPlaying { get; private set; }
+
+        public bool TryBeginForgeEffect()
+        {
+            if (IsForgeEffectPlaying) return false;
+            IsForgeEffectPlaying = true;
+            return true;
+        }
+
+        public void StopForgeEffect()
+        {
+            IsForgeEffectPlaying = false;
+        }
+
+        private void OnDisable()
+        {
+            StopForgeEffect();
+        }
+
         [Header("Legacy / Shared Buttons")]
         public Button selectHeroTab;
         public Button selectBombTab;

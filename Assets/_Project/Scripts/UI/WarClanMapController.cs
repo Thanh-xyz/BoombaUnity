@@ -6,6 +6,19 @@ namespace BoomBa.UI
 {
     public class WarClanMapController : MonoBehaviour
     {
+        public bool IsSuperDecorActive { get; private set; }
+
+        public void SetSuperDecorTheme(bool isSuper)
+        {
+            IsSuperDecorActive = isSuper;
+            if (mapBackgroundImage != null)
+                mapBackgroundImage.sprite = isSuper && superMapSprite != null ? superMapSprite : normalMapSprite;
+            if (gateButtons != null)
+            {
+                for (int i = 0; i < gateButtons.Length; i++)
+                    if (gateButtons[i] != null) gateButtons[i].interactable = true;
+            }
+        }
         [Header("Map UI")]
         public Image mapBackgroundImage;
         public Button backButton;

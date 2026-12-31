@@ -1,6 +1,15 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 17 Verified (`PACK_17`, `PACK_18`, `PACK_19`, `PACK_57`, `PACK_63`, `PACK_76` — **68/68 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 18 Verified (`PACK_68`, `PACK_72`, `PACK_73`, `PACK_74`, `PACK_77`, `PACK_78`, `PACK_82` — **69/69 EditMode Tests PASS**, **83/83 PACKs Covered**, `0 Errors/Warnings`)
+- **`PACK_68` (`M3-04` — `UfoManager.cs`):** Thêm `ResolveRoomPreviewUfoId()` trả về `0` khi không mặc UFO hoặc ID UFO sở hữu ngay khi đổi trang bị (không làm nhân vật cưỡi Pet trong phòng).
+- **`PACK_72 + PACK_74` (`M5-02/03/05` — `AudioManager.cs`):** Chuẩn hóa tên animation `Idle` cho bẫy `1/2` (`ResolveTrapIdleAnim`) và ánh xạ âm kỹ năng Hero `1→cuuthuong`, `2→lens` (`ResolveHeroSkillSfxName`).
+- **`PACK_73` (`M5-04` — `UnitStats.cs`):** Theo dõi vòng nhận diện `IsFocusRingActive` (`SetFocusRingActive`) và tự dọn sạch trong `OnDisable()`.
+- **`PACK_77` (`M5-08/14` — `PetFoodPanelController.cs`):** Tự động gọi `CancelFeed()` trong `OnDisable()` để đóng popup luôn bảo toàn 100% trái cây.
+- **`PACK_78` (`M5-09` — `UpgradePanelController.cs`):** Chống phát trùng hiệu ứng lò (`TryBeginForgeEffect` / `StopForgeEffect` / `OnDisable`).
+- **`PACK_82` (`M5-13` — `WarClanMapController.cs`):** Chuyển nền trang trí Super ↔ Thường (`SetSuperDecorTheme`) và giữ toàn bộ 11 cổng nhận bấm bình thường.
+- **Verified:** Bổ sung Test #37 (`MicroBatch18_RoomUfo_TrapHeroSfx_FocusRing_ForgeVfx_And_WarClanDecor`) → **69/69 EditMode Tests PASS (`1.43s`)**, **0 Compiler Errors / 0 Warnings**, **83/83 PACKs đã hoàn tất**.
+
+## [2026-12-31] — Micro-Batch 17 Verified (`1dc153e`)
 - **`PACK_17` (`M1-05` — `PetSkillController.cs`):** Chuẩn hóa thông số vòng giảm tốc Trâu Chọi (`BuffaloSlowDuration = 2.0f`, `BuffaloSlowRadius = 3` không chạm ô 4, `GetBuffaloSlowFactor(star)` phân bậc sao).
 - **`PACK_18` (`M1-06` — `MonsterSpawner.cs`):** Thêm `ResolveStageSpawnCount(stage)` đếm đúng theo `data_monster.Length` (không tự sinh 6 quái).
 - **`PACK_19` (`M1-07` — `GridManager.cs`):** Sửa `BlocksExplosion(CellType)` chỉ chặn `HardWall`, cho tia nổ xuyên qua ô `Water` chuẩn game gốc.

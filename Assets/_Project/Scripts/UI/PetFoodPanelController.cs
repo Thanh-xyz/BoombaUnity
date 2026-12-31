@@ -251,6 +251,11 @@ namespace BoomBa.UI
             return true;
         }
 
+        private void OnDisable()
+        {
+            CancelFeed();
+        }
+
         public void CancelFeed()
         {
             _pendingUsed.Clear();

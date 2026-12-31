@@ -133,6 +133,7 @@ namespace BoomBa.Player
         private void OnDisable()
         {
             AllUnits.Remove(this);
+            IsFocusRingActive = false;
         }
 
         private void Awake()
@@ -286,6 +287,13 @@ namespace BoomBa.Player
             }
 
             OnStatsChanged?.Invoke(this);
+        }
+
+        public bool IsFocusRingActive { get; private set; }
+
+        public void SetFocusRingActive(bool active)
+        {
+            IsFocusRingActive = active;
         }
 
         public static void ComputePetStats(PetDbEntry petDb, int petLv, int petStar, out int hp, out int atk)

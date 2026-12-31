@@ -1276,6 +1276,58 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch18_RoomUfo_TrapHeroSfx_FocusRing_ForgeVfx_And_WarClanDecor()
+        {
+            // PACK_68: Room UFO preview returns 0 when unequipped, or owned ID immediately
+            int oldUfo = UfoManager.SelectedUfoId;
+            try
+            {
+                UfoManager.SelectedUfoId = 0;
+                Assert.AreEqual(0, UfoManager.ResolveRoomPreviewUfoId());
+                UfoManager.SelectedUfoId = 1;
+                Assert.AreEqual(1, UfoManager.ResolveRoomPreviewUfoId());
+            }
+            finally
+            {
+                UfoManager.SelectedUfoId = oldUfo;
+            }
+
+            // PACK_72+74: Trap idle anims & Hero heal/ATK buff SFX names
+            Assert.AreEqual("Idle", AudioManager.ResolveTrapIdleAnim(1));
+            Assert.AreEqual("Idle", AudioManager.ResolveTrapIdleAnim(2));
+            Assert.AreEqual("cuuthuong", AudioManager.ResolveHeroSkillSfxName(1));
+            Assert.AreEqual("lens", AudioManager.ResolveHeroSkillSfxName(2));
+
+            // PACK_73, 78, 82: Focus ring cleanup, Forge VFX single-flight guard, WarClan Super decor toggle
+            var go = new GameObject("MB18_PolishTest");
+            try
+            {
+                var stats = go.AddComponent<UnitStats>();
+                stats.SetFocusRingActive(true);
+                Assert.IsTrue(stats.IsFocusRingActive);
+
+                var upg = go.AddComponent<UpgradePanelController>();
+                Assert.IsTrue(upg.TryBeginForgeEffect());
+                Assert.IsFalse(upg.TryBeginForgeEffect()); // no duplicate VFX
+                upg.StopForgeEffect();
+                Assert.IsFalse(upg.IsForgeEffectPlaying);
+
+                var war = go.AddComponent<WarClanMapController>();
+                war.SetSuperDecorTheme(true);
+                Assert.IsTrue(war.IsSuperDecorActive);
+                war.SetSuperDecorTheme(false);
+                Assert.IsFalse(war.IsSuperDecorActive);
+
+                stats.SetFocusRingActive(false);
+                Assert.IsFalse(stats.IsFocusRingActive);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

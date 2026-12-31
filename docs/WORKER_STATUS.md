@@ -1,6 +1,6 @@
 # Worker Status — Boom Bá Online (Offline Micro-Batch Complete)
 
-Cập nhật lần cuối: 2026-12-31 (**Hoàn tất toàn bộ 15 Micro-Batches P0 + P1 + Missing Features + P2 Polish — 66/66 EditMode Tests PASS, 0 Errors/Warnings**)
+Cập nhật lần cuối: 2026-12-31 (**Hoàn tất 18/18 Micro-Batches — 83/83 PACKs Covered — 69/69 EditMode Tests PASS, 0 Errors/Warnings**)
 
 ## Toàn bộ chuỗi Micro-Batch đã kiểm chứng & push lên `origin/main`
 1. `a04e332` — **MB-1 (`PACK_01..06`, P0):** Hồi thể lực `+1/900s` + Bình Thể Lực `id 8`, tách Nâng sao Pet vs Tiến hóa 5★ (`200` Omega `id 28`), bộ giải mã quà VIP đủ 2-int/3-int.
