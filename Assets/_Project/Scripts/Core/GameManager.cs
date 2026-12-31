@@ -193,12 +193,25 @@ namespace BoomBa.Core
             _countdownCo = StartCoroutine(IntroCountdownRoutine());
         }
 
+        public static float ResolveIntroCountdownDuration(int selectedMode, int campStage)
+        {
+            if (campStage == 0 && selectedMode == 3) return 5f;
+            return 3f;
+        }
+
         private IEnumerator IntroCountdownRoutine()
         {
             IsCountdownActive = true;
-            CountdownRemaining = 2.2f;
-            string[] steps = { "3", "2", "1", "CHIẾN!" };
-            float[] durs = { 0.6f, 0.6f, 0.6f, 0.4f };
+            int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
+            float totalSec = ResolveIntroCountdownDuration(GameSessionConfig.SelectedMode, campStage);
+            CountdownRemaining = totalSec;
+
+            string[] steps = totalSec >= 5f
+                ? new[] { "5", "4", "3", "2", "1", "CHIẾN!" }
+                : new[] { "3", "2", "1", "CHIẾN!" };
+            float[] durs = totalSec >= 5f
+                ? new[] { 0.9f, 0.9f, 0.9f, 0.9f, 0.9f, 0.5f }
+                : new[] { 0.85f, 0.85f, 0.85f, 0.45f };
 
             for (int i = 0; i < steps.Length; i++)
             {

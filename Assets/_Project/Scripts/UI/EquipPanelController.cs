@@ -912,9 +912,33 @@ namespace BoomBa.UI
                     }
                 }
 
-                if (selected) CreateUsedTick(card.transform, new Vector2(246f, 88f), new Vector2(136f, 68f));
+                if (selected)
+                {
+                    CreateUsedTick(card.transform, new Vector2(246f, 88f), new Vector2(136f, 68f));
+                    var unequipBtn = CreateSpriteButton("Button_UnequipPet", card.transform, btnJoinSprite ?? cardCreamSprite, new Vector2(136f, 88f), new Vector2(88f, 36f), new Color(0.92f, 0.42f, 0.36f, 1f));
+                    CreateTxt("UnequipTxt", unequipBtn.transform, "Tháo", Vector2.zero, new Vector2(80f, 26f), 15, Color.white, TextAnchor.MiddleCenter, true);
+                    unequipBtn.onClick.AddListener(() =>
+                    {
+                        _lobby.PlayClick();
+                        UnequipPet();
+                        _lobby.RefreshAll();
+                        RefreshView();
+                    });
+                }
             }
             return startY - list.Count * (cardH + gapY);
+        }
+
+        public int PreviewedPetId { get; private set; }
+
+        public void SelectPetForPreview(int petId)
+        {
+            PreviewedPetId = Mathf.Clamp(petId, 0, 11);
+        }
+
+        public static void UnequipPet()
+        {
+            GameSessionConfig.SelectedPetId = 0;
         }
 
         private Sprite FindPetSkillSprite(int petId, int skillIndex)

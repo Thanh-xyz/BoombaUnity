@@ -38,6 +38,32 @@ namespace BoomBa.Core
         private const string KeyEndTimestamp = "BoomBa_Arena_EndUtcSec";
         private const string KeyAiPointsPrefix = "BoomBa_Arena_AiPts_";
         private const string KeyKnockoutRewardsClaimed = "BoomBa_Arena_KnockoutRewardsClaimed";
+        private const string KeyBracketHistory = "BoomBa_Arena_BracketHistory30";
+        public const int BracketHistorySlotCount = 30;
+
+        public static string[] GetBracketHistorySlots()
+        {
+            var slots = new string[BracketHistorySlotCount];
+            string raw = PlayerPrefs.GetString(KeyBracketHistory, "");
+            if (!string.IsNullOrEmpty(raw))
+            {
+                string[] parts = raw.Split('|');
+                for (int i = 0; i < Mathf.Min(parts.Length, BracketHistorySlotCount); i++)
+                    slots[i] = parts[i] ?? "";
+            }
+            for (int i = 0; i < BracketHistorySlotCount; i++)
+                if (slots[i] == null) slots[i] = "";
+            return slots;
+        }
+
+        public static void RecordBracketSlot(int slotIndex, string label)
+        {
+            if (slotIndex < 0 || slotIndex >= BracketHistorySlotCount) return;
+            string[] slots = GetBracketHistorySlots();
+            slots[slotIndex] = (label ?? "").Replace("|", "/");
+            PlayerPrefs.SetString(KeyBracketHistory, string.Join("|", slots));
+            PlayerPrefs.Save();
+        }
 
         private struct AiSeed
         {
@@ -247,24 +273,29 @@ namespace BoomBa.Core
                     {
                         PlayerEconomy.AddGold(3000);
                         RankSystem.AddMedals(20);
+                        RecordBracketSlot(16, string.IsNullOrEmpty(GameSessionConfig.PlayerName) ? "BoomerVN" : GameSessionConfig.PlayerName);
                         CurrentStatus = STATUS_ARENA_GROUP_4;
                     }
                     else if (st == STATUS_ARENA_GROUP_4)
                     {
                         PlayerEconomy.AddGold(5000);
                         RankSystem.AddMedals(40);
+                        RecordBracketSlot(24, string.IsNullOrEmpty(GameSessionConfig.PlayerName) ? "BoomerVN" : GameSessionConfig.PlayerName);
                         CurrentStatus = STATUS_ARENA_GROUP_2;
                     }
                     else
                     {
                         PlayerEconomy.AddGold(10000);
                         RankSystem.AddMedals(100);
+                        RecordBracketSlot(29, string.IsNullOrEmpty(GameSessionConfig.PlayerName) ? "BoomerVN" : GameSessionConfig.PlayerName);
                         CurrentStatus = STATUS_ARENA_END;
                     }
                 }
                 else
                 {
                     IsPlayerEliminated = true;
+                    int elimSlot = st == STATUS_ARENA_GROUP_8 ? 0 : (st == STATUS_ARENA_GROUP_4 ? 16 : 24);
+                    RecordBracketSlot(elimSlot, (string.IsNullOrEmpty(GameSessionConfig.PlayerName) ? "BoomerVN" : GameSessionConfig.PlayerName) + " (Loại)");
                     CurrentStatus = STATUS_ARENA_END;
                     PlayerEconomy.AddGold(1000);
                 }

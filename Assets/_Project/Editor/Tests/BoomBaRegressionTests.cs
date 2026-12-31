@@ -838,6 +838,58 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch11_PetPreviewUnequip_ArenaBracket30_And_IntroLowHpAlert()
+        {
+            // PACK_52: Pet preview does not overwrite equipped pet; UnequipPet sets SelectedPetId = 0
+            int oldPet = GameSessionConfig.SelectedPetId;
+            var go = new GameObject("MB11_EquipPreviewTest");
+            try
+            {
+                var eq = go.AddComponent<EquipPanelController>();
+                GameSessionConfig.SelectedPetId = 3;
+                eq.SelectPetForPreview(7);
+                Assert.AreEqual(7, eq.PreviewedPetId);
+                Assert.AreEqual(3, GameSessionConfig.SelectedPetId);
+                EquipPanelController.UnequipPet();
+                Assert.AreEqual(0, GameSessionConfig.SelectedPetId);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                GameSessionConfig.SelectedPetId = oldPet;
+            }
+
+            // PACK_60: Arena 30-slot bracket history persists & reading never alters CurrentStatus
+            string keyHist = "BoomBa_Arena_BracketHistory30";
+            bool hadHist = PlayerPrefs.HasKey(keyHist);
+            string oldHist = PlayerPrefs.GetString(keyHist, "");
+            int statusBefore = ArenaTournamentManager.CurrentStatus;
+            try
+            {
+                ArenaTournamentManager.RecordBracketSlot(29, "ChampionVN");
+                string[] slots = ArenaTournamentManager.GetBracketHistorySlots();
+                Assert.AreEqual(30, slots.Length);
+                Assert.AreEqual("ChampionVN", slots[29]);
+                Assert.AreEqual(statusBefore, ArenaTournamentManager.CurrentStatus);
+            }
+            finally
+            {
+                if (hadHist) PlayerPrefs.SetString(keyHist, oldHist); else PlayerPrefs.DeleteKey(keyHist);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_62: Intro countdown 5s for Zombie, 3s otherwise; low-HP alert only on real damage drop
+            Assert.AreEqual(5f, GameManager.ResolveIntroCountdownDuration(3, 0), 0.01f);
+            Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(0, 0), 0.01f);
+            Assert.AreEqual(3f, GameManager.ResolveIntroCountdownDuration(3, 10), 0.01f);
+            Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(-1, 20, 100)); // initial sync must NOT trigger
+            Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(20, 20, 100)); // unchanged HP must NOT trigger
+            Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(20, 25, 100)); // heal must NOT trigger
+            Assert.IsFalse(BattleHUD.ShouldTriggerLowHpAlert(100, 50, 100)); // >30% must NOT trigger
+            Assert.IsTrue(BattleHUD.ShouldTriggerLowHpAlert(50, 25, 100));   // real drop to <=30% triggers!
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 10 Verified (`PACK_50`, `PACK_59`, `PACK_40+42` — **61/61 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 11 Verified (`PACK_52`, `PACK_60`, `PACK_62` — **62/62 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_52` (`M3-08` — `EquipPanelController.cs`):** Tách `PreviewedPetId` khỏi `SelectedPetId` (xem Pet không tự đổi Pet đang mang); thêm `UnequipPet()` và nút `"Tháo"` trực tiếp trên thẻ Pet đang trang bị.
+- **`PACK_60` (`M3-21` — `ArenaTournamentManager.cs`):** Bổ sung lịch sử nhánh đấu 30 ô lưu bền vững (`GetBracketHistorySlots()`, `RecordBracketSlot()`), tự ghi tiến trình loại/vô địch khi `RecordArenaMatchResult()`, đọc lịch sử không làm đổi vòng hiện tại.
+- **`PACK_62` (`M1-09`, `M1-10` — `GameManager.cs`, `BattleHUD.cs`):** Đếm ngược vào trận chuẩn APK (`ResolveIntroCountdownDuration`: `5s` cho Zombie mode 3, `3s` cho các mode khác); cảnh báo mất HP (`ShouldTriggerLowHpAlert` + `PlayAlert()`) chỉ kích hoạt khi thực sự giảm HP xuống `<= 30%`, không tự phát khi chỉ đồng bộ số ban đầu.
+- **Verified:** Bổ sung Test #30 (`MicroBatch11_PetPreviewUnequip_ArenaBracket30_And_IntroLowHpAlert`) → **62/62 EditMode Tests PASS (`1.36s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 10 Verified (`49aea23`)
 - **`PACK_50` (`M3-07` — `ShopAndSellPanelController.cs`):** Bổ sung `InventoryFilterTab` (5 bộ lọc: `All`, `Consumable`, `PetFood`, `Material`, `Fragment`), `CollectInventoryEntries(...)` đọc số dư thực từ PlayerPrefs và `TryUseInventoryItem(...)` hỗ trợ dùng trực tiếp Bình Thể Lực (`id 8`, `+20 TL`/bình) theo số lượng 1/10/Tất cả.
 - **`PACK_59` (`M3-19` — `PlayerEconomy.cs`, `LevelUpPopupController.cs`):** Thêm sự kiện `PlayerEconomy.OnUserLevelUp(oldLv, newLv)` phát đúng 1 lần khi tăng cấp; tạo `LevelUpPopupController` tự động phát `AudioManager.PlayLevelUp()` và hiển thị banner chúc mừng lên cấp (`0.3s` scale-in, `2.0s` giữ, `0.3s` fade-out) xuyên suốt Lobby & Battle.
 - **`PACK_40 + PACK_42` (`M3-09`, `M6-08` — `PlayerProfileController.cs`, `ExplorationActivitiesController.cs`):** Kiểm tra mở khóa ảnh đại diện (`IsAvatarUnlocked`, `TrySelectAvatar`, làm mờ & khóa ảnh chưa mở); khóa cấp độ từng tầng Hoạt động (`Lv.1/10/20/30/40`, `CanEnterActivityFloor`) **trước** khi trừ lượt ngày.

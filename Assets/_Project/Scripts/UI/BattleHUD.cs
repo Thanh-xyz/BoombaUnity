@@ -615,9 +615,29 @@ namespace BoomBa.UI
                 petSkillButton.image.sprite = data.skillIcon;
         }
 
+        private int _lastObservedPlayerHp = -1;
+        private float _lastLowHpAlertTime = -10f;
+        public int LowHpAlertTriggerCount { get; private set; }
+
+        public static bool ShouldTriggerLowHpAlert(int previousHp, int currentHp, int maxHp)
+        {
+            if (previousHp <= 0 || currentHp <= 0 || maxHp <= 0) return false;
+            if (currentHp >= previousHp) return false;
+            return ((float)currentHp / maxHp) <= 0.30f;
+        }
+
         private void RefreshPlayerStats(UnitStats stats)
         {
             if (stats == null) return;
+            if (ShouldTriggerLowHpAlert(_lastObservedPlayerHp, stats.CurrentHp, stats.MaxHp) &&
+                Time.unscaledTime - _lastLowHpAlertTime >= 1.5f)
+            {
+                _lastLowHpAlertTime = Time.unscaledTime;
+                LowHpAlertTriggerCount++;
+                AudioManager.Instance?.PlayAlert();
+            }
+            _lastObservedPlayerHp = stats.CurrentHp;
+
             if (playerHpFill != null)
                 playerHpFill.fillAmount = stats.MaxHp > 0 ? (float)stats.CurrentHp / stats.MaxHp : 0f;
             if (playerHpText != null)
