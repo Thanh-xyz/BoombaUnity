@@ -369,7 +369,8 @@ namespace BoomBa.UI
                 }
             }
 
-            // PACK_68: Room UFO preview via UfoManager.ResolveRoomPreviewUfoId() (hidden when 0)
+            // PACK_68: Authentic APK CanvasAvatarUI — UFO sits UNDER Hero's feet (drawn behind Hero), never above Hero's head!
+            bool hasActiveUfo = false;
             if (parent != null)
             {
                 var ufoTf = parent.Find("PlayerUfoSpine");
@@ -389,12 +390,8 @@ namespace BoomBa.UI
                         SkeletonGraphic ufoGraphic;
                         if (ufoTf == null)
                         {
-                            var uGo = new GameObject("PlayerUfoSpine");
+                            var uGo = new GameObject("PlayerUfoSpine", typeof(RectTransform));
                             uGo.transform.SetParent(parent, false);
-                            var rt = uGo.AddComponent<RectTransform>();
-                            rt.anchoredPosition = heroPos + new Vector2(0f, 118f);
-                            rt.sizeDelta = new Vector2(150f, 150f);
-                            rt.localScale = new Vector3(0.6f, 0.6f, 1f);
                             ufoGraphic = uGo.AddComponent<SkeletonGraphic>();
                             ufoGraphic.raycastTarget = false;
                         }
@@ -404,6 +401,13 @@ namespace BoomBa.UI
                         }
                         if (ufoGraphic != null)
                         {
+                            var rt = ufoGraphic.GetComponent<RectTransform>();
+                            rt.anchoredPosition = heroPos + new Vector2(0f, -44f);
+                            rt.sizeDelta = new Vector2(160f, 120f);
+                            rt.localScale = new Vector3(0.72f, 0.72f, 1f);
+                            // Place UFO behind Hero so Hero stands on top of the hoverboard/UFO
+                            ufoGraphic.transform.SetSiblingIndex(Mathf.Max(0, playerHeroSpine.transform.GetSiblingIndex()));
+
                             ufoGraphic.gameObject.SetActive(true);
                             ufoGraphic.startingAnimation = null;
                             ufoGraphic.skeletonDataAsset = ufoAsset;
@@ -415,6 +419,7 @@ namespace BoomBa.UI
                                     (ufoGraphic.SkeletonData.Animations.Count > 0 ? ufoGraphic.SkeletonData.Animations.Items[0].Name : "");
                                 if (!string.IsNullOrEmpty(anim)) ufoGraphic.AnimationState.SetAnimation(0, anim, true);
                             }
+                            hasActiveUfo = true;
                         }
                     }
                     else if (ufoTf != null)
@@ -422,6 +427,11 @@ namespace BoomBa.UI
                         ufoTf.gameObject.SetActive(false);
                     }
                 }
+            }
+            if (heroRt != null)
+            {
+                // Slight lift when standing on UFO hoverboard
+                heroRt.anchoredPosition = new Vector2(heroPos.x, hasActiveUfo ? -2f : -10f);
             }
         }
 
