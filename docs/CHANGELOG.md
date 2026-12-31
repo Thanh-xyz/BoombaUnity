@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 13 Verified (`PACK_45..48` — **64/64 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 14 Verified (`PACK_49`, `PACK_51`, `PACK_64+65` — **65/65 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_49` (`M2-03` — `LoginSceneController.cs`):** Lưu tiến trình hướng dẫn tân thủ (`IsTutorialCompleted`, `TutorialStep`, `AdvanceTutorialStep()`, `CompleteTutorial()`) bền vững qua tải lại.
+- **`PACK_51` (`M3-07` — `ShopAndSellPanelController.cs`):** Hỗ trợ Thẻ chuyển cấp Nhân vật (`id 19`), Thẻ chuyển cấp Bom (`id 20`) và mở Trứng/Hộp quà (`id 7, 25, 26, 27, 37`) có xác thực mục tiêu tồn tại trong DB gốc; hủy hoặc chọn sai bảo toàn 100% kho vật phẩm.
+- **`PACK_64 + PACK_65` (`M2-01/02` — `LoginSceneController.cs`):** Thêm `ValidateCharacterCreation(...)` chặn xác nhận khi chưa chọn nhân vật khởi đầu (`1` hoặc `3`) hoặc tên rỗng.
+- **Verified:** Bổ sung Test #33 (`MicroBatch14_Tutorial_GiftBoxes_LevelTransfer_And_LoginValidation`) → **65/65 EditMode Tests PASS (`1.38s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 13 Verified (`17b4636`)
 - **`PACK_45..48` (`M2-04` — `LevelModeManager.cs`, `GameSessionConfig.cs`, `GameManager.cs`):** Triển khai trọn nhánh 100 màn Level offline độc lập hoàn toàn với Chiến dịch:
   - Phân trang 7 trang (`15×6 + 10 = 100` màn), chỉ mở màn 1 ban đầu, lưu sao & điểm tốt nhất từng màn, trần mở khóa tại màn 100.
   - Thể lực Level riêng (`MaxLevelStamina = 15`, tự hồi `+1 / 900s`, đổi `1 Gem = +1 TL`), chỉ trừ 1 TL khi **Thắng** (Thua không mất TL, không đụng thể lực Chiến dịch).

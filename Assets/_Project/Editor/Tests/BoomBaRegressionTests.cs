@@ -1036,6 +1036,81 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch14_Tutorial_GiftBoxes_LevelTransfer_And_LoginValidation()
+        {
+            // PACK_64+65: Login character creation rejects unselected hero (0) or empty name
+            Assert.IsFalse(LoginSceneController.ValidateCharacterCreation(0, "Boomer", out _, out string errHero));
+            Assert.IsFalse(string.IsNullOrEmpty(errHero));
+            Assert.IsFalse(LoginSceneController.ValidateCharacterCreation(1, "   ", out _, out string errName));
+            Assert.IsFalse(string.IsNullOrEmpty(errName));
+            Assert.IsTrue(LoginSceneController.ValidateCharacterCreation(3, "MocXoanVN", out string clean, out _));
+            Assert.AreEqual("MocXoanVN", clean);
+
+            // PACK_49: Tutorial progression persists & completes cleanly
+            string keyTutDone = "BoomBa_TutorialCompleted";
+            string keyTutStep = "BoomBa_TutorialStep";
+            bool hadDone = PlayerPrefs.HasKey(keyTutDone); int oldDone = PlayerPrefs.GetInt(keyTutDone, 0);
+            bool hadStep = PlayerPrefs.HasKey(keyTutStep); int oldStep = PlayerPrefs.GetInt(keyTutStep, 0);
+            try
+            {
+                PlayerPrefs.SetInt(keyTutDone, 0);
+                PlayerPrefs.SetInt(keyTutStep, 0);
+                PlayerPrefs.Save();
+                Assert.IsFalse(LoginSceneController.IsTutorialCompleted);
+                LoginSceneController.AdvanceTutorialStep();
+                Assert.AreEqual(1, LoginSceneController.TutorialStep);
+                LoginSceneController.CompleteTutorial();
+                Assert.IsTrue(LoginSceneController.IsTutorialCompleted);
+                Assert.AreEqual(LoginSceneController.TotalTutorialSteps, LoginSceneController.TutorialStep);
+            }
+            finally
+            {
+                if (hadDone) PlayerPrefs.SetInt(keyTutDone, oldDone); else PlayerPrefs.DeleteKey(keyTutDone);
+                if (hadStep) PlayerPrefs.SetInt(keyTutStep, oldStep); else PlayerPrefs.DeleteKey(keyTutStep);
+                PlayerPrefs.Save();
+            }
+
+            // PACK_51: Level transfer (19/20) & Gift box (7/25/26/27/37) validate target & preserve inventory on cancel
+            string[] keys = { "BoomBa_ConsumeQty_19", "BoomBa_ConsumeQty_7", "BoomBa_HeroLv_1", "BoomBa_HeroLv_2", "BoomBa_PetFrag_1" };
+            bool[] had = new bool[keys.Length];
+            int[] old = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_19", 1);
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_7", 1);
+                PlayerPrefs.SetInt("BoomBa_HeroLv_1", 12);
+                PlayerPrefs.SetInt("BoomBa_HeroLv_2", 1);
+                PlayerPrefs.Save();
+
+                // Invalid / cancelled gift box preserves inventory
+                Assert.IsFalse(ShopAndSellPanelController.TryOpenGiftBox(7, 0, out _));
+                Assert.AreEqual(1, PlayerPrefs.GetInt("BoomBa_ConsumeQty_7", 0));
+
+                // Valid egg 7 consumes 1 & grants +10 pet fragments
+                int fragBefore = PlayerPrefs.GetInt("BoomBa_PetFrag_1", 0);
+                Assert.IsTrue(ShopAndSellPanelController.TryOpenGiftBox(7, 1, out _));
+                Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_7", 0));
+                Assert.AreEqual(fragBefore + 10, PlayerPrefs.GetInt("BoomBa_PetFrag_1", 0));
+
+                // Hero level transfer 1 -> 2
+                Assert.IsTrue(ShopAndSellPanelController.TryTransferHeroLevel(1, 2, out _));
+                Assert.AreEqual(0, PlayerPrefs.GetInt("BoomBa_ConsumeQty_19", 0));
+                Assert.AreEqual(12, PlayerEconomy.GetHeroLevel(2));
+                Assert.AreEqual(1, PlayerEconomy.GetHeroLevel(1));
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(keys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

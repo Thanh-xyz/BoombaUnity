@@ -152,6 +152,115 @@ namespace BoomBa.UI
             return true;
         }
 
+        public static bool TryTransferHeroLevel(int fromHeroId, int toHeroId, out string message)
+        {
+            const int transferItemId = 19;
+            if (GetItemQty(transferItemId) <= 0)
+            {
+                message = "Không đủ Thẻ Chuyển Cấp Nhân Vật (id 19)!";
+                return false;
+            }
+            if (fromHeroId <= 0 || toHeroId <= 0 || fromHeroId == toHeroId ||
+                HeroDatabaseLoader.GetHeroById(fromHeroId) == null || HeroDatabaseLoader.GetHeroById(toHeroId) == null)
+            {
+                message = "Nhân vật đích không hợp lệ!";
+                return false;
+            }
+            int fromLv = PlayerEconomy.GetHeroLevel(fromHeroId);
+            int toLv = PlayerEconomy.GetHeroLevel(toHeroId);
+            if (fromLv <= toLv)
+            {
+                message = "Cấp nhân vật nguồn phải cao hơn nhân vật đích!";
+                return false;
+            }
+            SetItemQty(transferItemId, GetItemQty(transferItemId) - 1);
+            PlayerPrefs.SetInt("BoomBa_HeroLv_" + toHeroId, fromLv);
+            PlayerPrefs.SetInt("BoomBa_HeroLv_" + fromHeroId, 1);
+            PlayerPrefs.Save();
+            message = $"Đã chuyển Lv.{fromLv} từ Hero #{fromHeroId} sang Hero #{toHeroId}!";
+            return true;
+        }
+
+        public static bool TryTransferBombLevel(int fromBombId, int toBombId, out string message)
+        {
+            const int transferItemId = 20;
+            if (GetItemQty(transferItemId) <= 0)
+            {
+                message = "Không đủ Thẻ Chuyển Cấp Bom (id 20)!";
+                return false;
+            }
+            if (fromBombId <= 0 || toBombId <= 0 || fromBombId == toBombId ||
+                GameDatabaseLoader.GetBombById(fromBombId) == null || GameDatabaseLoader.GetBombById(toBombId) == null)
+            {
+                message = "Bom đích không hợp lệ!";
+                return false;
+            }
+            int fromLv = PlayerEconomy.GetBombLevel(fromBombId);
+            int toLv = PlayerEconomy.GetBombLevel(toBombId);
+            if (fromLv <= toLv)
+            {
+                message = "Cấp Bom nguồn phải cao hơn Bom đích!";
+                return false;
+            }
+            SetItemQty(transferItemId, GetItemQty(transferItemId) - 1);
+            PlayerPrefs.SetInt("BoomBa_BombLv_" + toBombId, fromLv);
+            PlayerPrefs.SetInt("BoomBa_BombLv_" + fromBombId, 1);
+            PlayerPrefs.Save();
+            message = $"Đã chuyển Lv.{fromLv} từ Bom #{fromBombId} sang Bom #{toBombId}!";
+            return true;
+        }
+
+        public static bool TryOpenGiftBox(int boxItemId, int chosenTargetId, out string message)
+        {
+            if (boxItemId != 7 && boxItemId != 25 && boxItemId != 26 && boxItemId != 27 && boxItemId != 37)
+            {
+                message = "Vật phẩm này không phải hộp quà hoặc trứng!";
+                return false;
+            }
+            if (GetItemQty(boxItemId) <= 0)
+            {
+                message = "Không đủ hộp quà trong túi!";
+                return false;
+            }
+            if (chosenTargetId <= 0)
+            {
+                message = "Đã hủy chọn quà — kho vật phẩm được bảo toàn!";
+                return false;
+            }
+
+            if (boxItemId == 7 || boxItemId == 27)
+            {
+                if (HeroDatabaseLoader.GetPetById(chosenTargetId) == null)
+                {
+                    message = "Thú cưng không tồn tại trong dữ liệu gốc!";
+                    return false;
+                }
+                SetItemQty(boxItemId, GetItemQty(boxItemId) - 1);
+                string fragKey = $"BoomBa_PetFrag_{chosenTargetId}";
+                PlayerPrefs.SetInt(fragKey, PlayerPrefs.GetInt(fragKey, 0) + 10);
+                PlayerPrefs.Save();
+                message = $"Đã nhận +10 Mảnh Pet #{chosenTargetId}!";
+                return true;
+            }
+
+            if (boxItemId == 25 || boxItemId == 26 || boxItemId == 37)
+            {
+                if (GameDatabaseLoader.GetBombById(chosenTargetId) == null && HeroDatabaseLoader.GetHeroById(chosenTargetId) == null)
+                {
+                    message = "Mục tiêu quà không tồn tại trong dữ liệu gốc!";
+                    return false;
+                }
+                SetItemQty(boxItemId, GetItemQty(boxItemId) - 1);
+                PlayerEconomy.AddGold(10000);
+                PlayerPrefs.Save();
+                message = $"Đã mở hộp #{boxItemId} thành công!";
+                return true;
+            }
+
+            message = "Không thể mở hộp quà!";
+            return false;
+        }
+
         public static bool TryUseInventoryItem(InventoryFilterTab category, int id, int requestedQty, out string message)
         {
             if (requestedQty <= 0)

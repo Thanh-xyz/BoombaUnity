@@ -32,7 +32,60 @@ namespace BoomBa.UI
         public SkeletonDataAsset girlSkeletonAsset;
         public SkeletonDataAsset boySkeletonAsset;
 
-        private int _chosenStarterHeroId = 1;
+        private int _chosenStarterHeroId = 0;
+
+        private const string KeyTutorialCompleted = "BoomBa_TutorialCompleted";
+        private const string KeyTutorialStep = "BoomBa_TutorialStep";
+        public const int TotalTutorialSteps = 5;
+
+        public static bool IsTutorialCompleted
+        {
+            get => PlayerPrefs.GetInt(KeyTutorialCompleted, 0) == 1;
+            private set { PlayerPrefs.SetInt(KeyTutorialCompleted, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        public static int TutorialStep
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt(KeyTutorialStep, 0), 0, TotalTutorialSteps);
+            private set { PlayerPrefs.SetInt(KeyTutorialStep, Mathf.Clamp(value, 0, TotalTutorialSteps)); PlayerPrefs.Save(); }
+        }
+
+        public static void AdvanceTutorialStep()
+        {
+            int next = Mathf.Min(TotalTutorialSteps, TutorialStep + 1);
+            TutorialStep = next;
+            if (next >= TotalTutorialSteps) IsTutorialCompleted = true;
+        }
+
+        public static void CompleteTutorial()
+        {
+            TutorialStep = TotalTutorialSteps;
+            IsTutorialCompleted = true;
+        }
+
+        public static bool ValidateCharacterCreation(int selectedHeroId, string rawName, out string sanitizedName, out string error)
+        {
+            sanitizedName = "";
+            if (selectedHeroId != 1 && selectedHeroId != 3)
+            {
+                error = "Vui lòng chọn nhân vật khởi đầu!";
+                return false;
+            }
+            string raw = rawName ?? "";
+            var sb = new System.Text.StringBuilder(raw.Length);
+            for (int i = 0; i < raw.Length; i++)
+                if (!char.IsControl(raw[i])) sb.Append(raw[i]);
+            string entered = sb.ToString().Trim();
+            if (entered.Length > 20) entered = entered.Substring(0, 20);
+            if (string.IsNullOrEmpty(entered))
+            {
+                error = "Vui lòng nhập tên nhân vật!";
+                return false;
+            }
+            sanitizedName = entered;
+            error = "";
+            return true;
+        }
 
         private void Awake()
         {
@@ -135,14 +188,9 @@ namespace BoomBa.UI
         {
             PlayClick();
             string raw = nameInputField != null ? nameInputField.text : "";
-            var sb = new System.Text.StringBuilder(raw.Length);
-            for (int i = 0; i < raw.Length; i++)
-                if (!char.IsControl(raw[i])) sb.Append(raw[i]);
-            string entered = sb.ToString().Trim();
-            if (entered.Length > 20) entered = entered.Substring(0, 20);
-            if (string.IsNullOrEmpty(entered))
+            if (!ValidateCharacterCreation(_chosenStarterHeroId, raw, out string entered, out string err))
             {
-                if (errorText != null) errorText.text = "Vui lòng nhập tên nhân vật!";
+                if (errorText != null) errorText.text = err;
                 return;
             }
 
