@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using BoomBa.Core;
+using BoomBa.Monster;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.UI;
@@ -181,6 +182,55 @@ namespace BoomBa.UI
             _isSuperMode = super;
             GameSessionConfig.IsSuperBossMode = super;
             ApplyModeVisuals();
+            RefreshGatePopup(GetSelectedStageId());
+        }
+
+        /// <summary>Refreshes the selected gate details from the stage database.</summary>
+        public void RefreshGatePopup(int stageId)
+        {
+            if (campaignPanel == null) return;
+            var data = MonsterSpawner.GetStageData(stageId);
+            string stageName = data != null && !string.IsNullOrEmpty(data.name) ? data.name : $"Ải {stageId}";
+            if (campaignPanel.selectedStageInfoText != null)
+                campaignPanel.selectedStageInfoText.text = $"{stageName} ({(stageId >= 1001 ? "Siêu Khó" : "Thường")})\nThưởng: {data?.gold ?? 0} Vàng, {data?.exp ?? 0} EXP";
+
+            if (campaignPanel.opponentInfoText != null)
+            {
+                var monsters = data != null ? data.data_monster : null;
+                var lines = new List<string>();
+                if (monsters != null)
+                    for (int i = 0; i < monsters.Length; i++)
+                        lines.Add($"#{monsters[i].id}");
+                string detail = lines.Count > 0 ? string.Join(", ", lines) : "Chưa có dữ liệu quái";
+                if (data != null && data.drop_item != null && data.drop_item.Length > 0)
+                {
+                    var drops = new List<string>();
+                    foreach (var drop in data.drop_item)
+                        if (drop != null) drops.Add($"#{drop.id} ({drop.percent}%)");
+                    if (drops.Count > 0) detail += $"\nQuà rơi: {string.Join(", ", drops)}";
+                }
+                campaignPanel.opponentInfoText.text = $"Quái ({(monsters != null ? monsters.Length : 0)}): {detail}";
+            }
+            RefreshMonsterAvatars(Mathf.Clamp(((stageId >= 1000 ? stageId - 1000 : stageId) - 1) / 10, 0, 6));
+        }
+
+        private int GetSelectedStageId()
+        {
+            // CampaignPanel's selected stage is reflected in its stage highlight; use the current island's first gate as fallback.
+            int island = 0;
+            if (campaignPanel != null && campaignPanel.selectedStageInfoText != null)
+            {
+                string text = campaignPanel.selectedStageInfoText.text;
+                int marker = text.IndexOf("Ải ", StringComparison.OrdinalIgnoreCase);
+                if (marker >= 0)
+                {
+                    int start = marker + 3;
+                    int end = start;
+                    while (end < text.Length && char.IsDigit(text[end])) end++;
+                    if (int.TryParse(text.Substring(start, end - start), out int parsed)) return parsed;
+                }
+            }
+            return (GameSessionConfig.IsSuperBossMode ? 1000 : 0) + island + 1;
         }
 
         private void ApplyModeVisuals()
@@ -337,15 +387,21 @@ namespace BoomBa.UI
                 bg.color = i % 2 == 0 ? new Color(0.32f, 0.24f, 0.17f, 0.85f) : new Color(0.26f, 0.19f, 0.14f, 0.85f);
 
                 int sec = baseSec + i * 7;
-                string timeStr = $"00:{sec:00}";
+                string timeStr = FormatClearTime(sec);
                 CreateTxt("Rank", row.transform, $"#{i + 1}", new Vector2(-360f, 0f), new Vector2(70f, 40f), 22, Color.yellow, TextAnchor.MiddleCenter, true);
                 CreateTxt("Leader", row.transform, leaders[i], new Vector2(-170f, 0f), new Vector2(260f, 40f), 22, Color.white, TextAnchor.MiddleLeft, true);
                 CreateTxt("Time", row.transform, timeStr, new Vector2(113f, 0f), new Vector2(150f, 40f), 22, new Color(0.42f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true);
                 CreateTxt("Team", row.transform, $"{2 - (i % 2)} người", new Vector2(313f, 0f), new Vector2(140f, 40f), 21, Color.white, TextAnchor.MiddleCenter, true);
             }
 
-            if (bestScoreWeekTxt != null) bestScoreWeekTxt.text = $"Thành tích tốt nhất tuần này ({IslandNames[_rankFilterIsland]}): 00:{baseSec:00}";
-            if (bestScoreAllTxt != null) bestScoreAllTxt.text = $"Kỷ lục mọi thời đại: 00:{Mathf.Max(18, baseSec - 6):00}";
+            if (bestScoreWeekTxt != null) bestScoreWeekTxt.text = $"Thành tích tốt nhất tuần này ({IslandNames[_rankFilterIsland]}): {FormatClearTime(baseSec)}";
+            if (bestScoreAllTxt != null) bestScoreAllTxt.text = $"Kỷ lục mọi thời đại: {FormatClearTime(Mathf.Max(18, baseSec - 6))}";
+        }
+
+        public static string FormatClearTime(float totalSeconds)
+        {
+            int seconds = Mathf.Max(0, Mathf.FloorToInt(totalSeconds));
+            return $"{seconds / 60:00}:{seconds % 60:00}";
         }
 
         public static string GetMonsterElementName(int type)

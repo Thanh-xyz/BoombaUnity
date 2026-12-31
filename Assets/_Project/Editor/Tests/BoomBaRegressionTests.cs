@@ -634,6 +634,43 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void Sweep15Unification_SellTable_And_BossTimerFormat()
+        {
+            // PACK_29: SweepTickets unified with BoomBa_ConsumeQty_15
+            string[] keys = { "BoomBa_ConsumeQty_15", "BoomBa_SweepTickets" };
+            bool[] had = new bool[keys.Length];
+            int[] old = new int[keys.Length];
+            for (int i = 0; i < keys.Length; i++) { had[i] = PlayerPrefs.HasKey(keys[i]); old[i] = PlayerPrefs.GetInt(keys[i], 0); }
+            try
+            {
+                PlayerPrefs.SetInt("BoomBa_ConsumeQty_15", 10);
+                PlayerPrefs.Save();
+                Assert.AreEqual(10, PlayerEconomy.SweepTickets);
+                UfoManager.AddItem(15, 5);
+                Assert.AreEqual(15, PlayerEconomy.SweepTickets);
+                Assert.IsTrue(PlayerEconomy.TrySpendSweepTickets(3));
+                Assert.AreEqual(12, UfoManager.GetItemQty(15));
+            }
+            finally
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (had[i]) PlayerPrefs.SetInt(keys[i], old[i]);
+                    else PlayerPrefs.DeleteKey(keys[i]);
+                }
+                PlayerPrefs.Save();
+            }
+
+            // PACK_36: thanhly.json lookup by exact (type, rank)
+            Assert.Greater(ShopAndSellPanelController.LookupSellGold(7, 1), 0);
+            Assert.AreEqual(0, ShopAndSellPanelController.LookupSellGold(999, 1));
+
+            // PACK_67: MM:SS timer format (82s -> 01:22, never 00:82)
+            Assert.AreEqual("01:22", RoomBossExplorationController.FormatClearTime(82f));
+            Assert.AreEqual("00:05", RoomBossExplorationController.FormatClearTime(5f));
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

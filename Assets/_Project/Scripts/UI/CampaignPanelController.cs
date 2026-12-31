@@ -339,6 +339,8 @@ namespace BoomBa.UI
                     : $"Đội hình {stName} ({mCount} quái)\nTận dụng khắc hệ +25% DMG";
             }
             int maxAttempts = GetStageMaxAttempts(_selectedStageId);
+            if (quickSweep10Button != null)
+                quickSweep10Button.gameObject.SetActive(maxAttempts <= 0 || maxAttempts >= 10);
             if (selectedStageAttemptsText != null)
                 selectedStageAttemptsText.text = maxAttempts < 0
                     ? $"Đã đánh {GetStageAttemptsToday(_selectedStageId)} lần (Không giới hạn)"

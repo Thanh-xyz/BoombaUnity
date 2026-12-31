@@ -38,7 +38,8 @@ namespace BoomBa.Core
         private const string KeyLastDailyDate = "BoomBa_LastDailyDate";
         private const string KeyStamina = "BoomBa_Stamina";
         private const string KeyStaminaLastRegenUtc = "BoomBa_StaminaLastRegenUtc";
-        private const string KeySweepTickets = "BoomBa_SweepTickets";
+        private const string KeyLegacySweepTickets = "BoomBa_SweepTickets";
+        private const string KeySweepTickets = "BoomBa_ConsumeQty_15";
         public const int MaxUserLevel = 70;
         public const int MaxBombLevel = 150;
         public const int MaxHeroLevel = 70;
@@ -347,7 +348,19 @@ namespace BoomBa.Core
 
         public static int SweepTickets
         {
-            get { EnsureInitialized(); return Mathf.Max(0, PlayerPrefs.GetInt(KeySweepTickets, 25)); }
+            get
+            {
+                EnsureInitialized();
+                if (!PlayerPrefs.HasKey(KeySweepTickets))
+                {
+                    int initialCount = PlayerPrefs.HasKey(KeyLegacySweepTickets)
+                        ? Mathf.Max(0, PlayerPrefs.GetInt(KeyLegacySweepTickets, 25))
+                        : 25;
+                    PlayerPrefs.SetInt(KeySweepTickets, initialCount);
+                    PlayerPrefs.Save();
+                }
+                return Mathf.Max(0, PlayerPrefs.GetInt(KeySweepTickets, 25));
+            }
             private set { PlayerPrefs.SetInt(KeySweepTickets, Mathf.Max(0, value)); PlayerPrefs.Save(); }
         }
 

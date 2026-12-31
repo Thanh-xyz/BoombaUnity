@@ -17,6 +17,7 @@ namespace BoomBa.UI
         public string note;
         public int pricetype; // 0 = Gem, 1 = Gold
         public int price;
+        public int rank;
     }
 
     [Serializable]
@@ -161,10 +162,15 @@ namespace BoomBa.UI
 
         public static int GetSellGold(int rank)
         {
+            return LookupSellGold(7, rank);
+        }
+
+        public static int LookupSellGold(int itemType, int rank)
+        {
             EnsureLoaded();
-            int r = Mathf.Clamp(rank, 1, 5);
-            if (_payOffTable.TryGetValue((7, r), out int g)) return g;
-            return r * 1000;
+            return _payOffTable != null && _payOffTable.TryGetValue((itemType, rank), out int gold)
+                ? gold
+                : 0;
         }
 
         public void Initialize(LobbySceneController lobby)
@@ -293,20 +299,28 @@ namespace BoomBa.UI
 
         private void PopulateConsumeCards()
         {
-            int totalItems = _consumeItems.Count;
+            var sellableItems = new List<ConsumeItemEntry>();
+            for (int i = 0; i < _consumeItems.Count; i++)
+            {
+                var candidate = _consumeItems[i];
+                if (candidate.pricetype == 0 || candidate.price <= 0) continue;
+                sellableItems.Add(candidate);
+            }
+
+            int totalItems = sellableItems.Count;
             if (totalItems == 0) return;
             int count = Mathf.Min(totalItems, 12);
             int offset = (_shopRotationSeed * 3) % totalItems;
             for (int i = 0; i < count; i++)
             {
-                var item = _consumeItems[(i + offset) % totalItems];
+                var item = sellableItems[(i + offset) % totalItems];
                 bool isGold = item.pricetype == 1;
                 Sprite ico = GetConsumeSprite(item.id);
                 int owned = GetItemQty(item.id);
                 int capId = item.id;
                 string capName = item.name;
                 string capNote = string.IsNullOrEmpty(item.note) ? "Vật phẩm tiêu hao hữu ích trong Boom Bá." : item.note;
-                int capPrice = Mathf.Max(10, item.price);
+                int capPrice = item.price;
                 CreateShopItemCard(capName, ico, 1, owned, capPrice, isGold, false, () =>
                 {
                     OpenTradeModal(false, capId, capName, capNote, ico, capPrice, isGold, 99, qty =>
@@ -338,7 +352,9 @@ namespace BoomBa.UI
                 var bDb = GameDatabaseLoader.GetBombById(bId);
                 string name = bDb != null ? bDb.name : $"Bom {bId}";
                 int rank = bDb != null ? Mathf.Clamp(bDb.rank, 1, 5) : 1;
-                int price = bDb != null && bDb.price > 0 ? bDb.price : (25000 + idx * 5000);
+                int price = bDb != null && bDb.gold > 0
+                    ? bDb.gold
+                    : (bDb != null && bDb.price > 0 ? bDb.price : (25000 + idx * 5000));
                 Sprite ico = _lobby.bombIcons[idx];
                 CreateShopItemCard(name, ico, rank, PlayerEconomy.GetBombLevel(bId), price, true, false, () =>
                 {
@@ -382,9 +398,18 @@ namespace BoomBa.UI
                 string cardTitle = owned ? $"{h.characterName} (Đã sở hữu)" : h.characterName;
                 CreateShopItemCard(cardTitle, h.portraitSprite, 4, PlayerEconomy.GetHeroLevel(h.heroId), price, false, false, () =>
                 {
-                    if (EquipPanelController.IsHeroOwned(h.heroId)) return;
+                    if (EquipPanelController.IsHeroOwned(h.heroId))
+                    {
+                        if (statusText != null) statusText.text = $"Đã sở hữu {h.characterName}.";
+                        return;
+                    }
                     OpenTradeModal(false, h.heroId, h.characterName, $"Kỹ năng: {h.skillName}. {h.skillDesc}", h.portraitSprite, price, false, 1, qty =>
                     {
+                        if (EquipPanelController.IsHeroOwned(h.heroId))
+                        {
+                            if (statusText != null) statusText.text = $"Đã sở hữu {h.characterName}.";
+                            return;
+                        }
                         if (PlayerEconomy.TrySpendGem(price))
                         {
                             EquipPanelController.SetHeroOwned(h.heroId, true);
@@ -411,9 +436,18 @@ namespace BoomBa.UI
                 string cardTitle = owned ? $"{p.petName} (Đã sở hữu)" : p.petName;
                 CreateShopItemCard(cardTitle, p.icon, 3, PlayerEconomy.GetPetLevel(p.id), price, false, false, () =>
                 {
-                    if (EquipPanelController.IsPetOwned(p.id)) return;
+                    if (EquipPanelController.IsPetOwned(p.id))
+                    {
+                        if (statusText != null) statusText.text = $"Đã sở hữu {p.petName}.";
+                        return;
+                    }
                     OpenTradeModal(false, p.id, p.petName, $"Kỹ năng: {p.skillName1}. {p.skillDesc1}", p.icon, price, false, 1, qty =>
                     {
+                        if (EquipPanelController.IsPetOwned(p.id))
+                        {
+                            if (statusText != null) statusText.text = $"Đã sở hữu {p.petName}.";
+                            return;
+                        }
                         if (PlayerEconomy.TrySpendGem(price))
                         {
                             EquipPanelController.SetPetOwned(p.id, true);
@@ -476,12 +510,13 @@ namespace BoomBa.UI
                 var item = _consumeItems[i];
                 int owned = GetItemQty(item.id);
                 if (owned <= 0) continue;
+                int sellGold = LookupSellGold(item.id, item.rank);
+                if (sellGold <= 0) continue;
                 shown++;
-                int sellGold = GetSellGold((i % 5) + 1);
                 Sprite ico = GetConsumeSprite(item.id);
                 int capId = item.id;
                 string capName = item.name;
-                CreateShopItemCard(capName, ico, (i % 5) + 1, owned, sellGold, true, true, () =>
+                CreateShopItemCard(capName, ico, item.rank, owned, sellGold, true, true, () =>
                 {
                     int curOwned = GetItemQty(capId);
                     if (curOwned <= 0) return;

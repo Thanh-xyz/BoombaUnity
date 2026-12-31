@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 6 Verified (`PACK_11`, `PACK_26`, `PACK_31+32` — **57/57 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 7 Verified (`PACK_29`, `PACK_35+36`, `PACK_41+67` — **58/58 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_29` (`M6-05` — `PlayerEconomy.cs`, `CampaignPanelController.cs`):** Hợp nhất `SweepTickets` vào kho chung Bomb nguyên tử `id 15` (`BoomBa_ConsumeQty_15`, tự chuyển 1 lần từ key cũ) và ẩn nút càn quét `x10` khi ải giới hạn lượt ngày `< 10` (ải Super `times_atk = 3`).
+- **`PACK_35 + PACK_36` (`M4-04/05/06` — `ShopAndSellPanelController.cs`):** Lọc bỏ vật phẩm `priceType == 0` (`NotSale`), giữ đúng giá gốc `item_consume.txt` (không đội giá `id 15/18` lên 10); thêm `LookupSellGold(type, rank)` tra đúng bảng `thanhly.json` theo `(type, rank)` thật.
+- **`PACK_41 + PACK_67` (`M3-12/13` — `RoomBossExplorationController.cs`):** Hiển thị đúng quái, vàng, EXP và `drop_item` từng ải từ `MonsterSpawner.GetStageData(stageId)`; thêm `FormatClearTime(seconds)` chuẩn `MM:SS` (`82s → 01:22`).
+- **Verified:** Bổ sung Test #26 (`Sweep15Unification_SellTable_And_BossTimerFormat`) & khóa deterministic `BoomBa_StaminaLastRegenUtc` trong `GameplayFlowRegressionTests` → **58/58 EditMode Tests PASS (`1.35s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 6 Verified (`8ac1bc1`)
 - **`PACK_11` (`M1-04` — `BattleConsumableController.cs`, `BattleHUD.cs`):** Bình cứu hỏa (`id 18`) dùng trực tiếp từ kho `BoomBa_ConsumeQty_18` khi bị nhốt bóng (1 lần/trận, cấm Zombie, độc lập Q/E); nút Bom trên HUD tự đổi thành `"CỨU HỎA"` màu xanh ngọc khi đang bị nhốt bóng và đủ bình.
 - **`PACK_26` (`M4-13` — `MonsterSpawner.cs`, `GameManager.cs`):** Parse mảng `drop_item` (`type=9` Trái cây Pet, `percent=70`) cho 54 ải Super trong `map.txt`, thêm `GameManager.RollStageFruitDrops` cộng thật vào `BoomBa_FruitQty_{id}` và bỏ phép nhân lặp `×1.5` trên vàng/EXP ải Super.
 - **`PACK_31 + PACK_32` (`M4-07`, `M6-05` — `UpgradePanelController.cs`):** Hợp nhất Đá may mắn `id 5` về kho chung `BoomBa_ConsumeQty_5` (tự chuyển đổi 1 lần từ `BoomBa_LuckyCharmQty` cũ) và thêm `CalculateForgeSuccessRate(pts, req, charm)` chuẩn APK (`round(pts/req*100) + 30%`).
