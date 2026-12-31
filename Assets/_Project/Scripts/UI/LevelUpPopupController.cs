@@ -38,6 +38,8 @@ namespace BoomBa.UI
         private void HandleUserLevelUp(int oldLv, int newLv)
         {
             if (!Application.isPlaying) return;
+            // Authentic APK UserLevelModel.cs:23-34 skips popup for Lv.1 -> Lv.2
+            if (oldLv <= 1) return;
             AudioManager.Instance?.PlayLevelUp();
             EnsureUiBuilt();
             if (_titleText != null) _titleText.text = "CHÚC MỪNG LÊN CẤP!";

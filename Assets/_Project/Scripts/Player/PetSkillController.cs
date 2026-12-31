@@ -441,19 +441,23 @@ namespace BoomBa.Player
             var grid = GridManager.Instance;
             Vector2Int origin = grid != null ? grid.WorldToGrid(transform.position) : Vector2Int.zero;
 
+            int petStar = _currentPet != null ? BoomBa.UI.EquipPanelController.GetPetStar(_currentPet.id) : 1;
+            float slowFactor = GetBuffaloSlowFactor(petStar);
+            float slowDur = BuffaloSlowDuration;
+
             for (int i = UnitStats.AllUnits.Count - 1; i >= 0; i--)
             {
                 UnitStats u = UnitStats.AllUnits[i];
                 if (u == null || u == _ownerStats || !u.IsAlive || u.teamId == _ownerStats.teamId) continue;
-                bool inRange = grid != null
-                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(u.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(u.transform.position).y - origin.y)) <= tileRadius)
-                    : (Vector2.Distance(transform.position, u.transform.position) <= tileRadius + 0.5f);
-                if (inRange)
+                int dist = grid != null
+                    ? Mathf.Max(Mathf.Abs(grid.WorldToGrid(u.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(u.transform.position).y - origin.y))
+                    : Mathf.RoundToInt(Vector2.Distance(transform.position, u.transform.position));
+                if (IsWithinBuffaloSlowRange(dist))
                 {
                     int raw = Mathf.RoundToInt(petAtk * 0.40f);
                     int cap = Mathf.Max(1, Mathf.RoundToInt(u.MaxHp * 0.40f));
                     u.TakeDamage(Mathf.Clamp(raw, 1, cap));
-                    u.ApplySlow(0.75f, 4f);
+                    u.ApplySlow(slowFactor, slowDur);
                     if (vfxBuffaloHit != null)
                         SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, u.transform.position, "Hit", null, 0.85f, 0.9f);
                 }
@@ -462,15 +466,15 @@ namespace BoomBa.Player
             {
                 var m = BoomBa.Monster.MonsterController.AllMonsters[i];
                 if (m == null || !m.IsAlive) continue;
-                bool inRange = grid != null
-                    ? (Mathf.Max(Mathf.Abs(grid.WorldToGrid(m.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(m.transform.position).y - origin.y)) <= tileRadius)
-                    : (Vector2.Distance(transform.position, m.transform.position) <= tileRadius + 0.5f);
-                if (inRange)
+                int dist = grid != null
+                    ? Mathf.Max(Mathf.Abs(grid.WorldToGrid(m.transform.position).x - origin.x), Mathf.Abs(grid.WorldToGrid(m.transform.position).y - origin.y))
+                    : Mathf.RoundToInt(Vector2.Distance(transform.position, m.transform.position));
+                if (IsWithinBuffaloSlowRange(dist))
                 {
                     int raw = Mathf.RoundToInt(petAtk * 0.40f);
                     int cap = Mathf.Max(1, Mathf.RoundToInt(m.maxHp * 0.40f));
                     m.TakeDamage(Mathf.Clamp(raw, 1, cap));
-                    m.ApplySlow(0.75f, 4f);
+                    m.ApplySlow(slowFactor, slowDur);
                     if (vfxBuffaloHit != null)
                         SpineCharacterController.SpawnSpineVfx(vfxBuffaloHit, m.transform.position, "Hit", null, 0.85f, 0.9f);
                 }

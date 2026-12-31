@@ -900,6 +900,8 @@ namespace BoomBa.Grid
                     if (!IsInBounds(next)) break;
                     CellType ct = _cells[next.x, next.y];
                     if (BlocksExplosion(ct)) break;
+                    // PACK_19: APK PathUtil.cs skips Water cells in danger membership while letting the blast ray continue
+                    if (ct == CellType.Water) continue;
                     result.Add(next);
                     if (ct == CellType.SoftObstacle) break;
                 }
@@ -994,6 +996,8 @@ namespace BoomBa.Grid
             var box = blockGo.AddComponent<BoxCollider2D>();
             box.size = new Vector2(cellSize * 0.90f, cellSize * 0.90f);
             if (_obstacleObjects != null) _obstacleObjects[cell.x, cell.y] = blockGo;
+            if (Application.isPlaying)
+                StartCoroutine(TweenSuddenDeathBlockScale(blockGo.transform, FallingBlockDropDuration));
 
             // Crush any unit or monster standing on the cell
             float crushRadius = 0.45f * cellSize;
@@ -1012,6 +1016,26 @@ namespace BoomBa.Grid
 
             CameraShake.Instance?.Shake(0.12f, 0.06f);
             return true;
+        }
+
+        private System.Collections.IEnumerator TweenSuddenDeathBlockScale(Transform target, float duration)
+        {
+            if (target == null) yield break;
+            float dur = Mathf.Max(0.05f, duration);
+            target.localScale = Vector3.zero;
+            float elapsed = 0f;
+            while (elapsed < dur && target != null)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / dur);
+                // BackOut easing matching APK GameScene.cs:879-885
+                float c1 = 1.70158f;
+                float c3 = c1 + 1f;
+                float s = 1f + c3 * Mathf.Pow(t - 1f, 3f) + c1 * Mathf.Pow(t - 1f, 2f);
+                target.localScale = Vector3.one * Mathf.Max(0f, s);
+                yield return null;
+            }
+            if (target != null) target.localScale = Vector3.one;
         }
 
         private static Sprite _fallbackSquareSprite;

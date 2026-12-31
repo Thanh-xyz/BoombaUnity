@@ -119,53 +119,59 @@ namespace BoomBa.UI
             if (_lobby == null) return;
             switch (funcId)
             {
-                case 1:
+                case 1: // Đổi quà / Sự kiện
+                    _lobby.OpenEventPanel();
+                    break;
                 case 2: // Săn vàng
                     OpenActivityHub(1);
                     break;
-                case 4: // Thám hiểm
-                    OpenActivityHub(0);
+                case 3: // Nạp đầu / Cửa hàng
+                    if (_lobby.firstRechargePanel != null) _lobby.OpenFirstRechargePanel();
+                    else _lobby.OpenShopPanel();
+                    break;
+                case 4: // Chiến dịch / Phó bản Boss
+                    _lobby.OpenCampaignPanel();
                     break;
                 case 5: // Đảo Tinh Thạch
                     OpenActivityHub(2);
                     break;
-                case 3:
-                    if (_lobby.firstRechargePanel != null) _lobby.OpenFirstRechargePanel();
-                    else _lobby.OpenShopPanel();
-                    break;
-                case 6:
+                case 6: // Rèn Bom
                     _lobby.OpenUpgradePanel();
                     break;
-                case 7:
+                case 7: // Rương may mắn
                     _lobby.OpenLuckyBoxPanel();
                     break;
-                case 8:
+                case 8: // Vòng quay
                     _lobby.OpenLuckySpinPanel();
                     break;
-                case 9:
+                case 9: // Thời trang
                     _lobby.OpenEquipPanel();
                     if (_lobby.equipPanel != null)
                         _lobby.equipPanel.SwitchTab(EquipPanelController.EquipTab.Skin);
                     break;
-                case 10:
-                case 11:
+                case 10: // Thú cưng
                     _lobby.OpenEquipPanel();
                     if (_lobby.equipPanel != null)
                         _lobby.equipPanel.SwitchTab(EquipPanelController.EquipTab.Pet);
                     break;
-                case 14:
-                    _lobby.OpenUpgradePanel();
+                case 11: // Cho Pet ăn
+                    _lobby.OpenPetFoodPanel();
                     break;
-                case 16: // Sự kiện
-                    _lobby.OpenEventPanel();
-                    break;
-                case 12:
-                case 13:
+                case 12: // Cửa hàng
                     _lobby.OpenShopPanel();
                     break;
-                case 15:
+                case 13: // Sự kiện
+                    _lobby.OpenEventPanel();
+                    break;
+                case 14: // Phụ kiện / Rèn Thiết bị
+                    _lobby.OpenGadgetPanel();
+                    break;
+                case 15: // Đấu trường / Phòng đấu
                     if (_lobby.roomTeamPanel != null) _lobby.OpenRoomTeamPanel(false);
                     else _lobby.OpenRankTopPanel();
+                    break;
+                case 16: // Vượt ải 100 màn
+                    _lobby.OpenLevelModePanel();
                     break;
                 default:
                     _lobby.CloseAllSubPanels();

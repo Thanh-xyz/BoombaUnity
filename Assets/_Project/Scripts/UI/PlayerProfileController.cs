@@ -145,10 +145,11 @@ namespace BoomBa.UI
                 if (playerIdText != null) playerIdText.text = $"ID: {100000 + f.id}";
                 if (levelText != null) levelText.text = $"Lv.{f.level}";
                 if (expText != null) expText.text = "—";
-                if (expFillImage != null) expFillImage.fillAmount = Mathf.Clamp01(RankSystem.WinRatePercent / 100f);
+                if (expFillImage != null) expFillImage.fillAmount = 0f;
 
-                string clanName = ClanManager.HasClan ? ClanManager.ClanName : "Chưa có";
-                ApplyRankInfo(rk.id, rk.name, f.trophy, Mathf.RoundToInt(RankSystem.WinRatePercent), f.id % 5, clanName);
+                // PACK_69: Never leak self WinRate or self Clan into another player's profile
+                int friendWins = Mathf.Max(0, f.trophy / 25);
+                ApplyRankInfo(rk.id, rk.name, f.trophy, friendWins, f.id % 5, "Ẩn danh");
                 ApplyHeroSpine(ResolveHeroAvatarId((f.id % 7) + 1));
 
                 if (changeAvatarButton != null) changeAvatarButton.interactable = false;
