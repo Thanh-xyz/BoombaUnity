@@ -116,8 +116,8 @@ namespace BoomBa.Core
 
         public static int SelectedPetId
         {
-            get => Mathf.Clamp(PlayerPrefs.GetInt(KeyPetId, 1), 1, 11);
-            set { PlayerPrefs.SetInt(KeyPetId, Mathf.Clamp(value, 1, 11)); PlayerPrefs.Save(); }
+            get => Mathf.Clamp(PlayerPrefs.GetInt(KeyPetId, 1), 0, 11);
+            set { PlayerPrefs.SetInt(KeyPetId, Mathf.Clamp(value, 0, 11)); PlayerPrefs.Save(); }
         }
 
         public static int SelectedMapId

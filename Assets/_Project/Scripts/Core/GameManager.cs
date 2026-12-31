@@ -57,6 +57,47 @@ namespace BoomBa.Core
         public int LastRewardGold { get; private set; }
         public int LastRewardExp { get; private set; }
         public int LastRewardGem { get; private set; }
+        public string LastRewardItemsSummary { get; private set; } = "";
+
+        public static string FormatMaterialDropSummary(int tier, int qty)
+        {
+            int clampedTier = Mathf.Clamp(tier, 1, 3);
+            int clampedQty = Mathf.Max(0, qty);
+            if (clampedQty <= 0) return "";
+            string matName = clampedTier switch
+            {
+                1 => "Khoáng sản Bạc",
+                2 => "Khoáng sản Vàng",
+                _ => "Khoáng sản Kim Cương"
+            };
+            return $"+{clampedQty} {matName}";
+        }
+
+        public static string FormatFruitDropSummary(List<int> fruitIds)
+        {
+            if (fruitIds == null || fruitIds.Count == 0) return "";
+            var counts = new Dictionary<int, int>();
+            var order = new List<int>();
+            for (int i = 0; i < fruitIds.Count; i++)
+            {
+                int id = fruitIds[i];
+                if (!counts.ContainsKey(id))
+                {
+                    counts[id] = 0;
+                    order.Add(id);
+                }
+                counts[id]++;
+            }
+
+            var parts = new List<string>(order.Count);
+            for (int i = 0; i < order.Count; i++)
+            {
+                int id = order[i];
+                string name = BoomBa.UI.PetFoodPanelController.GetFruitName(id);
+                parts.Add($"+{counts[id]} {name}");
+            }
+            return string.Join(", ", parts);
+        }
         public int LastTrophyDelta { get; private set; }
         public string RestartFailureReason { get; private set; }
 
@@ -490,6 +531,7 @@ namespace BoomBa.Core
             StarCount = ComputeStars(result, TimeRemaining, TotalDuration);
             LastRewardGem = 0;
             LastTrophyDelta = 0;
+            LastRewardItemsSummary = "";
 
             // P07/P08/P16/DUNGEON_01: Award Gold & EXP (WorldBoss, 140 Campaign stages, Hunting, Material)
             int campStage = GameSessionConfig.UseSessionInBattle ? GameSessionConfig.SelectedCampaignStageId : 0;
@@ -502,6 +544,7 @@ namespace BoomBa.Core
                 LastRewardGold = wbGold;
                 LastRewardGem = wbGem;
                 LastRewardExp = 120;
+                LastRewardItemsSummary = "Thưởng đã gửi vào Hộp thư";
             }
             else if (actType == 1)
             {
@@ -517,6 +560,7 @@ namespace BoomBa.Core
                 {
                     int tier = Mathf.Clamp((actLv + 1) / 2, 1, 3);
                     BoomBa.UI.CraftPanelController.AddMatQty(tier, 3);
+                    LastRewardItemsSummary = FormatMaterialDropSummary(tier, 3);
                 }
             }
             else if ((campStage >= 1 && campStage <= 70) || (campStage >= 1001 && campStage <= 1070))
@@ -535,7 +579,11 @@ namespace BoomBa.Core
                         string fruitKey = "BoomBa_FruitQty_" + fruitDrops[i];
                         PlayerPrefs.SetInt(fruitKey, PlayerPrefs.GetInt(fruitKey, 10) + 1);
                     }
-                    if (fruitDrops.Count > 0) PlayerPrefs.Save();
+                    if (fruitDrops.Count > 0)
+                    {
+                        PlayerPrefs.Save();
+                        LastRewardItemsSummary = FormatFruitDropSummary(fruitDrops);
+                    }
                 }
             }
             else

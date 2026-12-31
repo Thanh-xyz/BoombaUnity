@@ -696,12 +696,14 @@ namespace BoomBa.UI
                 int rExp = GameManager.Instance != null ? GameManager.Instance.LastRewardExp : (isWin ? 100 : 30);
                 int trophyDelta = GameManager.Instance != null ? GameManager.Instance.LastTrophyDelta : 0;
                 int rGem = GameManager.Instance != null ? GameManager.Instance.LastRewardGem : 0;
+                string rItems = GameManager.Instance != null ? GameManager.Instance.LastRewardItemsSummary : "";
+                string itemLine = !string.IsNullOrEmpty(rItems) ? $"\nVật phẩm: {rItems}" : "";
 
-                string rewardLine = $"\n+{rGold:N0} Gold  |  +{rExp} EXP";
+                string rewardLine = $"\n+{rGold:N0} Gold  |  +{rExp} EXP{itemLine}";
                 if (isWorldBoss)
                 {
                     string gemPart = rGem > 0 ? $"  |  +{rGem} Gem" : "";
-                    endGameSubtitleText.text = $"BOSS THẾ GIỚI: {WorldBossManager.CurrentSessionDamage:N0} DMG!\n+{rGold:N0} Gold{gemPart}";
+                    endGameSubtitleText.text = $"BOSS THẾ GIỚI: {WorldBossManager.CurrentSessionDamage:N0} DMG!\n+{rGold:N0} Gold{gemPart}{itemLine}";
                 }
                 else if (isCampaignStage && isWin)
                 {

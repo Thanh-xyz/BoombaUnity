@@ -318,15 +318,15 @@ namespace BoomBa.UI
             int bombLv = PlayerEconomy.GetBombLevel(bombId);
             int petLv = PlayerEconomy.GetPetLevel(petId);
 
-            float petStarMult = 1f + (GetPetStar(petId) - 1) * 0.15f;
+            BoomBa.Player.UnitStats.ComputePetStats(petDb, petLv, GetPetStar(petId), out int petHp, out int petAtk);
             int totalHp = (heroDb != null ? heroDb.GetTotalHp(heroLv) : 100)
-                + (petDb != null ? Mathf.RoundToInt((petDb.hp + (petLv - 1) * petDb.sHp) * petStarMult) : 0)
+                + petHp
                 + GadgetManager.GetTotalBonusHp()
                 + CosmeticBonusManager.GetTotalCosmeticHp()
                 + UfoManager.GetTotalBonusHp();
             int totalAtk = (heroDb != null ? heroDb.GetTotalAtk(heroLv) : 100)
                 + (bombDb != null ? bombDb.GetTotalAtk(bombLv) : 0)
-                + (petDb != null ? Mathf.RoundToInt((petDb.atk + (petLv - 1) * petDb.sAtk) * petStarMult) : 0)
+                + petAtk
                 + GadgetManager.GetTotalBonusAtk()
                 + CosmeticBonusManager.GetTotalCosmeticAtk()
                 + UfoManager.GetTotalBonusAtk();
@@ -857,9 +857,7 @@ namespace BoomBa.UI
 
                     // Bottom HP & ATK bars (with +15%/star bonus!)
                     var petDb = HeroDatabaseLoader.GetPetById(petId);
-                    float starMult = 1f + (star - 1) * 0.15f;
-                    int hpVal = Mathf.RoundToInt((petDb != null ? petDb.hp + (lv - 1) * petDb.sHp : 120) * starMult);
-                    int atkVal = Mathf.RoundToInt((petDb != null ? petDb.atk + (lv - 1) * petDb.sAtk : 80) * starMult);
+                    BoomBa.Player.UnitStats.ComputePetStats(petDb, lv, star, out int hpVal, out int atkVal);
 
                     var hpBar = CreateSlicedImg("Hp", card.transform, barSp, new Vector2(-28f, -72f), new Vector2(160f, 30f), Color.white);
                     CreateImg("HpIco", hpBar.transform, hpSp, new Vector2(-72f, 0f), new Vector2(36f, 35f), Color.white, true);

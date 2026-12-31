@@ -70,6 +70,19 @@ namespace BoomBa.Player
 
         public bool SwitchPetById(int petId, bool showToast = true)
         {
+            if (petId <= 0)
+            {
+                activePetId = 0;
+                _currentPet = null;
+                _cooldownRemaining = 0f;
+                _cooldownTotal = 30f;
+                if (petFollower == null)
+                    petFollower = FindFirstObjectByType<PetFollower>();
+                if (petFollower != null)
+                    petFollower.ApplyPetData(null, null, 0);
+                OnPetChanged?.Invoke(null);
+                return true;
+            }
             if (petCatalog == null || petCatalog.Length == 0) return false;
             PetData found = null;
             for (int i = 0; i < petCatalog.Length; i++)
@@ -108,8 +121,11 @@ namespace BoomBa.Player
 
         public bool TryActivateSkill()
         {
+            if (_currentPet == null || _currentPet.id <= 0
+                || (_ownerStats != null && _ownerStats.isPlayer && GameSessionConfig.SelectedPetId == 0))
+                return false;
             if (_ownerStats != null && (_ownerStats.isZombie || (GameSessionConfig.SelectedMode == 3 && _ownerStats.teamId != 0))) return false;
-            if (!IsReady || _currentPet == null) return false;
+            if (!IsReady) return false;
             if (!GameManager.CanRunGameplay) return false;
 
             Vector3 petPos = petFollower != null ? petFollower.transform.position : transform.position;

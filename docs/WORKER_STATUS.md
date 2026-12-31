@@ -1,12 +1,12 @@
 # Worker Status — Boom Bá Online (Offline Micro-Batch Continuous Execution)
 
-Cập nhật lần cuối: 2026-12-31 (Micro-Batch 9 In Progress — `PACK_24`, `PACK_53+54`, `PACK_55+66`)
+Cập nhật lần cuối: 2026-12-31 (Micro-Batch 9 Verified & Pushed — Chuẩn bị Micro-Batch 10)
 
-| Worker | Model / Key | Vai trò | Task hiện tại (Micro-Batch 9) | Phạm vi file độc lập | Trạng thái |
+| Worker | Model / Key | Vai trò | Task tiếp theo (Micro-Batch 10) | Phạm vi file độc lập | Trạng thái |
 |---|---|---|---|---|---|
-| **13** | `worker13/gpt-6.3-astra` | Combat Stats Engineer | `PACK_24` (`M6-03`): Công thức chỉ số Pet thống nhất chuẩn APK (`base + (lv-1)*growth*(star+1)`) giữa Equip & Battle | `Player/UnitStats.cs`, `UI/EquipPanelController.cs` | `Running` |
-| **14** | `worker14/gpt-6.3-astra` | Pet Unequip Engineer | `PACK_53 + PACK_54` (`M3-08`): Hỗ trợ tháo Pet (`SelectedPetId = 0`) an toàn qua tải lại, ẩn visual & khóa skill | `Core/GameSessionConfig.cs`, `Player/PetFollower.cs`, `Player/PetSkillController.cs` | `Running` |
-| **15** | `worker15/gpt-6.3-astra` | EndGame & Audio Engineer | `PACK_55 + PACK_66` (`M2-05`, `M5-15`): Hiển thị chi tiết vật phẩm/nguyên liệu/trái cây rơi cuối trận & dừng BGM sạch khi `PlayStageClear` | `Core/GameManager.cs`, `UI/BattleHUD.cs`, `Core/AudioManager.cs` | `Running` |
+| **13** | `worker13/gpt-6.3-astra` | Inventory & Bag Engineer | `PACK_50` (`M3-07`): Túi đồ thực (`PopupInventory`) đủ 5 lọc (`Tất cả / Vật phẩm / Thực phẩm / Khoáng sản / Mảnh ghép`), dùng 1/10/tất cả (gồm Bình Thể Lực `id 8`) | `UI/ShopAndSellPanelController.cs`, `UI/LobbySceneController.cs` | `Queued` |
+| **14** | `worker14/gpt-6.3-astra` | Level-Up Notification Engineer | `PACK_59` (`M3-19`): Sự kiện & thông báo lên cấp (`OnUserLevelUp`) + SFX `levelUp` khi `PlayerEconomy.AddUserExp` tăng cấp ở Lobby & Battle | `Core/PlayerEconomy.cs`, `UI/BattleHUD.cs` | `Queued` |
+| **15** | `worker15/gpt-6.3-astra` | Profile & Activity Gate Engineer | `PACK_40 + PACK_42` (`M3-09`, `M6-08`): Đổi ảnh đại diện hồ sơ có kiểm tra mở khóa (`avatar_hero.txt`) & khóa cấp độ Hoạt động trước khi trừ lượt ngày | `UI/PlayerProfileController.cs`, `UI/ExplorationActivitiesController.cs` | `Queued` |
 
-## Tổng kết Micro-Batch 1–8 (`59/59 EditMode Tests PASS`, `0 Errors/Warnings`)
-- `a04e332` (MB-1) → `90ce2aa` (MB-2) → `16c960f` (MB-3) → `db92c36` (MB-4) → `644f2e5` (MB-5) → `8ac1bc1` (MB-6) → `99ff7c7` (MB-7) → `HEAD` (MB-8).
+## Tổng kết Micro-Batch 1–9 (`60/60 EditMode Tests PASS`, `0 Errors/Warnings`)
+- `a04e332` (MB-1) → `90ce2aa` (MB-2) → `16c960f` (MB-3) → `db92c36` (MB-4) → `644f2e5` (MB-5) → `8ac1bc1` (MB-6) → `99ff7c7` (MB-7) → `75d0822` (MB-8) → MB-9 (`HEAD`).

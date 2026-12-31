@@ -178,13 +178,11 @@ namespace BoomBa.Player
 
                     int petId = GameSessionConfig.SelectedPetId;
                     int petLv = PlayerEconomy.GetPetLevel(petId);
-                    float starMult = 1f + (Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_PetStar_{petId}", 1)) - 1) * 0.15f;
+                    int petStar = Mathf.Max(1, PlayerPrefs.GetInt($"BoomBa_PetStar_{petId}", 1));
                     var petDb = HeroDatabaseLoader.GetPetById(petId);
-                    if (petDb != null)
-                    {
-                        bonusHp += Mathf.RoundToInt((petDb.hp + Mathf.Max(0, petLv - 1) * petDb.sHp) * starMult);
-                        bonusAtk += Mathf.RoundToInt((petDb.atk + Mathf.Max(0, petLv - 1) * petDb.sAtk) * starMult);
-                    }
+                    ComputePetStats(petDb, petLv, petStar, out int petHp, out int petAtk);
+                    bonusHp += petHp;
+                    bonusAtk += petAtk;
 
                     int bombId = Mathf.Max(1, GameSessionConfig.SelectedBombId);
                     int bombLv = PlayerEconomy.GetBombLevel(bombId);
@@ -288,6 +286,21 @@ namespace BoomBa.Player
             }
 
             OnStatsChanged?.Invoke(this);
+        }
+
+        public static void ComputePetStats(PetDbEntry petDb, int petLv, int petStar, out int hp, out int atk)
+        {
+            if (petDb == null)
+            {
+                hp = 0;
+                atk = 0;
+                return;
+            }
+
+            int level = Mathf.Max(1, petLv);
+            int star = Mathf.Max(1, petStar);
+            hp = petDb.hp + (level - 1) * petDb.sHp * (star + 1);
+            atk = petDb.atk + (level - 1) * petDb.sAtk * (star + 1);
         }
 
         public void ApplyShieldBuff(float reduction, float duration)
@@ -475,7 +488,11 @@ namespace BoomBa.Player
 
         private void Update()
         {
-            float dt = Time.deltaTime;
+            TickStatuses(Time.deltaTime);
+        }
+
+        private void TickStatuses(float dt)
+        {
             if (_invulnTimer > 0f) _invulnTimer = Mathf.Max(0f, _invulnTimer - dt);
 
             if (IsBurning)
@@ -683,7 +700,7 @@ namespace BoomBa.Player
             CurrentHp = 0;
             SetTint(new Color(0.75f, 0.9f, 1f, 1f));
             spineAnimator?.SetBurning(true);
-            FloatingText.Spawn(transform.position, "HELP!!! (Nhấn R)", Color.yellow);
+            FloatingText.Spawn(transform.position, "HELP!!!", Color.yellow);
             OnBurningChanged?.Invoke(this, true);
             OnStatsChanged?.Invoke(this);
         }
@@ -726,36 +743,48 @@ namespace BoomBa.Player
             switch (data.type)
             {
                 case PowerUpType.ExtraBomb:
-                    MaxBombs = Mathf.Min(MaxBombsCap, MaxBombs + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
+                    if (_savedBombsBeforeBuff >= 0)
+                        _savedBombsBeforeBuff = Mathf.Min(MaxBombsCap, _savedBombsBeforeBuff + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
+                    else
+                        MaxBombs = Mathf.Min(MaxBombsCap, MaxBombs + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
                     AudioManager.Instance?.PlayItemCollect();
                     FloatingText.Spawn(transform.position, "+1 Bom", BuffTextColor);
                     break;
 
                 case PowerUpType.ExtraFire:
-                    BombRange = Mathf.Min(MaxRangeCap, BombRange + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
+                    if (_savedRangeBeforeRadar >= 0f)
+                        _savedRangeBeforeRadar = Mathf.Min(MaxRangeCap, _savedRangeBeforeRadar + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
+                    else
+                        BombRange = Mathf.Min(MaxRangeCap, BombRange + Mathf.RoundToInt(Mathf.Max(1f, data.amount)));
                     AudioManager.Instance?.PlayItemCollect();
                     FloatingText.Spawn(transform.position, "+1 Lửa", BuffTextColor);
                     break;
 
                 case PowerUpType.ExtraSpeed:
-                    MoveSpeed = Mathf.Min(MaxSpeedUnits, MoveSpeed + GameDatabaseLoader.SpeedStepPerLevel);
+                    if (_savedSpeedBeforeInvis >= 0f)
+                        _savedSpeedBeforeInvis = Mathf.Min(MaxSpeedUnits, _savedSpeedBeforeInvis + GameDatabaseLoader.SpeedStepPerLevel);
+                    else
+                        MoveSpeed = Mathf.Min(MaxSpeedUnits, MoveSpeed + GameDatabaseLoader.SpeedStepPerLevel);
                     AudioManager.Instance?.PlayItemCollect();
                     FloatingText.Spawn(transform.position, "+1 Tốc độ", BuffTextColor);
                     break;
 
                 case PowerUpType.MaxPower:
+                    if (_savedRangeBeforeRadar >= 0f) _savedRangeBeforeRadar = MaxRangeCap;
                     BombRange = MaxRangeCap;
                     AudioManager.Instance?.PlayPowerUp();
                     FloatingText.Spawn(transform.position, "Power Max!", BuffTextColor);
                     break;
 
                 case PowerUpType.MaxSpeed:
+                    if (_savedSpeedBeforeInvis >= 0f) _savedSpeedBeforeInvis = MaxSpeedUnits;
                     MoveSpeed = MaxSpeedUnits;
                     AudioManager.Instance?.PlayPowerUp();
                     FloatingText.Spawn(transform.position, "Speed Max!", BuffTextColor);
                     break;
 
                 case PowerUpType.MaxBomb:
+                    if (_savedBombsBeforeBuff >= 0) _savedBombsBeforeBuff = MaxBombsCap;
                     MaxBombs = MaxBombsCap;
                     AudioManager.Instance?.PlayPowerUp();
                     FloatingText.Spawn(transform.position, "Bomb Max!", BuffTextColor);

@@ -703,6 +703,41 @@ namespace BoomBa.Editor.Tests
         }
 
         [Test]
+        public void MicroBatch9_PetFormula_PetUnequip_And_EndGameDropSummary()
+        {
+            // PACK_24: Unified APK Pet stat formula: base + (lv-1) * growth * (star+1)
+            var mockPet = new PetDbEntry { id = 4, hp = 55, sHp = 9, atk = 60, sAtk = 8 };
+            UnitStats.ComputePetStats(mockPet, 2, 1, out int hpLv2S1, out int atkLv2S1);
+            Assert.AreEqual(55 + 1 * 9 * 2, hpLv2S1);  // 73
+            Assert.AreEqual(60 + 1 * 8 * 2, atkLv2S1); // 76
+            UnitStats.ComputePetStats(mockPet, 10, 5, out int hpLv10S5, out int atkLv10S5);
+            Assert.AreEqual(55 + 9 * 9 * 6, hpLv10S5);  // 541
+            Assert.AreEqual(60 + 9 * 8 * 6, atkLv10S5); // 492
+            UnitStats.ComputePetStats(null, 5, 3, out int nullHp, out int nullAtk);
+            Assert.AreEqual(0, nullHp);
+            Assert.AreEqual(0, nullAtk);
+
+            // PACK_53+54: SelectedPetId = 0 persists safely and PetFollower resolves visual 0
+            int oldPet = GameSessionConfig.SelectedPetId;
+            try
+            {
+                GameSessionConfig.SelectedPetId = 0;
+                Assert.AreEqual(0, GameSessionConfig.SelectedPetId);
+                Assert.AreEqual(0, PetFollower.ResolveActivePetVisualId(0, 50));
+            }
+            finally
+            {
+                GameSessionConfig.SelectedPetId = oldPet;
+            }
+
+            // PACK_55: EndGame reward drop summaries format cleanly
+            Assert.AreEqual("+3 Khoáng sản Vàng", GameManager.FormatMaterialDropSummary(2, 3));
+            Assert.AreEqual("", GameManager.FormatMaterialDropSummary(1, 0));
+            var fruitSummary = GameManager.FormatFruitDropSummary(new System.Collections.Generic.List<int> { 1, 1, 2 });
+            Assert.IsTrue(fruitSummary.Contains("+2 ") && fruitSummary.Contains("+1 "), $"Unexpected fruit summary: {fruitSummary}");
+        }
+
+        [Test]
         public void LuckyBox_And_Craft_RejectInvalidParameters()
         {
             var gameObject = new GameObject("LuckyBoxCraftRegressionTest");

@@ -144,7 +144,11 @@ namespace BoomBa.Core
         public void PlayAmulet() => PlaySfx(amuletClip);
         public void PlayRadar() => PlaySfx(radarClip);
         public void PlayRescue() => PlaySfx(rescueClip);
-        public void PlayClearStage() => PlaySfx(clearStageClip);
+        public void PlayClearStage()
+        {
+            if (bgmSource != null) bgmSource.Stop();
+            PlaySfx(clearStageClip);
+        }
         public void PlayCaltrops() => PlaySfx(caltropsClip);
         public void PlayJumpBomb() => PlaySfx(jumpBombClip);
         public void PlayDust() => PlaySfx(dustClip);

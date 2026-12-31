@@ -105,6 +105,24 @@ namespace BoomBa.UI
         {
             EnsureFruitsLoaded();
             int petId = GameSessionConfig.SelectedPetId;
+            if (petId <= 0)
+            {
+                _whitelisted.Clear();
+                if (petInfoText != null) petInfoText.text = "Chưa trang bị thú cưng";
+                if (petNameBadgeText != null) petNameBadgeText.text = "Không có";
+                if (petLevelBadgeText != null) petLevelBadgeText.text = "0";
+                if (expFillImage != null) expFillImage.fillAmount = 0f;
+                if (expValueText != null) expValueText.text = "0/0";
+                if (hpValueText != null) hpValueText.text = "0";
+                if (atkValueText != null) atkValueText.text = "0";
+                if (fruitButtons != null)
+                {
+                    for (int i = 0; i < fruitButtons.Length; i++)
+                        if (fruitButtons[i] != null) fruitButtons[i].gameObject.SetActive(false);
+                }
+                if (pendingSummaryText != null) pendingSummaryText.text = "Hãy trang bị thú cưng trước khi cho ăn!";
+                return;
+            }
             var petDb = HeroDatabaseLoader.GetPetById(petId);
 
             _whitelisted.Clear();
@@ -132,9 +150,9 @@ namespace BoomBa.UI
             if (petLevelBadgeText != null) petLevelBadgeText.text = simLv.ToString();
             if (expFillImage != null) expFillImage.fillAmount = Mathf.Clamp01((float)((double)simExp / Math.Max(1L, req)));
             if (expValueText != null) expValueText.text = _pendingExp > 0 ? $"{simExp:N0}/{req:N0} (+{_pendingExp:N0})" : $"{simExp:N0}/{req:N0}";
-            float starMult = 1f + (EquipPanelController.GetPetStar(petId) - 1) * 0.15f;
-            if (hpValueText != null) hpValueText.text = Mathf.RoundToInt((petDb != null ? petDb.hp + (simLv - 1) * petDb.sHp : 45) * starMult).ToString();
-            if (atkValueText != null) atkValueText.text = Mathf.RoundToInt((petDb != null ? petDb.atk + (simLv - 1) * petDb.sAtk : 55) * starMult).ToString();
+            BoomBa.Player.UnitStats.ComputePetStats(petDb, simLv, EquipPanelController.GetPetStar(petId), out int hpVal, out int atkVal);
+            if (hpValueText != null) hpValueText.text = hpVal.ToString();
+            if (atkValueText != null) atkValueText.text = atkVal.ToString();
             if (petPortraitImage != null && _lobby != null && _lobby.petCatalog != null && petId >= 1 && petId <= _lobby.petCatalog.Length && _lobby.petCatalog[petId - 1] != null)
             {
                 petPortraitImage.sprite = _lobby.petCatalog[petId - 1].icon;
@@ -177,6 +195,7 @@ namespace BoomBa.UI
             int listIdx = _fruitPage * slots + slotIdx;
             if (slotIdx < 0 || listIdx < 0 || listIdx >= _whitelisted.Count) return false;
             int petId = GameSessionConfig.SelectedPetId;
+            if (petId <= 0) return false;
             if (_pendingExp > 0 && _pendingPetId != petId)
             {
                 _pendingUsed.Clear();
@@ -203,6 +222,7 @@ namespace BoomBa.UI
         {
             if (_pendingExp <= 0) return false;
             int petId = GameSessionConfig.SelectedPetId;
+            if (petId <= 0) { CancelFeed(); return false; }
             if (_pendingPetId != 0 && _pendingPetId != petId)
             {
                 CancelFeed();
@@ -236,6 +256,17 @@ namespace BoomBa.UI
             _pendingUsed.Clear();
             _pendingExp = 0;
             RefreshView();
+        }
+
+        public static string GetFruitName(int fruitId)
+        {
+            EnsureFruitsLoaded();
+            for (int i = 0; i < _allFruits.Count; i++)
+            {
+                if (_allFruits[i].id == fruitId && !string.IsNullOrWhiteSpace(_allFruits[i].name))
+                    return _allFruits[i].name.Trim();
+            }
+            return $"Trái cây #{fruitId}";
         }
 
         public static long ExpPetUpLevelLong(int nextLvl)

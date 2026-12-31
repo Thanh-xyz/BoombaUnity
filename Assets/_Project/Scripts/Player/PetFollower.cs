@@ -39,6 +39,7 @@ namespace BoomBa.Player
 
         public static int ResolveActivePetVisualId(int basePetId, int petLevel)
         {
+            if (basePetId <= 0) return 0;
             // Authentic APK pet.txt: evolutionStar = [5] (evolves at 5 stars, NOT level 30)
             int star = PlayerPrefs.GetInt($"BoomBa_PetStar_{basePetId}", 1);
             if (star < 5 || PlayerPrefs.GetInt($"BoomBa_PetEvolved_{basePetId}", 0) != 1) return basePetId;
@@ -117,13 +118,23 @@ namespace BoomBa.Player
 
         public void ApplyPetData(PetData data)
         {
-            if (data == null) return;
+            if (data == null || data.id <= 0)
+            {
+                HidePetVisual();
+                return;
+            }
             ApplyPetData(data, null, data.id);
         }
 
         public void ApplyPetData(PetData data, SkeletonDataAsset overrideSkeleton, int visualId)
         {
-            if (data == null) return;
+            if (data == null || data.id <= 0 || visualId <= 0)
+            {
+                HidePetVisual();
+                return;
+            }
+            if (!gameObject.activeSelf)
+                gameObject.SetActive(true);
             if (_jumpRoutine != null)
             {
                 StopCoroutine(_jumpRoutine);
@@ -133,6 +144,10 @@ namespace BoomBa.Player
                 skeletonAnimation.transform.localPosition = _baseVisualPos;
 
             currentPetData = data;
+            if (_petMr == null && skeletonAnimation != null)
+                _petMr = skeletonAnimation.GetComponent<MeshRenderer>();
+            if (_petMr != null)
+                _petMr.enabled = true;
             _activeVisualId = visualId > 0 ? visualId : data.id;
             _isRidingMode = _activeVisualId > 0 ? IsBikeVisualId(_activeVisualId) : data.isBike;
             _isFlyMode = IsFlyVisualId(_activeVisualId);
@@ -158,6 +173,33 @@ namespace BoomBa.Player
                 PlayAnim("Idle_Down", true);
             }
 
+            SyncHeroRidingAnim();
+        }
+
+        private void HidePetVisual()
+        {
+            currentPetData = null;
+            _activeVisualId = 0;
+            _isRidingMode = false;
+            _isFlyMode = false;
+            _isMoving = false;
+            _isPlayingSkillAnim = false;
+
+            if (_jumpRoutine != null)
+            {
+                StopCoroutine(_jumpRoutine);
+                _jumpRoutine = null;
+            }
+            if (skeletonAnimation != null)
+                skeletonAnimation.transform.localPosition = _baseVisualPos;
+            if (_petMr == null && skeletonAnimation != null)
+                _petMr = skeletonAnimation.GetComponent<MeshRenderer>();
+            if (_petMr != null)
+                _petMr.enabled = false;
+            if (_ySort == null)
+                _ySort = GetComponent<YSortRenderer>();
+            if (_ySort != null)
+                _ySort.enabled = false;
             SyncHeroRidingAnim();
         }
 

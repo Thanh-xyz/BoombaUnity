@@ -1,6 +1,12 @@
 # Changelog — Boom Bá Online (Unity 6 Offline Remake)
 
-## [2026-12-31] — Micro-Batch 8 Verified (`PACK_13`, `PACK_38+39`, `PACK_61+69` — **59/59 EditMode Tests PASS**, `0 Errors/Warnings`)
+## [2026-12-31] — Micro-Batch 9 Verified (`PACK_24`, `PACK_53+54`, `PACK_55+66` — **60/60 EditMode Tests PASS**, `0 Errors/Warnings`)
+- **`PACK_24` (`M6-03` — `UnitStats.cs`, `EquipPanelController.cs`, `PetFoodPanelController.cs`):** Thống nhất công thức chỉ số Pet chuẩn APK `base + (lv - 1) * growth * (star + 1)` qua `UnitStats.ComputePetStats(...)` giữa Battle, Tab Trang bị và Popup Cho Pet Ăn.
+- **`PACK_53 + PACK_54` (`M3-08` — `GameSessionConfig.cs`, `PetFollower.cs`, `PetSkillController.cs`, `PetFoodPanelController.cs`):** Hỗ trợ tháo Pet (`SelectedPetId = 0`) an toàn qua tải lại: ẩn hoàn toàn visual & tắt `YSortRenderer` trên sân, khóa kỹ năng Pet, và xử lý sạch khi mở Cho Pet Ăn lúc chưa mang Pet.
+- **`PACK_55 + PACK_66` (`M2-05`, `M5-15` — `GameManager.cs`, `BattleHUD.cs`, `AudioManager.cs`):** Thêm `LastRewardItemsSummary` (`FormatMaterialDropSummary`, `FormatFruitDropSummary`) hiển thị chi tiết nguyên liệu/trái cây/thưởng thư trên Popup Kết thúc trận; `AudioManager.PlayClearStage()` dừng `bgmSource` sạch trước khi phát SFX thắng ải.
+- **Verified:** Bổ sung Test #28 (`MicroBatch9_PetFormula_PetUnequip_And_EndGameDropSummary`) → **60/60 EditMode Tests PASS (`1.35s`)**, **0 Compiler Errors / 0 Warnings**.
+
+## [2026-12-31] — Micro-Batch 8 Verified (`75d0822`)
 - **`PACK_13` (`M1-03` — `BombManager.cs`, `PetSkillController.cs`):** Chặn đơn vị bị nhiễm Zombie (`isZombie` hoặc team địch trong mode 3) đặt bom và kích hoạt kỹ năng Pet.
 - **`PACK_38 + PACK_39` (`M3-02/03` — `UfoManager.cs`, `UfoAndChooseEquipController.cs`):** Lưu điểm HP & ATK riêng cho từng UFO (`BoomBa_UfoHpPts_{id}`, `BoomBa_UfoAtkPts_{id}`, trần `200.000` chuẩn `config.json:13`); tách Mua UFO khỏi tự Trang bị.
 - **`PACK_61 + PACK_69` (`M4-11`, `M3-10/11` — `ExplorationActivitiesController.cs`, `PlayerProfileController.cs`, `SettingsPopupController.cs`):** Nạp `tip_action.txt` qua `GetActivityTip(id)`; Hồ sơ hiển thị Bang & tỉ lệ thắng thật; Giftcode phân biệt rỗng/sai/đã dùng và không in lộ mã.
